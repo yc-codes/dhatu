@@ -1,6 +1,6 @@
 ---
 title: Color Picker
-description: Opens the platform color picker.
+description: A swatch that opens the platform colour picker, in three sizes that match Input.
 ---
 
 <ComponentPreview name="color-picker-demo" />
@@ -13,4 +13,42 @@ bunx shadcn@latest add @dhatu/color-picker
 
 ## Usage
 
-Give the swatch a visible label. Use the native value and change event for a controlled color.
+```tsx
+import { ColorPicker } from '@/components/ui/color-picker';
+
+<label htmlFor="calendar-color">Calendar color</label>
+<ColorPicker id="calendar-color" name="color" defaultValue="#5b5bd6" />
+```
+
+`ColorPicker` is an `<input type="color">`. The value is always a lowercase six-digit hex string such as `#5b5bd6`. Control it with `value` and `onChange`.
+
+## Sizes
+
+The heights are the same as Input and Button, so the swatch lines up with the controls beside it.
+
+<ComponentPreview name="color-picker-sizes" />
+
+## Guidelines
+
+- Give the swatch a label. A colour alone says nothing to a screen reader.
+- The picker that opens belongs to the browser and the operating system, and looks different on each.
+- The native input has no empty state and no opacity. When "no colour" must be possible, add a checkbox or a clear button beside it.
+
+## API
+
+`ColorPicker` accepts every prop of an `<input>` except `type`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value` | `string` | |
+| `defaultValue` | `string` | `'#000000'` |
+| `disabled` | `boolean` | `false` |
+
+`colorPickerVariants({ size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="color-picker"` | The input element |

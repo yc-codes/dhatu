@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Groups related information in a bordered surface.
+description: A surface that groups related content, with four variants, three sizes and parts for the title, description, header action and footer.
 ---
 
 <ComponentPreview name="card-demo" />
@@ -13,4 +13,78 @@ bunx shadcn@latest add @dhatu/card
 
 ## Usage
 
-Use CardHeader for the heading and supporting text. Put related actions after CardContent in CardFooter.
+```tsx
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+
+<Card variant="outline" size="md">
+  <CardHeader>
+    <CardTitle>Next appointment</CardTitle>
+    <CardDescription>Thursday 12 December, 09:30</CardDescription>
+  </CardHeader>
+  <CardContent>Consultation with Dr. Okafor in room 4.</CardContent>
+  <CardFooter>
+    <Button size="sm">Reschedule</Button>
+  </CardFooter>
+</Card>
+```
+
+## Variants
+
+`variant` sets how the surface is painted.
+
+<ComponentPreview name="card-variants" />
+
+## Sizes
+
+`size` sets the padding of the header, content and footer together: 16px, 20px or 24px.
+
+<ComponentPreview name="card-sizes" />
+
+## Header action
+
+Put a button, a menu trigger or a badge in `CardAction`, inside `CardHeader`. It sits at the end of the header row, level with the title, wherever it is in the markup.
+
+<ComponentPreview name="card-with-action" />
+
+## Guidelines
+
+- Use `outline` by default. Use `elevated` for a card that sits above the page, `soft` for a quieter group inside a busy layout, and `ghost` when a parent already draws the surface.
+- Do not nest an `outline` card inside another one. Use `soft` or `ghost` for the inner card.
+- `CardTitle` renders an `<h3>`. When the card needs another heading level, write the heading yourself with `className="font-medium"`.
+- Keep one primary action per card, in the footer or in `CardAction`, not both.
+
+## API
+
+`Card` renders a `<div>` and accepts every prop of one, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'elevated' \| 'soft' \| 'ghost'` | `'outline'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+The other parts take no props of their own:
+
+| Part | Renders | Purpose |
+| --- | --- | --- |
+| `CardHeader` | `<div>` | Holds the title, the description and the action |
+| `CardTitle` | `<h3>` | The card's heading |
+| `CardDescription` | `<p>` | Supporting text under the title |
+| `CardAction` | `<div>` | A slot at the end of the header row |
+| `CardContent` | `<div>` | The body |
+| `CardFooter` | `<div>` | A row of actions under a divider |
+
+`cardVariants({ variant, size })` returns the root's class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="card"` | The card element |
+| `data-slot="card-header"` | The header |
+| `data-slot="card-title"` | The title |
+| `data-slot="card-description"` | The description |
+| `data-slot="card-action"` | The header action |
+| `data-slot="card-content"` | The content |
+| `data-slot="card-footer"` | The footer |
+
+`size` sets one local variable, `--card-pad`, which the header, content and footer read. Override it in `className` for a one-off padding: `className="[--card-pad:--spacing(8)]"`. To let content such as a table or an image reach the edges, set `className="p-0"` on `CardContent`.

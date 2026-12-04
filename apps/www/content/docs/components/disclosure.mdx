@@ -1,6 +1,6 @@
 ---
 title: Disclosure
-description: Expands supplementary details inline.
+description: Expands supplementary details inline, built on the native details element, in three variants and three sizes.
 ---
 
 <ComponentPreview name="disclosure-demo" />
@@ -13,4 +13,57 @@ bunx shadcn@latest add @dhatu/disclosure
 
 ## Usage
 
-Use a short, descriptive summary. The native details element supports keyboard and touch interaction.
+```tsx
+import { Disclosure, DisclosureContent, DisclosureSummary } from '@/components/ui/disclosure';
+
+<Disclosure>
+  <DisclosureSummary>Import requirements</DisclosureSummary>
+  <DisclosureContent>Every row needs a patient name, a date and a start time.</DisclosureContent>
+</Disclosure>
+```
+
+`Disclosure` is a native `details` element, so it works without JavaScript, and keyboard and touch support come from the browser. Pass `open` to render it expanded, and listen to `onToggle` to react to changes.
+
+## Variants
+
+`variant` sets how the box is painted: `outline` has a border, `soft` has a muted fill, and `ghost` has neither. `ghost` also drops the side padding so its text lines up with the content around it.
+
+<ComponentPreview name="disclosure-variants" />
+
+## Sizes
+
+`size` sets the padding and the text size of the summary and the content.
+
+<ComponentPreview name="disclosure-sizes" />
+
+## Guidelines
+
+- Keep the summary short and specific. It is the only part that is always visible.
+- Use a disclosure for one optional detail. For several related sections, use an [Accordion](/docs/components/accordion).
+- Give several `Disclosure` elements the same `name` to let the browser close the others when one opens.
+- Do not put a required form field inside a closed disclosure: the user cannot see why the form will not submit.
+
+## API
+
+`Disclosure` accepts every prop of a `details` element, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'soft' \| 'ghost'` | `'outline'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `open` | `boolean` | `false` |
+
+`DisclosureSummary` accepts every prop of a `summary`, and `DisclosureContent` every prop of a `div`. Neither has props of its own.
+
+`disclosureVariants({ variant, size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="disclosure"` | The `details` element |
+| `data-slot="disclosure-summary"` | The summary |
+| `data-slot="disclosure-content"` | The content |
+| `open` | The `details` element while expanded (style it with `open:`) |
+
+The padding comes from one local variable, `--disclosure-pad`, which `size` sets on the root and the content reads for the gap under the summary.

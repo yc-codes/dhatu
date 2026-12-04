@@ -1,23 +1,36 @@
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'children'>;
+// `size` sets the box and, through --checkbox-icon, the tick and dash inside it.
+const checkboxVariants = cva(
+  [
+    'group/checkbox inline-flex shrink-0 items-center justify-center rounded-sm border border-input text-primary-foreground shadow-xs',
+    'transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary',
+    'data-invalid:border-destructive aria-invalid:border-destructive',
+    'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+  ],
+  {
+    variants: {
+      size: {
+        sm: 'size-3.5 [--checkbox-icon:--spacing(2.5)]',
+        md: 'size-4 [--checkbox-icon:--spacing(3)]',
+        lg: 'size-5 [--checkbox-icon:--spacing(3.5)]',
+      },
+    },
+    defaultVariants: {
+      size: 'md',
+    },
+  },
+);
 
-function Checkbox({ className, ...props }: CheckboxProps) {
+type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'children'> & VariantProps<typeof checkboxVariants>;
+
+function Checkbox({ className, size, ...props }: CheckboxProps) {
   return (
-    <CheckboxPrimitive.Root
-      data-slot="checkbox"
-      {...props}
-      className={cn(
-        'group/checkbox inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-input text-primary-foreground shadow-xs',
-        'transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        'data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary',
-        'data-invalid:border-destructive aria-invalid:border-destructive',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
-        className,
-      )}
-    >
+    <CheckboxPrimitive.Root data-slot="checkbox" {...props} className={cn(checkboxVariants({ size }), className)}>
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
         className={cn(
@@ -27,7 +40,7 @@ function Checkbox({ className, ...props }: CheckboxProps) {
       >
         <svg
           aria-hidden="true"
-          className="size-3 group-data-indeterminate/checkbox:hidden"
+          className="size-(--checkbox-icon) group-data-indeterminate/checkbox:hidden"
           viewBox="0 0 12 12"
           fill="none"
           stroke="currentColor"
@@ -39,7 +52,7 @@ function Checkbox({ className, ...props }: CheckboxProps) {
         </svg>
         <svg
           aria-hidden="true"
-          className="hidden size-3 group-data-indeterminate/checkbox:block"
+          className="hidden size-(--checkbox-icon) group-data-indeterminate/checkbox:block"
           viewBox="0 0 12 12"
           fill="none"
           stroke="currentColor"
@@ -53,4 +66,4 @@ function Checkbox({ className, ...props }: CheckboxProps) {
   );
 }
 
-export { Checkbox, type CheckboxProps };
+export { Checkbox, type CheckboxProps, checkboxVariants };

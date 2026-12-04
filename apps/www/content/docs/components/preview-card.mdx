@@ -1,0 +1,98 @@
+---
+title: Preview Card
+description: A card that previews where a link goes when the link is hovered, in three widths.
+---
+
+<ComponentPreview name="preview-card-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/preview-card
+```
+
+This also installs [Popover](/docs/components/popover), whose surface Preview Card shares.
+
+## Usage
+
+```tsx
+import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from '@/components/ui/preview-card';
+
+<PreviewCard>
+  <PreviewCardTrigger href="/docs/theming">theming guide</PreviewCardTrigger>
+  <PreviewCardPopup size="md">
+    <p className="text-sm font-semibold">Theming</p>
+    <p className="text-sm text-muted-foreground">How to change the palette, the radius and the fonts.</p>
+  </PreviewCardPopup>
+</PreviewCard>
+```
+
+`PreviewCardTrigger` renders a styled `<a>`, so it needs an `href`. To use a framework link, pass it to `render`: `<PreviewCardTrigger render={<Link href="/docs/theming" />}>`.
+
+The card opens after the pointer rests on the link for 600ms, or when the link is focused with the keyboard, and closes 300ms after the pointer leaves both the link and the card.
+
+## Who can see it
+
+A preview card is a visual extra for sighted people using a mouse or a trackpad. It also opens when the link is focused with a keyboard, but its content cannot be reached with the Tab key. It is not shown on touch screens and is not announced by screen readers. For everyone else the link is all there is.
+
+So everything in the card must also be on the page the link goes to. Never put something in a preview card that the user needs and cannot get by following the link, and never put buttons or form fields in it.
+
+## Sizes
+
+`size` on `PreviewCardPopup` caps the width on the same scale as [Popover](/docs/components/popover): `sm` (14rem), `md` (18rem, the default) or `lg` (24rem).
+
+<ComponentPreview name="preview-card-sizes" />
+
+## Placement
+
+Set `side`, `align` and `sideOffset` on `PreviewCardPopup`. The card moves to another side when there is no room.
+
+## Guidelines
+
+- Use a preview card on a link whose destination is worth a glance first: a person, a document, a reference.
+- Keep the card to a title, a line or two of text and perhaps an image. It is a preview, not a second page.
+- For help text or anything the user must be able to read, use a [Popover](/docs/components/popover), which works on touch and with a keyboard.
+- Do not add a preview card to every link in a paragraph. Cards that open as the pointer crosses the text get in the way of reading.
+
+## API
+
+Each part accepts every prop of its [Base UI Preview Card](https://base-ui.com/react/components/preview-card) part.
+
+### PreviewCardTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | |
+| `delay` | `number` (ms) | `600` |
+| `closeDelay` | `number` (ms) | `300` |
+| `render` | `ReactElement \| function` | |
+
+### PreviewCardPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `4` |
+
+### PreviewCard
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="preview-card-trigger"` | The link |
+| `data-slot="preview-card-positioner"` | The element that positions the popup |
+| `data-slot="preview-card-popup"` | The popup |
+| `data-popup-open` | The link while its card is open |
+| `data-side`, `data-align` | The positioner and the popup |
+| `data-open`, `data-closed` | The popup |
+
+The popup's classes come from `popoverPopupVariants` in `popover.tsx`, so a change there changes both.

@@ -1,11 +1,14 @@
 import { Skeleton } from '@/registry/dhatu/ui/skeleton';
 
-export default function Demo() {
+export default function SkeletonDemo() {
   return (
-    <div role="status" className="grid w-64 gap-2">
+    <div role="status" className="flex w-72 items-center gap-3">
       <span className="sr-only">Loading appointments</span>
-      <Skeleton className="h-5 w-40" />
-      <Skeleton className="h-4 w-full" />
+      <Skeleton shape="circle" className="size-10" />
+      <div className="grid flex-1 text-sm">
+        <Skeleton shape="text" className="w-32" />
+        <Skeleton shape="text" />
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 ---
 title: Select
-description: A compact picker for a predefined set of choices.
+description: A compact picker for a predefined set of choices, with a trigger in three sizes that match Input.
 ---
 
 <ComponentPreview name="select-demo" />
@@ -13,4 +13,121 @@ bunx shadcn@latest add @dhatu/select
 
 ## Usage
 
-Set items on Select to map stored values to readable labels. Use SelectValue inside the trigger and SelectItemText inside each option.
+```tsx
+import {
+  Select,
+  SelectIcon,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectList,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+const views = [
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+];
+
+<Select defaultValue="week" items={views}>
+  <SelectTrigger aria-label="Calendar view">
+    <SelectValue />
+    <SelectIcon />
+  </SelectTrigger>
+  <SelectPopup>
+    <SelectList>
+      {views.map((view) => (
+        <SelectItem key={view.value} value={view.value}>
+          <SelectItemText>{view.label}</SelectItemText>
+          <SelectItemIndicator />
+        </SelectItem>
+      ))}
+    </SelectList>
+  </SelectPopup>
+</Select>
+```
+
+Pass `items` to `Select` so `SelectValue` can show the label of the stored value. `SelectIcon` draws a chevron and `SelectItemIndicator` draws a tick on the selected item. Pass children to either one to use your own icon.
+
+The trigger is as wide as its content. Set a width with a class such as `w-48`, or put the select in a [Field](/docs/components/field), where it fills the row.
+
+## Sizes
+
+`size` goes on `SelectTrigger`. The heights are the same as Input and Button, so the three line up in a row.
+
+<ComponentPreview name="select-sizes" />
+
+## Groups
+
+Wrap related items in a `SelectGroup` with a `SelectGroupLabel`, and put a `SelectSeparator` between groups. Give `SelectValue` a `placeholder` when nothing is selected at first.
+
+<ComponentPreview name="select-groups" />
+
+## Guidelines
+
+- Use a select for up to about ten known choices. For a longer list that needs filtering, use a [Combobox](/docs/components/combobox). For two or three choices, a [Radio Group](/docs/components/radio-group) shows them all at once.
+- A select needs a label. Wrap it in a Field with a `FieldLabel`, or pass `aria-label` to `SelectTrigger`.
+- Keep `SelectItemText` around the text of each item. It is what the trigger shows and what type-ahead matches.
+- The popup opens over the trigger so the selected item lines up with the value. This is Base UI's default and is turned off on touch devices.
+
+## API
+
+`Select` is the [Base UI Select root](https://base-ui.com/react/components/select) and accepts every prop of it, including `value`, `defaultValue`, `onValueChange`, `items`, `multiple`, `disabled` and `name`. Every other part accepts the props of the Base UI part it wraps, plus:
+
+### SelectTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `disabled` | `boolean` | `false` |
+
+`selectTriggerVariants({ size })` returns the same class names for use on other elements.
+
+### SelectValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `placeholder` | `ReactNode` | |
+| `children` | `ReactNode \| ((value) => ReactNode)` | |
+
+### SelectIcon and SelectItemIndicator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | A chevron, and a tick |
+
+### SelectItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | `null` |
+| `disabled` | `boolean` | `false` |
+| `label` | `string` | The item's text |
+
+### SelectPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `4` |
+
+`side`, `align` and `sideOffset` apply when the popup does not open over the trigger: on touch devices, and when there is not enough room.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="select-trigger"` | The trigger button |
+| `data-slot="select-value"` | The selected label inside the trigger |
+| `data-slot="select-icon"` | The chevron |
+| `data-slot="select-popup"`, `"select-list"` | The popup and the list inside it |
+| `data-slot="select-item"`, `"select-item-text"`, `"select-item-indicator"` | An item, its text and its tick |
+| `data-slot="select-group"`, `"select-group-label"`, `"select-separator"` | A group, its label and a divider |
+| `data-popup-open` | The trigger and the icon while the popup is open |
+| `data-placeholder` | The trigger and the value while nothing is selected |
+| `data-disabled` | The trigger and disabled items |
+| `data-invalid`, `data-valid` | The trigger inside a Field, after validation |
+| `data-highlighted`, `data-selected` | An item, by state |

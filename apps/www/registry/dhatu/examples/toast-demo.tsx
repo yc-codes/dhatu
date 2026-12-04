@@ -12,7 +12,8 @@ function NotifyButton() {
     </Button>
   );
 }
-export default function Demo() {
+
+export default function ToastDemo() {
   return (
     <ToastProvider>
       <NotifyButton />

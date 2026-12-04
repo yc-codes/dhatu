@@ -1,44 +1,130 @@
+import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-function Sidebar({ className, ...props }: ComponentProps<'nav'>) {
+// `size` sets the text size, which links inherit, and the link padding through two variables.
+// `ghost` drops the padding along with the panel, so the links line up with the column it sits in.
+const sidebarVariants = cva('flex flex-col gap-4 text-sidebar-foreground', {
+  variants: {
+    variant: {
+      outline: 'rounded-lg border border-sidebar-border bg-sidebar p-3',
+      ghost: '',
+    },
+    size: {
+      sm: '[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(1.5)] text-xs',
+      md: '[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(2)] text-sm',
+    },
+  },
+  defaultVariants: {
+    variant: 'outline',
+    size: 'md',
+  },
+});
+
+type SidebarProps = ComponentProps<'nav'> & VariantProps<typeof sidebarVariants>;
+
+function Sidebar({ className, variant, size, ...props }: SidebarProps) {
+  return <nav data-slot="sidebar" {...props} className={cn(sidebarVariants({ variant, size }), className)} />;
+}
+
+type SidebarHeaderProps = ComponentProps<'div'>;
+
+function SidebarHeader({ className, ...props }: SidebarHeaderProps) {
   return (
-    <nav
-      data-slot="sidebar"
+    <div
+      data-slot="sidebar-header"
       {...props}
       className={cn(
-        'grid content-start gap-4 rounded-lg border border-sidebar-border bg-sidebar p-3 text-sidebar-foreground',
+        'flex items-center gap-2 px-(--sidebar-link-px) font-semibold',
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         className,
       )}
     />
   );
 }
 
-function SidebarGroup({ className, ...props }: ComponentProps<'div'>) {
+type SidebarGroupProps = ComponentProps<'div'>;
+
+function SidebarGroup({ className, ...props }: SidebarGroupProps) {
   return <div data-slot="sidebar-group" {...props} className={cn('grid gap-1', className)} />;
 }
 
-function SidebarLabel({ className, ...props }: ComponentProps<'div'>) {
+type SidebarLabelProps = ComponentProps<'div'>;
+
+function SidebarLabel({ className, ...props }: SidebarLabelProps) {
   return (
     <div
       data-slot="sidebar-label"
       {...props}
-      className={cn('px-2 text-xs font-semibold text-muted-foreground', className)}
+      className={cn('px-(--sidebar-link-px) text-xs font-semibold text-muted-foreground', className)}
     />
   );
 }
 
-function SidebarLink({ className, ...props }: ComponentProps<'a'>) {
+type SidebarLinkProps = ComponentProps<'a'>;
+
+function SidebarLink({ className, ...props }: SidebarLinkProps) {
   return (
     <a
       data-slot="sidebar-link"
       {...props}
       className={cn(
-        'rounded-md px-2 py-2 text-sm hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'flex items-center gap-2 rounded-md px-(--sidebar-link-px) py-(--sidebar-link-py)',
+        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+        'aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
     />
   );
 }
 
-export { Sidebar, SidebarGroup, SidebarLabel, SidebarLink };
+type SidebarBadgeProps = ComponentProps<'span'>;
+
+// Sits at the end of a SidebarLink. It paints its own surface, so it reads the same whether the
+// link behind it is idle, hovered or current.
+function SidebarBadge({ className, ...props }: SidebarBadgeProps) {
+  return (
+    <span
+      data-slot="sidebar-badge"
+      {...props}
+      className={cn(
+        'ms-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-sidebar-border bg-sidebar px-1.5',
+        'text-xs font-medium text-sidebar-foreground tabular-nums',
+        className,
+      )}
+    />
+  );
+}
+
+type SidebarFooterProps = ComponentProps<'div'>;
+
+function SidebarFooter({ className, ...props }: SidebarFooterProps) {
+  return (
+    <div
+      data-slot="sidebar-footer"
+      {...props}
+      className={cn('mt-auto grid gap-1 border-t border-sidebar-border pt-3', className)}
+    />
+  );
+}
+
+export {
+  Sidebar,
+  SidebarBadge,
+  type SidebarBadgeProps,
+  SidebarFooter,
+  type SidebarFooterProps,
+  SidebarGroup,
+  type SidebarGroupProps,
+  SidebarHeader,
+  type SidebarHeaderProps,
+  SidebarLabel,
+  type SidebarLabelProps,
+  SidebarLink,
+  type SidebarLinkProps,
+  type SidebarProps,
+  sidebarVariants,
+};

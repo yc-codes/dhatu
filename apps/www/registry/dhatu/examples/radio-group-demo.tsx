@@ -2,14 +2,20 @@
 import { useId } from 'react';
 import { Radio, RadioGroup } from '@/registry/dhatu/ui/radio-group';
 
-export default function Demo() {
+const channels = [
+  { value: 'email', label: 'Email' },
+  { value: 'sms', label: 'Text message' },
+  { value: 'none', label: 'No reminder' },
+];
+
+export default function RadioGroupDemo() {
   const id = useId();
   return (
-    <RadioGroup aria-label="Reminder channel" defaultValue="email" className="grid gap-2">
-      {['email', 'sms'].map((channel) => (
-        <label htmlFor={id + channel} key={channel} className="flex items-center gap-2">
-          <Radio id={id + channel} value={channel} />
-          {channel === 'email' ? 'Email' : 'Text message'}
+    <RadioGroup aria-label="Reminder channel" defaultValue="email">
+      {channels.map((channel) => (
+        <label htmlFor={id + channel.value} key={channel.value} className="flex items-center gap-2 text-sm">
+          <Radio id={id + channel.value} value={channel.value} />
+          {channel.label}
         </label>
       ))}
     </RadioGroup>

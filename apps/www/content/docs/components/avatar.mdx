@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: An image with an initials fallback.
+description: A picture of a person or an organisation with an initials fallback, in four sizes and two shapes, alone or in an overlapping group.
 ---
 
 <ComponentPreview name="avatar-demo" />
@@ -13,4 +13,77 @@ bunx shadcn@latest add @dhatu/avatar
 
 ## Usage
 
-Use descriptive alt text for a standalone portrait. Hide the avatar from assistive technology when adjacent text already names the person.
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+<Avatar size="md" shape="circle">
+  <AvatarImage src="/people/avery-reed.jpg" alt="Avery Reed" />
+  <AvatarFallback>AR</AvatarFallback>
+</Avatar>
+```
+
+The fallback shows while the image loads, when it fails, and when there is no image.
+
+## Sizes
+
+`size` sets the width and height: 28px, 36px, 44px or 56px. The fallback's text scales with it.
+
+<ComponentPreview name="avatar-sizes" />
+
+## Shapes
+
+Use `circle` for people and `square` for organisations, teams and workspaces.
+
+<ComponentPreview name="avatar-shapes" />
+
+## Group
+
+`AvatarGroup` overlaps its avatars and gives each a ring in the page colour, so they read as separate shapes. Show the people who do not fit as a last avatar with a count.
+
+<ComponentPreview name="avatar-grouped" />
+
+On a surface other than the page, match the ring to it: `className="*:data-[slot=avatar]:ring-card"`.
+
+## Guidelines
+
+- Give a standalone portrait descriptive `alt` text. When the name is written beside the avatar, hide the avatar with `aria-hidden="true"` so the name is not read twice.
+- An avatar that shows only a fallback has no accessible name. Add `role="img"` and `aria-label` when it stands alone.
+- Use one or two initials. Longer text does not fit the smaller sizes.
+- Keep every avatar in a group the same size and shape.
+
+## API
+
+`Avatar` accepts every prop of the [Base UI Avatar Root](https://base-ui.com/react/components/avatar), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| `shape` | `'circle' \| 'square'` | `'circle'` |
+
+`AvatarImage` accepts every prop of the Base UI Avatar Image, including:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `src`, `alt` | `string` | |
+| `keepMounted` | `boolean` | `false` |
+| `onLoadingStatusChange` | `(status) => void` | |
+
+`AvatarFallback` accepts every prop of the Base UI Avatar Fallback, including:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `delay` | `number` (ms before the fallback shows) | `0` |
+
+`AvatarGroup` renders a `<div>` and accepts every prop of one.
+
+`avatarVariants({ size, shape })` returns the root's class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="avatar"` | The root |
+| `data-slot="avatar-image"` | The image |
+| `data-slot="avatar-fallback"` | The fallback |
+| `data-slot="avatar-group"` | The group |
+| `data-loading`, `data-error` | The image, by loading state |

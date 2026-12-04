@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: An ordered path to the current page.
+description: An ordered path to the current page, with a separator part, an ellipsis for hidden levels and two sizes.
 ---
 
 <ComponentPreview name="breadcrumb-demo" />
@@ -13,4 +13,105 @@ bunx shadcn@latest add @dhatu/breadcrumb
 
 ## Usage
 
-Give each ancestor a real destination and finish with BreadcrumbCurrent.
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbCurrent,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/settings">Settings</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbCurrent>Team</BreadcrumbCurrent>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+`Breadcrumb` is a `nav` named "Breadcrumb", and `BreadcrumbList` is an ordered list. Put a `BreadcrumbSeparator` between items, as a sibling of `BreadcrumbItem`, and finish with `BreadcrumbCurrent`, which sets `aria-current="page"`.
+
+## Sizes
+
+`size` on `Breadcrumb` sets the text size and the gap between parts.
+
+<ComponentPreview name="breadcrumb-sizes" />
+
+## Custom separator
+
+`BreadcrumbSeparator` draws a chevron, which flips in right-to-left layouts. Pass children to replace it with another icon or a character. The separator is hidden from assistive technology either way: the list order already says what follows what.
+
+<ComponentPreview name="breadcrumb-custom-separator" />
+
+## Collapsed levels
+
+Use `BreadcrumbEllipsis` in place of the levels you leave out of a long path. It draws three dots and carries a visually hidden label, "More" by default. Pass children to change the label.
+
+<ComponentPreview name="breadcrumb-collapsed" />
+
+To let the user reach the hidden levels, make the ellipsis the content of a menu trigger. The hidden label becomes the button's name:
+
+```tsx
+<BreadcrumbItem>
+  <Menu>
+    <MenuTrigger render={<Button variant="ghost" intent="neutral" size="sm" />}>
+      <BreadcrumbEllipsis>Show 2 more levels</BreadcrumbEllipsis>
+    </MenuTrigger>
+    ...
+  </Menu>
+</BreadcrumbItem>
+```
+
+## Guidelines
+
+- Give every ancestor a real `href`, and do not make the current page a link.
+- Start from the top of the section, not from the page the user came from. A breadcrumb shows where a page lives, not the browsing history.
+- Keep the first level and the last two when you collapse a long path.
+- With a client-side router, render the router's link with the same classes or wrap it: `BreadcrumbLink` is a plain `a`.
+
+## API
+
+`Breadcrumb` accepts every prop of a `nav`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md'` | `'md'` |
+| `aria-label` | `string` | `'Breadcrumb'` |
+
+`BreadcrumbSeparator` accepts every prop of an `li`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (replaces the chevron) | A chevron |
+
+`BreadcrumbEllipsis` accepts every prop of a `span`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (the visually hidden label) | `'More'` |
+
+`BreadcrumbList` (`ol`), `BreadcrumbItem` (`li`), `BreadcrumbLink` (`a`) and `BreadcrumbCurrent` (`span`) accept every prop of the element they render.
+
+`breadcrumbVariants({ size })` returns the class names of the `nav`.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="breadcrumb"` | The `nav` |
+| `data-slot="breadcrumb-list"` | The list |
+| `data-slot="breadcrumb-item"` | Each item |
+| `data-slot="breadcrumb-link"` | Each link |
+| `data-slot="breadcrumb-current"` | The current page |
+| `aria-current="page"` | The current page |
+| `data-slot="breadcrumb-separator"` | Each separator |
+| `data-slot="breadcrumb-ellipsis"` | The ellipsis |
+
+The gap between parts comes from a local variable, `--breadcrumb-gap`, which `size` sets on the `nav`.

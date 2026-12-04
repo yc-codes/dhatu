@@ -1,6 +1,8 @@
 import {
   Select,
+  SelectIcon,
   SelectItem,
+  SelectItemIndicator,
   SelectItemText,
   SelectList,
   SelectPopup,
@@ -8,21 +10,28 @@ import {
   SelectValue,
 } from '@/registry/dhatu/ui/select';
 
-export default function Demo() {
+const views = [
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'agenda', label: 'Agenda' },
+];
+
+export default function SelectDemo() {
   return (
-    <Select defaultValue="week" items={{ day: 'Day', week: 'Week' }}>
-      <SelectTrigger aria-label="Calendar view">
+    <Select defaultValue="week" items={views}>
+      <SelectTrigger aria-label="Calendar view" className="w-40">
         <SelectValue />
-        <span aria-hidden="true">▾</span>
+        <SelectIcon />
       </SelectTrigger>
       <SelectPopup>
         <SelectList>
-          <SelectItem value="day">
-            <SelectItemText>Day</SelectItemText>
-          </SelectItem>
-          <SelectItem value="week">
-            <SelectItemText>Week</SelectItemText>
-          </SelectItem>
+          {views.map((view) => (
+            <SelectItem key={view.value} value={view.value}>
+              <SelectItemText>{view.label}</SelectItemText>
+              <SelectItemIndicator />
+            </SelectItem>
+          ))}
         </SelectList>
       </SelectPopup>
     </Select>

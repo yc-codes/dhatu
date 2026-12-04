@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: Collapsible sections with keyboard-operable headings.
+description: Collapsible sections with keyboard-operable headings, in three variants and three sizes.
 ---
 
 <ComponentPreview name="accordion-demo" />
@@ -13,4 +13,82 @@ bunx shadcn@latest add @dhatu/accordion
 
 ## Usage
 
-Nest each trigger inside AccordionHeader. Give items stable values when using controlled state.
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+
+<Accordion defaultValue={['reminders']}>
+  <AccordionItem value="reminders">
+    <AccordionHeader>
+      <AccordionTrigger>When are reminders sent?</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>The day before the appointment.</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+Nest each `AccordionTrigger` inside an `AccordionHeader`. The trigger draws a chevron after its children and turns it when the panel opens, so do not add an icon of your own.
+
+`value` and `defaultValue` on `Accordion` are arrays of item values. One panel is open at a time unless you pass `multiple`.
+
+## Variants
+
+`variant` on `Accordion` sets where the borders go. `outline` is one box with dividers, `separated` gives each item its own box, and `ghost` keeps only the dividers.
+
+<ComponentPreview name="accordion-variants" />
+
+## Sizes
+
+`size` on `Accordion` sets the trigger padding and the text size of the triggers and panels.
+
+<ComponentPreview name="accordion-sizes" />
+
+## Guidelines
+
+- Write each trigger so it makes sense alone. A question or a noun phrase works; "More" does not.
+- `AccordionHeader` renders an `h3`. Change the level to fit the page outline with `render`, for example `<AccordionHeader render={<h2 />}>`.
+- Use `ghost` inside a card or a dialog that already has a border, and `separated` when items are unrelated enough to read as individual cards.
+- Do not hide content that most people need. An accordion suits reference material, not the main path through a page.
+
+## API
+
+Each part accepts every prop of its [Base UI Accordion](https://base-ui.com/react/components/accordion) part. `Accordion` adds:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'separated' \| 'ghost'` | `'outline'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+Notable Base UI props:
+
+| Part | Prop | Default |
+| --- | --- | --- |
+| `Accordion` | `value`, `defaultValue`: `Value[]`; `onValueChange` | |
+| | `multiple`: `boolean` | `false` |
+| | `disabled`: `boolean` | `false` |
+| `AccordionItem` | `value`, `disabled` | |
+| `AccordionPanel` | `keepMounted`, `hiddenUntilFound` | `false` |
+
+`accordionVariants({ variant, size })` returns the class names of the root.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="accordion"` | The root |
+| `data-variant` | The root, set to `outline`, `separated` or `ghost` |
+| `data-slot="accordion-item"` | Each item |
+| `data-slot="accordion-header"` | Each heading |
+| `data-slot="accordion-trigger"` | Each trigger |
+| `data-slot="accordion-chevron"` | The chevron inside each trigger |
+| `data-slot="accordion-panel"` | Each panel |
+| `data-panel-open` | The trigger while its panel is open |
+| `data-open` | The item and the panel while open |
+| `data-disabled` | A disabled item and its parts |
+
+The vertical padding of triggers and panels comes from one local variable, `--accordion-py`, which `size` sets on the root. The chevron turns with a 150ms transition, which is removed when the user asks for reduced motion.

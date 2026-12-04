@@ -1,6 +1,6 @@
 ---
 title: Chip
-description: A compact label with an optional removal action.
+description: A compact label for a filter or a selected value, with variant, intent and size props and an optional remove button.
 ---
 
 <ComponentPreview name="chip-demo" />
@@ -13,4 +13,70 @@ bunx shadcn@latest add @dhatu/chip
 
 ## Usage
 
-Use ChipRemove inside Chip for removable filters. Give the action a name that includes the filter value.
+```tsx
+import { X } from 'lucide-react';
+import { Chip, ChipRemove } from '@/components/ui/chip';
+
+<Chip variant="outline" intent="neutral" size="md">
+  Confirmed
+  <ChipRemove aria-label="Remove Confirmed filter" onClick={removeFilter}>
+    <X />
+  </ChipRemove>
+</Chip>
+```
+
+`ChipRemove` has no visible text, so `aria-label` is required. Include the chip's value in it.
+
+## Variants
+
+`variant` sets how much emphasis the chip has.
+
+<ComponentPreview name="chip-variants" />
+
+## Intents
+
+`intent` sets what the chip means. It is independent of `variant`, so every combination works. The remove button is drawn in the chip's own text colour, so it stays legible on every fill.
+
+<ComponentPreview name="chip-intents" />
+
+## Sizes
+
+`md` is 28px tall and `sm` is 24px. The remove button scales with the chip, and its hit area is never smaller than 24px.
+
+<ComponentPreview name="chip-sizes" />
+
+## Guidelines
+
+- Use a chip for something the user chose and can take away, such as a filter or a recipient. For a read-only status, use a [Badge](/docs/components/badge).
+- Keep `outline` and `neutral` for filters. Reserve an intent for chips whose value carries a meaning, such as "Overdue".
+- Name the remove button after the chip: "Remove Confirmed filter", not "Remove".
+- After a chip is removed, move focus to the next chip or back to the control that adds them.
+
+## API
+
+`Chip` renders a `<span>` and accepts every prop of one, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'soft' \| 'solid'` | `'outline'` |
+| `intent` | `'neutral' \| 'primary' \| 'destructive' \| 'success' \| 'warning'` | `'neutral'` |
+| `size` | `'sm' \| 'md'` | `'md'` |
+
+`ChipRemove` accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` (required) | |
+| `disabled` | `boolean` | `false` |
+
+`chipVariants({ variant, intent, size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="chip"` | The chip element |
+| `data-slot="chip-remove"` | The remove button |
+| `data-disabled` | The remove button while disabled |
+
+The chip's colours come from three local variables that `intent` sets: `--chip` (the fill), `--chip-fg` (text on the fill) and `--chip-ink` (text on a tint or on the page). `size` sets `--chip-remove`, the diameter of the remove button. Override them in `className` for a one-off chip.

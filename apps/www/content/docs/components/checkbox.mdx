@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: Turns one option on or off, or picks several from a list.
+description: Turns one option on or off, or picks several from a list, in three sizes.
 ---
 
 <ComponentPreview name="checkbox-demo" />
@@ -24,6 +24,12 @@ import { Checkbox } from '@/components/ui/checkbox';
 
 A checkbox needs a label. Wrap the checkbox and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
 
+## Sizes
+
+`size` sets the box, and the tick scales with it. Match the label's text size to the box: `text-sm` beside `sm` and `md`, `text-base` beside `lg`.
+
+<ComponentPreview name="checkbox-sizes" />
+
 ## Indeterminate
 
 Pass `indeterminate` when a parent checkbox stands for a group in which only some options are selected. It shows a dash instead of a tick.
@@ -46,6 +52,7 @@ Pass `indeterminate` when a parent checkbox stands for a group in which only som
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `checked` | `boolean` | |
 | `defaultChecked` | `boolean` | `false` |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | |
@@ -54,6 +61,8 @@ Pass `indeterminate` when a parent checkbox stands for a group in which only som
 | `required` | `boolean` | `false` |
 | `name` | `string` | |
 | `value` | `string` | `'on'` |
+
+`checkboxVariants({ size })` returns the box's class names for use on other elements.
 
 ### Styling hooks
 
@@ -64,3 +73,5 @@ Pass `indeterminate` when a parent checkbox stands for a group in which only som
 | `data-checked`, `data-unchecked`, `data-indeterminate` | The checkbox, by state |
 | `data-disabled` | The checkbox while disabled |
 | `data-invalid`, `data-valid` | The checkbox inside a Field, after validation |
+
+`size` sets `--checkbox-icon`, the size of the tick and the dash.

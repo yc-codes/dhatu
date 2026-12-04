@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Transient notifications with keyboard-accessible dismissal.
+description: Transient notifications with a type accent, an optional action button and six viewport positions.
 ---
 
 <ComponentPreview name="toast-demo" />
@@ -13,4 +13,105 @@ bunx shadcn@latest add @dhatu/toast
 
 ## Usage
 
-Mount ToastViewport once inside ToastProvider. From a descendant call useToastManager().add with a title and optional description. Set dismissLabel to localize the close control.
+Mount one `ToastViewport` inside a `ToastProvider`, near the root of the app. Call `useToastManager().add()` from any component inside the provider.
+
+```tsx
+import { ToastProvider, ToastViewport, useToastManager } from '@/components/ui/toast';
+
+function App() {
+  return (
+    <ToastProvider>
+      <SaveButton />
+      <ToastViewport />
+    </ToastProvider>
+  );
+}
+
+function SaveButton() {
+  const toast = useToastManager();
+  return (
+    <Button onClick={() => toast.add({ type: 'success', title: 'Settings saved' })}>
+      Save
+    </Button>
+  );
+}
+```
+
+## Types
+
+Pass `type` to `add()` to say what the toast means: `'primary'`, `'success'`, `'warning'` or `'destructive'`. Leave it out for a neutral toast. The type is shown as a bar on the leading edge, so the title and description keep their neutral colours and their contrast.
+
+<ComponentPreview name="toast-types" />
+
+## Action
+
+Pass `actionProps` to `add()` to show a button in the toast, for example to undo what was just done. The button is rendered only when the toast has `actionProps`.
+
+<ComponentPreview name="toast-action" />
+
+## Position
+
+`position` on `ToastViewport` sets the corner or edge the toasts appear at. A toast is swiped away towards the edge it sits against.
+
+<ComponentPreview name="toast-positions" />
+
+## Promises
+
+`promise()` shows one toast that follows an async action. It sets the type to `'loading'`, then `'success'` or `'error'`. An `'error'` toast is styled like a `'destructive'` one.
+
+```tsx
+toast.promise(sendInvoice(id), {
+  loading: 'Sending the invoice…',
+  success: 'Invoice sent',
+  error: 'The invoice could not be sent',
+});
+```
+
+## Guidelines
+
+- Use a toast to confirm something that already happened. Put anything the user must read or act on in an [Alert](/docs/components/alert) or a dialog.
+- Keep the title to a few words. A toast leaves after five seconds unless `timeout` says otherwise.
+- Pass `priority: 'high'` for a failure, so screen readers announce it at once.
+- Give an undo toast a longer `timeout`, and never make a toast the only way to reach an action.
+
+## API
+
+`ToastViewport` accepts every prop of the [Base UI Toast Viewport](https://base-ui.com/react/components/toast), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `'top-start' \| 'top-center' \| 'top-end' \| 'bottom-start' \| 'bottom-center' \| 'bottom-end'` | `'bottom-end'` |
+| `dismissLabel` | `string` | `'Dismiss'` |
+
+`dismissLabel` is the accessible name of each toast's close button. Set it to localise the control.
+
+`ToastProvider` is the Base UI Toast Provider. Its `limit` (default `3`) and `timeout` (default `5000`) props apply to every toast.
+
+`useToastManager()` returns `add`, `update`, `close` and `promise`. `add()` takes:
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `title` | `ReactNode` | |
+| `description` | `ReactNode` | |
+| `type` | `'primary' \| 'success' \| 'warning' \| 'destructive' \| string` | |
+| `timeout` | `number` (ms, `0` keeps the toast open) | `5000` |
+| `priority` | `'low' \| 'high'` | `'low'` |
+| `actionProps` | Props for the action button, including `children` and `onClick` | |
+
+`toastViewportVariants({ position })` returns the viewport's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="toast-viewport"` | The viewport, with `data-position` |
+| `data-slot="toast"` | Each toast |
+| `data-slot="toast-content"` | The row inside a toast |
+| `data-slot="toast-title"`, `data-slot="toast-description"` | The title and the description |
+| `data-slot="toast-action"` | The action button |
+| `data-slot="toast-close"` | The close button |
+| `data-type` | The toast and its parts, when the toast has a type |
+| `data-swiping`, `data-starting-style`, `data-ending-style` | The toast while it is swiped, entering or leaving |
+| `data-limited` | A toast that is hidden because the provider's `limit` was reached |
+
+The accent bar reads one local variable, `--toast`, which the type sets. To style a type of your own, set it in CSS: `[data-slot="toast"][data-type="info"] { --toast: var(--primary); }`.

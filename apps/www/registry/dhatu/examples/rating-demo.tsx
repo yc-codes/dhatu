@@ -1,6 +1,6 @@
 import { Rating } from '@/registry/dhatu/ui/rating';
 
-export default function Demo() {
+export default function RatingDemo() {
   return (
     <Rating
       aria-label="Visit experience"

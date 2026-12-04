@@ -1,15 +1,55 @@
-import { Sidebar, SidebarGroup, SidebarLabel, SidebarLink } from '@/registry/dhatu/ui/sidebar';
+import { CalendarDays, CreditCard, HeartPulse, Inbox, LifeBuoy, Settings, Users } from 'lucide-react';
+import {
+  Sidebar,
+  SidebarBadge,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarLabel,
+  SidebarLink,
+} from '@/registry/dhatu/ui/sidebar';
 
-export default function Demo() {
+export default function SidebarDemo() {
   return (
-    <Sidebar aria-label="Library">
+    <Sidebar aria-label="Clinic" className="w-64">
+      <SidebarHeader>
+        <HeartPulse />
+        North Clinic
+      </SidebarHeader>
       <SidebarGroup>
-        <SidebarLabel>Library</SidebarLabel>
-        <SidebarLink href="/docs">Introduction</SidebarLink>
-        <SidebarLink href="/docs/components/sidebar" aria-current="page">
-          Sidebar
+        <SidebarLabel>Front desk</SidebarLabel>
+        <SidebarLink href="/appointments" aria-current="page">
+          <CalendarDays />
+          Appointments
+          <SidebarBadge>12</SidebarBadge>
+        </SidebarLink>
+        <SidebarLink href="/patients">
+          <Users />
+          Patients
+        </SidebarLink>
+        <SidebarLink href="/messages">
+          <Inbox />
+          Messages
+          <SidebarBadge>3</SidebarBadge>
         </SidebarLink>
       </SidebarGroup>
+      <SidebarGroup>
+        <SidebarLabel>Practice</SidebarLabel>
+        <SidebarLink href="/invoices">
+          <CreditCard />
+          Invoices
+        </SidebarLink>
+        <SidebarLink href="/settings">
+          <Settings />
+          Settings
+        </SidebarLink>
+      </SidebarGroup>
+      <SidebarFooter>
+        <SidebarLink href="/help">
+          <LifeBuoy />
+          Help and support
+        </SidebarLink>
+      </SidebarFooter>
     </Sidebar>
   );
 }

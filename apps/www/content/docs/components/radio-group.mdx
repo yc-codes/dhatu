@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: A single choice from a labeled group.
+description: A single choice from a short list of options, with radios in three sizes and a vertical or horizontal layout.
 ---
 
 <ComponentPreview name="radio-group-demo" />
@@ -13,4 +13,81 @@ bunx shadcn@latest add @dhatu/radio-group
 
 ## Usage
 
-Wrap each Radio in a label. Provide a name for the group and a stable value for each option.
+```tsx
+import { Radio, RadioGroup } from '@/components/ui/radio-group';
+
+<RadioGroup aria-label="Reminder channel" defaultValue="email">
+  <label htmlFor="reminder-email" className="flex items-center gap-2 text-sm">
+    <Radio id="reminder-email" value="email" />
+    Email
+  </label>
+  <label htmlFor="reminder-sms" className="flex items-center gap-2 text-sm">
+    <Radio id="reminder-sms" value="sms" />
+    Text message
+  </label>
+</RadioGroup>
+```
+
+Name the group with `aria-label` or `aria-labelledby`, and put each `Radio` in a `<label>` with its text.
+
+## Orientation
+
+`orientation` lays the options out in a column (`vertical`, the default) or in a row that wraps (`horizontal`). It changes the layout only. The arrow keys move between options either way.
+
+<ComponentPreview name="radio-group-orientation" />
+
+## Sizes
+
+`size` goes on each `Radio`, and the dot scales with the circle. Match the label's text size: `text-sm` beside `sm` and `md`, `text-base` beside `lg`.
+
+<ComponentPreview name="radio-group-sizes" />
+
+## Guidelines
+
+- Use a radio group for two to five options that are worth seeing all at once. For more, use a [Select](/docs/components/select).
+- Select a sensible default so the group never starts empty, unless choosing nothing must be possible.
+- Use `horizontal` only for a few short labels. A column is easier to scan.
+- A `className` on `RadioGroup` is merged with the layout classes, so `className="gap-4"` changes the spacing and `className="grid grid-cols-2"` replaces the layout.
+
+## API
+
+### RadioGroup
+
+Accepts every prop of the [Base UI Radio Group](https://base-ui.com/react/components/radio-group), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` |
+| `value` | `Value` | |
+| `defaultValue` | `Value` | |
+| `onValueChange` | `(value: Value, eventDetails) => void` | |
+| `disabled`, `readOnly`, `required` | `boolean` | `false` |
+| `name` | `string` | |
+
+`radioGroupVariants({ orientation })` returns the layout class names.
+
+### Radio
+
+Accepts every prop of the [Base UI Radio root](https://base-ui.com/react/components/radio-group), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value` | `Value` | Required |
+| `disabled` | `boolean` | `false` |
+
+`radioVariants({ size })` returns the circle's class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="radio-group"` | The group |
+| `data-orientation` | The group: `vertical` or `horizontal` |
+| `data-slot="radio"` | Each radio |
+| `data-slot="radio-indicator"` | The dot, while the radio is checked |
+| `data-checked`, `data-unchecked` | A radio, by state |
+| `data-disabled` | The group and its radios while disabled |
+| `data-invalid`, `data-valid` | A radio inside a Field, after validation |
+
+`size` sets `--radio-dot`, the size of the dot.

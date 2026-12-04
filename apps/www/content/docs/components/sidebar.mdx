@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: Groups persistent links to application sections.
+description: Groups persistent links to application sections, with icons, count badges, a header and a footer, in two variants and two sizes.
 ---
 
 <ComponentPreview name="sidebar-demo" />
@@ -13,4 +13,98 @@ bunx shadcn@latest add @dhatu/sidebar
 
 ## Usage
 
-Name the navigation landmark. Use aria-current="page" on the active link and group related destinations under a visible heading.
+```tsx
+import {
+  Sidebar,
+  SidebarBadge,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarLabel,
+  SidebarLink,
+} from '@/components/ui/sidebar';
+
+<Sidebar aria-label="Clinic">
+  <SidebarHeader>North Clinic</SidebarHeader>
+  <SidebarGroup>
+    <SidebarLabel>Front desk</SidebarLabel>
+    <SidebarLink href="/appointments" aria-current="page">
+      <CalendarDays />
+      Appointments
+      <SidebarBadge>12</SidebarBadge>
+    </SidebarLink>
+    <SidebarLink href="/patients">
+      <Users />
+      Patients
+    </SidebarLink>
+  </SidebarGroup>
+  <SidebarFooter>
+    <SidebarLink href="/help">Help and support</SidebarLink>
+  </SidebarFooter>
+</Sidebar>
+```
+
+`Sidebar` is a `nav`, so give it a name with `aria-label`. Mark the link for the current page with `aria-current="page"`; that attribute is what highlights it.
+
+## Links, icons and badges
+
+`SidebarLink` lays its children out in a row. An svg placed first is sized to 16px and kept from shrinking. A `SidebarBadge` placed last is pushed to the end of the row; use it for a short count.
+
+A badge is read as part of the link's text ("Appointments 12"). When the number needs explaining, add visually hidden text: `<SidebarBadge>12<span className="sr-only"> today</span></SidebarBadge>`.
+
+## Header and footer
+
+`SidebarHeader` holds the product or workspace name, with an optional icon. `SidebarFooter` is separated by a rule and sits at the bottom of the sidebar when the sidebar is taller than its content, for example with `className="h-dvh"`.
+
+## Variants
+
+`variant` on `Sidebar` sets the panel. `outline` is a bordered panel on the sidebar surface. `ghost` has no border, background or padding, for a sidebar that sits directly in a page column that already provides them.
+
+<ComponentPreview name="sidebar-variants" />
+
+## Sizes
+
+`size` on `Sidebar` sets the padding and text size of the links.
+
+<ComponentPreview name="sidebar-sizes" />
+
+## Guidelines
+
+- Group related destinations under a `SidebarLabel`, and keep each group to about seven links.
+- Mark one link as current, and only when its page (or a page under it) is showing.
+- Give the sidebar a width where you place it, such as `className="w-64"`. It takes the width of its container otherwise.
+- With a client-side router, render the router's link with the same classes or wrap it: `SidebarLink` is a plain `a`.
+
+## API
+
+`Sidebar` accepts every prop of a `nav`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` |
+| `size` | `'sm' \| 'md'` | `'md'` |
+
+`SidebarLink` accepts every prop of an `a`. Notable ones:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-current` | `'page'` on the link for the current page | |
+
+`SidebarHeader`, `SidebarGroup`, `SidebarLabel` and `SidebarFooter` accept every prop of a `div`, and `SidebarBadge` every prop of a `span`. None has props of its own.
+
+`sidebarVariants({ variant, size })` returns the class names of the `nav`.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="sidebar"` | The `nav` |
+| `data-slot="sidebar-header"` | The header |
+| `data-slot="sidebar-group"` | Each group |
+| `data-slot="sidebar-label"` | Each group label |
+| `data-slot="sidebar-link"` | Each link |
+| `data-slot="sidebar-badge"` | Each badge |
+| `data-slot="sidebar-footer"` | The footer |
+| `aria-current="page"` | The current link |
+
+The sidebar is painted with its own tokens (`sidebar`, `sidebar-foreground`, `sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border`), so a theme can give it a different surface from the page. The link padding comes from two local variables that `size` sets on the `nav`, `--sidebar-link-px` and `--sidebar-link-py`.

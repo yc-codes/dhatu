@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: Filters a collection as the user types.
+description: A text field that filters a list of choices as the user types, in three sizes that match Input, with single or multiple selection.
 ---
 
 <ComponentPreview name="combobox-demo" />
@@ -13,4 +13,143 @@ bunx shadcn@latest add @dhatu/combobox
 
 ## Usage
 
-Pass the collection to items and use a render function inside ComboboxList. Give ComboboxInput a visible label or an accessible name.
+```tsx
+import {
+  Combobox,
+  ComboboxClear,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxInputGroup,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxTrigger,
+} from '@/components/ui/combobox';
+
+<Combobox items={services}>
+  <ComboboxInputGroup>
+    <ComboboxInput aria-label="Service" placeholder="Find a service" />
+    <ComboboxClear aria-label="Clear service" />
+    <ComboboxTrigger aria-label="Show services" />
+  </ComboboxInputGroup>
+  <ComboboxPopup>
+    <ComboboxEmpty>No matching services</ComboboxEmpty>
+    <ComboboxList>
+      {(service: string) => (
+        <ComboboxItem key={service} value={service}>
+          {service}
+          <ComboboxItemIndicator />
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxPopup>
+</Combobox>
+```
+
+Pass the collection to `items` and give `ComboboxList` a function that renders one item. The function is called only for the items that match what was typed. Because it is a function, the file that renders the list needs `'use client'`.
+
+`ComboboxInput` works on its own. Wrap it in a `ComboboxInputGroup` to add the two buttons: `ComboboxClear` appears while there is a value, and `ComboboxTrigger` opens the list without typing. Both sit inside the input's end edge and the input makes room for them. Each one draws its own icon and requires an `aria-label`.
+
+## Sizes
+
+`size` goes on `ComboboxInput`. The heights are the same as Input and Button.
+
+<ComponentPreview name="combobox-sizes" />
+
+## Groups
+
+For grouped items, pass an array of `{ value, items }` groups. Render a `ComboboxGroup` for each one, and render its items through `ComboboxCollection` so that filtering still applies.
+
+<ComponentPreview name="combobox-groups" />
+
+## Multiple selection
+
+Add `multiple` to `Combobox`. `ComboboxValue` hands you the selected items; draw each as a `ComboboxChip` inside `ComboboxChips`, followed by a `ComboboxChipsInput`. Here `ComboboxChips` is the bordered box and takes the `size` prop, and `ComboboxChipsInput` replaces `ComboboxInput`.
+
+<ComponentPreview name="combobox-multiple" />
+
+Arrow keys move from the input into the chips, and Backspace or Delete removes the focused chip.
+
+## Guidelines
+
+- Use a combobox when the list is long enough to need filtering. For a short list, a [Select](/docs/components/select) is simpler. The value must be one of the items, so it is not a free-text search field.
+- A combobox needs a label. Use a `<label>` or a `FieldLabel` pointing at the input, or pass `aria-label` to `ComboboxInput`.
+- Always render a `ComboboxEmpty`, so a query with no matches does not open an empty popup.
+- Name the buttons after what they act on ("Clear service", "Show services"), not after the icon.
+
+## API
+
+`Combobox` is the [Base UI Combobox root](https://base-ui.com/react/components/combobox) and accepts every prop of it, including `items`, `value`, `defaultValue`, `onValueChange`, `multiple`, `disabled` and `name`. `ComboboxValue` and `ComboboxCollection` are the Base UI parts of the same name and render no element. Every other part accepts the props of the Base UI part it wraps, plus:
+
+### ComboboxInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+`comboboxInputVariants({ size })` returns the same class names for use on other elements. `size` replaces the native `size` attribute; set a width with a class on the input or on `ComboboxInputGroup`.
+
+### ComboboxClear and ComboboxTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` | Required |
+| `children` | `ReactNode` | A cross, and a chevron |
+| `disabled` | `boolean` | `false` |
+
+Both must be inside a `ComboboxInputGroup`.
+
+### ComboboxChips
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+`comboboxChipsVariants({ size })` returns the same class names.
+
+### ComboboxChipRemove
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` | Required |
+| `children` | `ReactNode` | A cross |
+
+### ComboboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | `null` |
+| `disabled` | `boolean` | `false` |
+
+### ComboboxGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `any[]` | |
+
+### ComboboxPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `4` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="combobox-input-group"` | The wrapper around the input and its buttons |
+| `data-slot="combobox-input"` | The input |
+| `data-slot="combobox-clear"`, `"combobox-trigger"` | The two buttons |
+| `data-slot="combobox-chips"`, `"combobox-chip"`, `"combobox-chip-remove"`, `"combobox-chips-input"` | The parts used for multiple selection |
+| `data-slot="combobox-popup"`, `"combobox-list"`, `"combobox-empty"` | The popup, the list and the empty message |
+| `data-slot="combobox-item"`, `"combobox-item-indicator"` | An item and its tick |
+| `data-slot="combobox-group"`, `"combobox-group-label"` | A group and its label |
+| `data-popup-open` | The input, the group and the buttons while the popup is open |
+| `data-disabled` | The input, the buttons and disabled items |
+| `data-invalid`, `data-valid` | The input inside a Field, after validation |
+| `data-highlighted`, `data-selected` | An item, by state |
+
+`ComboboxInputGroup` sets `--combobox-clear` and `--combobox-trigger` to the width of each button while it is mounted. The input adds them to its end padding.

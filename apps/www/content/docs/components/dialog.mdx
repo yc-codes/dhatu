@@ -56,9 +56,17 @@ Control the dialog with `open` and `onOpenChange` when it must stay open until a
 
 <ComponentPreview name="dialog-controlled" />
 
-## Size
+## Sizes
 
-The popup is 28rem wide, and narrower on a small screen. Change the width with a `max-w-*` class on `DialogPopup`. It is never taller than the screen; long content scrolls inside it.
+`size` on `DialogPopup` sets the width: `sm` (24rem), `md` (28rem, the default), `lg` (32rem), `xl` (42rem) or `full`, which fills the screen up to a 1rem margin. Every size is narrower on a small screen. For a width in between, pass a `max-w-*` class instead.
+
+<ComponentPreview name="dialog-sizes" />
+
+## Scrolling content
+
+The popup is never taller than the screen. By default the whole popup scrolls. Wrap the long part in `DialogBody` to make only that part scroll, so the title and the actions stay in view.
+
+<ComponentPreview name="dialog-scrolling" />
 
 ## Guidelines
 
@@ -66,6 +74,7 @@ The popup is 28rem wide, and narrower on a small screen. Change the width with a
 - Every dialog needs a `DialogTitle`. Write it as the question or the task: "Delete this booking?".
 - Put the main action last in the footer, and label it with what it does: "Delete booking", not "OK".
 - To stop a click outside from closing a dialog that holds unsaved input, pass `disablePointerDismissal` to `Dialog`.
+- To confirm an action that cannot be undone, use an [Alert Dialog](/docs/components/alert-dialog), which a click outside never closes.
 
 ## API
 
@@ -75,12 +84,21 @@ Each part accepts every prop of its [Base UI Dialog](https://base-ui.com/react/c
 | --- | --- | --- |
 | `Dialog` | Nothing | `open`, `defaultOpen`, `onOpenChange`, `modal`, `disablePointerDismissal` |
 | `DialogTrigger` | `<button>` | `render` |
-| `DialogPopup` | The backdrop and the popup, in a portal | `initialFocus`, `finalFocus` |
+| `DialogPopup` | The backdrop and the popup, in a portal | `size`, `initialFocus`, `finalFocus` |
 | `DialogHeader` | `<div>` | |
 | `DialogTitle` | `<h2>` | |
 | `DialogDescription` | `<p>` | |
+| `DialogBody` | `<div>` that scrolls | |
 | `DialogFooter` | `<div>` | |
 | `DialogClose` | `<button>` | `render` |
+
+`DialogPopup` adds one prop of its own:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` |
+
+`dialogPopupVariants({ size })` returns the popup's class names for use on other elements.
 
 ### Styling hooks
 
@@ -89,7 +107,7 @@ Each part accepts every prop of its [Base UI Dialog](https://base-ui.com/react/c
 | `data-slot="dialog-trigger"` | The trigger |
 | `data-slot="dialog-backdrop"` | The backdrop |
 | `data-slot="dialog-popup"` | The popup |
-| `data-slot="dialog-header"`, `"dialog-title"`, `"dialog-description"`, `"dialog-footer"`, `"dialog-close"` | The matching part |
+| `data-slot="dialog-header"`, `"dialog-title"`, `"dialog-description"`, `"dialog-body"`, `"dialog-footer"`, `"dialog-close"` | The matching part |
 | `data-popup-open` | The trigger while the dialog is open |
 | `data-open`, `data-closed` | The backdrop and the popup |
 

@@ -1,0 +1,112 @@
+---
+title: Context Menu
+description: A menu that opens at the pointer on right click or long press, with the same parts and intents as Menu.
+---
+
+<ComponentPreview name="context-menu-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/context-menu
+```
+
+This also installs [Menu](/docs/components/menu), which Context Menu is built from.
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuPopup,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu';
+
+<ContextMenu>
+  <ContextMenuTrigger className="rounded-lg border p-4">Asha Rao, 10:30 am</ContextMenuTrigger>
+  <ContextMenuPopup>
+    <ContextMenuItem onClick={reschedule}>Reschedule</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem intent="destructive" onClick={cancel}>
+      Cancel appointment
+    </ContextMenuItem>
+  </ContextMenuPopup>
+</ContextMenu>
+```
+
+`ContextMenuTrigger` wraps the area that receives the right click. It renders a `<div>` with no styles of its own; style it with `className`, or pass your own element to `render`.
+
+The menu opens at the pointer on right click, and on a long press on touch screens. Inside the menu the keys are those of [Menu](/docs/components/menu).
+
+## Intents
+
+`intent` on `ContextMenuItem` is the same as on `MenuItem`: `neutral` (the default) or `destructive`.
+
+## Checkbox and radio items
+
+`ContextMenuCheckboxItem` toggles a setting. `ContextMenuRadioItem`s in a `ContextMenuRadioGroup` pick one value from a set. Name each set with a `ContextMenuGroupLabel`.
+
+<ComponentPreview name="context-menu-options" />
+
+## Submenus
+
+Context Menu has no submenu parts of its own. Use `MenuSubmenu`, `MenuSubmenuTrigger` and `MenuPopup` from [Menu](/docs/components/menu) inside a `ContextMenuPopup`.
+
+## Guidelines
+
+- A context menu is hidden until someone thinks to look for it, and is hard to open on touch screens and with assistive technology. Every action in it must also be reachable from a visible control, such as a [Menu](/docs/components/menu) button on the same row.
+- Keep the trigger to one object: a row, a card, a file. Do not wrap a whole page.
+- Do not put a context menu on text the user may want to copy, because it replaces the browser's own menu.
+- Put the destructive action last, after a `ContextMenuSeparator`.
+
+## API
+
+`ContextMenu` and `ContextMenuTrigger` accept every prop of their [Base UI Context Menu](https://base-ui.com/react/components/context-menu) parts. Every other part accepts the props of the [Menu](/docs/components/menu#api) part it is named after.
+
+### ContextMenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `intent` | `'neutral' \| 'destructive'` | `'neutral'` |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `onClick` | `(event) => void` | |
+
+### ContextMenuPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | At the pointer |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `-5` at the pointer, `4` when `side` is set |
+| `alignOffset` | `number` | `2` at the pointer, `0` when `side` is set |
+
+### Other parts
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `ContextMenu` | Nothing | `open`, `defaultOpen`, `onOpenChange` |
+| `ContextMenuTrigger` | `<div>` | `render` |
+| `ContextMenuCheckboxItem` | `<div>` with a check mark | `checked`, `defaultChecked`, `onCheckedChange` |
+| `ContextMenuRadioGroup` | `<div>` | `value`, `defaultValue`, `onValueChange` |
+| `ContextMenuRadioItem` | `<div>` with a dot | `value` |
+| `ContextMenuGroup` | `<div>` | |
+| `ContextMenuGroupLabel` | `<div>` | |
+| `ContextMenuSeparator` | `<div>` | |
+| `ContextMenuShortcut` | `<span>` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="context-menu-trigger"` | The trigger area |
+| `data-slot="context-menu-popup"` | The popup |
+| `data-slot="context-menu-item"`, `"context-menu-checkbox-item"`, `"context-menu-radio-item"` | The matching item |
+| `data-slot="context-menu-group"`, `"context-menu-radio-group"`, `"context-menu-group-label"`, `"context-menu-separator"`, `"context-menu-shortcut"` | The matching part |
+| `data-slot="menu-positioner"`, `"menu-checkbox-item-indicator"`, `"menu-radio-item-indicator"` | The positioner and the indicators, which are Menu's |
+| `data-popup-open` | The trigger area while the menu is open |
+| `data-highlighted`, `data-checked`, `data-unchecked`, `data-disabled` | Items, as in Menu |
+
+The classes come from Menu, so a change to `menu.tsx` changes both. Items read the same `--menu-item`, `--menu-item-fg` and `--menu-item-ink` variables.

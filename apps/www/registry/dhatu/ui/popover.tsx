@@ -1,28 +1,34 @@
-import { Popover as Primitive } from '@base-ui/react/popover';
+import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const Popover = Primitive.Root;
+const Popover = PopoverPrimitive.Root;
 
-function PopoverTrigger({ className, ...props }: Primitive.Trigger.Props) {
+type PopoverTriggerProps = PopoverPrimitive.Trigger.Props;
+
+function PopoverTrigger(props: PopoverTriggerProps) {
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+}
+
+type PopoverCloseProps = PopoverPrimitive.Close.Props;
+
+function PopoverClose(props: PopoverCloseProps) {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
+}
+
+type PopoverTitleProps = PopoverPrimitive.Title.Props;
+
+function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
-    <Primitive.Trigger
-      data-slot="popover-trigger"
-      {...props}
-      className={cn(
-        'h-9 rounded-md border border-input bg-background px-3 text-foreground text-sm pointer-coarse:text-base data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        className,
-      )}
-    />
+    <PopoverPrimitive.Title data-slot="popover-title" {...props} className={cn('text-sm font-semibold', className)} />
   );
 }
 
-function PopoverTitle({ className, ...props }: Primitive.Title.Props) {
-  return <Primitive.Title data-slot="popover-title" {...props} className={cn('text-sm font-semibold', className)} />;
-}
+type PopoverDescriptionProps = PopoverPrimitive.Description.Props;
 
-function PopoverDescription({ className, ...props }: Primitive.Description.Props) {
+function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
-    <Primitive.Description
+    <PopoverPrimitive.Description
       data-slot="popover-description"
       {...props}
       className={cn('py-2 text-sm text-muted-foreground', className)}
@@ -30,41 +36,85 @@ function PopoverDescription({ className, ...props }: Primitive.Description.Props
   );
 }
 
-function PopoverClose({ className, ...props }: Primitive.Close.Props) {
-  return (
-    <Primitive.Close
-      data-slot="popover-close"
-      {...props}
-      className={cn(
-        'h-9 rounded-md border border-input bg-background px-3 text-foreground text-sm pointer-coarse:text-base data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        className,
-      )}
-    />
-  );
-}
+// `size` caps the width; the popup still shrinks to fit shorter content and never leaves the screen.
+// An arrow sits outside the popup's box, so a popup that has one must not clip its overflow.
+const popoverPopupVariants = cva(
+  [
+    'relative max-h-(--available-height) overflow-auto rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md',
+    'has-[>[data-slot=popover-arrow]]:overflow-visible',
+  ],
+  {
+    variants: {
+      size: {
+        sm: 'max-w-[min(--spacing(56),var(--available-width))]',
+        md: 'max-w-[min(--spacing(72),var(--available-width))]',
+        lg: 'max-w-[min(--spacing(96),var(--available-width))]',
+      },
+    },
+    defaultVariants: {
+      size: 'md',
+    },
+  },
+);
 
-type PopupProps = Primitive.Popup.Props & Pick<Primitive.Positioner.Props, 'side' | 'align' | 'sideOffset'>;
-function PopoverPopup({ className, side, align = 'start', sideOffset = 4, ...props }: PopupProps) {
+type PopoverPopupProps = PopoverPrimitive.Popup.Props &
+  Pick<PopoverPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> &
+  VariantProps<typeof popoverPopupVariants>;
+
+// Portal, Positioner and Popup in one part. The placement props go to the positioner; everything else to the popup.
+function PopoverPopup({ className, size, side, align = 'start', sideOffset = 4, ...props }: PopoverPopupProps) {
   return (
-    <Primitive.Portal data-slot="popover-portal">
-      <Primitive.Positioner
+    <PopoverPrimitive.Portal data-slot="popover-portal">
+      <PopoverPrimitive.Positioner
         data-slot="popover-positioner"
         side={side}
         align={align}
         sideOffset={sideOffset}
         className="z-50"
       >
-        <Primitive.Popup
+        <PopoverPrimitive.Popup
           data-slot="popover-popup"
           {...props}
-          className={cn(
-            'rounded-lg border border-border bg-popover text-popover-foreground shadow-md p-4 max-w-72 max-h-(--available-height) max-w-(--available-width) overflow-auto',
-            className,
-          )}
+          className={cn(popoverPopupVariants({ size }), className)}
         />
-      </Primitive.Positioner>
-    </Primitive.Portal>
+      </PopoverPrimitive.Positioner>
+    </PopoverPrimitive.Portal>
   );
 }
 
-export { Popover, PopoverClose, PopoverDescription, PopoverPopup, PopoverTitle, PopoverTrigger };
+type PopoverArrowProps = PopoverPrimitive.Arrow.Props;
+
+// A 12 by 6 box that clips a rotated square to a triangle. Its inner edge lies over the popup's
+// border, so the square's own border and fill join the two shapes.
+function PopoverArrow({ className, ...props }: PopoverArrowProps) {
+  return (
+    <PopoverPrimitive.Arrow
+      data-slot="popover-arrow"
+      {...props}
+      className={cn(
+        'block h-1.5 w-3 overflow-clip',
+        "before:absolute before:bottom-0 before:left-1/2 before:size-2 before:-translate-x-1/2 before:translate-y-1/2 before:rotate-45 before:border before:border-border before:bg-popover before:content-['']",
+        'data-[side=bottom]:-top-1.5 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180',
+        'data-[side=left]:-right-[9px] data-[side=left]:rotate-90 data-[side=right]:-left-[9px] data-[side=right]:-rotate-90',
+        className,
+      )}
+    />
+  );
+}
+
+export {
+  Popover,
+  PopoverArrow,
+  type PopoverArrowProps,
+  PopoverClose,
+  type PopoverCloseProps,
+  PopoverDescription,
+  type PopoverDescriptionProps,
+  PopoverPopup,
+  type PopoverPopupProps,
+  PopoverTitle,
+  type PopoverTitleProps,
+  PopoverTrigger,
+  type PopoverTriggerProps,
+  popoverPopupVariants,
+};

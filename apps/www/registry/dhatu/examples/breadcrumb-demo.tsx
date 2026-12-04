@@ -4,18 +4,23 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
+  BreadcrumbSeparator,
 } from '@/registry/dhatu/ui/breadcrumb';
 
-export default function Demo() {
+export default function BreadcrumbDemo() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+          <BreadcrumbLink href="/settings">Settings</BreadcrumbLink>
         </BreadcrumbItem>
+        <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <span aria-hidden="true">/</span>
-          <BreadcrumbCurrent>Components</BreadcrumbCurrent>
+          <BreadcrumbLink href="/settings/team">Team</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbCurrent>Asha Menon</BreadcrumbCurrent>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

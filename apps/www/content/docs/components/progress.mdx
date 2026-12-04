@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Shows how much of a task has finished.
+description: Shows how much of a task has finished, with intent and size props set once on the root.
 ---
 
 <ComponentPreview name="progress-demo" />
@@ -13,4 +13,65 @@ bunx shadcn@latest add @dhatu/progress
 
 ## Usage
 
-Set value and max on Progress. Use ProgressLabel to identify the task and ProgressValue for its formatted value.
+```tsx
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@/components/ui/progress';
+
+<Progress value={65} intent="primary" size="md">
+  <ProgressLabel>Importing records</ProgressLabel>
+  <ProgressValue />
+  <ProgressTrack>
+    <ProgressIndicator />
+  </ProgressTrack>
+</Progress>
+```
+
+`ProgressLabel` names the task for screen readers. `ProgressValue` shows the value as a percentage. Both are optional, but a bar with no `ProgressLabel` needs an `aria-label` on `Progress`.
+
+## Intents
+
+`intent` sets the colour of the bar. Set it on `Progress`; the indicator reads it.
+
+<ComponentPreview name="progress-intents" />
+
+## Sizes
+
+`size` sets the thickness of the bar: 4px, 8px or 12px.
+
+<ComponentPreview name="progress-sizes" />
+
+## Guidelines
+
+- Use a progress bar for a task with a known end. For a wait of unknown length, use a [Skeleton](/docs/components/skeleton) or a loading [Button](/docs/components/button).
+- Keep `primary` for ordinary tasks. Change the intent only when the amount itself is the message, such as a quota that is nearly used up.
+- Show `ProgressValue` when the number matters to the user. The colour of the bar is never the only signal.
+- Use `sm` inside table rows and cards, and `lg` for the one bar a page is about.
+
+## API
+
+`Progress` accepts every prop of the [Base UI Progress Root](https://base-ui.com/react/components/progress), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `intent` | `'primary' \| 'neutral' \| 'destructive' \| 'success' \| 'warning'` | `'primary'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value` | `number \| null` | |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `format` | `Intl.NumberFormatOptions` | |
+
+`ProgressLabel`, `ProgressValue`, `ProgressTrack` and `ProgressIndicator` accept every prop of the Base UI part of the same name.
+
+`progressVariants({ intent, size })` returns the root's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="progress"` | The root |
+| `data-slot="progress-label"` | The label |
+| `data-slot="progress-value"` | The value |
+| `data-slot="progress-track"` | The track |
+| `data-slot="progress-indicator"` | The filled part of the track |
+| `data-progressing`, `data-complete`, `data-indeterminate` | Every part, by state |
+
+The root sets two local variables: `--progress` (the bar colour) and `--progress-height` (the bar thickness). Override them in `className` for a one-off bar: `className="[--progress-height:--spacing(1.5)]"`.

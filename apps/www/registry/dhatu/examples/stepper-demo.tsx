@@ -1,11 +1,20 @@
-import { Stepper, StepperItem } from '@/registry/dhatu/ui/stepper';
+import { Stepper, StepperItem, StepperTitle } from '@/registry/dhatu/ui/stepper';
 
-export default function Demo() {
+export default function StepperDemo() {
   return (
-    <Stepper aria-label="Booking steps">
-      <StepperItem>Service</StepperItem>
-      <StepperItem aria-current="step">Availability</StepperItem>
-      <StepperItem>Confirmation</StepperItem>
+    <Stepper aria-label="Booking steps" className="max-w-lg">
+      <StepperItem status="complete">
+        <StepperTitle>Service</StepperTitle>
+      </StepperItem>
+      <StepperItem status="current">
+        <StepperTitle>Availability</StepperTitle>
+      </StepperItem>
+      <StepperItem>
+        <StepperTitle>Your details</StepperTitle>
+      </StepperItem>
+      <StepperItem>
+        <StepperTitle>Confirmation</StepperTitle>
+      </StepperItem>
     </Stepper>
   );
 }

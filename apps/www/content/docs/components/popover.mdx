@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Anchors supplementary content to a trigger.
+description: A small panel anchored to a button, in three widths, with an optional arrow.
 ---
 
 <ComponentPreview name="popover-demo" />
@@ -13,4 +13,89 @@ bunx shadcn@latest add @dhatu/popover
 
 ## Usage
 
-Name the popover with PopoverTitle. Use PopoverDescription for a short explanation and PopoverClose for an explicit dismissal action.
+```tsx
+import {
+  Popover,
+  PopoverClose,
+  PopoverDescription,
+  PopoverPopup,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" intent="neutral" />}>Cancellation policy</PopoverTrigger>
+  <PopoverPopup size="md">
+    <PopoverTitle>Cancellation window</PopoverTitle>
+    <PopoverDescription>Changes are available until 24 hours before a visit.</PopoverDescription>
+    <PopoverClose render={<Button variant="outline" intent="neutral" size="sm" />}>Close</PopoverClose>
+  </PopoverPopup>
+</Popover>
+```
+
+`PopoverTrigger` and `PopoverClose` each render an unstyled `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
+
+A click on the trigger opens the popover and moves focus into it. Escape or a click outside closes it, and focus returns to the trigger.
+
+## Sizes
+
+`size` on `PopoverPopup` caps the width: `sm` (14rem), `md` (18rem, the default) or `lg` (24rem). The popup shrinks to fit shorter content and never leaves the screen.
+
+<ComponentPreview name="popover-sizes" />
+
+## Arrow
+
+Put a `PopoverArrow` inside `PopoverPopup` to point at the trigger. The arrow is 6px tall, so raise `sideOffset` to about 10 to keep a gap.
+
+<ComponentPreview name="popover-with-arrow" />
+
+A popup with an arrow does not scroll, because the arrow sits outside its box. Keep its content short.
+
+## Placement
+
+Set `side`, `align` and `sideOffset` on `PopoverPopup`. The popover moves to another side when there is no room.
+
+## Guidelines
+
+- Use a popover for content the user asks for: help text, a short form, a set of filters. For a list of actions, use a [Menu](/docs/components/menu).
+- Give the popover a `PopoverTitle`. It names the popup for screen readers.
+- A popover works on touch and with a keyboard, so use it in place of a tooltip for anything the user must be able to read.
+- For content that blocks the page until it is dealt with, use a [Dialog](/docs/components/dialog).
+
+## API
+
+Each part accepts every prop of its [Base UI Popover](https://base-ui.com/react/components/popover) part.
+
+### PopoverPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `4` |
+
+`popoverPopupVariants({ size })` returns the popup's class names for use on other elements.
+
+### Other parts
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Popover` | Nothing | `open`, `defaultOpen`, `onOpenChange`, `modal` |
+| `PopoverTrigger` | `<button>` | `render`, `openOnHover`, `delay` |
+| `PopoverTitle` | `<h2>` | |
+| `PopoverDescription` | `<p>` | |
+| `PopoverArrow` | `<div>` | |
+| `PopoverClose` | `<button>` | `render` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="popover-trigger"` | The trigger |
+| `data-slot="popover-positioner"` | The element that positions the popup |
+| `data-slot="popover-popup"` | The popup |
+| `data-slot="popover-title"`, `"popover-description"`, `"popover-arrow"`, `"popover-close"` | The matching part |
+| `data-popup-open` | The trigger while the popover is open |
+| `data-side`, `data-align` | The positioner, the popup and the arrow |
+| `data-open`, `data-closed` | The popup |

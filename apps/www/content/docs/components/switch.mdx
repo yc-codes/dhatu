@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: Turns a setting on or off with immediate effect.
+description: Turns a setting on or off with immediate effect, in three sizes.
 ---
 
 <ComponentPreview name="switch-demo" />
@@ -24,6 +24,12 @@ import { Switch } from '@/components/ui/switch';
 
 A switch needs a label. Wrap the switch and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
 
+## Sizes
+
+`size` sets the track and the thumb together, and the thumb's travel follows.
+
+<ComponentPreview name="switch-sizes" />
+
 ## Settings list
 
 Put the switch at the end of the row and the text in a single `<label>`, so the whole row toggles it.
@@ -46,12 +52,15 @@ Put the switch at the end of the row and the text in a single `<label>`, so the 
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `checked` | `boolean` | |
 | `defaultChecked` | `boolean` | `false` |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | |
 | `disabled` | `boolean` | `false` |
 | `readOnly` | `boolean` | `false` |
 | `name` | `string` | |
+
+`switchVariants({ size })` returns the track's class names for use on other elements.
 
 ### Styling hooks
 
@@ -61,3 +70,5 @@ Put the switch at the end of the row and the text in a single `<label>`, so the 
 | `data-slot="switch-thumb"` | The thumb |
 | `data-checked`, `data-unchecked` | The track and the thumb, by state |
 | `data-disabled` | The track and the thumb while disabled |
+
+`size` sets `--switch-thumb`, which is both the thumb's size and the distance it moves. A custom track must be two thumbs wide plus its padding.

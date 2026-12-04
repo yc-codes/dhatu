@@ -1,45 +1,117 @@
 import { Accordion as Primitive } from '@base-ui/react/accordion';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-function Accordion({ className, ...props }: Primitive.Root.Props) {
+// `size` sets the text size, which the trigger and panel inherit, and one variable for their
+// vertical padding. `variant` moves the border from the root to each item (`separated`), which a
+// variable cannot express, so the root exposes `data-variant` and AccordionItem reads it.
+const accordionVariants = cva('group/accordion w-full', {
+  variants: {
+    variant: {
+      outline: 'divide-y rounded-lg border px-4',
+      separated: 'grid gap-2',
+      ghost: 'divide-y',
+    },
+    size: {
+      sm: '[--accordion-py:--spacing(2)] text-sm',
+      md: '[--accordion-py:--spacing(3)] text-sm',
+      lg: '[--accordion-py:--spacing(4)] text-base',
+    },
+  },
+  defaultVariants: {
+    variant: 'outline',
+    size: 'md',
+  },
+});
+
+type AccordionProps = Primitive.Root.Props & VariantProps<typeof accordionVariants>;
+
+function Accordion({ className, variant = 'outline', size, ...props }: AccordionProps) {
   return (
     <Primitive.Root
       data-slot="accordion"
+      data-variant={variant}
       {...props}
-      className={cn('w-full divide-y rounded-lg border px-4', className)}
+      className={cn(accordionVariants({ variant, size }), className)}
     />
   );
 }
 
-function AccordionItem({ className, ...props }: Primitive.Item.Props) {
-  return <Primitive.Item data-slot="accordion-item" {...props} className={cn('min-w-0', className)} />;
-}
+type AccordionItemProps = Primitive.Item.Props;
 
-function AccordionHeader({ className, ...props }: Primitive.Header.Props) {
-  return <Primitive.Header data-slot="accordion-header" {...props} className={cn('m-0', className)} />;
-}
-
-function AccordionTrigger({ className, ...props }: Primitive.Trigger.Props) {
+function AccordionItem({ className, ...props }: AccordionItemProps) {
   return (
-    <Primitive.Trigger
-      data-slot="accordion-trigger"
+    <Primitive.Item
+      data-slot="accordion-item"
       {...props}
       className={cn(
-        'flex w-full items-center justify-between gap-3 rounded-sm py-3 text-start text-sm font-medium after:content-["＋"] data-panel-open:after:content-["−"] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'min-w-0 group-data-[variant=separated]/accordion:rounded-lg group-data-[variant=separated]/accordion:border group-data-[variant=separated]/accordion:px-4',
         className,
       )}
     />
   );
 }
 
-function AccordionPanel({ className, ...props }: Primitive.Panel.Props) {
+type AccordionHeaderProps = Primitive.Header.Props;
+
+function AccordionHeader({ className, ...props }: AccordionHeaderProps) {
+  return <Primitive.Header data-slot="accordion-header" {...props} className={cn('m-0', className)} />;
+}
+
+type AccordionTriggerProps = Primitive.Trigger.Props;
+
+function AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {
+  return (
+    <Primitive.Trigger
+      data-slot="accordion-trigger"
+      {...props}
+      className={cn(
+        'group/accordion-trigger flex w-full items-center justify-between gap-3 rounded-sm py-(--accordion-py) text-start font-medium',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        className,
+      )}
+    >
+      {children}
+      <svg
+        data-slot="accordion-chevron"
+        aria-hidden="true"
+        className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m4 6 4 4 4-4" />
+      </svg>
+    </Primitive.Trigger>
+  );
+}
+
+type AccordionPanelProps = Primitive.Panel.Props;
+
+function AccordionPanel({ className, ...props }: AccordionPanelProps) {
   return (
     <Primitive.Panel
       data-slot="accordion-panel"
       {...props}
-      className={cn('pb-3 text-sm text-muted-foreground', className)}
+      className={cn('pb-(--accordion-py) text-muted-foreground', className)}
     />
   );
 }
 
-export { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger };
+export {
+  Accordion,
+  AccordionHeader,
+  type AccordionHeaderProps,
+  AccordionItem,
+  type AccordionItemProps,
+  AccordionPanel,
+  type AccordionPanelProps,
+  type AccordionProps,
+  AccordionTrigger,
+  type AccordionTriggerProps,
+  accordionVariants,
+};

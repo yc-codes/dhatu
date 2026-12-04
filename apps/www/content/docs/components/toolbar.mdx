@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: Groups related editor and viewer actions with arrow-key navigation.
+description: Groups related actions in one tab stop with arrow-key navigation, in two variants and three sizes.
 ---
 
 <ComponentPreview name="toolbar-demo" />
@@ -13,4 +13,109 @@ bunx shadcn@latest add @dhatu/toolbar
 
 ## Usage
 
-Give the toolbar an accessible name. Use ToolbarLink for destinations and ToolbarButton for actions.
+```tsx
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar';
+
+<Toolbar aria-label="Invoice actions">
+  <ToolbarGroup aria-label="Share">
+    <ToolbarButton>Send</ToolbarButton>
+    <ToolbarButton>Download</ToolbarButton>
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarLink href="/invoices/history">History</ToolbarLink>
+</Toolbar>
+```
+
+The toolbar is a single tab stop. Inside it, the arrow keys move between items and wrap round at the ends. Give the toolbar a name with `aria-label`.
+
+Use `ToolbarButton` for actions and `ToolbarLink` for destinations. A button is transparent until it is hovered or pressed. Icons inside either are sized to 16px unless they set their own `size-*` class; give an icon-only button an `aria-label`.
+
+## Groups
+
+`ToolbarGroup` wraps related items so they can be named together with `aria-label` and disabled together with `disabled`. Put a `ToolbarSeparator` between groups.
+
+## Variants
+
+`variant` on `Toolbar` sets the frame. `outline` is a bordered bar. `ghost` has no border and no padding, for a toolbar that sits inside a header or a card that already frames it.
+
+<ComponentPreview name="toolbar-variants" />
+
+## Sizes
+
+`size` on `Toolbar` sets the height, padding and text size of every button and link. The heights match Button and Input.
+
+<ComponentPreview name="toolbar-sizes" />
+
+## Toggles
+
+A button with `aria-pressed="true"` holds the accent fill. Set `aria-pressed` yourself, as below, or render a Base UI `Toggle` through the button with `render={<Toggle />}`, which sets it for you.
+
+<ComponentPreview name="toolbar-toggle" />
+
+## Menus and tooltips
+
+To open a popup from the toolbar, pass its trigger to the button's `render` prop. The button keeps the accent fill while the popup is open.
+
+```tsx
+<Menu>
+  <ToolbarButton render={<MenuTrigger />}>More</ToolbarButton>
+  <MenuPopup>...</MenuPopup>
+</Menu>
+```
+
+A tooltip goes the other way round: pass the toolbar button to the tooltip trigger's `render` prop.
+
+```tsx
+<Tooltip>
+  <TooltipTrigger render={<ToolbarButton aria-label="Print invoice" />}>
+    <Printer />
+  </TooltipTrigger>
+  <TooltipPopup>Print</TooltipPopup>
+</Tooltip>
+```
+
+## Guidelines
+
+- Use a toolbar for three or more related controls. One or two buttons do not need arrow-key navigation.
+- A disabled toolbar button stays focusable, so keyboard users can still find it. Explain why it is disabled in a tooltip.
+- Do not put more than one text input in a horizontal toolbar, and put it last: the arrow keys also move the text cursor.
+- Keep labels short, and prefer a label with an icon over an icon alone for actions that are not universal.
+
+## API
+
+Each part accepts every prop of its [Base UI Toolbar](https://base-ui.com/react/components/toolbar) part. `Toolbar` adds:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+Notable Base UI props:
+
+| Part | Prop | Default |
+| --- | --- | --- |
+| `Toolbar` | `orientation`: `'horizontal' \| 'vertical'` | `'horizontal'` |
+| | `loopFocus`: `boolean` | `true` |
+| | `disabled`: `boolean` | `false` |
+| `ToolbarGroup` | `disabled`: `boolean` | `false` |
+| `ToolbarButton` | `disabled`: `boolean` | `false` |
+| | `focusableWhenDisabled`: `boolean` | `true` |
+| | `render`, `nativeButton` | |
+
+`toolbarVariants({ variant, size })` returns the class names of the root.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="toolbar"` | The root |
+| `data-slot="toolbar-group"` | Each group |
+| `data-slot="toolbar-button"` | Each button |
+| `data-slot="toolbar-link"` | Each link |
+| `data-slot="toolbar-separator"` | Each separator |
+| `data-orientation` | Every part |
+| `data-disabled` | A disabled root, group or button |
+| `aria-pressed="true"` | A pressed button |
+| `data-popup-open` | A button whose popup is open |
+
+The item height and padding come from two local variables that `size` sets on the root, `--toolbar-item-h` and `--toolbar-item-px`.

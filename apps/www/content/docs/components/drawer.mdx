@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A side panel for filters and supplementary controls.
+description: A panel that slides in from an edge of the screen, in three sizes, and closes with a swipe.
 ---
 
 <ComponentPreview name="drawer-demo" />
@@ -13,4 +13,110 @@ bunx shadcn@latest add @dhatu/drawer
 
 ## Usage
 
-Open the drawer with DrawerTrigger. Name it with DrawerTitle and provide a DrawerClose action.
+```tsx
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+
+<Drawer side="right">
+  <DrawerTrigger render={<Button />}>Filter appointments</DrawerTrigger>
+  <DrawerPopup size="md">
+    <DrawerHeader>
+      <DrawerTitle>Filter appointments</DrawerTitle>
+      <DrawerDescription>Narrow the list by clinician and date.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerBody>...</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose render={<Button />}>Show appointments</DrawerClose>
+    </DrawerFooter>
+  </DrawerPopup>
+</Drawer>
+```
+
+`DrawerTrigger` and `DrawerClose` each render an unstyled `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
+
+While the drawer is open, focus stays inside it and the page behind does not scroll. Escape, a click outside, or a swipe back towards its edge closes it. Focus returns to the trigger when it closes.
+
+## Sides
+
+`side` on `Drawer` sets the edge the drawer slides in from, and with it the direction of the swipe that dismisses it. `DrawerPopup` reads the side from the root, so it needs no prop of its own.
+
+<ComponentPreview name="drawer-sides" />
+
+## Sizes
+
+`size` on `DrawerPopup` sets the width of a left or right drawer: `sm` (20rem), `md` (24rem, the default) or `lg` (32rem). A top or bottom drawer is as tall as its content, and `size` is the tallest it can get. Neither is ever larger than the screen.
+
+<ComponentPreview name="drawer-sizes" />
+
+## Header, body and footer
+
+`DrawerHeader` stacks the title and the description. `DrawerBody` is the part that scrolls when the content is taller than the drawer. `DrawerFooter` holds the actions and stays at the bottom edge. Text inside `DrawerBody` can be selected with a mouse; a drag anywhere else in the drawer is read as a swipe.
+
+## Guidelines
+
+- Use a drawer for filters, details and short forms that belong to the page behind it. For a decision that must be made before going on, use a [Dialog](/docs/components/dialog).
+- Every drawer needs a `DrawerTitle`, and a visible `DrawerClose`: a swipe is not discoverable with a mouse or a keyboard.
+- Use `side="bottom"` on phones for short sets of actions, and `left` or `right` for navigation and filters.
+- To stop a click outside from closing a drawer that holds unsaved input, pass `disablePointerDismissal` to `Drawer`.
+
+## API
+
+Each part accepts every prop of its [Base UI Drawer](https://base-ui.com/react/components/drawer) part. `Drawer` takes `side` in place of `swipeDirection`.
+
+### Drawer
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `'right' \| 'left' \| 'top' \| 'bottom'` | `'right'` |
+| `open` | `boolean` | |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | |
+| `modal` | `boolean \| 'trap-focus'` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### DrawerPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `initialFocus` | `boolean \| RefObject \| function` | |
+| `finalFocus` | `boolean \| RefObject \| function` | |
+
+`drawerPopupVariants({ size })` returns the popup's class names for use on other elements.
+
+### Other parts
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `DrawerTrigger` | `<button>` | `render` |
+| `DrawerHeader` | `<div>` | |
+| `DrawerTitle` | `<h2>` | |
+| `DrawerDescription` | `<p>` | |
+| `DrawerBody` | `<div>` that scrolls | |
+| `DrawerFooter` | `<div>` | |
+| `DrawerClose` | `<button>` | `render` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="drawer-trigger"` | The trigger |
+| `data-slot="drawer-backdrop"` | The backdrop |
+| `data-slot="drawer-viewport"` | The full-screen element that holds the popup |
+| `data-slot="drawer-popup"` | The popup |
+| `data-slot="drawer-header"`, `"drawer-title"`, `"drawer-description"`, `"drawer-body"`, `"drawer-footer"`, `"drawer-close"` | The matching part |
+| `data-swipe-direction` | The popup: `right`, `left`, `up` or `down` |
+| `data-swiping` | The popup and the backdrop during a swipe |
+| `data-popup-open` | The trigger while the drawer is open |
+| `data-open`, `data-closed` | The backdrop, the viewport and the popup |
+
+The popup's width (or greatest height) is the local variable `--drawer-size`, which `size` sets. Override it in `className` for a one-off size: `className="[--drawer-size:40rem]"`. The backdrop colour is the `--overlay` token.

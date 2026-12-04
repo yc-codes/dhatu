@@ -1,6 +1,6 @@
 ---
 title: File Picker
-description: A native file chooser for uploads.
+description: The native file chooser, styled to match Input in three sizes.
 ---
 
 <ComponentPreview name="file-picker-demo" />
@@ -13,4 +13,47 @@ bunx shadcn@latest add @dhatu/file-picker
 
 ## Usage
 
-Label the input and state the accepted formats. Use accept to filter the file dialog and multiple to allow batches.
+```tsx
+import { FilePicker } from '@/components/ui/file-picker';
+
+<label htmlFor="documents">Attach documents</label>
+<FilePicker id="documents" name="documents" multiple accept=".pdf,.txt" />
+```
+
+`FilePicker` is an `<input type="file">`. It submits with a form like any other input, and the browser supplies the button text and the "No file chosen" message in the visitor's language.
+
+## Sizes
+
+The heights are the same as Input and Button.
+
+<ComponentPreview name="file-picker-sizes" />
+
+`size` replaces the native `size` attribute. Set a width with a class such as `w-64`.
+
+## Guidelines
+
+- Label the picker and say which formats and sizes are accepted, in the label or in a description.
+- `accept` filters the file dialog but does not validate. Check the type and the size again on the server.
+- Use `multiple` to let people pick several files in one go.
+- Read the chosen files from `event.target.files` in `onChange`.
+
+## API
+
+`FilePicker` accepts every prop of an `<input>` except `type`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `accept` | `string` | |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+`filePickerVariants({ size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="file-picker"` | The input element |
+| `aria-invalid="true"` | Set it to show the error border |
+| `::file-selector-button` | The browser's button; style it with the `file:` variant |

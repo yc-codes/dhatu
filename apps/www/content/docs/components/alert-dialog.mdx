@@ -1,0 +1,121 @@
+---
+title: Alert Dialog
+description: A modal dialog that must be answered before going on, used to confirm an action that cannot be undone.
+---
+
+<ComponentPreview name="alert-dialog-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/alert-dialog
+```
+
+This also installs [Dialog](/docs/components/dialog), which Alert Dialog is built from.
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button intent="destructive" />}>Cancel appointment</AlertDialogTrigger>
+  <AlertDialogPopup size="sm">
+    <AlertDialogHeader>
+      <AlertDialogTitle>Cancel this appointment?</AlertDialogTitle>
+      <AlertDialogDescription>The patient is told by email. This cannot be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogClose render={<Button variant="outline" intent="neutral" />}>Keep appointment</AlertDialogClose>
+      <AlertDialogClose render={<Button intent="destructive" />} onClick={cancel}>
+        Cancel appointment
+      </AlertDialogClose>
+    </AlertDialogFooter>
+  </AlertDialogPopup>
+</AlertDialog>
+```
+
+`AlertDialogTrigger` and `AlertDialogClose` each render an unstyled `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
+
+## Alert Dialog or Dialog
+
+The two look the same and share every part. They differ in how they can be closed and in how they are announced.
+
+| | Dialog | Alert Dialog |
+| --- | --- | --- |
+| A click outside | Closes it | Does nothing |
+| Escape | Closes it | Closes it |
+| Role | `dialog` | `alertdialog`, which tells assistive technology that a response is needed |
+| Use it for | A short task or a form the user chose to open | A warning the user must answer: deleting, cancelling, discarding, refunding |
+
+Use an alert dialog when dismissing the popup by accident would be a mistake, and every way out should be a labelled button. Use a dialog for everything else.
+
+## Controlled
+
+Control the alert dialog with `open` and `onOpenChange` when it must stay open until the action finishes. Use a plain `Button` for the action, not `AlertDialogClose`, and close the dialog yourself.
+
+<ComponentPreview name="alert-dialog-controlled" />
+
+## Sizes
+
+`size` on `AlertDialogPopup` is the same scale as on `DialogPopup`: `sm`, `md` (the default), `lg`, `xl` and `full`. A confirmation is short, so `sm` usually fits best.
+
+## Guidelines
+
+- Write the title as the question being asked, and name the thing: "Cancel this appointment?", not "Are you sure?".
+- Say in the description what will happen and whether it can be undone.
+- Label each button with what it does: "Keep appointment" and "Cancel appointment", not "No" and "Yes". Put the action last and give a destructive one `intent="destructive"`.
+- Do not use an alert dialog for a message that needs no decision. Use a [Toast](/docs/components/toast) or an [Alert](/docs/components/alert).
+
+## API
+
+Each part accepts every prop of its [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) part.
+
+### AlertDialog
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | |
+
+### AlertDialogPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` |
+| `initialFocus` | `boolean \| RefObject \| function` | |
+| `finalFocus` | `boolean \| RefObject \| function` | |
+
+### Other parts
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `AlertDialogTrigger` | `<button>` | `render` |
+| `AlertDialogHeader` | `<div>` | |
+| `AlertDialogTitle` | `<h2>` | |
+| `AlertDialogDescription` | `<p>` | |
+| `AlertDialogFooter` | `<div>` | |
+| `AlertDialogClose` | `<button>` | `render` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="alert-dialog-trigger"` | The trigger |
+| `data-slot="dialog-backdrop"` | The backdrop, which is Dialog's |
+| `data-slot="alert-dialog-popup"` | The popup |
+| `data-slot="alert-dialog-header"`, `"alert-dialog-title"`, `"alert-dialog-description"`, `"alert-dialog-footer"`, `"alert-dialog-close"` | The matching part |
+| `data-popup-open` | The trigger while the alert dialog is open |
+| `data-open`, `data-closed` | The backdrop and the popup |
+
+The classes come from Dialog, so a change to `dialog.tsx` changes both. The backdrop colour is the `--overlay` token.

@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Links between pages of a collection.
+description: Links between pages of a collection, with previous and next links, an ellipsis, three variants and three sizes.
 ---
 
 <ComponentPreview name="pagination-demo" />
@@ -13,4 +13,109 @@ bunx shadcn@latest add @dhatu/pagination
 
 ## Usage
 
-Use real URLs so pages can be opened in a new tab. Mark the active link with aria-current="page".
+```tsx
+import {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination';
+
+<Pagination>
+  <PaginationList>
+    <PaginationItem>
+      <PaginationPrevious href="?page=1" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=1" aria-label="Page 1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" aria-label="Page 2" aria-current="page">2</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="?page=3" />
+    </PaginationItem>
+  </PaginationList>
+</Pagination>
+```
+
+`Pagination` is a `nav` named "Pagination". Put the links in a `PaginationList` (`ul`) with one `PaginationItem` (`li`) each, so a screen reader can say how many there are. Mark the current page with `aria-current="page"` on its `PaginationLink`; that attribute is what styles it.
+
+## Previous and next
+
+`PaginationPrevious` and `PaginationNext` are links with a chevron, the text "Previous" or "Next", and `rel="prev"` or `rel="next"`. Pass children to change or translate the text.
+
+On the first and last page there is nowhere to go. Leave out `href` and set `aria-disabled="true"`: the link is dimmed, ignores the pointer and leaves the tab order.
+
+```tsx
+<PaginationPrevious aria-disabled="true" />
+```
+
+## Variants
+
+`variant` on `Pagination` sets how the current page is painted: a `solid` fill, a `soft` tint or an `outline`.
+
+<ComponentPreview name="pagination-variants" />
+
+## Sizes
+
+`size` on `Pagination` sets the size of every link. The sizes match Button, so a pagination lines up with other controls in a table footer.
+
+<ComponentPreview name="pagination-sizes" />
+
+## Guidelines
+
+- Use real URLs so a page can be bookmarked, shared and opened in a new tab.
+- Give each numbered link an `aria-label` such as "Page 3". A bare number is hard to understand out of context.
+- Show the first page, the last page and one or two pages around the current one, and replace each gap with a `PaginationEllipsis`.
+- When there are two pagination bars on a page, name them differently with `aria-label`.
+
+## API
+
+`Pagination` accepts every prop of a `nav`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'solid' \| 'soft' \| 'outline'` | `'solid'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `aria-label` | `string` | `'Pagination'` |
+
+`PaginationLink`, `PaginationPrevious` and `PaginationNext` accept every prop of an `a`. Notable ones:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-current` | `'page'` on the current `PaginationLink` | |
+| `aria-disabled` | `'true'` on a link with no destination | |
+| `rel` | `string` | `'prev'` on `PaginationPrevious`, `'next'` on `PaginationNext` |
+| `children` | `ReactNode` | `'Previous'` or `'Next'` on those two parts |
+
+`PaginationEllipsis` accepts every prop of a `span`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (the visually hidden label) | `'More pages'` |
+
+`PaginationList` (`ul`) and `PaginationItem` (`li`) accept every prop of the element they render.
+
+`paginationVariants({ variant, size })` returns the class names of the `nav`.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="pagination"` | The `nav` |
+| `data-slot="pagination-list"` | The list |
+| `data-slot="pagination-item"` | Each list item |
+| `data-slot="pagination-link"` | Each numbered link |
+| `data-slot="pagination-previous"`, `data-slot="pagination-next"` | The previous and next links |
+| `data-slot="pagination-ellipsis"` | The ellipsis |
+| `aria-current="page"` | The current page's link |
+| `aria-disabled="true"` | A link with no destination |
+
+`size` sets `--pagination-size` (the minimum width and height of a link) and `--pagination-px` on the `nav`. `variant` sets the current page's colours: `--pagination-current-bg`, `--pagination-current-fg` and `--pagination-current-border`. Override them in `className` for a one-off colour.

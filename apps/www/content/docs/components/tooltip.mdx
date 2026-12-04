@@ -26,6 +26,12 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from '@/components/ui/tooltip';
 
 `TooltipTrigger` renders a `<button>`. To use a Dhatu Button or another element as the trigger, pass it to `render`; do not nest it inside.
 
+## Variants
+
+`variant` on `TooltipPopup` sets how the tooltip is painted. `solid` inverts the page colours, so it stands out on any surface. `outline` uses the popover surface with a border, which is quieter next to dense content.
+
+<ComponentPreview name="tooltip-variants" />
+
 ## Placement
 
 Set `side`, `align` and `sideOffset` on `TooltipPopup`. The tooltip moves to another side when there is no room.
@@ -54,10 +60,13 @@ Each part accepts every prop of its [Base UI Tooltip](https://base-ui.com/react/
 | `Tooltip` | `open`, `defaultOpen`, `onOpenChange`, `disabled` | |
 | `TooltipTrigger` | `render` | |
 | | `delay`: `number` (ms) | `600` |
-| `TooltipPopup` | `side`: `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` |
+| `TooltipPopup` | `variant`: `'solid' \| 'outline'` | `'solid'` |
+| | `side`: `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` |
 | | `align`: `'start' \| 'center' \| 'end'` | `'center'` |
 | | `sideOffset`: `number` | `6` |
 | `TooltipProvider` | `delay`, `closeDelay`, `timeout` | |
+
+`tooltipPopupVariants({ variant })` returns the popup's class names for use on other elements.
 
 ### Styling hooks
 

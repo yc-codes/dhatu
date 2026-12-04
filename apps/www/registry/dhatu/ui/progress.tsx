@@ -1,51 +1,93 @@
 import { Progress as Primitive } from '@base-ui/react/progress';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-function Progress({ className, ...props }: Primitive.Root.Props) {
+// Both axes are set on the root and reach the track and the indicator through local variables:
+// `intent` sets the bar colour (--progress) and `size` sets its thickness (--progress-height).
+const progressVariants = cva('grid w-full grid-cols-[1fr_auto] gap-2 text-sm', {
+  variants: {
+    intent: {
+      primary: '[--progress:var(--primary)]',
+      neutral: '[--progress:var(--foreground)]',
+      destructive: '[--progress:var(--destructive)]',
+      success: '[--progress:var(--success)]',
+      warning: '[--progress:var(--warning)]',
+    },
+    size: {
+      sm: '[--progress-height:--spacing(1)]',
+      md: '[--progress-height:--spacing(2)]',
+      lg: '[--progress-height:--spacing(3)]',
+    },
+  },
+  defaultVariants: {
+    intent: 'primary',
+    size: 'md',
+  },
+});
+
+type ProgressProps = Primitive.Root.Props & VariantProps<typeof progressVariants>;
+
+function Progress({ className, intent, size, ...props }: ProgressProps) {
   return (
-    <Primitive.Root
-      data-slot="progress"
-      {...props}
-      className={cn('grid w-full grid-cols-[1fr_auto] gap-2 text-sm', className)}
-    />
+    <Primitive.Root data-slot="progress" {...props} className={cn(progressVariants({ intent, size }), className)} />
   );
 }
 
-function ProgressLabel({ className, ...props }: Primitive.Label.Props) {
+type ProgressLabelProps = Primitive.Label.Props;
+
+function ProgressLabel({ className, ...props }: ProgressLabelProps) {
   return <Primitive.Label data-slot="progress-label" {...props} className={cn('font-medium', className)} />;
 }
 
-function ProgressValue({ className, ...props }: Primitive.Value.Props) {
+type ProgressValueProps = Primitive.Value.Props;
+
+function ProgressValue({ className, ...props }: ProgressValueProps) {
   return (
     <Primitive.Value
       data-slot="progress-value"
       {...props}
-      className={cn('tabular-nums text-muted-foreground', className)}
+      className={cn('text-muted-foreground tabular-nums', className)}
     />
   );
 }
 
-function ProgressTrack({ className, ...props }: Primitive.Track.Props) {
+type ProgressTrackProps = Primitive.Track.Props;
+
+function ProgressTrack({ className, ...props }: ProgressTrackProps) {
   return (
     <Primitive.Track
       data-slot="progress-track"
       {...props}
-      className={cn('col-span-full h-2 overflow-hidden rounded-full bg-muted', className)}
+      className={cn('col-span-full h-(--progress-height) overflow-hidden rounded-full bg-muted', className)}
     />
   );
 }
 
-function ProgressIndicator({ className, ...props }: Primitive.Indicator.Props) {
+type ProgressIndicatorProps = Primitive.Indicator.Props;
+
+function ProgressIndicator({ className, ...props }: ProgressIndicatorProps) {
   return (
     <Primitive.Indicator
       data-slot="progress-indicator"
       {...props}
       className={cn(
-        'h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none',
+        'h-full rounded-full bg-(--progress) transition-[width] duration-150 motion-reduce:transition-none',
         className,
       )}
     />
   );
 }
 
-export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue };
+export {
+  Progress,
+  ProgressIndicator,
+  type ProgressIndicatorProps,
+  ProgressLabel,
+  type ProgressLabelProps,
+  type ProgressProps,
+  ProgressTrack,
+  type ProgressTrackProps,
+  ProgressValue,
+  type ProgressValueProps,
+  progressVariants,
+};

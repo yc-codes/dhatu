@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: A numeric input with locale-aware parsing and step controls.
+description: A numeric input with step buttons and locale-aware parsing, in three sizes that match Input.
 ---
 
 <ComponentPreview name="number-field-demo" />
@@ -13,4 +13,74 @@ bunx shadcn@latest add @dhatu/number-field
 
 ## Usage
 
-Set min, max, step and format on NumberField. Give the input and both step buttons accessible names.
+```tsx
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from '@/components/ui/number-field';
+
+<NumberField defaultValue={30} min={5} max={240} step={5}>
+  <NumberFieldGroup>
+    <NumberFieldDecrement aria-label="Decrease duration" />
+    <NumberFieldInput aria-label="Duration in minutes" />
+    <NumberFieldIncrement aria-label="Increase duration" />
+  </NumberFieldGroup>
+</NumberField>
+```
+
+Set `min`, `max`, `step` and `format` on `NumberField`. The two buttons draw a minus and a plus icon when they have no children. Pass children to use your own icon or text.
+
+## Sizes
+
+`size` goes on `NumberField` and reaches the input and both buttons. The heights are the same as Input and Button.
+
+<ComponentPreview name="number-field-sizes" />
+
+## Guidelines
+
+- Use a number field for a quantity people adjust in steps: guests, minutes, seats. For a number that is only typed, such as a phone number or a postcode, use an [Input](/docs/components/input).
+- Give the input and both buttons an accessible name. The buttons contain only an icon.
+- Pass `format` to show a currency, a percentage or a unit. It takes the options of `Intl.NumberFormat`.
+- The input is 96px wide. Change it with a width class on `NumberFieldInput`.
+
+## API
+
+Every part accepts the props of the [Base UI Number Field](https://base-ui.com/react/components/number-field) part it wraps, plus:
+
+### NumberField
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value` | `number \| null` | |
+| `defaultValue` | `number` | |
+| `onValueChange` | `(value: number \| null, eventDetails) => void` | |
+| `min`, `max` | `number` | |
+| `step` | `number \| 'any'` | `1` |
+| `format` | `Intl.NumberFormatOptions` | |
+| `disabled`, `readOnly`, `required` | `boolean` | `false` |
+| `name` | `string` | |
+
+`numberFieldVariants({ size })` returns the root's class names.
+
+### NumberFieldDecrement and NumberFieldIncrement
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | A minus, and a plus icon |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="number-field"` | The root |
+| `data-slot="number-field-group"` | The row that holds the input and the buttons |
+| `data-slot="number-field-input"` | The input |
+| `data-slot="number-field-decrement"`, `"number-field-increment"` | The two buttons |
+| `data-disabled`, `data-readonly` | Every part, by state |
+| `data-invalid`, `data-valid` | Every part inside a Field, after validation |
+
+`size` sets three variables on the root: `--number-field-h`, `--number-field-px` and `--number-field-text`. Override them in `className` for a one-off size.

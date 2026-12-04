@@ -6,13 +6,13 @@ import {
   NumberFieldInput,
 } from '@/registry/dhatu/ui/number-field';
 
-export default function Demo() {
+export default function NumberFieldDemo() {
   return (
-    <NumberField defaultValue={30} min={5} step={5}>
+    <NumberField defaultValue={30} min={5} max={240} step={5}>
       <NumberFieldGroup>
-        <NumberFieldDecrement aria-label="Decrease duration">−</NumberFieldDecrement>
+        <NumberFieldDecrement aria-label="Decrease duration" />
         <NumberFieldInput aria-label="Duration in minutes" />
-        <NumberFieldIncrement aria-label="Increase duration">+</NumberFieldIncrement>
+        <NumberFieldIncrement aria-label="Increase duration" />
       </NumberFieldGroup>
     </NumberField>
   );

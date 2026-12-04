@@ -1,6 +1,6 @@
 ---
 title: Menu
-description: A keyboard-navigable popup for related actions.
+description: A list of actions that opens from a button, with groups, checkbox and radio items, submenus and a destructive intent.
 ---
 
 <ComponentPreview name="menu-demo" />
@@ -13,4 +13,131 @@ bunx shadcn@latest add @dhatu/menu
 
 ## Usage
 
-Use the trigger render prop to compose a Dhatu Button. Render navigation items as links with their own href.
+```tsx
+import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/components/ui/menu';
+
+<Menu>
+  <MenuTrigger render={<Button variant="outline" intent="neutral" />}>Booking actions</MenuTrigger>
+  <MenuPopup>
+    <MenuItem onClick={reschedule}>Reschedule</MenuItem>
+    <MenuSeparator />
+    <MenuItem intent="destructive" onClick={cancel}>
+      Cancel booking
+    </MenuItem>
+  </MenuPopup>
+</Menu>
+```
+
+`MenuTrigger` renders an unstyled `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
+
+The arrow keys move between items, typing a letter jumps to the item that starts with it, Enter chooses, and Escape closes the menu and returns focus to the trigger.
+
+## Intents
+
+`intent` on `MenuItem` sets what the item means. `neutral` is the default. `destructive` colours the text, and tints the item when it is highlighted. An icon placed before the label is sized to 16px.
+
+<ComponentPreview name="menu-intents" />
+
+## Groups and shortcuts
+
+Wrap related items in a `MenuGroup` and name it with a `MenuGroupLabel`. `MenuShortcut` shows a key hint at the end of an item. It is text only: bind the key yourself.
+
+<ComponentPreview name="menu-groups" />
+
+## Checkbox items
+
+`MenuCheckboxItem` toggles a setting and shows a check mark while it is on. Use `defaultChecked`, or `checked` with `onCheckedChange`. The menu stays open after a click, so several settings can be changed in one go.
+
+<ComponentPreview name="menu-checkbox-items" />
+
+## Radio items
+
+Put `MenuRadioItem`s in a `MenuRadioGroup` to pick one value from a set. Use `defaultValue`, or `value` with `onValueChange`, on the group. The chosen item shows a dot.
+
+<ComponentPreview name="menu-radio-items" />
+
+## Submenus
+
+Wrap a `MenuSubmenuTrigger` and a second `MenuPopup` in a `MenuSubmenu`. The trigger adds its own chevron, and the submenu opens to the side on hover, on click and with the right arrow key. `alignOffset={-5}` lines its first item up with the trigger.
+
+<ComponentPreview name="menu-nested" />
+
+## Guidelines
+
+- A menu holds actions and settings. To pick a value for a form field, use a [Select](/docs/components/select).
+- Put the destructive action last, after a `MenuSeparator`, and give it `intent="destructive"`.
+- Keep submenus one level deep. A second level is hard to reach with a pointer and easy to lose.
+- Label items with a verb: "Send reminder", not "Reminder".
+
+## API
+
+Each part accepts every prop of its [Base UI Menu](https://base-ui.com/react/components/menu) part.
+
+### MenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `intent` | `'neutral' \| 'destructive'` | `'neutral'` |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `onClick` | `(event) => void` | |
+
+`menuItemVariants({ intent })` returns the item's class names for use on other elements.
+
+### MenuPopup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`, or beside the trigger in a submenu |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` |
+| `sideOffset` | `number` | `4` |
+| `alignOffset` | `number` | `0` |
+
+### MenuCheckboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | |
+| `closeOnClick` | `boolean` | `false` |
+
+### MenuRadioGroup and MenuRadioItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` (group) | `any` | |
+| `defaultValue` (group) | `any` | |
+| `onValueChange` (group) | `(value, eventDetails) => void` | |
+| `value` (item) | `any` | Required |
+| `closeOnClick` (item) | `boolean` | `false` |
+
+### Other parts
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Menu` | Nothing | `open`, `defaultOpen`, `onOpenChange`, `modal` |
+| `MenuTrigger` | `<button>` | `render`, `openOnHover`, `delay` |
+| `MenuGroup` | `<div>` | |
+| `MenuGroupLabel` | `<div>` | |
+| `MenuSeparator` | `<div>` | |
+| `MenuSubmenu` | Nothing | `open`, `defaultOpen`, `onOpenChange` |
+| `MenuSubmenuTrigger` | `<div>` with a chevron | `openOnHover`, `delay` |
+| `MenuShortcut` | `<span>` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="menu-trigger"` | The trigger |
+| `data-slot="menu-positioner"` | The element that positions the popup |
+| `data-slot="menu-popup"` | The popup |
+| `data-slot="menu-item"`, `"menu-checkbox-item"`, `"menu-radio-item"`, `"menu-submenu-trigger"` | The matching item |
+| `data-slot="menu-checkbox-item-indicator"`, `"menu-radio-item-indicator"` | The check mark and the dot |
+| `data-slot="menu-group"`, `"menu-radio-group"`, `"menu-group-label"`, `"menu-separator"`, `"menu-shortcut"` | The matching part |
+| `data-highlighted` | The item under the pointer or the keyboard focus |
+| `data-checked`, `data-unchecked` | Checkbox and radio items, and their indicators |
+| `data-popup-open` | The trigger, and a submenu trigger, while its menu is open |
+| `data-disabled` | A disabled item or trigger |
+
+An item's colours come from three local variables, which `intent` sets: `--menu-item` (the highlight), `--menu-item-fg` (the text on the highlight) and `--menu-item-ink` (the text at rest). Override them in `className` for a one-off colour.

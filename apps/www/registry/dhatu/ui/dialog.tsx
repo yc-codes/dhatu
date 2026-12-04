@@ -1,4 +1,5 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -16,10 +17,35 @@ function DialogClose(props: DialogCloseProps) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
-type DialogPopupProps = DialogPrimitive.Popup.Props;
+// `size` sets the width only. The popup is never taller than the screen: long content scrolls inside it,
+// or inside `DialogBody` when there is one, which keeps the header and footer in place.
+const dialogPopupVariants = cva(
+  [
+    'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto',
+    'rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
+    'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+    'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
+  ],
+  {
+    variants: {
+      size: {
+        sm: 'max-w-sm',
+        md: 'max-w-md',
+        lg: 'max-w-lg',
+        xl: 'max-w-2xl',
+        full: 'h-[calc(100dvh-2rem)]',
+      },
+    },
+    defaultVariants: {
+      size: 'md',
+    },
+  },
+);
 
-// Portal, Backdrop and Popup in one part. The popup is never taller than the screen; long content scrolls inside it.
-function DialogPopup({ className, ...props }: DialogPopupProps) {
+type DialogPopupProps = DialogPrimitive.Popup.Props & VariantProps<typeof dialogPopupVariants>;
+
+// Portal, Backdrop and Popup in one part.
+function DialogPopup({ className, size, ...props }: DialogPopupProps) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
@@ -32,13 +58,7 @@ function DialogPopup({ className, ...props }: DialogPopupProps) {
       <DialogPrimitive.Popup
         data-slot="dialog-popup"
         {...props}
-        className={cn(
-          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto',
-          'rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
-          'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
-          'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
-          className,
-        )}
+        className={cn(dialogPopupVariants({ size }), className)}
       />
     </DialogPrimitive.Portal>
   );
@@ -48,12 +68,23 @@ function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
   return <div data-slot="dialog-header" {...props} className={cn('flex flex-col gap-1.5', className)} />;
 }
 
+// The negative margins put the scrollbar on the popup's edge and leave room for focus rings.
+function DialogBody({ className, ...props }: ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="dialog-body"
+      {...props}
+      className={cn('-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto px-6 py-1', className)}
+    />
+  );
+}
+
 function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-footer"
       {...props}
-      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+      className={cn('mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
     />
   );
 }
@@ -84,6 +115,7 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   type DialogCloseProps,
   DialogDescription,
@@ -96,4 +128,5 @@ export {
   type DialogTitleProps,
   DialogTrigger,
   type DialogTriggerProps,
+  dialogPopupVariants,
 };

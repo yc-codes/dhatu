@@ -1,10 +1,30 @@
-import { EmptyState, EmptyStateDescription, EmptyStateTitle } from '@/registry/dhatu/ui/empty-state';
+import { CalendarX, Plus } from 'lucide-react';
+import { Button } from '@/registry/dhatu/ui/button';
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/registry/dhatu/ui/empty-state';
 
-export default function Demo() {
+export default function EmptyStateDemo() {
   return (
-    <EmptyState>
-      <EmptyStateTitle>No appointments found</EmptyStateTitle>
-      <EmptyStateDescription>Try another date or clear the service filter.</EmptyStateDescription>
+    <EmptyState className="w-full max-w-md">
+      <EmptyStateIcon>
+        <CalendarX />
+      </EmptyStateIcon>
+      <EmptyStateTitle>No appointments on this day</EmptyStateTitle>
+      <EmptyStateDescription>Pick another date, or add the first appointment for Thursday.</EmptyStateDescription>
+      <EmptyStateActions>
+        <Button size="sm">
+          <Plus />
+          New appointment
+        </Button>
+        <Button size="sm" variant="outline" intent="neutral">
+          Clear filters
+        </Button>
+      </EmptyStateActions>
     </EmptyState>
   );
 }

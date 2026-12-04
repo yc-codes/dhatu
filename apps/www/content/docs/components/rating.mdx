@@ -1,6 +1,6 @@
 ---
 title: Rating
-description: Captures a rating using a single keyboard-navigable choice group.
+description: A row of stars for picking one score, in three sizes, built on Radio Group.
 ---
 
 <ComponentPreview name="rating-demo" />
@@ -13,4 +13,54 @@ bunx shadcn@latest add @dhatu/rating
 
 ## Usage
 
-Supply a group label and a label for each score. Control the selected score using value and onValueChange.
+```tsx
+import { Rating } from '@/components/ui/rating';
+
+<Rating
+  aria-label="Visit experience"
+  defaultValue={4}
+  labels={['Poor', 'Fair', 'Good', 'Very good', 'Excellent']}
+/>
+```
+
+`labels` gives each star its accessible name, lowest score first, and the number of labels is the number of stars. The value is the position of the chosen star, starting at 1. The chosen star is filled.
+
+## Sizes
+
+`size` sets the side of each option and the star inside it. The option heights are the same as Input and Button.
+
+<ComponentPreview name="rating-sizes" />
+
+## Guidelines
+
+- Name the group with `aria-label` or `aria-labelledby`: "Visit experience", not "Rating".
+- Write labels that describe the score ("Poor" to "Excellent"). A screen reader reads the label, not the star.
+- Each star is a radio, so the arrow keys move between scores and one score is selected at a time.
+- To show a score that cannot be changed, pass `readOnly`.
+
+## API
+
+`Rating` accepts every prop of [RadioGroup](/docs/components/radio-group) except `children` and `orientation`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `labels` | `readonly string[]` | Required |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value` | `number` | |
+| `defaultValue` | `number` | |
+| `onValueChange` | `(value: number, eventDetails) => void` | |
+| `disabled`, `readOnly`, `required` | `boolean` | `false` |
+| `name` | `string` | |
+
+`ratingVariants({ size })` returns the group's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="rating"` | The group |
+| `data-slot="rating-option"` | Each star's box |
+| `data-checked`, `data-unchecked` | An option, by state |
+| `data-disabled` | The group and its options while disabled |
+
+`size` sets two variables on the group: `--rating-size` for the option and `--rating-star` for the star.

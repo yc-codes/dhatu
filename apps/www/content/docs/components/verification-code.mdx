@@ -1,6 +1,6 @@
 ---
 title: Verification Code
-description: A segmented one-time code input.
+description: A one-time code input with one box per character, in three sizes that match Input.
 ---
 
 <ComponentPreview name="verification-code-demo" />
@@ -13,4 +13,77 @@ bunx shadcn@latest add @dhatu/verification-code
 
 ## Usage
 
-Set length on the root and render one VerificationCodeInput per character. Label the group through the root id.
+```tsx
+import { VerificationCode, VerificationCodeInput } from '@/components/ui/verification-code';
+
+<label htmlFor="code">Verification code</label>
+<VerificationCode id="code" length={4}>
+  <VerificationCodeInput />
+  <VerificationCodeInput aria-label="Digit 2 of 4" />
+  <VerificationCodeInput aria-label="Digit 3 of 4" />
+  <VerificationCodeInput aria-label="Digit 4 of 4" />
+</VerificationCode>
+```
+
+Set `length` on `VerificationCode` and render one `VerificationCodeInput` per character. The `id` goes on the root and lands on the first input, so a `<label htmlFor>` names it. Give every other input an `aria-label` that says which position it is.
+
+## Sizes
+
+`size` goes on `VerificationCode` and reaches every input. The heights are the same as Input and Button.
+
+<ComponentPreview name="verification-code-sizes" />
+
+## Grouped
+
+Put a `VerificationCodeSeparator` between inputs to show a long code in shorter runs, such as 123-456. The dash is decorative and hidden from screen readers.
+
+<ComponentPreview name="verification-code-grouped" />
+
+## Guidelines
+
+- Say where the code was sent and how many characters it has, in the label or in a description.
+- Codes are digits by default. Pass `validationType="alphanumeric"` for codes with letters.
+- Pasting a whole code fills every box. Use `onValueComplete` to verify as soon as the last box is filled, or `autoSubmit` to submit the form.
+- An `aria-label` on the first input is ignored. Label the field with a `<label>` or a `FieldLabel`.
+
+## API
+
+Every part accepts the props of the [Base UI OTP Field](https://base-ui.com/react/components/otp-field) part it wraps, plus:
+
+### VerificationCode
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `length` | `number` | Required |
+| `value` | `string` | |
+| `defaultValue` | `string` | |
+| `onValueChange` | `(value: string, eventDetails) => void` | |
+| `onValueComplete` | `(value: string, eventDetails) => void` | |
+| `validationType` | `'numeric' \| 'alpha' \| 'alphanumeric' \| 'none'` | `'numeric'` |
+| `mask` | `boolean` | `false` |
+| `autoSubmit` | `boolean` | `false` |
+| `disabled`, `readOnly`, `required` | `boolean` | `false` |
+| `name` | `string` | |
+
+`verificationCodeVariants({ size })` returns the root's class names.
+
+### VerificationCodeSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-hidden` | `boolean` | `true` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="verification-code"` | The root |
+| `data-slot="verification-code-input"` | Each box |
+| `data-slot="verification-code-separator"` | The dash between groups |
+| `data-filled` | A box that holds a character, and the root when any box does |
+| `data-complete` | The root and every box when all are filled |
+| `data-disabled`, `data-readonly` | The root and every box, by state |
+| `data-invalid`, `data-valid` | The root and every box inside a Field, after validation |
+
+`size` sets two variables on the root: `--verification-code-h` and `--verification-code-text`. Each box is 4px wider than it is tall.

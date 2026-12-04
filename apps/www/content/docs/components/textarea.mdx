@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: A multi-line text field that grows with its content.
+description: A multi-line text field that grows with its content, in three sizes that match Input.
 ---
 
 <ComponentPreview name="textarea-demo" />
@@ -19,9 +19,15 @@ import { Textarea } from '@/components/ui/textarea';
 <Textarea placeholder="Add a note" aria-label="Note" />
 ```
 
+## Sizes
+
+`size` sets the padding, the text size and the starting height. The padding and text follow [Input](/docs/components/input), so a textarea and an input of the same size look alike in one form.
+
+<ComponentPreview name="textarea-sizes" />
+
 ## Height
 
-The textarea starts at three lines and grows as the user types. Cap it with a `max-h-*` class, after which it scrolls. For a fixed height, add `field-sizing-fixed` and a height class.
+At the default size the textarea starts at three lines. It grows as the user types. Cap it with a `max-h-*` class, after which it scrolls. For a fixed height, add `field-sizing-fixed` and a height class.
 
 In browsers without `field-sizing` support the textarea keeps its starting height and scrolls.
 
@@ -31,13 +37,22 @@ Inside a [Field](/docs/components/field), the textarea is linked to the label, t
 
 <ComponentPreview name="textarea-field" />
 
+## Guidelines
+
+- Use a textarea for text that may run past one line: notes, messages, descriptions. For a single line, use an [Input](/docs/components/input).
+- Every textarea needs a label. Wrap it in a Field with a `FieldLabel`, or pass `aria-label`.
+- Cap the height with a `max-h-*` class when the textarea sits in a dialog or a card, so a long entry scrolls instead of pushing the buttons away.
+
 ## API
 
 `Textarea` renders a `<textarea>` and accepts every prop of one, plus:
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `onValueChange` | `(value: string, eventDetails) => void` | |
+
+`textareaVariants({ size })` returns the same class names for use on other elements.
 
 ### Styling hooks
 

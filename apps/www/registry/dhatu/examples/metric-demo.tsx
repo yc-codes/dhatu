@@ -1,12 +1,12 @@
-import { Metric, MetricLabel, MetricValue } from '@/registry/dhatu/ui/metric';
+import { Metric, MetricDelta, MetricDescription, MetricLabel, MetricValue } from '@/registry/dhatu/ui/metric';
 
-export default function Demo() {
+export default function MetricDemo() {
   return (
-    <Metric>
+    <Metric className="w-64">
       <MetricLabel>Completed appointments</MetricLabel>
-      <MetricValue>
-        128 <span className="block text-sm font-normal text-muted-foreground">12 more than last week</span>
-      </MetricValue>
+      <MetricValue>128</MetricValue>
+      <MetricDelta intent="success">+12 vs last week</MetricDelta>
+      <MetricDescription>Monday to Friday, all practitioners</MetricDescription>
     </Metric>
   );
 }
