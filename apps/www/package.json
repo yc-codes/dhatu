@@ -13,15 +13,21 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "echarts": "^6.1.0",
     "fumadocs-core": "16.19.9",
     "fumadocs-mdx": "15.6.5",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.9",
     "lucide-react": "^1.71.0",
     "next": "16.4.6",
     "react": "^19.3.1",
+    "react-day-picker": "9",
     "react-dom": "^19.3.1",
+    "signature_pad": "^5.1.8",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
