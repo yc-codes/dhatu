@@ -1,0 +1,16 @@
+---
+title: Toast
+description: Transient notifications with keyboard-accessible dismissal.
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/toast
+```
+
+## Usage
+
+Mount ToastViewport once inside ToastProvider. From a descendant call useToastManager().add with a title and optional description. Set dismissLabel to localize the close control.

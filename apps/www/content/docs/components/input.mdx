@@ -39,6 +39,22 @@ Pass `disabled` or `readOnly` as on a native input. Mark an error with `aria-inv
 
 <ComponentPreview name="input-button" />
 
+## Appointment times and contact details
+
+The native time picker uses the visitor's local clock format and submits a 24-hour time string. Use `min`, `max` and `step` for scheduling constraints. A phone field can retain punctuation, country prefixes and leading zeroes.
+
+```tsx
+<Field>
+  <FieldLabel>Start time</FieldLabel>
+  <Input type="time" name="startsAt" min="08:00" max="18:00" step={900} />
+</Field>
+
+<Field>
+  <FieldLabel>Phone number</FieldLabel>
+  <Input type="tel" name="phone" autoComplete="tel" />
+</Field>
+```
+
 ## Guidelines
 
 - Use a placeholder for an example of the format, never in place of a label.

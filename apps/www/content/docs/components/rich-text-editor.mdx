@@ -1,0 +1,16 @@
+---
+title: Rich Text Editor
+description: A labeled rich text editing surface with a formatting toolbar.
+---
+
+<ComponentPreview name="rich-text-editor-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/rich-text-editor
+```
+
+## Usage
+
+Create a Tiptap editor with useEditor and StarterKit in a client component. Set immediatelyRender to false for server rendering. Read editor.getJSON() in onUpdate to persist structured content. The editor instance owns selection, undo history and the document.
