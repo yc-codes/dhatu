@@ -5,6 +5,14 @@ description: The CSS variables Dhatu components read, and how to change them.
 
 Every Dhatu component is styled from CSS variables. To restyle the library, change the variables; the component code stays as it is.
 
+Use the [theme builder](/create) to preview palettes, corner radii, fonts and density. Copy the CSS into your stylesheet or share the preset link.
+
+To install a palette with its default radius, typeface and density, add the corresponding theme item. Indigo uses `@dhatu/theme`. The other palettes use `theme-graphite`, `theme-blue`, `theme-emerald`, `theme-amber` and `theme-rose` in the same namespace.
+
+```bash
+bunx shadcn@latest add @dhatu/theme-emerald
+```
+
 ## Tokens
 
 Dhatu uses the standard shadcn/ui token names, so it shares a theme with shadcn components in the same project.

@@ -27,6 +27,9 @@ export default function HomePage() {
         >
           Browse components
         </Link>
+        <Link href="/create" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
+          Create a theme
+        </Link>
       </div>
 
       <div className="flex flex-col gap-4 rounded-xl border bg-card p-6">
