@@ -1,0 +1,38 @@
+{
+  "name": "@dhatu/www",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "predev": "bun run registry:build",
+    "build": "next build",
+    "prebuild": "bun run registry:build",
+    "start": "next start",
+    "registry:build": "bun scripts/build-tokens.ts && shadcn build",
+    "types:check": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "fumadocs-core": "16.19.9",
+    "fumadocs-mdx": "15.6.5",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.9",
+    "lucide-react": "^1.71.0",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.32",
+    "shadcn": "^4.24.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

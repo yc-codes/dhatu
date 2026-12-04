@@ -1,0 +1,52 @@
+---
+title: Installation
+description: Add Dhatu components to a React project that uses Tailwind CSS v4.
+---
+
+Dhatu installs through the shadcn CLI, so it works in any project the CLI supports (Next.js, Vite, React Router, TanStack Start and others).
+
+## 1. Set up shadcn
+
+Skip this step if the project already has a `components.json`.
+
+```bash
+bunx shadcn@latest init
+```
+
+## 2. Register the Dhatu namespace
+
+```bash
+bunx shadcn@latest registry add @dhatu=https://dhatu.dev/r/{name}.json
+```
+
+This adds the registry to `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@dhatu": "https://dhatu.dev/r/{name}.json"
+  }
+}
+```
+
+## 3. Add components
+
+```bash
+bunx shadcn@latest add @dhatu/button
+```
+
+The file is written to your `components/ui` folder, and its npm dependencies are installed.
+
+If the project already has a shadcn/ui component with the same file name, the CLI asks before replacing it. Dhatu's props differ from shadcn's (for example, Button uses `variant` and `intent`), so update existing usages after replacing one.
+
+## 4. Optional: use the Dhatu theme
+
+Dhatu components use the same token names as shadcn/ui (`--primary`, `--border`, `--ring` and so on), so they pick up the theme a project already has.
+
+To switch the project to Dhatu's own palette instead:
+
+```bash
+bunx shadcn@latest add @dhatu/theme
+```
+
+This overwrites the project's existing colour tokens. See [Theming](/docs/theming) for what it sets.

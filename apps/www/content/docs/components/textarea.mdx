@@ -1,0 +1,49 @@
+---
+title: Textarea
+description: A multi-line text field that grows with its content.
+---
+
+<ComponentPreview name="textarea-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/textarea
+```
+
+## Usage
+
+```tsx
+import { Textarea } from '@/components/ui/textarea';
+
+<Textarea placeholder="Add a note" aria-label="Note" />
+```
+
+## Height
+
+The textarea starts at three lines and grows as the user types. Cap it with a `max-h-*` class, after which it scrolls. For a fixed height, add `field-sizing-fixed` and a height class.
+
+In browsers without `field-sizing` support the textarea keeps its starting height and scrolls.
+
+## In a field
+
+Inside a [Field](/docs/components/field), the textarea is linked to the label, the description and the error message, the same as an Input.
+
+<ComponentPreview name="textarea-field" />
+
+## API
+
+`Textarea` renders a `<textarea>` and accepts every prop of one, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onValueChange` | `(value: string, eventDetails) => void` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="textarea"` | The textarea element |
+| `data-disabled` | The textarea while disabled |
+| `data-invalid`, `data-valid` | The textarea inside a Field, after validation |
+| `data-dirty`, `data-touched`, `data-filled`, `data-focused` | The textarea inside a Field |

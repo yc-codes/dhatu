@@ -1,0 +1,39 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repo. `CLAUDE.md` imports this file.
+
+## What this is
+
+Dhatu is an open-source React component library distributed as a shadcn-compatible registry. The docs site in `apps/www` also serves the registry. See `README.md` for the layout and commands.
+
+**Package manager:** Bun. Use `bun` / `bunx`, never `npm` / `npx`.
+
+**Verify with:** `bun run build`, `bun run typecheck` and `bun run lint`. There is no test runner yet.
+
+## Stack facts that differ from older training data
+
+- Base UI is imported from `@base-ui/react` (not `@base-ui-components/react`). Its docs ship in `node_modules/@base-ui/react/docs/`; read the component's page before wrapping it.
+- Tailwind is v4: CSS-first config, `bg-(--my-var)` for variables, no `tailwind.config.js`.
+- The docs site is Fumadocs; see `apps/www/AGENTS.md` for its doc links.
+
+## Adding or changing a component
+
+1. Source goes in `apps/www/registry/dhatu/ui/<name>.tsx`. Import `cn` from `@/lib/utils` and sibling components from `@/registry/dhatu/ui/<name>`.
+2. Add the item to `apps/www/registry.json` with `title`, `description`, `dependencies`, `registryDependencies` and a short `docs` note.
+3. Add examples in `registry/dhatu/examples/<name>-<case>.tsx` and register them in `examples/index.ts`.
+4. Add `content/docs/components/<name>.mdx` and list it in `components/meta.json`. Show examples with `<ComponentPreview name="..." />`.
+5. Run `bun run build`.
+
+## Component rules
+
+- **Tokens only.** No raw colours, no `dark:` colour overrides. Use semantic tokens (`bg-primary`, `text-muted-foreground`). New tokens go in `registry.json` (both the `theme` and `tokens` items), then run `bun run registry:build`.
+- **One prop, one job.** Keep axes independent (Button: `variant` for emphasis, `intent` for meaning). Avoid compound variants.
+- **No `'use client'` unless the file uses hooks.** Exports such as `buttonVariants` must be callable from server components.
+- **Base classes must not conflict with variant classes.** Variant helpers are also used without `cn()`, where nothing resolves the conflict.
+- **Every part gets a `data-slot`.**
+- **Focus rings are `focus-visible:outline-2 focus-visible:outline-ring`, with no `outline-none`.** In Tailwind v4 `outline-none` sets the outline style to `none`, which also hides the `focus-visible` outline.
+- **Set a prop on the Base UI part only when the component has a value for it.** A part passed to `render` (`<DialogTrigger render={<Button />}>`) gets `children`, `disabled` and the rest from its parent, and when it is rendered on the server any value it sets itself, even `undefined` children, replaces them.
+- **Motion is CSS transitions only**, 150ms by default, and must respect `motion-reduce`.
+- **Accessibility comes from Base UI.** Do not reimplement focus management, keyboard handling or ARIA wiring.
+- **Colour pairs must meet WCAG AA** (4.5:1) in light and dark.
+- `src/styles/dhatu.css` and `public/r/` are generated. Never edit them by hand.

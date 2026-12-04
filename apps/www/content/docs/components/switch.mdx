@@ -1,0 +1,63 @@
+---
+title: Switch
+description: Turns a setting on or off with immediate effect.
+---
+
+<ComponentPreview name="switch-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/switch
+```
+
+## Usage
+
+```tsx
+import { Switch } from '@/components/ui/switch';
+
+<label className="flex items-center gap-2 text-sm">
+  <Switch checked={enabled} onCheckedChange={setEnabled} />
+  Accept online bookings
+</label>
+```
+
+A switch needs a label. Wrap the switch and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
+
+## Settings list
+
+Put the switch at the end of the row and the text in a single `<label>`, so the whole row toggles it.
+
+<ComponentPreview name="switch-settings" />
+
+## Disabled
+
+<ComponentPreview name="switch-disabled" />
+
+## Guidelines
+
+- Use a switch for a setting that applies as soon as it is flipped. For a choice that is saved with a form, use a [Checkbox](/docs/components/checkbox).
+- The label names the setting and does not change with the state: "Accept online bookings", not "Bookings are on".
+- If saving can fail, set `checked` only after the save succeeds, or revert it and say why.
+
+## API
+
+`Switch` accepts every prop of the [Base UI Switch root](https://base-ui.com/react/components/switch), including:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `name` | `string` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="switch"` | The track |
+| `data-slot="switch-thumb"` | The thumb |
+| `data-checked`, `data-unchecked` | The track and the thumb, by state |
+| `data-disabled` | The track and the thumb while disabled |

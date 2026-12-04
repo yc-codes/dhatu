@@ -1,0 +1,66 @@
+---
+title: Badge
+description: A small label for a status, count or category, with the same variant and intent props as Button.
+---
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/badge
+```
+
+## Usage
+
+```tsx
+import { Badge } from '@/components/ui/badge';
+
+<Badge variant="soft" intent="success">
+  Confirmed
+</Badge>
+```
+
+## Variants and intents
+
+`intent` sets what the badge means and `variant` sets how much emphasis it has. The two are independent, so every combination works.
+
+<ComponentPreview name="badge-intents" />
+
+## Icons and counts
+
+Place an icon before the label. Icons are sized to 12px unless they set their own `size-*` class. For a count, add `tabular-nums` so the width does not jump as the number changes.
+
+<ComponentPreview name="badge-icons" />
+
+## Links
+
+A badge is not interactive. For a link that looks like a badge, apply `badgeVariants()` to the link.
+
+<ComponentPreview name="badge-link" />
+
+## Guidelines
+
+- Keep the label to one or two words: "Paid", "Awaiting payment".
+- Do not rely on colour alone. The text must say what the status is.
+- Use `soft` in tables and lists, where many badges sit close together. Keep `solid` for the one badge that must stand out.
+- Use the same intent for the same status everywhere in the product.
+
+## API
+
+`Badge` renders a `<span>` and accepts every prop of one, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'solid' \| 'soft' \| 'outline'` | `'soft'` |
+| `intent` | `'neutral' \| 'primary' \| 'destructive' \| 'success' \| 'warning'` | `'neutral'` |
+
+`badgeVariants({ variant, intent })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="badge"` | The badge element |
+
+The badge's colours come from three local variables that `intent` sets: `--badge` (the fill), `--badge-fg` (text on the fill) and `--badge-ink` (text on a tint or on the page). Override them in `className` for a one-off colour.

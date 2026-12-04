@@ -1,0 +1,45 @@
+---
+title: For AI agents
+description: How coding agents can read the Dhatu docs and install components.
+---
+
+Dhatu is designed to be used by coding agents such as Claude Code, Codex and Cursor as well as by people.
+
+## Machine-readable docs
+
+| URL | Contents |
+| --- | --- |
+| [`/llms.txt`](/llms.txt) | An index of every docs page |
+| [`/llms-full.txt`](/llms-full.txt) | Every docs page in one file |
+| `/docs/<page>.md` | One page as Markdown, with example code inlined |
+| `/r/registry.json` | Every installable item |
+| `/r/<name>.json` | One item: its source, dependencies and usage notes |
+
+Any docs URL also returns Markdown when the request sends `Accept: text/markdown`.
+
+## MCP
+
+The shadcn CLI ships an MCP server that works with any registered registry. Once the `@dhatu` namespace is in `components.json` (see [Installation](/docs/installation)), start it with:
+
+```bash
+bunx shadcn@latest mcp init
+```
+
+The agent can then search, view and install Dhatu components by name.
+
+## Rules for generated code
+
+Add these to the project's `AGENTS.md` or `CLAUDE.md` so generated screens stay consistent:
+
+```md
+- Use Dhatu components from `@/components/ui` before writing new markup.
+- Never use raw colours (`bg-blue-500`, hex values). Use tokens: `bg-primary`, `text-muted-foreground`, `border-border`.
+- Button: `variant` sets emphasis, `intent` sets meaning. One solid primary button per view.
+- Pass `loading` to a Button while its action runs. Do not build a custom spinner.
+- For navigation, style a link with `buttonVariants()`; do not wrap a link in a Button.
+- Badge takes the same `variant` and `intent` props as Button. The text must say what the status is.
+- Wrap every Input and Textarea in a Field with a FieldLabel. Do not set `id`, `htmlFor` or `aria-describedby` by hand.
+- Checkbox and Switch use `checked` and `onCheckedChange`, and need a label around them. Checkbox for a form, Switch for a setting that applies at once.
+- Compose triggers with `render`: `<DialogTrigger render={<Button />}>Open</DialogTrigger>`. Do not nest a Button inside a trigger.
+- Every Dialog needs a DialogTitle. An icon-only button needs an `aria-label` even when it has a Tooltip.
+```

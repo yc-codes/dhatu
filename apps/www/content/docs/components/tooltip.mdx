@@ -1,0 +1,70 @@
+---
+title: Tooltip
+description: A short text label that appears when an element is hovered or focused.
+---
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/tooltip
+```
+
+## Usage
+
+```tsx
+import { Tooltip, TooltipPopup, TooltipTrigger } from '@/components/ui/tooltip';
+
+<Tooltip>
+  <TooltipTrigger render={<Button aria-label="Copy link" />}>
+    <Copy />
+  </TooltipTrigger>
+  <TooltipPopup>Copy link</TooltipPopup>
+</Tooltip>
+```
+
+`TooltipTrigger` renders a `<button>`. To use a Dhatu Button or another element as the trigger, pass it to `render`; do not nest it inside.
+
+## Placement
+
+Set `side`, `align` and `sideOffset` on `TooltipPopup`. The tooltip moves to another side when there is no room.
+
+<ComponentPreview name="tooltip-sides" />
+
+## Groups
+
+Wrap nearby tooltips in a `TooltipProvider`. After the first one opens, moving to the next shows it without the delay.
+
+<ComponentPreview name="tooltip-group" />
+
+## Guidelines
+
+- A tooltip is not shown on touch devices and is not announced by screen readers. An icon-only trigger still needs an `aria-label` that says the same thing.
+- Keep it to a few words of plain text. Do not put links, buttons or anything the user must read in a tooltip.
+- Do not add a tooltip that repeats a visible label.
+- For help text behind an info icon, use a popover, which works on touch and with a keyboard.
+
+## API
+
+Each part accepts every prop of its [Base UI Tooltip](https://base-ui.com/react/components/tooltip) part.
+
+| Part | Notable props | Default |
+| --- | --- | --- |
+| `Tooltip` | `open`, `defaultOpen`, `onOpenChange`, `disabled` | |
+| `TooltipTrigger` | `render` | |
+| | `delay`: `number` (ms) | `600` |
+| `TooltipPopup` | `side`: `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` |
+| | `align`: `'start' \| 'center' \| 'end'` | `'center'` |
+| | `sideOffset`: `number` | `6` |
+| `TooltipProvider` | `delay`, `closeDelay`, `timeout` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="tooltip-trigger"` | The trigger |
+| `data-slot="tooltip-positioner"` | The element that positions the popup |
+| `data-slot="tooltip-popup"` | The popup |
+| `data-popup-open` | The trigger while its tooltip is open |
+| `data-side`, `data-align` | The positioner and the popup |

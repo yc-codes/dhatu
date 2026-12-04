@@ -1,0 +1,29 @@
+---
+title: Introduction
+description: What Dhatu is and how it differs from other copy-paste component libraries.
+---
+
+Dhatu (धातु, "root" or "element") is an open-source set of React components for building application interfaces: forms, dialogs, tables and the screens made from them.
+
+Components are copied into your project as source code with the [shadcn CLI](https://ui.shadcn.com/docs/cli), so you own every line and can change it.
+
+## What it is built on
+
+| Layer | Choice |
+| --- | --- |
+| Behaviour and accessibility | [Base UI](https://base-ui.com) |
+| Styling | Tailwind CSS v4, with every colour and radius read from CSS variables |
+| Variants | `class-variance-authority` and `tailwind-merge` |
+| Motion | CSS transitions only |
+| Distribution | A shadcn-compatible registry |
+
+## Principles
+
+- **Tokens only.** Components never use a raw colour. Change a CSS variable and every component follows.
+- **Independent axes.** A prop controls one thing. On Button, `variant` sets emphasis and `intent` sets meaning, and every combination works.
+- **States built in.** Loading, disabled and focus behaviour ship with the component instead of being left to each screen.
+- **Readable by agents.** Every page is also served as Markdown, and every component has a short, stable API.
+
+## Status
+
+Dhatu is at an early stage. Eleven components are available: [Badge](/docs/components/badge), [Button](/docs/components/button), [Checkbox](/docs/components/checkbox), [Dialog](/docs/components/dialog), [Field](/docs/components/field), [Input](/docs/components/input), [Separator](/docs/components/separator), [Switch](/docs/components/switch), [Tabs](/docs/components/tabs), [Textarea](/docs/components/textarea) and [Tooltip](/docs/components/tooltip). The rest of the core set is in progress.

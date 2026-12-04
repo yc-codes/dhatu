@@ -1,0 +1,96 @@
+---
+title: Dialog
+description: A modal window that asks for a decision or a small amount of input.
+---
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/dialog
+```
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+
+<Dialog>
+  <DialogTrigger render={<Button />}>Share booking</DialogTrigger>
+  <DialogPopup>
+    <DialogHeader>
+      <DialogTitle>Share this booking</DialogTitle>
+      <DialogDescription>Anyone with the link can see the dates.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose render={<Button variant="outline" intent="neutral" />}>Cancel</DialogClose>
+      <Button>Copy link</Button>
+    </DialogFooter>
+  </DialogPopup>
+</Dialog>
+```
+
+`DialogTrigger` and `DialogClose` each render a `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
+
+While the dialog is open, focus stays inside it, the page behind does not scroll, and Escape or a click outside closes it. Focus returns to the trigger when it closes.
+
+## With a form
+
+Put the form inside the popup and the submit button in the footer. Focus moves to the first field when the dialog opens.
+
+<ComponentPreview name="dialog-form" />
+
+## Controlled
+
+Control the dialog with `open` and `onOpenChange` when it must stay open until an action finishes.
+
+<ComponentPreview name="dialog-controlled" />
+
+## Size
+
+The popup is 28rem wide, and narrower on a small screen. Change the width with a `max-w-*` class on `DialogPopup`. It is never taller than the screen; long content scrolls inside it.
+
+## Guidelines
+
+- Use a dialog for a decision or a short task that must be finished or dismissed before going on. For anything longer, use a page.
+- Every dialog needs a `DialogTitle`. Write it as the question or the task: "Delete this booking?".
+- Put the main action last in the footer, and label it with what it does: "Delete booking", not "OK".
+- To stop a click outside from closing a dialog that holds unsaved input, pass `disablePointerDismissal` to `Dialog`.
+
+## API
+
+Each part accepts every prop of its [Base UI Dialog](https://base-ui.com/react/components/dialog) part.
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Dialog` | Nothing | `open`, `defaultOpen`, `onOpenChange`, `modal`, `disablePointerDismissal` |
+| `DialogTrigger` | `<button>` | `render` |
+| `DialogPopup` | The backdrop and the popup, in a portal | `initialFocus`, `finalFocus` |
+| `DialogHeader` | `<div>` | |
+| `DialogTitle` | `<h2>` | |
+| `DialogDescription` | `<p>` | |
+| `DialogFooter` | `<div>` | |
+| `DialogClose` | `<button>` | `render` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="dialog-trigger"` | The trigger |
+| `data-slot="dialog-backdrop"` | The backdrop |
+| `data-slot="dialog-popup"` | The popup |
+| `data-slot="dialog-header"`, `"dialog-title"`, `"dialog-description"`, `"dialog-footer"`, `"dialog-close"` | The matching part |
+| `data-popup-open` | The trigger while the dialog is open |
+| `data-open`, `data-closed` | The backdrop and the popup |
+
+The backdrop colour is the `--overlay` token.

@@ -1,0 +1,20 @@
+{
+  "name": "dhatu",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/www dev",
+    "build": "bun run --cwd apps/www build",
+    "registry:build": "bun run --cwd apps/www registry:build",
+    "typecheck": "bun run --cwd apps/www types:check",
+    "lint": "biome check",
+    "format": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10"
+  }
+}

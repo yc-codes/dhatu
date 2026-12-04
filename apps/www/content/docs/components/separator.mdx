@@ -1,0 +1,43 @@
+---
+title: Separator
+description: A thin line that divides content, horizontally or vertically.
+---
+
+<ComponentPreview name="separator-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/separator
+```
+
+## Usage
+
+```tsx
+import { Separator } from '@/components/ui/separator';
+
+<Separator />
+<Separator orientation="vertical" />
+```
+
+A horizontal separator fills the width of its container. A vertical separator stretches to the height of the flex row it sits in.
+
+## Guidelines
+
+- Use a separator between groups that would otherwise run together. If spacing or a heading already divides them, leave it out.
+- The separator is announced to screen readers as a divider. For a line that is only decoration, use a border on the container instead.
+
+## API
+
+`Separator` accepts every prop of the [Base UI Separator](https://base-ui.com/react/components/separator), including:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="separator"` | The separator element |
+| `data-orientation` | The separator, set to `horizontal` or `vertical` |

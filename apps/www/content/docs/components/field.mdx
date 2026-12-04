@@ -1,0 +1,86 @@
+---
+title: Field
+description: Gives a form control its label, description and error message, and links them for assistive technology.
+---
+
+<ComponentPreview name="field-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/field
+```
+
+## Usage
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>We only use it for receipts.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+Field sets the `id`, `for`, `aria-describedby` and `aria-invalid` attributes between its parts. Do not set them yourself.
+
+## Validation
+
+Field uses the browser's constraint validation, so `required`, `type`, `pattern`, `minLength` and the like work as they do on a native input. A `FieldError` with no children shows the browser's message. Pass `match` to show your own text for one kind of error.
+
+This example validates when focus leaves the field. Clear it and tab away, or enter something that is not an email address.
+
+<ComponentPreview name="field-validation" />
+
+`validationMode` sets when validation runs:
+
+| Value | Validates |
+| --- | --- |
+| `'onSubmit'` (default) | When the surrounding [Base UI Form](https://base-ui.com/react/components/form) is submitted, then on every change |
+| `'onBlur'` | When focus leaves the control |
+| `'onChange'` | On every change |
+
+For a rule the browser cannot check, pass a `validate` function that returns an error message or `null`.
+
+## Server errors
+
+For an error that comes back from the server, pass `invalid` to `Field` and `match` to `FieldError` so the message always shows.
+
+<ComponentPreview name="field-invalid" />
+
+## Checkboxes and switches
+
+For a Checkbox or a Switch, put the control inside `FieldLabel` so the text beside it is clickable.
+
+<ComponentPreview name="field-controls" />
+
+## Guidelines
+
+- Every control needs a label. Keep it short and do not end it with a colon.
+- Put help that the user needs before typing in `FieldDescription`, not in the placeholder.
+- Write an error message that says how to fix the problem: "Enter an address like name@company.com", not "Invalid input".
+
+## API
+
+Each part accepts every prop of its [Base UI Field](https://base-ui.com/react/components/field) part.
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Field` | `<div>` | `name`, `disabled`, `invalid`, `validate`, `validationMode` |
+| `FieldLabel` | `<label>` | |
+| `FieldDescription` | `<p>` | |
+| `FieldError` | `<div>` | `match` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="field"` | The field wrapper |
+| `data-slot="field-label"` | The label |
+| `data-slot="field-description"` | The description |
+| `data-slot="field-error"` | The error message |
+| `data-invalid`, `data-valid` | Every part, after validation |
+| `data-disabled`, `data-dirty`, `data-touched`, `data-filled`, `data-focused` | Every part |

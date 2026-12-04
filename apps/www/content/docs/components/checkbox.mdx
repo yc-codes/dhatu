@@ -1,0 +1,66 @@
+---
+title: Checkbox
+description: Turns one option on or off, or picks several from a list.
+---
+
+<ComponentPreview name="checkbox-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/checkbox
+```
+
+## Usage
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox';
+
+<label className="flex items-center gap-2 text-sm">
+  <Checkbox name="receipt" defaultChecked />
+  Email me the receipt
+</label>
+```
+
+A checkbox needs a label. Wrap the checkbox and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
+
+## Indeterminate
+
+Pass `indeterminate` when a parent checkbox stands for a group in which only some options are selected. It shows a dash instead of a tick.
+
+<ComponentPreview name="checkbox-indeterminate" />
+
+## Disabled
+
+<ComponentPreview name="checkbox-disabled" />
+
+## Guidelines
+
+- Use a checkbox for a choice that is saved when a form is submitted. For a setting that takes effect at once, use a [Switch](/docs/components/switch).
+- Write the label as a positive statement: "Email me the receipt", not "Don't email me".
+- The state is read with `checked` and `onCheckedChange`, not `onChange`.
+
+## API
+
+`Checkbox` accepts every prop of the [Base UI Checkbox root](https://base-ui.com/react/components/checkbox), including:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | |
+| `indeterminate` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | |
+| `value` | `string` | `'on'` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="checkbox"` | The checkbox |
+| `data-slot="checkbox-indicator"` | The tick or dash, while it is shown |
+| `data-checked`, `data-unchecked`, `data-indeterminate` | The checkbox, by state |
+| `data-disabled` | The checkbox while disabled |
+| `data-invalid`, `data-valid` | The checkbox inside a Field, after validation |

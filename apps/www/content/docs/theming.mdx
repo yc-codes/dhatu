@@ -1,0 +1,62 @@
+---
+title: Theming
+description: The CSS variables Dhatu components read, and how to change them.
+---
+
+Every Dhatu component is styled from CSS variables. To restyle the library, change the variables; the component code stays as it is.
+
+## Tokens
+
+Dhatu uses the standard shadcn/ui token names, so it shares a theme with shadcn components in the same project.
+
+| Token | Used for |
+| --- | --- |
+| `--background`, `--foreground` | Page surface and default text |
+| `--card`, `--popover` | Raised surfaces, each with a `-foreground` pair |
+| `--primary` | The main action colour |
+| `--secondary`, `--muted`, `--accent` | Quiet surfaces and hover states |
+| `--destructive` | Dangerous actions and errors |
+| `--border`, `--input`, `--ring` | Borders, field outlines and the focus ring |
+| `--radius` | The base corner radius; `sm`, `md`, `lg` and `xl` derive from it |
+
+Dhatu adds four tokens that shadcn/ui does not define. They are installed automatically with the first component that needs them (the `@dhatu/tokens` item), without changing any colour the project already has.
+
+| Token | Used for |
+| --- | --- |
+| `--destructive-foreground` | Text on a destructive fill |
+| `--success`, `--success-foreground` | Positive actions and states |
+| `--warning`, `--warning-foreground` | Cautionary fills such as badges and alerts |
+| `--overlay` | The translucent backdrop behind a dialog |
+
+Every `-foreground` token meets WCAG AA contrast (4.5:1) against its fill in both light and dark mode.
+
+## Changing the theme
+
+Override the variables in your global stylesheet. Colours use `oklch()`, but any CSS colour works.
+
+```css title="app/globals.css"
+:root {
+  --primary: oklch(0.55 0.2 250);
+  --primary-foreground: oklch(0.99 0 0);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --primary: oklch(0.75 0.14 250);
+  --primary-foreground: oklch(0.2 0.05 250);
+}
+```
+
+## Scoped themes
+
+Variables cascade, so a theme can apply to one part of a page. This is how a white-label product gives each tenant its own brand colour.
+
+```tsx
+<section style={{ '--primary': tenant.brandColor } as React.CSSProperties}>
+  <Button>Book now</Button>
+</section>
+```
+
+## Dark mode
+
+Dark values live under the `.dark` class, the same convention shadcn/ui uses. Add the class to `<html>` with a theme switcher such as `next-themes`.

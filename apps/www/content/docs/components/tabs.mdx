@@ -1,0 +1,83 @@
+---
+title: Tabs
+description: Switches between panels of related content, with an indicator that slides to the active tab.
+---
+
+<ComponentPreview name="tabs-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/tabs
+```
+
+## Usage
+
+```tsx
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
+
+<Tabs defaultValue="details">
+  <TabsList>
+    <TabsTab value="details">Details</TabsTab>
+    <TabsTab value="payments">Payments</TabsTab>
+  </TabsList>
+  <TabsPanel value="details">...</TabsPanel>
+  <TabsPanel value="payments">...</TabsPanel>
+</Tabs>
+```
+
+Give each `TabsTab` and its `TabsPanel` the same `value`.
+
+## Pill
+
+Set `variant="pill"` on `TabsList` for a compact switcher, such as a date range or a view mode.
+
+<ComponentPreview name="tabs-pill" />
+
+## Vertical
+
+Set `orientation="vertical"` on `Tabs` to put the list beside the panels. The arrow keys follow the orientation.
+
+<ComponentPreview name="tabs-vertical" />
+
+## Links
+
+Tabs switch content on one page. When each tab is its own URL, render the tab as a link.
+
+```tsx
+<TabsTab nativeButton={false} render={<Link href="/bookings/payments" />} value="payments">
+  Payments
+</TabsTab>
+```
+
+## Guidelines
+
+- Use tabs for views of the same thing, such as one booking's details and payments. Use separate pages for unrelated content.
+- Keep labels to one or two words, and keep the list to one row. If the tabs do not fit, use fewer.
+- Do not put steps of a process in tabs: nothing tells the user to visit each one.
+
+## API
+
+Each part accepts every prop of its [Base UI Tabs](https://base-ui.com/react/components/tabs) part.
+
+| Part | Notable props | Default |
+| --- | --- | --- |
+| `Tabs` | `value`, `defaultValue`, `onValueChange` | |
+| | `orientation`: `'horizontal' \| 'vertical'` | `'horizontal'` |
+| `TabsList` | `variant`: `'underline' \| 'pill'` | `'underline'` |
+| | `activateOnFocus`: `boolean` | `false` |
+| `TabsTab` | `value` (required), `disabled` | |
+| `TabsPanel` | `value` (required), `keepMounted` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="tabs"` | The root |
+| `data-slot="tabs-list"` | The list |
+| `data-slot="tabs-tab"` | Each tab |
+| `data-slot="tabs-indicator"` | The moving indicator |
+| `data-slot="tabs-panel"` | Each panel |
+| `data-active` | The active tab |
+| `data-disabled` | A disabled tab |
+| `data-orientation` | Every part, set to `horizontal` or `vertical` |

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dhatu",
+  "homepage": "https://dhatu.dev",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Dhatu theme",
+      "description": "The full Dhatu colour palette and radius scale, in light and dark. Opt-in: it replaces the project's existing theme tokens.",
+      "cssVars": {
+        "theme": {
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.5rem",
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.21 0.02 285)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.21 0.02 285)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.21 0.02 285)",
+          "primary": "oklch(0.512 0.187 279)",
+          "primary-foreground": "oklch(0.99 0.005 285)",
+          "secondary": "oklch(0.958 0.013 286)",
+          "secondary-foreground": "oklch(0.3 0.04 282)",
+          "muted": "oklch(0.971 0.005 286)",
+          "muted-foreground": "oklch(0.52 0.025 275)",
+          "accent": "oklch(0.95 0.02 285)",
+          "accent-foreground": "oklch(0.3 0.04 282)",
+          "destructive": "oklch(0.56 0.22 29)",
+          "destructive-foreground": "oklch(0.99 0.005 30)",
+          "success": "oklch(0.52 0.115 160)",
+          "success-foreground": "oklch(0.99 0.01 160)",
+          "warning": "oklch(0.8 0.15 80)",
+          "warning-foreground": "oklch(0.27 0.06 70)",
+          "overlay": "oklch(0.21 0.02 285 / 0.5)",
+          "border": "oklch(0.915 0.012 285)",
+          "input": "oklch(0.89 0.014 285)",
+          "ring": "oklch(0.512 0.187 279)",
+          "sidebar": "oklch(0.985 0.004 286)",
+          "sidebar-foreground": "oklch(0.21 0.02 285)",
+          "sidebar-primary": "oklch(0.512 0.187 279)",
+          "sidebar-primary-foreground": "oklch(0.99 0.005 285)",
+          "sidebar-accent": "oklch(0.95 0.02 285)",
+          "sidebar-accent-foreground": "oklch(0.3 0.04 282)",
+          "sidebar-border": "oklch(0.915 0.012 285)",
+          "sidebar-ring": "oklch(0.512 0.187 279)"
+        },
+        "dark": {
+          "background": "oklch(0.16 0.008 285)",
+          "foreground": "oklch(0.96 0.006 285)",
+          "card": "oklch(0.205 0.01 285)",
+          "card-foreground": "oklch(0.96 0.006 285)",
+          "popover": "oklch(0.225 0.01 285)",
+          "popover-foreground": "oklch(0.96 0.006 285)",
+          "primary": "oklch(0.739 0.14 284)",
+          "primary-foreground": "oklch(0.19 0.05 282)",
+          "secondary": "oklch(0.27 0.015 285)",
+          "secondary-foreground": "oklch(0.96 0.006 285)",
+          "muted": "oklch(0.25 0.012 285)",
+          "muted-foreground": "oklch(0.72 0.02 280)",
+          "accent": "oklch(0.29 0.03 284)",
+          "accent-foreground": "oklch(0.96 0.006 285)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "destructive-foreground": "oklch(0.2 0.05 27)",
+          "success": "oklch(0.74 0.14 160)",
+          "success-foreground": "oklch(0.2 0.04 160)",
+          "warning": "oklch(0.83 0.14 82)",
+          "warning-foreground": "oklch(0.25 0.05 70)",
+          "overlay": "oklch(0 0 0 / 0.6)",
+          "border": "oklch(0.3 0.012 285)",
+          "input": "oklch(0.34 0.014 285)",
+          "ring": "oklch(0.739 0.14 284)",
+          "sidebar": "oklch(0.185 0.009 285)",
+          "sidebar-foreground": "oklch(0.96 0.006 285)",
+          "sidebar-primary": "oklch(0.739 0.14 284)",
+          "sidebar-primary-foreground": "oklch(0.19 0.05 282)",
+          "sidebar-accent": "oklch(0.29 0.03 284)",
+          "sidebar-accent-foreground": "oklch(0.96 0.006 285)",
+          "sidebar-border": "oklch(0.3 0.012 285)",
+          "sidebar-ring": "oklch(0.739 0.14 284)"
+        }
+      }
+    },
+    {
+      "name": "tokens",
+      "type": "registry:theme",
+      "title": "Dhatu extension tokens",
+      "description": "The semantic tokens Dhatu adds on top of the standard shadcn set: destructive-foreground, success, warning and overlay. Installed automatically with components that need them; it does not touch a project's existing palette.",
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "oklch(0.99 0.005 30)",
+          "success": "oklch(0.52 0.115 160)",
+          "success-foreground": "oklch(0.99 0.01 160)",
+          "warning": "oklch(0.8 0.15 80)",
+          "warning-foreground": "oklch(0.27 0.06 70)",
+          "overlay": "oklch(0.21 0.02 285 / 0.5)"
+        },
+        "dark": {
+          "destructive-foreground": "oklch(0.2 0.05 27)",
+          "success": "oklch(0.74 0.14 160)",
+          "success-foreground": "oklch(0.2 0.04 160)",
+          "warning": "oklch(0.83 0.14 82)",
+          "warning-foreground": "oklch(0.25 0.05 70)",
+          "overlay": "oklch(0 0 0 / 0.6)"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Triggers an action. Two independent axes, variant (solid, soft, outline, ghost, link) and intent (primary, neutral, destructive, success), plus three sizes and a built-in loading state.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@dhatu/tokens"],
+      "categories": ["actions"],
+      "files": [{ "path": "registry/dhatu/ui/button.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Button, buttonVariants } from '@/components/ui/button'`.\n\n- Pick `variant` for emphasis and `intent` for meaning. One solid primary button per view.\n- Pass `loading` while an async action runs; do not swap the label for a spinner yourself.\n- A form submit button needs `type=\"submit\"` (the default is `type=\"button\"`).\n- For navigation, style a link instead: `<a className={buttonVariants({ variant: 'outline' })} href=\"...\">`.\n\nFull reference: https://dhatu.dev/docs/components/button.md"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label for a status, count or category. The same two axes as Button: variant (solid, soft, outline) and intent (neutral, primary, destructive, success, warning).",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@dhatu/tokens"],
+      "categories": ["display"],
+      "files": [{ "path": "registry/dhatu/ui/badge.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Badge, badgeVariants } from '@/components/ui/badge'`.\n\n- Pick `intent` for meaning and `variant` for emphasis. The default is a soft neutral badge.\n- A badge is not interactive. For a link that looks like a badge, apply `badgeVariants()` to the link.\n- Do not rely on colour alone: the text must say what the status is.\n\nFull reference: https://dhatu.dev/docs/components/badge.md"
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line that divides content, horizontally or vertically, and is announced to screen readers.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["layout"],
+      "files": [{ "path": "registry/dhatu/ui/separator.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Separator } from '@/components/ui/separator'`.\n\n- Horizontal by default. Pass `orientation=\"vertical\"` inside a flex row; it stretches to the row's height.\n- Use spacing, not a separator, when the groups are already visually distinct.\n\nFull reference: https://dhatu.dev/docs/components/separator.md"
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field in three sizes that match Button. Works on its own or inside Field, which adds the label, description and validation.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "categories": ["forms"],
+      "files": [{ "path": "registry/dhatu/ui/input.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu.dev/docs/components/input.md"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that grows with its content. Works on its own or inside Field.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["forms"],
+      "files": [{ "path": "registry/dhatu/ui/textarea.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Textarea } from '@/components/ui/textarea'`.\n\n- It grows with its content. Cap the height with a class such as `max-h-60`; set a fixed height with `field-sizing-fixed h-32`.\n- Every textarea needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n\nFull reference: https://dhatu.dev/docs/components/textarea.md"
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Gives a form control its label, description and error message, and wires up the ids and ARIA attributes between them.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["forms"],
+      "files": [{ "path": "registry/dhatu/ui/field.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Field, FieldLabel, FieldDescription, FieldError } from '@/components/ui/field'`.\n\n- Order: `FieldLabel`, the control, `FieldDescription`, `FieldError`. Do not set `id`, `htmlFor` or `aria-describedby` yourself.\n- For a Checkbox or Switch, put the control inside `FieldLabel`.\n- `FieldError` with no children shows the browser's validation message. Pass `match` (for example `match=\"valueMissing\"`) to write your own.\n- Validation runs on submit inside a Base UI `Form`; set `validationMode=\"onBlur\"` to validate without one.\n- For a server error, pass `invalid` to `Field` and `match` to `FieldError`.\n\nFull reference: https://dhatu.dev/docs/components/field.md"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control for turning one option on or off, or for picking several from a list. Supports an indeterminate state.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["forms"],
+      "files": [{ "path": "registry/dhatu/ui/checkbox.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Checkbox } from '@/components/ui/checkbox'`.\n\n- Every checkbox needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- State is `checked` / `defaultChecked` with `onCheckedChange`, not `onChange`.\n- Use a checkbox when the choice is saved with a form; use a Switch when it takes effect at once.\n\nFull reference: https://dhatu.dev/docs/components/checkbox.md"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A control that turns a setting on or off with immediate effect.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["forms"],
+      "files": [{ "path": "registry/dhatu/ui/switch.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Switch } from '@/components/ui/switch'`.\n\n- Every switch needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- State is `checked` / `defaultChecked` with `onCheckedChange`.\n- Use a switch for a setting that applies at once; use a Checkbox inside a form that is submitted.\n\nFull reference: https://dhatu.dev/docs/components/switch.md"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between panels of related content. Two list variants (underline, pill), horizontal or vertical, with an indicator that slides to the active tab.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "categories": ["navigation"],
+      "files": [{ "path": "registry/dhatu/ui/tabs.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu.dev/docs/components/tabs.md"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short text label that appears when an element is hovered or focused.",
+      "dependencies": ["@base-ui/react"],
+      "categories": ["overlays"],
+      "files": [{ "path": "registry/dhatu/ui/tooltip.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Tooltip, TooltipTrigger, TooltipPopup, TooltipProvider } from '@/components/ui/tooltip'`.\n\n- Compose the trigger with `render`: `<TooltipTrigger render={<Button aria-label=\"Copy\" />}>`. Do not nest a button inside the trigger.\n- A tooltip is not shown on touch devices and is not read by screen readers. An icon-only trigger still needs `aria-label`.\n- Keep it to a few words of plain text. Never put required information or interactive content in a tooltip.\n- Place with `side`, `align` and `sideOffset` on `TooltipPopup`.\n\nFull reference: https://dhatu.dev/docs/components/tooltip.md"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window that asks for a decision or a small amount of input, with focus trapping, scroll locking and dismissal handled.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@dhatu/tokens"],
+      "categories": ["overlays"],
+      "files": [{ "path": "registry/dhatu/ui/dialog.tsx", "type": "registry:ui" }],
+      "docs": "Import: `import { Dialog, DialogTrigger, DialogPopup, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog'`.\n\n- Compose the trigger and close buttons with `render`: `<DialogTrigger render={<Button />}>`. Do not nest a button inside them.\n- Every dialog needs a `DialogTitle`. Put actions in `DialogFooter`, with the main action last.\n- Control it with `open` and `onOpenChange` when it must close after an async action.\n- Set the width with a class on `DialogPopup`, such as `max-w-lg`.\n\nFull reference: https://dhatu.dev/docs/components/dialog.md"
+    }
+  ]
+}

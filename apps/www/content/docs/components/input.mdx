@@ -1,0 +1,66 @@
+---
+title: Input
+description: A single-line text field in three sizes that match Button.
+---
+
+<ComponentPreview name="input-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/input
+```
+
+## Usage
+
+```tsx
+import { Input } from '@/components/ui/input';
+
+<Input type="email" placeholder="you@company.com" aria-label="Email" />
+```
+
+An input needs a label. Wrap it in a [Field](/docs/components/field) with a `FieldLabel`, or pass `aria-label` when there is no visible label.
+
+## Sizes
+
+The heights are the same as Button's, so an input and a button of the same size line up in a row.
+
+<ComponentPreview name="input-sizes" />
+
+`size` replaces the native `size` attribute (a width in characters). Set a width with a class such as `w-64`.
+
+## States
+
+Pass `disabled` or `readOnly` as on a native input. Mark an error with `aria-invalid`; inside a Field this is set for you.
+
+<ComponentPreview name="input-states" />
+
+## With a button
+
+<ComponentPreview name="input-button" />
+
+## Guidelines
+
+- Use a placeholder for an example of the format, never in place of a label.
+- Set the right `type` and `autoComplete` so phones show the right keyboard and browsers can fill the field.
+- Text is 16px on touch devices at every size, because iOS zooms the page when a smaller field is focused.
+
+## API
+
+`Input` accepts every prop of the [Base UI Input](https://base-ui.com/react/components/input), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `onValueChange` | `(value: string, eventDetails) => void` | |
+
+`inputVariants({ size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="input"` | The input element |
+| `data-disabled` | The input while disabled |
+| `data-invalid`, `data-valid` | The input inside a Field, after validation |
+| `data-dirty`, `data-touched`, `data-filled`, `data-focused` | The input inside a Field |

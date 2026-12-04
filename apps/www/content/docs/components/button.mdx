@@ -1,0 +1,88 @@
+---
+title: Button
+description: Triggers an action, with independent variant and intent props and a built-in loading state.
+---
+
+<ComponentPreview name="button-demo" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/button
+```
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button';
+
+<Button variant="solid" intent="primary" size="md">
+  Save changes
+</Button>
+```
+
+## Variants
+
+`variant` sets how much emphasis the button has.
+
+<ComponentPreview name="button-variants" />
+
+## Intents
+
+`intent` sets what the button means. It is independent of `variant`, so every combination works.
+
+<ComponentPreview name="button-intents" />
+
+## Sizes
+
+<ComponentPreview name="button-sizes" />
+
+## Icons
+
+Place an icon before or after the label. Icons are sized to 16px unless they set their own `size-*` class.
+
+<ComponentPreview name="button-icons" />
+
+## Loading and disabled
+
+Pass `loading` while an async action runs. The button shows a spinner, keeps its width and its focus, ignores clicks, and sets `aria-busy`. The label stays in the accessibility tree, so screen readers still announce it.
+
+<ComponentPreview name="button-loading" />
+
+## Links
+
+A button performs an action; a link navigates. For a link that looks like a button, apply `buttonVariants()` to the link instead of using `Button`.
+
+<ComponentPreview name="button-link" />
+
+## Guidelines
+
+- Use one solid primary button per view; give secondary actions `outline`, `soft` or `ghost`.
+- Use `intent="destructive"` for actions that delete or cannot be undone.
+- A form submit button needs `type="submit"`. The default is `type="button"`.
+- Write labels as a verb and an object: "Save changes", not "OK".
+
+## API
+
+`Button` accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` |
+| `intent` | `'primary' \| 'neutral' \| 'destructive' \| 'success'` | `'primary'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `loading` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+`buttonVariants({ variant, intent, size })` returns the same class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="button"` | The button element |
+| `data-slot="button-spinner"` | The loading spinner |
+| `data-disabled` | The button while disabled or loading |
+| `aria-busy="true"` | The button while loading |
+
+The button's colours come from two local variables, `--btn` and `--btn-fg`, which `intent` sets. Override them in `className` for a one-off colour: `className="[--btn:var(--warning)] [--btn-fg:var(--warning-foreground)]"`.

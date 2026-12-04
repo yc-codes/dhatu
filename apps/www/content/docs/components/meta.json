@@ -1,0 +1,16 @@
+{
+  "title": "Components",
+  "pages": [
+    "badge",
+    "button",
+    "checkbox",
+    "dialog",
+    "field",
+    "input",
+    "separator",
+    "switch",
+    "tabs",
+    "textarea",
+    "tooltip"
+  ]
+}
