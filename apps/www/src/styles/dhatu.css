@@ -2,6 +2,9 @@
 
 :root {
   --radius: 0.5rem;
+  --spacing: 0.25rem;
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --background: oklch(1 0 0);
   --foreground: oklch(0.21 0.02 285);
   --card: oklch(1 0 0);
@@ -16,9 +19,9 @@
   --muted-foreground: oklch(0.52 0.025 275);
   --accent: oklch(0.95 0.02 285);
   --accent-foreground: oklch(0.3 0.04 282);
-  --destructive: oklch(0.56 0.22 29);
+  --destructive: oklch(0.51 0.2 28);
   --destructive-foreground: oklch(0.99 0.005 30);
-  --success: oklch(0.52 0.115 160);
+  --success: oklch(0.49 0.11 160);
   --success-foreground: oklch(0.99 0.01 160);
   --warning: oklch(0.8 0.15 80);
   --warning-foreground: oklch(0.27 0.06 70);
@@ -34,6 +37,11 @@
   --sidebar-accent-foreground: oklch(0.3 0.04 282);
   --sidebar-border: oklch(0.915 0.012 285);
   --sidebar-ring: oklch(0.512 0.187 279);
+  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
 }
 
 .dark {
@@ -69,6 +77,11 @@
   --sidebar-accent-foreground: oklch(0.96 0.006 285);
   --sidebar-border: oklch(0.3 0.012 285);
   --sidebar-ring: oklch(0.739 0.14 284);
+  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.45), 0 1px 2px -1px oklch(0 0 0 / 0.45);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.45), 0 2px 4px -2px oklch(0 0 0 / 0.45);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.45), 0 4px 6px -4px oklch(0 0 0 / 0.45);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.45), 0 8px 10px -6px oklch(0 0 0 / 0.45);
 }
 
 @theme inline {
@@ -108,4 +121,11 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
 }

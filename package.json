@@ -11,6 +11,7 @@
     "build": "bun run --cwd apps/www build",
     "registry:build": "bun run --cwd apps/www registry:build",
     "typecheck": "bun run --cwd apps/www types:check",
+    "contrast": "bun apps/www/scripts/check-contrast.ts",
     "lint": "biome check",
     "format": "biome check --write"
   },
