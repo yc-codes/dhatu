@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { formatInstallCommand, InstallCommand, usePackageManager } from '@/components/install-command';
 import {
+  CORNER_OPTIONS,
   DEFAULT_PRESET,
   DENSITY_OPTIONS,
   describePreset,
@@ -54,6 +55,7 @@ import { Input } from '@/registry/dhatu/ui/input';
 import { Metric, MetricDelta, MetricLabel, MetricValue } from '@/registry/dhatu/ui/metric';
 import { PasswordInput } from '@/registry/dhatu/ui/password-input';
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@/registry/dhatu/ui/progress';
+import { Radio, RadioGroup } from '@/registry/dhatu/ui/radio-group';
 import {
   Select,
   SelectIcon,
@@ -217,6 +219,29 @@ export function PresetBuilder({
                   );
                 })}
               </div>
+            </div>
+
+            <div className="grid gap-2">
+              <span id="corner-style-label" className="text-sm font-medium">
+                Corner style
+              </span>
+              <RadioGroup<Preset['corners']>
+                orientation="horizontal"
+                aria-labelledby="corner-style-label"
+                value={preset.corners}
+                onValueChange={(corners) => updatePreset({ corners })}
+              >
+                {CORNER_OPTIONS.map(({ id, label }) => (
+                  <label
+                    key={id}
+                    htmlFor={`corner-style-${id}`}
+                    className="flex min-h-control-sm cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <Radio id={`corner-style-${id}`} value={id} size="sm" />
+                    {label}
+                  </label>
+                ))}
+              </RadioGroup>
             </div>
 
             {/* Corner radius */}

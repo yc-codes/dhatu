@@ -37,6 +37,11 @@ export const RADIUS_OPTIONS = [
   { id: '1', label: '1', value: '1rem' },
 ] as const;
 
+export const CORNER_OPTIONS = [
+  { id: 'round', label: 'Round' },
+  { id: 'ios', label: 'iOS-style' },
+] as const;
+
 export const DENSITY_OPTIONS = [
   { id: 'compact', label: 'Compact', value: '0.225rem' },
   { id: 'default', label: 'Default', value: '0.25rem' },
@@ -72,6 +77,7 @@ export interface Preset {
   /** A palette id. */
   theme: string;
   radius: RadiusId;
+  corners: (typeof CORNER_OPTIONS)[number]['id'];
   font: FontId;
   density: DensityId;
 }
@@ -79,12 +85,13 @@ export interface Preset {
 export const DEFAULT_PRESET: Preset = {
   theme: BASE_PALETTE.id,
   radius: '0.5',
+  corners: 'round',
   font: 'system',
   density: 'default',
 };
 
 /** The query parameters, in the order they are written. */
-export const PRESET_KEYS = ['theme', 'radius', 'font', 'density'] as const;
+export const PRESET_KEYS = ['theme', 'radius', 'corners', 'font', 'density'] as const;
 
 // ── Palettes ────────────────────────────────────────────────────────────────────────────────────
 
@@ -152,6 +159,7 @@ export function parsePreset(source: ParamSource, palettes: readonly Pick<Palette
   return {
     theme: pick(palettes, readParam(source, 'theme'), DEFAULT_PRESET.theme),
     radius: pick(RADIUS_OPTIONS, readParam(source, 'radius'), DEFAULT_PRESET.radius),
+    corners: pick(CORNER_OPTIONS, readParam(source, 'corners'), DEFAULT_PRESET.corners),
     font: pick(FONT_OPTIONS, readParam(source, 'font'), DEFAULT_PRESET.font),
     density: pick(DENSITY_OPTIONS, readParam(source, 'density'), DEFAULT_PRESET.density),
   };
@@ -227,9 +235,23 @@ export function describePreset(preset: Preset, palette: Palette): string {
   return [
     palette.label,
     `radius ${option(RADIUS_OPTIONS, preset.radius).value}`,
+    ...(preset.corners === 'ios' ? ['iOS-style corners'] : []),
     option(FONT_OPTIONS, preset.font).label,
     `${option(DENSITY_OPTIONS, preset.density).label.toLowerCase()} density`,
   ].join(', ');
+}
+
+// Use the same rule in the live preview and both exports. These utilities use Dhatu's
+// radius scale, while circular controls and pill badges use rounded-full.
+function cornerRules(preset: Preset): string[] {
+  if (preset.corners !== 'ios') return [];
+  return [
+    `@layer base {
+  :where(.rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-s-md, .rounded-e-md) {
+    corner-shape: squircle;
+  }
+}`,
+  ];
 }
 
 /**
@@ -252,6 +274,7 @@ export function presetCss(preset: Preset, palette: Palette): string {
         .map(([name]): [string, string] => [`color-${name}`, `var(--${name})`]),
       ...Object.entries(palette.theme),
     ]),
+    ...cornerRules(preset),
   ].join('\n\n');
 }
 
@@ -260,10 +283,12 @@ export function presetInstallCommand(palette: Palette): string {
   return `bunx shadcn@latest add @dhatu/${palette.name}`;
 }
 
-/** A small `:root` block with the values that differ from the palette, or `null` when none do. */
+/** Only the CSS to add after installing the selected palette. */
 export function presetOverridesCss(preset: Preset, palette: Palette): string | null {
   const overrides = presetOverrides(preset, palette);
-  return overrides.length > 0 ? block(':root', overrides) : null;
+  const rules = cornerRules(preset);
+  if (overrides.length) rules.unshift(block(':root', overrides));
+  return rules.join('\n\n') || null;
 }
 
 /**
@@ -281,6 +306,7 @@ export function previewCss(preset: Preset, palette: Palette, fontStacks: FontSta
       '.dark',
       Object.entries(palette.dark).filter(([name]) => applyFont || !name.startsWith('font-')),
     ),
+    ...cornerRules(preset),
     ...(applyFont ? ['body {\n  font-family: var(--font-sans);\n}'] : []),
   ].join('\n');
 }
