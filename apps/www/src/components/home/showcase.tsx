@@ -1,8 +1,9 @@
 'use client';
 
-import { ArrowRight, Bell, Check, Copy, Layers, Palette as PaletteIcon, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Bell, Layers, Palette as PaletteIcon, ShieldCheck, Terminal } from 'lucide-react';
 import Link from 'next/link';
 import { useId, useState } from 'react';
+import { InstallCommand } from '@/components/install-command';
 import { DEFAULT_PRESET, findPalette, type Palette, previewCss, swatchCss, swatchVars } from '@/lib/presets';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/registry/dhatu/ui/alert';
@@ -67,28 +68,16 @@ function ToastTriggerButton() {
   );
 }
 
-const INSTALL_CMD = 'bunx shadcn@latest add @dhatu/button';
 const OTP_POSITIONS = [1, 2, 3, 4];
 
 export function HomeShowcase({ palettes, description }: { palettes: Palette[]; description: string }) {
   const [themeId, setThemeId] = useState(DEFAULT_PRESET.theme);
-  const [copied, setCopied] = useState(false);
   const [loadingDemo, setLoadingDemo] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(() => new Date(2026, 11, 10));
   const [accentColor, setAccentColor] = useState('#5b5bd6');
   const otpId = useId();
 
   const palette = findPalette(palettes, themeId);
-
-  async function copyInstall() {
-    try {
-      await navigator.clipboard.writeText(INSTALL_CMD);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // Clipboard may be unavailable.
-    }
-  }
 
   return (
     <ToastProvider>
@@ -101,7 +90,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
         <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-6 py-14 sm:py-20">
           {/* Hero */}
           <section className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
-            <div className="flex flex-col gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="soft" intent="primary">
                   धातु · root, element
@@ -137,20 +126,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                 </Link>
               </div>
 
-              <div className="flex max-w-md items-center gap-2 rounded-lg border border-border bg-card p-1.5 ps-3 shadow-xs">
-                <Terminal className="size-4 shrink-0 text-muted-foreground" />
-                <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">{INSTALL_CMD}</code>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  intent="neutral"
-                  aria-label="Copy install command"
-                  onClick={copyInstall}
-                >
-                  {copied ? <Check className="text-success" /> : <Copy />}
-                  <span>{copied ? 'Copied' : 'Copy'}</span>
-                </Button>
-              </div>
+              <InstallCommand command="shadcn@latest add @dhatu/button" className="max-w-md" terminal />
             </div>
 
             {/* Live palette switcher + axes card */}
@@ -165,7 +141,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                 </CardAction>
               </CardHeader>
               <CardContent className="grid gap-5">
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {palettes.map((item) => {
                     const vars = swatchVars(item);
                     const active = themeId === item.id;
@@ -176,7 +152,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                         aria-pressed={active}
                         onClick={() => setThemeId(item.id)}
                         className={cn(
-                          'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium',
+                          'inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-1.5 py-1.5 sm:px-3 text-xs font-medium',
                           'transition-[border-color,background-color] duration-150 ease-out motion-reduce:transition-none',
                           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                           active
@@ -186,7 +162,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                       >
                         <span
                           aria-hidden="true"
-                          className="size-3 rounded-full"
+                          className="size-3 shrink-0 rounded-full"
                           style={{ backgroundColor: `var(${vars.primary})` }}
                         />
                         {item.label}
@@ -195,7 +171,8 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                   })}
                 </div>
 
-                <div className="grid gap-2.5 rounded-lg border border-border bg-muted/30 p-4">
+                <div className="grid gap-3 rounded-lg border border-border bg-muted/30 p-3 sm:p-4">
+                  <p className="text-xs font-medium text-muted-foreground">Variants</p>
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm">Solid</Button>
                     <Button size="sm" variant="soft">
@@ -208,8 +185,9 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                       Ghost
                     </Button>
                   </div>
+                  <p className="text-xs font-medium text-muted-foreground">Intents</p>
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm" intent="neutral">
+                    <Button size="sm" variant="soft" intent="neutral">
                       Neutral
                     </Button>
                     <Button size="sm" variant="soft" intent="success">
@@ -218,6 +196,9 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                     <Button size="sm" variant="soft" intent="destructive">
                       Destructive
                     </Button>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+                    <span className="text-xs font-medium text-muted-foreground">State</span>
                     <Button
                       size="sm"
                       variant="outline"
@@ -382,7 +363,16 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
                       </Popover>
 
                       <Tooltip>
-                        <TooltipTrigger render={<Button size="sm" variant="ghost" intent="neutral" />}>
+                        <TooltipTrigger
+                          render={
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              intent="neutral"
+                              className="underline decoration-dotted underline-offset-4"
+                            />
+                          }
+                        >
                           Hover tip
                         </TooltipTrigger>
                         <TooltipPopup>Shared provider eliminates hover delay across sibling triggers.</TooltipPopup>

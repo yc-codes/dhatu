@@ -1,66 +1,98 @@
 'use client';
 
-import { Check, Copy, Moon, RotateCcw, Sun } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { Moon, RotateCcw, Sun } from 'lucide-react';
+import { type CSSProperties, type ReactNode, useState, useSyncExternalStore } from 'react';
+import { CopyAction } from '@/components/copy-action';
 import { cn } from '@/lib/utils';
+import { Button } from '@/registry/dhatu/ui/button';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/dhatu/ui/tabs';
 
-export function PreviewStage({ code, className, children }: { code: string; className?: string; children: ReactNode }) {
-  const [surface, setSurface] = useState<'inherit' | 'light' | 'dark'>('inherit');
-  const [copied, setCopied] = useState(false);
+function subscribeTheme(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
+}
+
+export function PreviewStage({
+  code,
+  highlightedCode,
+  className,
+  children,
+  light,
+  dark,
+}: {
+  code: string;
+  highlightedCode: ReactNode;
+  className?: string;
+  children: ReactNode;
+  light: CSSProperties;
+  dark: CSSProperties;
+}) {
+  const globalDark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.classList.contains('dark'),
+    () => false,
+  );
+  const [surface, setSurface] = useState<'light' | 'dark' | null>(null);
   const [resetKey, setResetKey] = useState(0);
-
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // Clipboard may be unavailable in restricted contexts.
-    }
-  }
+  const isDark = surface ? surface === 'dark' : globalDark;
 
   return (
-    <div className="relative">
-      <div className="flex items-center justify-end gap-1 border-b border-border bg-muted/40 px-3 py-1.5">
-        <button
-          type="button"
-          onClick={() => setSurface((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-          aria-label={surface === 'dark' ? 'Preview in light mode' : 'Preview in dark mode'}
-          className="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
-        >
-          {surface === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-          <span>{surface === 'dark' ? 'Light' : 'Dark'}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setResetKey((prev) => prev + 1)}
-          aria-label="Reset preview state"
-          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
-        >
-          <RotateCcw className="size-3.5" />
-          <span>Reset</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleCopy}
-          aria-label={copied ? 'Copied code' : 'Copy code'}
-          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
-        >
-          {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
-        </button>
+    <Tabs defaultValue="preview" className="not-prose my-4 min-w-0 gap-0 rounded-xl border border-border">
+      <div className="flex min-w-0 items-center justify-between gap-1 rounded-t-xl border-b border-border bg-card px-2 py-1">
+        <TabsList variant="pill" aria-label="Example view" className="gap-0 p-0.5">
+          <TabsTab value="preview" className="h-7 px-2 text-xs">
+            Preview
+          </TabsTab>
+          <TabsTab value="code" className="h-7 px-2 text-xs">
+            Code
+          </TabsTab>
+        </TabsList>
+        <div className="flex shrink-0 items-center gap-0.5">
+          <Button
+            size="sm"
+            variant="ghost"
+            intent="neutral"
+            className="gap-1 px-2 text-xs"
+            onClick={() => setSurface(isDark ? 'light' : 'dark')}
+            aria-label={isDark ? 'Preview in light mode' : 'Preview in dark mode'}
+          >
+            {isDark ? <Sun /> : <Moon />}
+            <span className="max-sm:sr-only">{isDark ? 'Light' : 'Dark'}</span>
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            intent="neutral"
+            className="gap-1 px-2 text-xs"
+            aria-label="Reset preview state"
+            onClick={() => {
+              setResetKey((prev) => prev + 1);
+              setSurface(null);
+            }}
+          >
+            <RotateCcw />
+            <span className="max-sm:sr-only">Reset</span>
+          </Button>
+          <CopyAction value={code} compact />
+        </div>
       </div>
-      <div
-        key={resetKey}
-        className={cn(
-          'flex min-h-48 items-center justify-center bg-background p-6 text-foreground sm:p-10',
-          surface === 'dark' && 'dark',
-          surface === 'light' && 'light',
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </div>
+      <TabsPanel value="preview" keepMounted className="rounded-none">
+        <div
+          key={resetKey}
+          style={{ ...(isDark ? dark : light), colorScheme: isDark ? 'dark' : 'light' }}
+          className={cn(
+            'flex min-h-48 min-w-0 items-center justify-center rounded-b-xl bg-[color-mix(in_oklab,var(--background),var(--muted)_65%)] p-4 text-foreground sm:p-6',
+            isDark && 'dark',
+            className,
+          )}
+        >
+          {children}
+        </div>
+      </TabsPanel>
+      <TabsPanel value="code" className="min-w-0 rounded-none">
+        {highlightedCode}
+      </TabsPanel>
+    </Tabs>
   );
 }

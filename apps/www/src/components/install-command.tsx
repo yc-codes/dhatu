@@ -1,0 +1,97 @@
+'use client';
+
+import { Terminal } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
+import { CopyAction } from '@/components/copy-action';
+import { cn } from '@/lib/utils';
+
+const runners = { bun: 'bunx', pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx' } as const;
+type Manager = keyof typeof runners;
+const managers = Object.keys(runners) as Manager[];
+const key = 'dhatu-package-manager';
+const event = 'dhatu-package-manager-change';
+
+let preference: Manager = 'bun';
+
+function getManager(): Manager {
+  try {
+    const value = localStorage.getItem(key);
+    if (value && Object.hasOwn(runners, value)) return value as Manager;
+  } catch {
+    // Keep a session preference when storage is unavailable.
+  }
+  return preference;
+}
+
+function subscribe(notify: () => void) {
+  window.addEventListener(event, notify);
+  window.addEventListener('storage', notify);
+  return () => {
+    window.removeEventListener(event, notify);
+    window.removeEventListener('storage', notify);
+  };
+}
+
+function setManager(manager: Manager) {
+  preference = manager;
+  try {
+    localStorage.setItem(key, manager);
+  } catch {
+    // The current session still updates.
+  }
+  window.dispatchEvent(new Event(event));
+}
+
+export function usePackageManager() {
+  return useSyncExternalStore(subscribe, getManager, () => 'bun' as Manager);
+}
+
+export function formatInstallCommand(manager: Manager, command: string) {
+  return `${runners[manager]} ${command}`;
+}
+
+export function InstallCommand({
+  command,
+  className,
+  terminal = false,
+}: {
+  command: string;
+  className?: string;
+  terminal?: boolean;
+}) {
+  const manager = usePackageManager();
+  const value = formatInstallCommand(manager, command);
+  return (
+    <div className={cn('not-prose grid w-full min-w-0 gap-1.5', className)}>
+      <fieldset className="grid min-w-0 grid-cols-4 gap-1 rounded-lg bg-muted p-1">
+        <legend className="sr-only">Package manager</legend>
+        {managers.map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={manager === item}
+            onClick={() => setManager(item)}
+            className={cn(
+              'rounded-md px-1.5 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-ring transition-colors duration-150 motion-reduce:transition-none',
+              manager === item
+                ? 'bg-background text-foreground shadow-xs'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {item}
+          </button>
+        ))}
+      </fieldset>
+      <div className="flex w-full min-w-0 items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 ps-3 shadow-xs">
+        {terminal && <Terminal aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />}
+        <code
+          title={value}
+          className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-sm font-mono text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          {value}
+        </code>
+        <CopyAction key={value} value={value} label="Copy install command" />
+      </div>
+    </div>
+  );
+}

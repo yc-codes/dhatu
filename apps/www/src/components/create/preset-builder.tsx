@@ -3,6 +3,7 @@
 import { ArrowUpRight, Check, Copy, Info, RotateCcw, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { formatInstallCommand, InstallCommand, usePackageManager } from '@/components/install-command';
 import {
   DEFAULT_PRESET,
   DENSITY_OPTIONS,
@@ -17,7 +18,6 @@ import {
   parsePreset,
   presetCss,
   presetHref,
-  presetInstallCommand,
   presetOverridesCss,
   previewCss,
   RADIUS_OPTIONS,
@@ -100,7 +100,9 @@ export function PresetBuilder({
   const palette = findPalette(palettes, preset.theme);
   const css = presetCss(preset, palette);
   const overrides = presetOverridesCss(preset, palette);
-  const installCmd = presetInstallCommand(palette);
+  const manager = usePackageManager();
+  const installCommand = `shadcn@latest add @dhatu/${palette.name}`;
+  const installCmd = formatInstallCommand(manager, installCommand);
   const [status, setStatus] = useState('');
   const [sliderValue, setSliderValue] = useState(68);
   const [saving, setSaving] = useState(false);
@@ -168,9 +170,9 @@ export function PresetBuilder({
         </div>
       )}
 
-      <div className="grid items-start gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(340px,0.95fr)_minmax(0,2fr)]">
         {/* Controls panel */}
-        <Card className="lg:sticky lg:top-20">
+        <Card className="min-w-0 lg:sticky lg:top-20">
           <CardHeader>
             <CardTitle>Tokens</CardTitle>
             <CardDescription>Changes apply immediately across every component and portal.</CardDescription>
@@ -198,7 +200,7 @@ export function PresetBuilder({
                           : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
                       )}
                     >
-                      <span className="flex shrink-0 items-center -space-x-1">
+                      <span className="flex shrink-0 items-center gap-1">
                         <span
                           aria-hidden="true"
                           className="size-3.5 rounded-full border border-background"
@@ -220,7 +222,7 @@ export function PresetBuilder({
             {/* Corner radius */}
             <div className="grid gap-2">
               <span className="text-sm font-medium">Corner radius (rem)</span>
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-5 gap-1 rounded-lg bg-muted p-1">
                 {RADIUS_OPTIONS.map((option) => {
                   const active = preset.radius === option.id;
                   return (
@@ -230,12 +232,12 @@ export function PresetBuilder({
                       aria-pressed={active}
                       onClick={() => updatePreset({ radius: option.id })}
                       className={cn(
-                        'h-8 cursor-pointer rounded-md border text-xs font-medium tabular-nums',
+                        'h-8 cursor-pointer rounded-md px-1 text-xs font-medium tabular-nums',
                         'transition-[border-color,background-color,color] duration-150 ease-out motion-reduce:transition-none',
                         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                         active
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-muted-foreground hover:bg-background hover:text-foreground',
                       )}
                     >
                       {option.label}
@@ -274,7 +276,7 @@ export function PresetBuilder({
             {/* Density */}
             <div className="grid gap-2">
               <span className="text-sm font-medium">Density</span>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-[1fr_1fr_auto] gap-1 rounded-lg bg-muted p-1">
                 {DENSITY_OPTIONS.map((option) => {
                   const active = preset.density === option.id;
                   return (
@@ -284,12 +286,12 @@ export function PresetBuilder({
                       aria-pressed={active}
                       onClick={() => updatePreset({ density: option.id })}
                       className={cn(
-                        'h-8 cursor-pointer rounded-md border px-2 text-xs font-medium',
+                        'h-8 cursor-pointer rounded-md px-2 text-xs font-medium',
                         'transition-[border-color,background-color,color] duration-150 ease-out motion-reduce:transition-none',
                         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                         active
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-muted-foreground hover:bg-background hover:text-foreground',
                       )}
                     >
                       {option.label}
@@ -299,28 +301,15 @@ export function PresetBuilder({
               </div>
             </div>
           </CardContent>
-          <CardFooter className="grid gap-2">
+          <CardFooter className="grid min-w-0 grid-cols-1 gap-2">
             <p className="text-xs font-medium text-muted-foreground">Install palette</p>
-            <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 truncate rounded-md bg-muted px-2.5 py-1.5 font-mono text-xs">
-                {installCmd}
-              </code>
-              <Button
-                size="sm"
-                variant="outline"
-                intent="neutral"
-                aria-label="Copy install command"
-                onClick={() => copy(installCmd, 'Install command copied.')}
-              >
-                <Copy />
-              </Button>
-            </div>
+            <InstallCommand command={installCommand} />
           </CardFooter>
         </Card>
 
         {/* Live Preview + Export */}
-        <div className="grid min-w-0 gap-6">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-6">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
             <Metric>
               <MetricLabel>Weekly signups</MetricLabel>
               <MetricValue>2,418</MetricValue>
@@ -333,8 +322,8 @@ export function PresetBuilder({
             </Metric>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card>
+          <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
+            <Card className="flex min-w-0 flex-col">
               <CardHeader>
                 <CardTitle>Workspace settings</CardTitle>
                 <CardDescription>Configure defaults for new projects.</CardDescription>
@@ -363,7 +352,7 @@ export function PresetBuilder({
                   <span>Require two-factor auth for admins</span>
                 </label>
               </CardContent>
-              <CardFooter className="justify-between">
+              <CardFooter className="mt-auto justify-between">
                 <Dialog>
                   <DialogTrigger render={<Button variant="outline" intent="neutral" size="sm" />}>
                     Preview dialog
@@ -394,8 +383,8 @@ export function PresetBuilder({
               </CardFooter>
             </Card>
 
-            <div className="grid gap-4">
-              <Card>
+            <div className="flex h-full min-w-0 flex-col gap-4">
+              <Card className="flex-1">
                 <CardHeader>
                   <CardTitle>Team & quota</CardTitle>
                   <CardDescription>Live states across badges, sliders, and progress.</CardDescription>
@@ -405,7 +394,7 @@ export function PresetBuilder({
                         <AvatarFallback>YA</AvatarFallback>
                       </Avatar>
                       <Avatar size="sm">
-                        <AvatarFallback>MK</AvatarFallback>
+                        <AvatarFallback>MI</AvatarFallback>
                       </Avatar>
                       <Avatar size="sm">
                         <AvatarFallback>+4</AvatarFallback>
@@ -415,7 +404,7 @@ export function PresetBuilder({
                 </CardHeader>
                 <CardContent className="grid gap-4">
                   <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="solid" intent="primary">
+                    <Badge variant="soft" intent="primary">
                       Primary
                     </Badge>
                     <Badge variant="soft" intent="success">
@@ -424,7 +413,7 @@ export function PresetBuilder({
                     <Badge variant="soft" intent="warning">
                       Degraded
                     </Badge>
-                    <Badge variant="outline" intent="destructive">
+                    <Badge variant="soft" intent="destructive">
                       Blocked
                     </Badge>
                   </div>
@@ -437,7 +426,7 @@ export function PresetBuilder({
                   </Progress>
                   <Slider value={sliderValue} onValueChange={(v) => setSliderValue(Array.isArray(v) ? v[0] : v)}>
                     <SliderLabel>Rate limit</SliderLabel>
-                    <SliderValue />
+                    <SliderValue className="min-w-[3ch] text-end" />
                     <SliderControl>
                       <SliderTrack>
                         <SliderIndicator />
@@ -448,7 +437,7 @@ export function PresetBuilder({
                 </CardContent>
               </Card>
 
-              <Alert variant="soft" intent="primary">
+              <Alert variant="soft" intent="primary" className="mt-auto">
                 <Info />
                 <AlertTitle>Accessible contrast guaranteed</AlertTitle>
                 <AlertDescription>
@@ -458,7 +447,7 @@ export function PresetBuilder({
             </div>
           </div>
 
-          <Card>
+          <Card className="min-w-0">
             <CardHeader>
               <CardTitle>Recent releases</CardTitle>
               <CardDescription>Tabular data, tabs, and theme CSS export.</CardDescription>
@@ -469,7 +458,7 @@ export function PresetBuilder({
                 </Button>
               </CardAction>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid min-w-0 grid-cols-1 gap-4">
               <TableContainer aria-label="Recent releases">
                 <Table variant="lines" size="sm">
                   <TableHeader>
@@ -487,7 +476,7 @@ export function PresetBuilder({
                           Published
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-end">14.2 kB</TableCell>
+                      <TableCell className="text-end tabular-nums">14.2 kB</TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell className="font-medium">v0.4.1</TableCell>
@@ -496,7 +485,7 @@ export function PresetBuilder({
                           Archived
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-end">13.9 kB</TableCell>
+                      <TableCell className="text-end tabular-nums">13.9 kB</TableCell>
                     </TableRow>
                   </TableBody>
                 </Table>
