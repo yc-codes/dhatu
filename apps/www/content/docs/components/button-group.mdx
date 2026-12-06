@@ -1,6 +1,6 @@
 ---
 title: Button Group
-description: Keep related actions together. Set orientation on the group and give it an accessible name.
+description: Joins adjacent buttons or inputs into a single connected bar with shared borders.
 ---
 
 <ComponentPreview name="button-group-demo" />
@@ -13,4 +13,37 @@ bunx shadcn@latest add @dhatu/button-group
 
 ## Usage
 
-Keep related actions together. Set orientation on the group and give it an accessible name.
+```tsx
+import { Button } from '@/components/ui/button';
+import { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group';
+
+<ButtonGroup>
+  <Button variant="outline" intent="neutral">Day</Button>
+  <Button variant="outline" intent="neutral">Week</Button>
+  <Button variant="outline" intent="neutral">Month</Button>
+</ButtonGroup>
+```
+
+Place `ButtonGroupSeparator` between two `solid` or `soft` buttons that lack borders so a 1px gap separates them cleanly.
+
+## Guidelines
+
+- Use `ButtonGroup` for closely related actions or an input attached to its submit button.
+- Give the group an `aria-label` when its purpose is not clear from surrounding context.
+- For mutually exclusive toggles, prefer [Toggle Group](/docs/components/toggle-group) so Base UI manages `aria-pressed` and roving focus.
+
+## API
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
+
+`buttonGroupVariants({ orientation })` returns the group's class names for use on other elements.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="button-group"` | The `role="group"` container |
+| `data-slot="button-group-separator"` | The 1px visual divider |
+| `data-orientation` | `horizontal` or `vertical` |

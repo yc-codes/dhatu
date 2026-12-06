@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name.
+description: A custom-scrollbar container that keeps native scroll physics and reveals thumbs on hover or scroll.
 ---
 
 <ComponentPreview name="scroll-area-demo" />
@@ -13,4 +13,36 @@ bunx shadcn@latest add @dhatu/scroll-area
 
 ## Usage
 
-Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name.
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+<ScrollArea className="h-64 w-72 rounded-lg border p-4" aria-label="Release notes">
+  {/* Long content */}
+</ScrollArea>
+```
+
+Set the container's height or max-height on `ScrollArea` (for example `h-72` or `max-h-96`); the internal viewport inherits `max-h-[inherit]` and `max-w-[inherit]`.
+
+## Guidelines
+
+- Pass `aria-label` or `aria-labelledby` whenever the scroll area is keyboard-focusable so screen readers announce the region.
+- Choose `orientation` (`vertical`, `horizontal` or `both`) to mount only the scrollbars the content needs.
+- For overflowing tables, [Table Container](/docs/components/table) already wraps a keyboard-scrollable region.
+
+## API
+
+`ScrollArea` accepts every prop of [Base UI ScrollArea.Root](https://base-ui.com/react/components/scroll-area), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal' \| 'both'` | `'vertical'` |
+| `aria-label`, `aria-labelledby` | `string` | Passed to the scrollable viewport |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="scroll-area"` | The root container |
+| `data-slot="scroll-area-viewport"` | The scrollable viewport |
+| `data-slot="scroll-area-scrollbar"` | Each scrollbar (`data-hovering`, `data-scrolling`) |
+| `data-slot="scroll-area-thumb"` | The draggable thumb |

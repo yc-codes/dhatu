@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: Group navigation links into a popup. Render one shared popup alongside the list.
+description: Site-level navigation with animated dropdown panels that resize smoothly between triggers.
 ---
 
 <ComponentPreview name="navigation-menu-demo" />
@@ -13,4 +13,56 @@ bunx shadcn@latest add @dhatu/navigation-menu
 
 ## Usage
 
-Group navigation links into a popup. Render one shared popup alongside the list.
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuPopup,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/docs">Documentation</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+  <NavigationMenuPopup />
+</NavigationMenu>
+```
+
+## Guidelines
+
+- Place one `<NavigationMenuPopup />` after `NavigationMenuList`; Base UI animates its size and position across all items.
+- Use `NavigationMenu` for top-level site navigation with rich panels; use [Menu](/docs/components/menu) for action dropdowns and [Tabs](/docs/components/tabs) for switching views in place.
+- Mark the current link with `active` (or `aria-current="page"`) to highlight it.
+
+## API
+
+Each part accepts every prop of its [Base UI NavigationMenu](https://base-ui.com/react/components/navigation-menu) part.
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `NavigationMenu` | `<nav>` | `value`, `defaultValue`, `onValueChange` |
+| `NavigationMenuList` | `<ul>` | |
+| `NavigationMenuItem` | `<li>` | `value` |
+| `NavigationMenuTrigger` | `<button>` with chevron | |
+| `NavigationMenuContent` | Panel content | |
+| `NavigationMenuLink` | `<a>` | `active`, `href` |
+| `NavigationMenuPopup` | Portal, positioner, popup, viewport | `side`, `align`, `sideOffset`, `alignOffset` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="navigation-menu"` | The `<nav>` root |
+| `data-slot="navigation-menu-trigger"` | Each panel trigger (`data-popup-open` while open) |
+| `data-slot="navigation-menu-popup"` | The shared animated popup |
+| `data-slot="navigation-menu-content"` | Each item's panel (`data-activation-direction`) |
+| `aria-current="page"` | The active `NavigationMenuLink` |

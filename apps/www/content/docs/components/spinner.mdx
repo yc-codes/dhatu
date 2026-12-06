@@ -1,6 +1,6 @@
 ---
 title: Spinner
-description: Indicate an ongoing operation. Supply an accessible label describing the work.
+description: An indeterminate loading indicator drawn in currentColor that respects reduced motion.
 ---
 
 <ComponentPreview name="spinner-demo" />
@@ -13,4 +13,32 @@ bunx shadcn@latest add @dhatu/spinner
 
 ## Usage
 
-Indicate an ongoing operation. Supply an accessible label describing the work.
+```tsx
+import { Spinner } from '@/components/ui/spinner';
+
+<Spinner size="md" />
+```
+
+`Spinner` renders an SVG with `role="status"` and `aria-label="Loading"` that stops spinning when `prefers-reduced-motion` is enabled.
+
+## Guidelines
+
+- For loading states inside buttons, pass `loading` directly to [Button](/docs/components/button) instead of rendering `Spinner` manually.
+- Override `aria-label` (e.g. `"Saving report"`) when the surrounding context does not already announce what is loading.
+- For layout placeholders while content fetches, prefer [Skeleton](/docs/components/skeleton).
+
+## API
+
+`Spinner` accepts every prop of an `<svg>`, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+
+`spinnerVariants({ size })` returns the SVG's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="spinner"` | The `<svg>` element |

@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts.
+description: A horizontal or vertical bar of dropdown menu triggers with keyboard arrow navigation between menus.
 ---
 
 <ComponentPreview name="menubar-demo" />
@@ -13,4 +13,42 @@ bunx shadcn@latest add @dhatu/menubar
 
 ## Usage
 
-Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts.
+```tsx
+import { Menu, MenuItem, MenuPopup } from '@/components/ui/menu';
+import { Menubar, MenubarTrigger } from '@/components/ui/menubar';
+
+<Menubar>
+  <Menu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenuPopup>
+      <MenuItem>New</MenuItem>
+      <MenuItem>Export</MenuItem>
+    </MenuPopup>
+  </Menu>
+</Menubar>
+```
+
+## Guidelines
+
+- Compose each menu inside `Menubar` using `Menu` and `MenuPopup` from [Menu](/docs/components/menu), replacing `MenuTrigger` with `MenubarTrigger`.
+- Keep top-level menu labels short (one word) so arrow-key switching stays predictable.
+- For a bar of direct action buttons without dropdown menus, use [Toolbar](/docs/components/toolbar).
+
+## API
+
+`Menubar` accepts every prop of [Base UI Menubar](https://base-ui.com/react/components/menubar), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `'sm' \| 'md'` | `'md'` |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
+
+`MenubarTrigger` accepts every prop of `MenuTrigger`. `menubarVariants({ size })` returns the bar's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="menubar"` | The menubar root |
+| `data-slot="menubar-trigger"` | Each top-level trigger (`data-popup-open` while open) |
+| `data-orientation` | `horizontal` or `vertical` |

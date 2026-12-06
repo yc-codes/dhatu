@@ -1,6 +1,6 @@
 ---
 title: Fieldset
-description: Group related form controls under a visible legend.
+description: Groups related form fields under a shared legend and propagates disabled state.
 ---
 
 <ComponentPreview name="fieldset-demo" />
@@ -13,4 +13,39 @@ bunx shadcn@latest add @dhatu/fieldset
 
 ## Usage
 
-Group related form controls under a visible legend.
+```tsx
+import { Field, FieldLabel } from '@/components/ui/field';
+import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset';
+import { Input } from '@/components/ui/input';
+
+<Fieldset>
+  <FieldsetLegend>Billing address</FieldsetLegend>
+  <Field>
+    <FieldLabel>Street</FieldLabel>
+    <Input />
+  </Field>
+</Fieldset>
+```
+
+## Guidelines
+
+- Pair `Fieldset` with `FieldsetLegend` whenever two or more fields share a section or question.
+- Pass `disabled` to `Fieldset` to disable every control inside it at once.
+- Use [Field](/docs/components/field) for individual inputs, labels, hints and error messages.
+
+## API
+
+Each part accepts every prop of its [Base UI Fieldset](https://base-ui.com/react/components/fieldset) part.
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Fieldset` | `<fieldset>` | `disabled` |
+| `FieldsetLegend` | `<legend>` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="fieldset"` | The `<fieldset>` element |
+| `data-slot="fieldset-legend"` | The `<legend>` element |
+| `data-disabled` | Present on both parts when `disabled` is true |

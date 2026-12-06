@@ -90,7 +90,7 @@ A badge is read as part of the link's text ("Appointments 12"). When the number 
 | --- | --- | --- |
 | `aria-current` | `'page'` on the link for the current page | |
 
-`SidebarHeader`, `SidebarGroup`, `SidebarLabel` and `SidebarFooter` accept every prop of a `div`, and `SidebarBadge` every prop of a `span`. None has props of its own.
+`SidebarHeader`, `SidebarGroup`, `SidebarLabel` and `SidebarFooter` accept every prop of a `div`, `SidebarSeparator` every prop of an `hr`, and `SidebarBadge` every prop of a `span`. None has props of its own.
 
 `sidebarVariants({ variant, size })` returns the class names of the `nav`.
 
@@ -104,6 +104,7 @@ A badge is read as part of the link's text ("Appointments 12"). When the number 
 | `data-slot="sidebar-label"` | Each group label |
 | `data-slot="sidebar-link"` | Each link |
 | `data-slot="sidebar-badge"` | Each badge |
+| `data-slot="sidebar-separator"` | Each group separator |
 | `data-slot="sidebar-footer"` | The footer |
 | `aria-current="page"` | The current link |
 

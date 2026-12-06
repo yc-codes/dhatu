@@ -1,6 +1,6 @@
 ---
 title: Meter
-description: Display a measurement within a known range. Supply a value and a label describing the measurement.
+description: Displays a scalar measurement within a known range, such as disk usage or quota consumption.
 ---
 
 <ComponentPreview name="meter-demo" />
@@ -13,4 +13,39 @@ bunx shadcn@latest add @dhatu/meter
 
 ## Usage
 
-Display a measurement within a known range. Supply a value and a label describing the measurement.
+```tsx
+import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from '@/components/ui/meter';
+
+<Meter value={64} min={0} max={100} intent="primary">
+  <MeterLabel>Storage used</MeterLabel>
+  <MeterValue />
+  <MeterTrack>
+    <MeterIndicator />
+  </MeterTrack>
+</Meter>
+```
+
+## Guidelines
+
+- Use `Meter` for static gauges and capacity readings; use [Progress](/docs/components/progress) for an active task moving towards completion.
+- Pair `intent` (`success`, `warning`, `destructive`) with thresholds to show healthy vs critical usage.
+- Always include a `MeterLabel` so assistive technology announces what is being measured.
+
+## API
+
+`Meter` accepts every prop of [Base UI Meter](https://base-ui.com/react/components/meter), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `intent` | `'primary' \| 'neutral' \| 'destructive' \| 'success' \| 'warning'` | `'primary'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `value`, `min`, `max` | `number` | `0`..`100` |
+
+`meterVariants({ intent, size })` returns the root class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="meter"` | The meter root |
+| `data-slot="meter-label"`, `"meter-value"`, `"meter-track"`, `"meter-indicator"` | The matching part |

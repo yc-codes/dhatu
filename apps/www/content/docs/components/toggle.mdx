@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: Switch an option between pressed and unpressed. Use defaultPressed for an initial selection.
+description: A two-state pressed/unpressed button matching Button and Input heights.
 ---
 
 <ComponentPreview name="toggle-demo" />
@@ -13,4 +13,37 @@ bunx shadcn@latest add @dhatu/toggle
 
 ## Usage
 
-Switch an option between pressed and unpressed. Use defaultPressed for an initial selection.
+```tsx
+import { Toggle } from '@/components/ui/toggle';
+
+<Toggle aria-label="Pin item" variant="outline">
+  Pin
+</Toggle>
+```
+
+## Guidelines
+
+- Use `Toggle` for standalone pressed states (like formatting or pinning); use [Switch](/docs/components/switch) for settings that take effect immediately.
+- Give icon-only toggles an `aria-label`.
+- Group related toggles inside [Toggle Group](/docs/components/toggle-group) for shared single or multiple selection.
+
+## API
+
+`Toggle` accepts every prop of [Base UI Toggle](https://base-ui.com/react/components/toggle), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'ghost' \| 'outline'` | `'ghost'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `pressed`, `defaultPressed` | `boolean` | |
+| `onPressedChange` | `(pressed: boolean) => void` | |
+
+`toggleVariants({ variant, size })` returns the toggle's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="toggle"` | The toggle button |
+| `data-pressed` | Present while pressed |
+| `data-disabled` | Present while disabled |

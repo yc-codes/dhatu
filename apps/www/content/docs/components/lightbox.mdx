@@ -1,6 +1,6 @@
 ---
 title: Lightbox
-description: An image gallery in a focus-managed dialog with zoom and keyboard-operable navigation.
+description: An image gallery dialog with thumbnail navigation, arrow-key support, captions and zoom.
 ---
 
 <ComponentPreview name="lightbox-demo" />
@@ -13,4 +13,47 @@ bunx shadcn@latest add @dhatu/lightbox
 
 ## Usage
 
-Supply images with a source and meaningful alt text, then compose a LightboxTrigger. The gallery opens at initialIndex. Use labels to localize the controls.
+```tsx
+import { Lightbox, LightboxPopup, LightboxTrigger } from '@/components/ui/lightbox';
+
+<Lightbox>
+  <LightboxTrigger render={<Button variant="outline" />}>View gallery</LightboxTrigger>
+  <LightboxPopup
+    title="Facility photos"
+    images={[
+      { src: '/photos/lobby.jpg', alt: 'Main reception lobby', caption: 'Ground floor reception' },
+      { src: '/photos/suite.jpg', alt: 'Consultation suite 2' },
+    ]}
+  />
+</Lightbox>
+```
+
+Use the `ArrowLeft` and `ArrowRight` keys or click the thumbnails to switch images, and click an image (or press **Zoom**) to toggle 200% magnification.
+
+## Guidelines
+
+- Provide meaningful `alt` text on every image; screen readers rely on it when navigating the gallery.
+- Always supply a `title` on `LightboxPopup` so the underlying dialog has an accessible name.
+- Pass `labels` to localize `previous`, `next`, `zoom`, `resetZoom`, `close` and `empty`.
+
+## API
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Lightbox` | `Dialog` | `open`, `defaultOpen`, `onOpenChange` |
+| `LightboxTrigger` | `DialogTrigger` | `render` |
+| `LightboxPopup` | `DialogPopup` + gallery | `title`, `images`, `initialIndex`, `labels` |
+
+Each item in `images` has `{ src: string; alt: string; caption?: string }`.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="lightbox-trigger"` | The trigger button |
+| `data-slot="lightbox-popup"` | The dialog popup |
+| `data-slot="lightbox-stage"` | The framed image stage |
+| `data-slot="lightbox-image"` | The active `<img>` |
+| `data-slot="lightbox-caption"` | Optional image caption |
+| `data-slot="lightbox-thumbnails"` | Thumbnail strip when multiple images exist |
+| `data-slot="lightbox-controls"` | Bottom navigation and zoom bar |

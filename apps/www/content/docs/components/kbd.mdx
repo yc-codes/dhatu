@@ -1,6 +1,6 @@
 ---
 title: Kbd
-description: Display key names. Wrap the keys of a chord in KbdGroup.
+description: Displays a keyboard key or shortcut combination in monospace keycap styling.
 ---
 
 <ComponentPreview name="kbd-demo" />
@@ -13,4 +13,34 @@ bunx shadcn@latest add @dhatu/kbd
 
 ## Usage
 
-Display key names. Wrap the keys of a chord in KbdGroup.
+```tsx
+import { Kbd, KbdGroup } from '@/components/ui/kbd';
+
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <span>+</span>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Guidelines
+
+- Wrap multiple keys in `KbdGroup` so connectors like `+` or `then` align cleanly.
+- Use `size="sm"` inside dense rows like `MenuShortcut` or tooltips.
+- `Kbd` is visual only; bind the actual keyboard shortcut in your application logic.
+
+## API
+
+| Part | Renders | Props |
+| --- | --- | --- |
+| `Kbd` | `<kbd>` | `size` (`'sm' \| 'md'`, default `'md'`) |
+| `KbdGroup` | `<kbd>` | Standard `<kbd>` props |
+
+`kbdVariants({ size })` returns the keycap class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="kbd"` | Each keycap |
+| `data-slot="kbd-group"` | The shortcut combination wrapper |

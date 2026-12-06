@@ -1,6 +1,6 @@
 ---
 title: Signature Pad
-description: A responsive drawing surface for capturing a handwritten mark.
+description: A responsive high-DPI canvas for capturing handwritten signatures with undo and clear actions.
 ---
 
 <ComponentPreview name="signature-pad-demo" />
@@ -13,4 +13,41 @@ bunx shadcn@latest add @dhatu/signature-pad
 
 ## Usage
 
-Listen to onValueChange for a PNG data URL after a stroke or null after clearing. Provide a typed-name alternative in workflows that support it. Capturing a mark and recording consent are separate application actions.
+```tsx
+import { SignaturePad } from '@/components/ui/signature-pad';
+
+<SignaturePad
+  label="Patient signature"
+  onValueChange={(png) => setSignature(png)}
+/>
+```
+
+`SignaturePad` scales strokes when the container resizes, adapts ink colour to light and dark themes automatically, and emits a PNG data URL (or `null` when cleared) via `onValueChange`.
+
+## Guidelines
+
+- Provide a typed-name fallback beside `SignaturePad` for users who cannot draw with a pointer or touch screen.
+- Always pass a descriptive `label`; it becomes the canvas's `aria-label`.
+- Treat capturing a signature mark and recording legal consent as distinct steps in your workflow.
+
+## API
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | Required |
+| `clearLabel` | `string` | `'Clear signature'` |
+| `undoLabel` | `string` | `'Undo'` |
+| `hint` | `string` | `'Sign above the line'` |
+| `disabled` | `boolean` | `false` |
+| `invalid` | `boolean` | `false` |
+| `onValueChange` | `(png: string \| null) => void` | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="signature-pad"` | The outer wrapper |
+| `data-slot="signature-pad-canvas"` | The `<canvas>` element |
+| `data-slot="signature-pad-undo"` | The undo button |
+| `data-slot="signature-pad-clear"` | The clear button |
+| `data-invalid`, `data-disabled` | The canvas frame |

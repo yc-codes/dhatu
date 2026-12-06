@@ -1,6 +1,6 @@
 ---
 title: Rich Text Editor
-description: A labeled rich text editing surface with a formatting toolbar.
+description: A labeled Tiptap editing surface with an integrated formatting and history toolbar.
 ---
 
 <ComponentPreview name="rich-text-editor-demo" />
@@ -13,4 +13,48 @@ bunx shadcn@latest add @dhatu/rich-text-editor
 
 ## Usage
 
-Create a Tiptap editor with useEditor and StarterKit in a client component. Set immediatelyRender to false for server rendering. Read editor.getJSON() in onUpdate to persist structured content. The editor instance owns selection, undo history and the document.
+```tsx
+'use client';
+import { useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { RichTextEditor } from '@/components/ui/rich-text-editor';
+
+export function NotesEditor() {
+  const editor = useEditor({
+    extensions: [StarterKit],
+    immediatelyRender: false,
+    content: '<p>Follow up next Tuesday.</p>',
+  });
+
+  return <RichTextEditor editor={editor} label="Appointment notes" />;
+}
+```
+
+Create the Tiptap `editor` instance with `immediatelyRender: false` when rendering in Next.js/SSR, and persist `editor.getJSON()` or `editor.getHTML()` inside `onUpdate`.
+
+## Guidelines
+
+- Pass a descriptive `label` so the ProseMirror surface receives an accessible name via `aria-labelledby`.
+- Use `invalid` when form validation fails on the editor content.
+- Localize toolbar controls using `toolbarLabel`, `boldLabel`, `italicLabel`, `codeLabel`, `headingLabel`, `listLabel`, `orderedListLabel`, `blockquoteLabel`, `undoLabel` and `redoLabel`.
+
+## API
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `editor` | `Editor \| null` | Required |
+| `label` | `string` | Required |
+| `invalid` | `boolean` | `false` |
+| `toolbarLabel` | `string` | `'Formatting'` |
+| `boldLabel`, `italicLabel`, `codeLabel`, `headingLabel` | `string` | `'Bold'`, `'Italic'`, `'Code'`, `'Heading'` |
+| `listLabel`, `orderedListLabel`, `blockquoteLabel` | `string` | `'Bulleted list'`, `'Numbered list'`, `'Blockquote'` |
+| `undoLabel`, `redoLabel` | `string` | `'Undo'`, `'Redo'` |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="rich-text-editor"` | The outer field container |
+| `data-slot="rich-text-editor-content"` | The ProseMirror `contenteditable` element |
+| `data-invalid` | The bordered editor frame when `invalid` is true |
+| `data-disabled` | The bordered editor frame when `editor.isEditable` is false |

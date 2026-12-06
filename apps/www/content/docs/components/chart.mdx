@@ -1,6 +1,6 @@
 ---
 title: Chart
-description: A responsive chart for reports with an accessible data disclosure.
+description: A responsive Apache ECharts container themed with CSS tokens and paired with an accessible data disclosure.
 ---
 
 <ComponentPreview name="chart-demo" />
@@ -13,4 +13,54 @@ bunx shadcn@latest add @dhatu/chart
 
 ## Usage
 
-Set title and option, then provide the underlying values as children. Bar, grouped bar, horizontal bar, line, area, pie, funnel and heatmap series are available. Configure series through Apache ECharts options. Layout follows the available container width.
+```tsx
+import { Chart } from '@/components/ui/chart';
+
+<Chart
+  title="Visits by weekday"
+  description="Completed appointments this week"
+  option={{
+    grid: { top: 12, left: 40, right: 12, bottom: 32 },
+    xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed'] },
+    yAxis: { type: 'value' },
+    series: [{ type: 'bar', data: [18, 23, 16] }],
+  }}
+>
+  <dl>
+    <div><dt>Monday</dt><dd>18</dd></div>
+    <div><dt>Tuesday</dt><dd>23</dd></div>
+    <div><dt>Wednesday</dt><dd>16</dd></div>
+  </dl>
+</Chart>
+```
+
+`Chart` reads Dhatu's semantic tokens (`--primary`, `--success`, `--warning`, `--destructive`, `--foreground`, `--border`, `--popover`) at runtime and updates automatically when light/dark mode or theme variables change.
+
+## Guidelines
+
+- Always provide `children` containing the chart's underlying table or definition list so screen-reader and keyboard users can inspect exact figures.
+- Use `variant="ghost"` when embedding a chart inside a `Card` that already supplies a border and padding.
+- Keep `title` descriptive so the chart viewport (`role="img"`) has a clear accessible name.
+
+## API
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | Required |
+| `description` | `string` | |
+| `option` | `EChartsCoreOption` | Required |
+| `children` | `ReactNode` | Required |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` |
+| `dataLabel` | `string` | `'View chart data'` |
+
+`chartVariants({ variant })` returns the outer `<figure>` class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="chart"` | The `<figure>` wrapper |
+| `data-slot="chart-title"` | The caption title |
+| `data-slot="chart-description"` | The optional subtitle |
+| `data-slot="chart-viewport"` | The ECharts SVG container |
+| `data-slot="chart-data"` | The `<details>` disclosure holding `children` |

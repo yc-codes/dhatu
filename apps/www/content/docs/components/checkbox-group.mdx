@@ -1,6 +1,6 @@
 ---
 title: Checkbox Group
-description: Collect multiple selections under one name. Each checkbox supplies a distinct value.
+description: Coordinates a set of related checkboxes with shared values, parent selection and disabled state.
 ---
 
 <ComponentPreview name="checkbox-group-demo" />
@@ -13,4 +13,45 @@ bunx shadcn@latest add @dhatu/checkbox-group
 
 ## Usage
 
-Collect multiple selections under one name. Each checkbox supplies a distinct value.
+```tsx
+import { Checkbox } from '@/components/ui/checkbox';
+import { CheckboxGroup } from '@/components/ui/checkbox-group';
+
+<CheckboxGroup aria-label="Notifications" defaultValue={['email']}>
+  <label className="flex items-center gap-2 text-sm">
+    <Checkbox value="email" />
+    Email updates
+  </label>
+  <label className="flex items-center gap-2 text-sm">
+    <Checkbox value="sms" />
+    SMS reminders
+  </label>
+</CheckboxGroup>
+```
+
+## Guidelines
+
+- Group related choices inside a [Fieldset](/docs/components/fieldset) or give `CheckboxGroup` an `aria-label`.
+- Use `orientation="horizontal"` for compact inline filters and `vertical` (default) for forms.
+- Add a parent `<Checkbox parent />` inside the group to get automatic select-all and indeterminate states.
+
+## API
+
+`CheckboxGroup` accepts every prop of [Base UI CheckboxGroup](https://base-ui.com/react/components/checkbox-group), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` |
+| `value`, `defaultValue` | `string[]` | |
+| `onValueChange` | `(value: string[]) => void` | |
+| `allValues` | `string[]` | |
+| `disabled` | `boolean` | `false` |
+
+`checkboxGroupVariants({ orientation })` returns the group's class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="checkbox-group"` | The group container |
+| `data-orientation` | `vertical` or `horizontal` |

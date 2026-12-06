@@ -1,6 +1,6 @@
 ---
 title: Color Picker
-description: A swatch that opens the platform colour picker, in three sizes that match Input.
+description: A colour swatch paired with a synced hex input and optional preset swatches, in three sizes matching Input.
 ---
 
 <ComponentPreview name="color-picker-demo" />
@@ -20,35 +20,50 @@ import { ColorPicker } from '@/components/ui/color-picker';
 <ColorPicker id="calendar-color" name="color" defaultValue="#5b5bd6" />
 ```
 
-`ColorPicker` is an `<input type="color">`. The value is always a lowercase six-digit hex string such as `#5b5bd6`. Control it with `value` and `onChange`.
+`ColorPicker` combines a native `<input type="color">` swatch with an editable six-digit hex text input (`showValue` defaults to `true`). Control it with `value` and `onChange` or `onValueChange`.
+
+## Presets
+
+Pass an array of hex strings to `presets` to show quick-pick swatches below the input.
+
+<ComponentPreview name="color-picker-presets" />
 
 ## Sizes
 
-The heights are the same as Input and Button, so the swatch lines up with the controls beside it.
+The heights match Input and Button, so the picker lines up with the controls beside it.
 
 <ComponentPreview name="color-picker-sizes" />
 
 ## Guidelines
 
-- Give the swatch a label. A colour alone says nothing to a screen reader.
-- The picker that opens belongs to the browser and the operating system, and looks different on each.
-- The native input has no empty state and no opacity. When "no colour" must be possible, add a checkbox or a clear button beside it.
+- Give the picker a label. A colour alone says nothing to a screen reader.
+- Pass `showValue={false}` when you only want the compact colour swatch beside another control.
+- Use `presets` when users typically choose from a curated set of brand or category colours.
 
 ## API
 
-`ColorPicker` accepts every prop of an `<input>` except `type`, plus:
+`ColorPicker` accepts every prop of an `<input>` except `type` and `size`, plus:
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `value` | `string` | |
 | `defaultValue` | `string` | `'#000000'` |
+| `onValueChange` | `(value: string) => void` | |
+| `presets` | `readonly string[]` | |
+| `showValue` | `boolean` | `true` |
+| `hexInputLabel` | `string` | `'Hex color value'` |
 | `disabled` | `boolean` | `false` |
 
-`colorPickerVariants({ size })` returns the same class names for use on other elements.
+`colorPickerVariants({ size })` returns the outer group's class names for use on other elements.
 
 ### Styling hooks
 
 | Attribute | Present on |
 | --- | --- |
-| `data-slot="color-picker"` | The input element |
+| `data-slot="color-picker-root"` | The outer wrapper |
+| `data-slot="color-picker-group"` | The bordered swatch and hex container |
+| `data-slot="color-picker"` | The native `<input type="color">` |
+| `data-slot="color-picker-hex"` | The editable hex input |
+| `data-slot="color-picker-presets"` | The preset swatch row |
+| `data-slot="color-picker-preset"` | Each preset swatch button (`data-selected` when active) |

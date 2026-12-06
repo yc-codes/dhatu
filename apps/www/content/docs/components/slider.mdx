@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: Choose a numeric value with a draggable thumb. Set size and intent on the root.
+description: Selects a numeric value or range along a continuous or stepped track, horizontally or vertically.
 ---
 
 <ComponentPreview name="slider-demo" />
@@ -13,4 +13,54 @@ bunx shadcn@latest add @dhatu/slider
 
 ## Usage
 
-Choose a numeric value with a draggable thumb. Set size and intent on the root.
+```tsx
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from '@/components/ui/slider';
+
+<Slider defaultValue={40}>
+  <SliderLabel>Volume</SliderLabel>
+  <SliderValue />
+  <SliderControl>
+    <SliderTrack>
+      <SliderIndicator />
+      <SliderThumb />
+    </SliderTrack>
+  </SliderControl>
+</Slider>
+```
+
+Pass an array like `defaultValue={[20, 80]}` and render two `SliderThumb` components for a range slider.
+
+## Guidelines
+
+- Always include `SliderLabel` (or an `aria-label`) so screen readers announce what the slider controls.
+- Use `step` and `largeStep` to keep keyboard adjustments predictable.
+- For exact numeric entry where fine typing matters, prefer [Number Field](/docs/components/number-field).
+
+## API
+
+`Slider` accepts every prop of [Base UI Slider.Root](https://base-ui.com/react/components/slider), plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `intent` | `'primary' \| 'neutral' \| 'destructive' \| 'success' \| 'warning'` | `'primary'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
+| `min`, `max`, `step` | `number` | `0`, `100`, `1` |
+
+`sliderVariants({ intent, size })` returns the root class names.
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="slider"` | The root container |
+| `data-slot="slider-track"`, `"slider-indicator"`, `"slider-thumb"` | The track, active range and thumb |
+| `data-orientation` | `horizontal` or `vertical` |

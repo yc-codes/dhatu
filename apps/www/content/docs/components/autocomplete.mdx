@@ -1,6 +1,6 @@
 ---
 title: Autocomplete
-description: Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list.
+description: A text input with filtered suggestions as the user types, keeping free-form text as the value.
 ---
 
 <ComponentPreview name="autocomplete-demo" />
@@ -13,4 +13,66 @@ bunx shadcn@latest add @dhatu/autocomplete
 
 ## Usage
 
-Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list.
+```tsx
+import {
+  Autocomplete,
+  AutocompleteClear,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteInputGroup,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompletePopup,
+} from '@/components/ui/autocomplete';
+
+<Autocomplete items={items}>
+  <AutocompleteInputGroup>
+    <AutocompleteInput placeholder="Search procedures" />
+    <AutocompleteClear aria-label="Clear search" />
+  </AutocompleteInputGroup>
+  <AutocompletePopup>
+    <AutocompleteEmpty>No matches</AutocompleteEmpty>
+    <AutocompleteList>
+      {(item) => (
+        <AutocompleteItem key={item} value={item}>
+          {item}
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompletePopup>
+</Autocomplete>
+```
+
+Unlike [Combobox](/docs/components/combobox), `Autocomplete` treats the typed text itself as the value and uses the popup only to suggest completions.
+
+## Guidelines
+
+- Use `Autocomplete` for search boxes or free-text fields with helpful suggestions; use `Combobox` when the user must pick from a fixed set of options.
+- Always pass an `aria-label` to `AutocompleteClear`.
+- Keep `AutocompleteStatus` mounted when announcing asynchronous loading or result counts to screen readers.
+
+## API
+
+Each part accepts every prop of its [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete) part.
+
+| Part | Renders | Notable props |
+| --- | --- | --- |
+| `Autocomplete` | Nothing | `items`, `value`, `defaultValue`, `onValueChange` |
+| `AutocompleteInputGroup` | `<div>` | |
+| `AutocompleteInput` | `<input>` | `size` (`'sm' \| 'md' \| 'lg'`) |
+| `AutocompleteClear` | `<button>` | `aria-label` (required) |
+| `AutocompletePopup` | Portal, positioner, popup | `side`, `align`, `sideOffset` |
+| `AutocompleteList` | List container | Render prop or children |
+| `AutocompleteItem` | Option row | `value` |
+| `AutocompleteGroup`, `AutocompleteGroupLabel` | Group wrapper and heading | |
+| `AutocompleteEmpty`, `AutocompleteStatus` | Empty state and live region | |
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="autocomplete-input-group"` | The input wrapper |
+| `data-slot="autocomplete-input"` | The text input |
+| `data-slot="autocomplete-clear"` | The clear button |
+| `data-slot="autocomplete-popup"` | The suggestions popup |
+| `data-slot="autocomplete-item"` | Each suggestion item (`data-highlighted` when focused) |

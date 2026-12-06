@@ -1,6 +1,6 @@
 ---
 title: File Picker
-description: The native file chooser, styled to match Input in three sizes.
+description: An accessible file chooser with an inline input mode or drag-and-drop dropzone and removable file list.
 ---
 
 <ComponentPreview name="file-picker-demo" />
@@ -20,40 +20,54 @@ import { FilePicker } from '@/components/ui/file-picker';
 <FilePicker id="documents" name="documents" multiple accept=".pdf,.txt" />
 ```
 
-`FilePicker` is an `<input type="file">`. It submits with a form like any other input, and the browser supplies the button text and the "No file chosen" message in the visitor's language.
+`FilePicker` renders an accessible native `<input type="file">` paired with a consistent trigger, selected-file summary, clear button, and removable file list that stays synced for form submission.
+
+## Dropzone
+
+Use `variant="dropzone"` for a drag-and-drop surface with a selected-file list showing file sizes and remove controls.
+
+<ComponentPreview name="file-picker-dropzone" />
 
 ## Sizes
 
-The heights are the same as Input and Button.
+The `input` variant heights match Input and Button.
 
 <ComponentPreview name="file-picker-sizes" />
 
-`size` replaces the native `size` attribute. Set a width with a class such as `w-64`.
-
 ## Guidelines
 
-- Label the picker and say which formats and sizes are accepted, in the label or in a description.
-- `accept` filters the file dialog but does not validate. Check the type and the size again on the server.
-- Use `multiple` to let people pick several files in one go.
-- Read the chosen files from `event.target.files` in `onChange`.
+- Label the picker and explain accepted formats and size limits in the label or description.
+- `accept` filters the file dialog but does not enforce validation. Always validate file type and size on the server.
+- Use `multiple` to let people select or drop several files at once.
+- Read files from `onFilesChange(files)` or `event.target.files` in `onChange`.
 
 ## API
 
-`FilePicker` accepts every prop of an `<input>` except `type`, plus:
+`FilePicker` accepts every prop of an `<input>` except `type` and `size`, plus:
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `variant` | `'input' \| 'dropzone'` | `'input'` |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `browseLabel` | `string` | `'Choose file'` |
+| `placeholder` | `string` | |
+| `removeLabel` | `string` | `'Remove file'` |
+| `onFilesChange` | `(files: File[]) => void` | |
 | `accept` | `string` | |
 | `multiple` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 
-`filePickerVariants({ size })` returns the same class names for use on other elements.
+`filePickerVariants({ variant, size })` returns the container's class names for use on other elements.
 
 ### Styling hooks
 
 | Attribute | Present on |
 | --- | --- |
-| `data-slot="file-picker"` | The input element |
-| `aria-invalid="true"` | Set it to show the error border |
-| `::file-selector-button` | The browser's button; style it with the `file:` variant |
+| `data-slot="file-picker-root"` | The outer wrapper |
+| `data-slot="file-picker"` | The control or dropzone (`data-dragging` while dragging over) |
+| `data-slot="file-picker-input"` | The hidden `<input type="file">` |
+| `data-slot="file-picker-trigger"` | The browse button in `input` mode |
+| `data-slot="file-picker-clear"` | The clear-all button |
+| `data-slot="file-picker-list"` | The selected files list |
+| `data-slot="file-picker-item"` | Each selected file row |
+| `aria-invalid="true"` | Set on the picker to show the error border |
