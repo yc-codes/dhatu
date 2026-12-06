@@ -4,7 +4,7 @@ Dhatu (धातु, "root" or "element") is an open-source set of React compone
 
 Components are copied into your project as source code with the shadcn CLI, so you own and can change every line.
 
-> **Status:** early. Browse the [component catalog](apps/www/content/docs/components/) for forms, navigation, overlays, reports and data display. The registry is not hosted yet, so `https://dhatu.dev` URLs in the docs do not resolve; run the site locally to try it.
+> **Status:** early. Browse the [component catalog](apps/www/content/docs/components/) for forms, navigation, overlays, reports and data display. The [docs and component registry](https://dhatu-ten.vercel.app) are live on Vercel.
 
 ## Stack
 

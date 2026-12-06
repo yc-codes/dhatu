@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "dhatu",
-  "homepage": "https://dhatu.dev",
+  "homepage": "https://dhatu-ten.vercel.app",
   "items": [
     {
       "name": "theme",
@@ -659,7 +659,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Button, buttonVariants } from '@/components/ui/button'`.\n\n- Pick `variant` for emphasis and `intent` for meaning. One solid primary button per view.\n- Pass `loading` while an async action runs; do not swap the label for a spinner yourself.\n- A form submit button needs `type=\"submit\"` (the default is `type=\"button\"`).\n- For navigation, style a link instead: `<a className={buttonVariants({ variant: 'outline' })} href=\"...\">`.\n\nFull reference: https://dhatu.dev/docs/components/button.md"
+      "docs": "Import: `import { Button, buttonVariants } from '@/components/ui/button'`.\n\n- Pick `variant` for emphasis and `intent` for meaning. One solid primary button per view.\n- Pass `loading` while an async action runs; do not swap the label for a spinner yourself.\n- A form submit button needs `type=\"submit\"` (the default is `type=\"button\"`).\n- For navigation, style a link instead: `<a className={buttonVariants({ variant: 'outline' })} href=\"...\">`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/button.md"
     },
     {
       "name": "badge",
@@ -675,7 +675,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Badge, badgeVariants } from '@/components/ui/badge'`.\n\n- Pick `intent` for meaning and `variant` for emphasis. The default is a soft neutral badge.\n- A badge is not interactive. For a link that looks like a badge, apply `badgeVariants()` to the link.\n- Do not rely on colour alone: the text must say what the status is.\n\nFull reference: https://dhatu.dev/docs/components/badge.md"
+      "docs": "Import: `import { Badge, badgeVariants } from '@/components/ui/badge'`.\n\n- Pick `intent` for meaning and `variant` for emphasis. The default is a soft neutral badge.\n- A badge is not interactive. For a link that looks like a badge, apply `badgeVariants()` to the link.\n- Do not rely on colour alone: the text must say what the status is.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/badge.md"
     },
     {
       "name": "separator",
@@ -690,7 +690,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Separator } from '@/components/ui/separator'`.\n\n- Horizontal by default. Pass `orientation=\"vertical\"` inside a flex row; it stretches to the row's height.\n- Use spacing, not a separator, when the groups are already visually distinct.\n\nFull reference: https://dhatu.dev/docs/components/separator.md"
+      "docs": "Import: `import { Separator } from '@/components/ui/separator'`.\n\n- Horizontal by default. Pass `orientation=\"vertical\"` inside a flex row; it stretches to the row's height.\n- Use spacing, not a separator, when the groups are already visually distinct.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/separator.md"
     },
     {
       "name": "input",
@@ -705,7 +705,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu.dev/docs/components/input.md"
+      "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/input.md"
     },
     {
       "name": "textarea",
@@ -721,7 +721,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Textarea } from '@/components/ui/textarea'`.\n\n- `size` is `sm`, `md` (default) or `lg`. Padding and text size follow Input.\n- It grows with its content. Cap the height with a class such as `max-h-60`; set a fixed height with `field-sizing-fixed h-32`.\n- Every textarea needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu.dev/docs/components/textarea.md"
+      "docs": "Import: `import { Textarea } from '@/components/ui/textarea'`.\n\n- `size` is `sm`, `md` (default) or `lg`. Padding and text size follow Input.\n- It grows with its content. Cap the height with a class such as `max-h-60`; set a fixed height with `field-sizing-fixed h-32`.\n- Every textarea needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/textarea.md"
     },
     {
       "name": "field",
@@ -736,7 +736,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Field, FieldLabel, FieldDescription, FieldError } from '@/components/ui/field'`.\n\n- Order: `FieldLabel`, the control, `FieldDescription`, `FieldError`. Do not set `id`, `htmlFor` or `aria-describedby` yourself.\n- For a Checkbox or Switch, put the control inside `FieldLabel`.\n- `FieldError` with no children shows the browser's validation message. Pass `match` (for example `match=\"valueMissing\"`) to write your own.\n- Validation runs on submit inside a Base UI `Form`; set `validationMode=\"onBlur\"` to validate without one.\n- For a server error, pass `invalid` to `Field` and `match` to `FieldError`.\n\nFull reference: https://dhatu.dev/docs/components/field.md"
+      "docs": "Import: `import { Field, FieldLabel, FieldDescription, FieldError } from '@/components/ui/field'`.\n\n- Order: `FieldLabel`, the control, `FieldDescription`, `FieldError`. Do not set `id`, `htmlFor` or `aria-describedby` yourself.\n- For a Checkbox or Switch, put the control inside `FieldLabel`.\n- `FieldError` with no children shows the browser's validation message. Pass `match` (for example `match=\"valueMissing\"`) to write your own.\n- Validation runs on submit inside a Base UI `Form`; set `validationMode=\"onBlur\"` to validate without one.\n- For a server error, pass `invalid` to `Field` and `match` to `FieldError`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/field.md"
     },
     {
       "name": "checkbox",
@@ -752,7 +752,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Checkbox } from '@/components/ui/checkbox'`.\n\n- Every checkbox needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- `size` is `sm` (14px), `md` (16px, default) or `lg` (20px). The tick scales with the box.\n- State is `checked` / `defaultChecked` with `onCheckedChange`, not `onChange`.\n- Use a checkbox when the choice is saved with a form; use a Switch when it takes effect at once.\n\nFull reference: https://dhatu.dev/docs/components/checkbox.md"
+      "docs": "Import: `import { Checkbox } from '@/components/ui/checkbox'`.\n\n- Every checkbox needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- `size` is `sm` (14px), `md` (16px, default) or `lg` (20px). The tick scales with the box.\n- State is `checked` / `defaultChecked` with `onCheckedChange`, not `onChange`.\n- Use a checkbox when the choice is saved with a form; use a Switch when it takes effect at once.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/checkbox.md"
     },
     {
       "name": "switch",
@@ -768,7 +768,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Switch } from '@/components/ui/switch'`.\n\n- Every switch needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- `size` is `sm`, `md` (default) or `lg`. The thumb and its travel follow the size.\n- State is `checked` / `defaultChecked` with `onCheckedChange`.\n- Use a switch for a setting that applies at once; use a Checkbox inside a form that is submitted.\n\nFull reference: https://dhatu.dev/docs/components/switch.md"
+      "docs": "Import: `import { Switch } from '@/components/ui/switch'`.\n\n- Every switch needs a label: wrap it and its text in a `<label>` or a `FieldLabel`.\n- `size` is `sm`, `md` (default) or `lg`. The thumb and its travel follow the size.\n- State is `checked` / `defaultChecked` with `onCheckedChange`.\n- Use a switch for a setting that applies at once; use a Checkbox inside a form that is submitted.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/switch.md"
     },
     {
       "name": "tabs",
@@ -783,7 +783,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu.dev/docs/components/tabs.md"
+      "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/tabs.md"
     },
     {
       "name": "tooltip",
@@ -799,7 +799,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Tooltip, TooltipTrigger, TooltipPopup, TooltipProvider } from '@/components/ui/tooltip'`.\n\n- Compose the trigger with `render`: `<TooltipTrigger render={<Button aria-label=\"Copy\" />}>`. Do not nest a button inside the trigger.\n- A tooltip is not shown on touch devices and is not read by screen readers. An icon-only trigger still needs `aria-label`.\n- Keep it to a few words of plain text. Never put required information or interactive content in a tooltip.\n- `variant` on `TooltipPopup` is `solid` (default, inverted colours) or `outline` (popover surface with a border). Place with `side`, `align` and `sideOffset` on the same part.\n\nFull reference: https://dhatu.dev/docs/components/tooltip.md"
+      "docs": "Import: `import { Tooltip, TooltipTrigger, TooltipPopup, TooltipProvider } from '@/components/ui/tooltip'`.\n\n- Compose the trigger with `render`: `<TooltipTrigger render={<Button aria-label=\"Copy\" />}>`. Do not nest a button inside the trigger.\n- A tooltip is not shown on touch devices and is not read by screen readers. An icon-only trigger still needs `aria-label`.\n- Keep it to a few words of plain text. Never put required information or interactive content in a tooltip.\n- `variant` on `TooltipPopup` is `solid` (default, inverted colours) or `outline` (popover surface with a border). Place with `side`, `align` and `sideOffset` on the same part.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/tooltip.md"
     },
     {
       "name": "dialog",
@@ -815,7 +815,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Dialog, DialogTrigger, DialogPopup, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from '@/components/ui/dialog'`.\n\n- Compose the trigger and close buttons with `render`: `<DialogTrigger render={<Button />}>`. Do not nest a button inside them.\n- Every dialog needs a `DialogTitle`. Put actions in `DialogFooter`, with the main action last.\n- Set the width with `size` on `DialogPopup` (`sm`, `md` default, `lg`, `xl`, `full`). Wrap long content in `DialogBody` so only that part scrolls and the header and footer stay in view.\n- Control it with `open` and `onOpenChange` when it must close after an async action. To confirm an action that cannot be undone, use `@dhatu/alert-dialog`.\n\nFull reference: https://dhatu.dev/docs/components/dialog.md"
+      "docs": "Import: `import { Dialog, DialogTrigger, DialogPopup, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from '@/components/ui/dialog'`.\n\n- Compose the trigger and close buttons with `render`: `<DialogTrigger render={<Button />}>`. Do not nest a button inside them.\n- Every dialog needs a `DialogTitle`. Put actions in `DialogFooter`, with the main action last.\n- Set the width with `size` on `DialogPopup` (`sm`, `md` default, `lg`, `xl`, `full`). Wrap long content in `DialogBody` so only that part scrolls and the header and footer stay in view.\n- Control it with `open` and `onOpenChange` when it must close after an async action. To confirm an action that cannot be undone, use `@dhatu/alert-dialog`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/dialog.md"
     },
     {
       "name": "avatar",
@@ -831,7 +831,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'`.\n\n- Put `AvatarImage` and `AvatarFallback` inside `Avatar`. The fallback shows until the image loads and when it fails.\n- `size` and `shape` go on `Avatar`; the fallback text scales with the size.\n- Wrap avatars in `AvatarGroup` to overlap them. On a surface other than the page pass `className=\"*:data-[slot=avatar]:ring-card\"`.\n- Use descriptive `alt` text for a standalone portrait. Hide the avatar with `aria-hidden` when adjacent text already names the person.\n\nFull reference: https://dhatu.dev/docs/components/avatar.md"
+      "docs": "Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'`.\n\n- Put `AvatarImage` and `AvatarFallback` inside `Avatar`. The fallback shows until the image loads and when it fails.\n- `size` and `shape` go on `Avatar`; the fallback text scales with the size.\n- Wrap avatars in `AvatarGroup` to overlap them. On a surface other than the page pass `className=\"*:data-[slot=avatar]:ring-card\"`.\n- Use descriptive `alt` text for a standalone portrait. Hide the avatar with `aria-hidden` when adjacent text already names the person.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/avatar.md"
     },
     {
       "name": "card",
@@ -847,7 +847,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from '@/components/ui/card'`.\n\n- Order: `CardHeader` (with `CardTitle`, `CardDescription` and optionally `CardAction`), then `CardContent`, then `CardFooter` for actions.\n- `size` sets the padding of every part through `--card-pad`. Do not add padding classes to the parts; use `className=\"p-0\"` on `CardContent` for edge-to-edge content.\n- `CardTitle` renders an `<h3>`. `CardAction` sits at the end of the header row.\n- Do not nest an outline card in another; use `variant=\"soft\"` or `\"ghost\"` for the inner one.\n\nFull reference: https://dhatu.dev/docs/components/card.md"
+      "docs": "Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from '@/components/ui/card'`.\n\n- Order: `CardHeader` (with `CardTitle`, `CardDescription` and optionally `CardAction`), then `CardContent`, then `CardFooter` for actions.\n- `size` sets the padding of every part through `--card-pad`. Do not add padding classes to the parts; use `className=\"p-0\"` on `CardContent` for edge-to-edge content.\n- `CardTitle` renders an `<h3>`. `CardAction` sits at the end of the header row.\n- Do not nest an outline card in another; use `variant=\"soft\"` or `\"ghost\"` for the inner one.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/card.md"
     },
     {
       "name": "table",
@@ -863,7 +863,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Table, TableContainer, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from '@/components/ui/table'`.\n\n- `size` (`sm`, `md` default, `lg`) and `variant` (`lines` default, `striped`, `grid`) go on `Table` only; cells read them.\n- Add a `TableCaption` and give every `TableHead` a `scope` (`col`, or `row` for a row header).\n- Wrap a table that can overflow in `TableContainer` and pass it `aria-label` or `aria-labelledby` (required by its type): it is a focusable scroll region and needs a name.\n- Put totals in `TableFooter`, and align numeric columns with `className=\"text-end\"`.\n\nFull reference: https://dhatu.dev/docs/components/table.md"
+      "docs": "Import: `import { Table, TableContainer, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from '@/components/ui/table'`.\n\n- `size` (`sm`, `md` default, `lg`) and `variant` (`lines` default, `striped`, `grid`) go on `Table` only; cells read them.\n- Add a `TableCaption` and give every `TableHead` a `scope` (`col`, or `row` for a row header).\n- Wrap a table that can overflow in `TableContainer` and pass it `aria-label` or `aria-labelledby` (required by its type): it is a focusable scroll region and needs a name.\n- Put totals in `TableFooter`, and align numeric columns with `className=\"text-end\"`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/table.md"
     },
     {
       "name": "breadcrumb",
@@ -879,7 +879,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbEllipsis, BreadcrumbCurrent } from '@/components/ui/breadcrumb'`.\n\n- Structure: `Breadcrumb > BreadcrumbList > BreadcrumbItem`, with a `BreadcrumbSeparator` between items as a sibling of `BreadcrumbItem` (it is an `li` itself).\n- Give each ancestor a `BreadcrumbLink` with a real `href` and finish with `BreadcrumbCurrent`, which sets `aria-current=\"page\"`.\n- `BreadcrumbSeparator` draws a chevron; pass children to replace it. `BreadcrumbEllipsis` stands in for hidden levels; its children are its visually hidden label.\n- `size` (`sm`, `md` default) goes on `Breadcrumb`.\n\nFull reference: https://dhatu.dev/docs/components/breadcrumb.md"
+      "docs": "Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbEllipsis, BreadcrumbCurrent } from '@/components/ui/breadcrumb'`.\n\n- Structure: `Breadcrumb > BreadcrumbList > BreadcrumbItem`, with a `BreadcrumbSeparator` between items as a sibling of `BreadcrumbItem` (it is an `li` itself).\n- Give each ancestor a `BreadcrumbLink` with a real `href` and finish with `BreadcrumbCurrent`, which sets `aria-current=\"page\"`.\n- `BreadcrumbSeparator` draws a chevron; pass children to replace it. `BreadcrumbEllipsis` stands in for hidden levels; its children are its visually hidden label.\n- `size` (`sm`, `md` default) goes on `Breadcrumb`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/breadcrumb.md"
     },
     {
       "name": "pagination",
@@ -895,7 +895,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Pagination, PaginationList, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from '@/components/ui/pagination'`.\n\n- Structure: `Pagination > PaginationList > PaginationItem`, with one link or ellipsis in each item.\n- Mark the current page with `aria-current=\"page\"` on its `PaginationLink`; that attribute styles it. Give numbered links an `aria-label` such as \"Page 3\".\n- `variant` (`solid` default, `soft`, `outline`) and `size` (`sm`, `md` default, `lg`) go on `Pagination` only.\n- `PaginationPrevious` and `PaginationNext` render their own text, chevron and `rel`. When there is no page to go to, omit `href` and set `aria-disabled=\"true\"`.\n- Use real URLs so pages can be opened in a new tab.\n\nFull reference: https://dhatu.dev/docs/components/pagination.md"
+      "docs": "Import: `import { Pagination, PaginationList, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from '@/components/ui/pagination'`.\n\n- Structure: `Pagination > PaginationList > PaginationItem`, with one link or ellipsis in each item.\n- Mark the current page with `aria-current=\"page\"` on its `PaginationLink`; that attribute styles it. Give numbered links an `aria-label` such as \"Page 3\".\n- `variant` (`solid` default, `soft`, `outline`) and `size` (`sm`, `md` default, `lg`) go on `Pagination` only.\n- `PaginationPrevious` and `PaginationNext` render their own text, chevron and `rel`. When there is no page to go to, omit `href` and set `aria-disabled=\"true\"`.\n- Use real URLs so pages can be opened in a new tab.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/pagination.md"
     },
     {
       "name": "skeleton",
@@ -911,7 +911,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Skeleton } from '@/components/ui/skeleton'`.\n\n- `shape=\"block\"` (default) needs a height and width class. `shape=\"circle\"` needs one dimension (`size-10`). `shape=\"text\"` is one line of text: full width, sized by the font size it inherits.\n- Match each placeholder to the size of its final content.\n- A skeleton is `aria-hidden`. Wrap the group in `role=\"status\"` with an `sr-only` message, or set `aria-busy` on the region being updated.\n\nFull reference: https://dhatu.dev/docs/components/skeleton.md"
+      "docs": "Import: `import { Skeleton } from '@/components/ui/skeleton'`.\n\n- `shape=\"block\"` (default) needs a height and width class. `shape=\"circle\"` needs one dimension (`size-10`). `shape=\"text\"` is one line of text: full width, sized by the font size it inherits.\n- Match each placeholder to the size of its final content.\n- A skeleton is `aria-hidden`. Wrap the group in `role=\"status\"` with an `sr-only` message, or set `aria-busy` on the region being updated.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/skeleton.md"
     },
     {
       "name": "alert",
@@ -927,7 +927,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Alert, AlertTitle, AlertDescription, AlertActions } from '@/components/ui/alert'`.\n\n- Pick `intent` for meaning and `variant` for emphasis. The default is a soft neutral alert.\n- Pass an icon as the first direct child (`<Alert><TriangleAlert />...`). It gets its own column and the title's colour; do not wrap it.\n- Put buttons in `AlertActions` after the description. On a solid alert give a button `className=\"[--btn:var(--alert-fg)] [--btn-fg:var(--alert)]\"`.\n- Add `role=\"alert\"` only to an urgent message inserted after an action. A static notice needs no role.\n\nFull reference: https://dhatu.dev/docs/components/alert.md"
+      "docs": "Import: `import { Alert, AlertTitle, AlertDescription, AlertActions } from '@/components/ui/alert'`.\n\n- Pick `intent` for meaning and `variant` for emphasis. The default is a soft neutral alert.\n- Pass an icon as the first direct child (`<Alert><TriangleAlert />...`). It gets its own column and the title's colour; do not wrap it.\n- Put buttons in `AlertActions` after the description. On a solid alert give a button `className=\"[--btn:var(--alert-fg)] [--btn-fg:var(--alert)]\"`.\n- Add `role=\"alert\"` only to an urgent message inserted after an action. A static notice needs no role.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/alert.md"
     },
     {
       "name": "progress",
@@ -943,7 +943,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from '@/components/ui/progress'`.\n\n- Set `value` (and `max` if it is not 100) on `Progress`. Nest `ProgressIndicator` inside `ProgressTrack`.\n- `intent` and `size` go on `Progress` only; the track and indicator read them through `--progress` and `--progress-height`.\n- Use `ProgressLabel` to name the task, or pass `aria-label` to `Progress`. `ProgressValue` prints the formatted value.\n\nFull reference: https://dhatu.dev/docs/components/progress.md"
+      "docs": "Import: `import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from '@/components/ui/progress'`.\n\n- Set `value` (and `max` if it is not 100) on `Progress`. Nest `ProgressIndicator` inside `ProgressTrack`.\n- `intent` and `size` go on `Progress` only; the track and indicator read them through `--progress` and `--progress-height`.\n- Use `ProgressLabel` to name the task, or pass `aria-label` to `Progress`. `ProgressValue` prints the formatted value.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/progress.md"
     },
     {
       "name": "number-field",
@@ -959,7 +959,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { NumberField, NumberFieldGroup, NumberFieldDecrement, NumberFieldInput, NumberFieldIncrement } from '@/components/ui/number-field'`.\n\n- Set `min`, `max`, `step`, `format` and `size` on `NumberField`. `size` is `sm`, `md` (default) or `lg` and reaches every part.\n- Order the parts decrement, input, increment inside `NumberFieldGroup`.\n- The buttons draw minus and plus icons when they have no children. Give both buttons and the input an `aria-label`, or label the input with a `FieldLabel`.\n- The value is a `number | null`; read it with `onValueChange`.\n\nFull reference: https://dhatu.dev/docs/components/number-field.md"
+      "docs": "Import: `import { NumberField, NumberFieldGroup, NumberFieldDecrement, NumberFieldInput, NumberFieldIncrement } from '@/components/ui/number-field'`.\n\n- Set `min`, `max`, `step`, `format` and `size` on `NumberField`. `size` is `sm`, `md` (default) or `lg` and reaches every part.\n- Order the parts decrement, input, increment inside `NumberFieldGroup`.\n- The buttons draw minus and plus icons when they have no children. Give both buttons and the input an `aria-label`, or label the input with a `FieldLabel`.\n- The value is a `number | null`; read it with `onValueChange`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/number-field.md"
     },
     {
       "name": "accordion",
@@ -975,7 +975,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from '@/components/ui/accordion'`.\n\n- Structure: `Accordion > AccordionItem > AccordionHeader > AccordionTrigger`, then `AccordionPanel` as a sibling of the header.\n- `variant` (`outline` default, `separated`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `Accordion` only.\n- `value` and `defaultValue` are arrays of item values. Pass `multiple` to allow several open panels.\n- `AccordionTrigger` renders its own chevron after its children; do not add an expand icon.\n\nFull reference: https://dhatu.dev/docs/components/accordion.md"
+      "docs": "Import: `import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from '@/components/ui/accordion'`.\n\n- Structure: `Accordion > AccordionItem > AccordionHeader > AccordionTrigger`, then `AccordionPanel` as a sibling of the header.\n- `variant` (`outline` default, `separated`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `Accordion` only.\n- `value` and `defaultValue` are arrays of item values. Pass `multiple` to allow several open panels.\n- `AccordionTrigger` renders its own chevron after its children; do not add an expand icon.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/accordion.md"
     },
     {
       "name": "select",
@@ -991,7 +991,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Select, SelectTrigger, SelectValue, SelectIcon, SelectPopup, SelectList, SelectItem, SelectItemText, SelectItemIndicator } from '@/components/ui/select'`.\n\n- Pass `items` (an array of `{ value, label }` or a value-to-label map) to `Select` so `SelectValue` shows the label of the stored value.\n- `size` goes on `SelectTrigger`: `sm`, `md` (default) or `lg`, the same heights as Input and Button. Set a width with a class such as `w-48`.\n- Put `<SelectValue />` and `<SelectIcon />` in the trigger, and `<SelectItemText>` plus `<SelectItemIndicator />` in each `SelectItem`. The icon parts draw a chevron and a tick by default.\n- Group items with `SelectGroup` and `SelectGroupLabel`, and divide groups with `SelectSeparator`.\n- Label it with a `FieldLabel` inside `Field`, or pass `aria-label` to `SelectTrigger`.\n\nFull reference: https://dhatu.dev/docs/components/select.md"
+      "docs": "Import: `import { Select, SelectTrigger, SelectValue, SelectIcon, SelectPopup, SelectList, SelectItem, SelectItemText, SelectItemIndicator } from '@/components/ui/select'`.\n\n- Pass `items` (an array of `{ value, label }` or a value-to-label map) to `Select` so `SelectValue` shows the label of the stored value.\n- `size` goes on `SelectTrigger`: `sm`, `md` (default) or `lg`, the same heights as Input and Button. Set a width with a class such as `w-48`.\n- Put `<SelectValue />` and `<SelectIcon />` in the trigger, and `<SelectItemText>` plus `<SelectItemIndicator />` in each `SelectItem`. The icon parts draw a chevron and a tick by default.\n- Group items with `SelectGroup` and `SelectGroupLabel`, and divide groups with `SelectSeparator`.\n- Label it with a `FieldLabel` inside `Field`, or pass `aria-label` to `SelectTrigger`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/select.md"
     },
     {
       "name": "combobox",
@@ -1007,7 +1007,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Combobox, ComboboxInputGroup, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxPopup, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemIndicator } from '@/components/ui/combobox'`.\n\n- Pass the collection to `items` and give `ComboboxList` a function child that renders one `ComboboxItem`. The file needs `'use client'` because of that function.\n- `size` goes on `ComboboxInput`: `sm`, `md` (default) or `lg`, the same heights as Input and Button.\n- `ComboboxClear` and `ComboboxTrigger` are icon buttons inside the input's edge. Both must be inside a `ComboboxInputGroup` next to the input, and both require `aria-label`.\n- Groups: pass `{ value, items }[]` as `items`, render a `ComboboxGroup items={group.items}` with a `ComboboxGroupLabel`, and render its items through `ComboboxCollection`.\n- Multiple selection: add `multiple`, then inside `ComboboxInputGroup` use `ComboboxValue` with a function child that renders `ComboboxChips` containing one `ComboboxChip` (with a `ComboboxChipRemove aria-label`) per selected item and a `ComboboxChipsInput`. `size` then goes on `ComboboxChips`.\n- Label it with a `<label>` or `FieldLabel`, or pass `aria-label` to the input.\n\nFull reference: https://dhatu.dev/docs/components/combobox.md"
+      "docs": "Import: `import { Combobox, ComboboxInputGroup, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxPopup, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemIndicator } from '@/components/ui/combobox'`.\n\n- Pass the collection to `items` and give `ComboboxList` a function child that renders one `ComboboxItem`. The file needs `'use client'` because of that function.\n- `size` goes on `ComboboxInput`: `sm`, `md` (default) or `lg`, the same heights as Input and Button.\n- `ComboboxClear` and `ComboboxTrigger` are icon buttons inside the input's edge. Both must be inside a `ComboboxInputGroup` next to the input, and both require `aria-label`.\n- Groups: pass `{ value, items }[]` as `items`, render a `ComboboxGroup items={group.items}` with a `ComboboxGroupLabel`, and render its items through `ComboboxCollection`.\n- Multiple selection: add `multiple`, then inside `ComboboxInputGroup` use `ComboboxValue` with a function child that renders `ComboboxChips` containing one `ComboboxChip` (with a `ComboboxChipRemove aria-label`) per selected item and a `ComboboxChipsInput`. `size` then goes on `ComboboxChips`.\n- Label it with a `<label>` or `FieldLabel`, or pass `aria-label` to the input.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/combobox.md"
     },
     {
       "name": "menu",
@@ -1023,7 +1023,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuSeparator, MenuGroup, MenuGroupLabel, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSubmenu, MenuSubmenuTrigger, MenuShortcut } from '@/components/ui/menu'`.\n\n- `MenuTrigger` is unstyled. Compose it with `render`: `<MenuTrigger render={<Button variant=\"outline\" intent=\"neutral\" />}>`. Do not nest a button inside it.\n- Handle an action with `onClick` on `MenuItem`. Give a deleting action `intent=\"destructive\"` and put it last, after a `MenuSeparator`.\n- `MenuCheckboxItem` and `MenuRadioItem` draw their own check mark and dot; do not add an icon. Radio items go inside a `MenuRadioGroup`, which holds `value` and `onValueChange`.\n- A submenu is `<MenuSubmenu><MenuSubmenuTrigger>Label</MenuSubmenuTrigger><MenuPopup alignOffset={-5}>...</MenuPopup></MenuSubmenu>`. The trigger adds its own chevron. `<MenuShortcut>⌘N</MenuShortcut>` inside an item shows a key hint; it does not bind the key.\n\nFull reference: https://dhatu.dev/docs/components/menu.md"
+      "docs": "Import: `import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuSeparator, MenuGroup, MenuGroupLabel, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSubmenu, MenuSubmenuTrigger, MenuShortcut } from '@/components/ui/menu'`.\n\n- `MenuTrigger` is unstyled. Compose it with `render`: `<MenuTrigger render={<Button variant=\"outline\" intent=\"neutral\" />}>`. Do not nest a button inside it.\n- Handle an action with `onClick` on `MenuItem`. Give a deleting action `intent=\"destructive\"` and put it last, after a `MenuSeparator`.\n- `MenuCheckboxItem` and `MenuRadioItem` draw their own check mark and dot; do not add an icon. Radio items go inside a `MenuRadioGroup`, which holds `value` and `onValueChange`.\n- A submenu is `<MenuSubmenu><MenuSubmenuTrigger>Label</MenuSubmenuTrigger><MenuPopup alignOffset={-5}>...</MenuPopup></MenuSubmenu>`. The trigger adds its own chevron. `<MenuShortcut>⌘N</MenuShortcut>` inside an item shows a key hint; it does not bind the key.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/menu.md"
     },
     {
       "name": "popover",
@@ -1039,7 +1039,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Popover, PopoverTrigger, PopoverPopup, PopoverTitle, PopoverDescription, PopoverArrow, PopoverClose } from '@/components/ui/popover'`.\n\n- `PopoverTrigger` and `PopoverClose` are unstyled. Compose them with `render`: `<PopoverTrigger render={<Button variant=\"outline\" intent=\"neutral\" />}>`. Do not nest a button inside them.\n- `size` on `PopoverPopup` (`sm`, `md` default, `lg`) caps the width. Place it with `side`, `align` and `sideOffset` on the same part.\n- Name the popover with `PopoverTitle`.\n- For an arrow, put `<PopoverArrow />` first inside `PopoverPopup` and raise `sideOffset` to about 10. A popup with an arrow does not scroll.\n\nFull reference: https://dhatu.dev/docs/components/popover.md"
+      "docs": "Import: `import { Popover, PopoverTrigger, PopoverPopup, PopoverTitle, PopoverDescription, PopoverArrow, PopoverClose } from '@/components/ui/popover'`.\n\n- `PopoverTrigger` and `PopoverClose` are unstyled. Compose them with `render`: `<PopoverTrigger render={<Button variant=\"outline\" intent=\"neutral\" />}>`. Do not nest a button inside them.\n- `size` on `PopoverPopup` (`sm`, `md` default, `lg`) caps the width. Place it with `side`, `align` and `sideOffset` on the same part.\n- Name the popover with `PopoverTitle`.\n- For an arrow, put `<PopoverArrow />` first inside `PopoverPopup` and raise `sideOffset` to about 10. A popup with an arrow does not scroll.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/popover.md"
     },
     {
       "name": "radio-group",
@@ -1055,7 +1055,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Radio, RadioGroup } from '@/components/ui/radio-group'`.\n\n- Put each `Radio` in a `<label>` with its text, and give each a stable `value`. Name the group with `aria-label` or `aria-labelledby`.\n- `orientation` on `RadioGroup` is `vertical` (default, a column) or `horizontal` (a wrapping row). It only changes the layout; `className` is merged with it.\n- `size` on `Radio` is `sm` (16px), `md` (20px, default) or `lg` (24px). The dot scales with the circle.\n- State is `value` / `defaultValue` with `onValueChange` on `RadioGroup`; set `name` there for form submission.\n\nFull reference: https://dhatu.dev/docs/components/radio-group.md"
+      "docs": "Import: `import { Radio, RadioGroup } from '@/components/ui/radio-group'`.\n\n- Put each `Radio` in a `<label>` with its text, and give each a stable `value`. Name the group with `aria-label` or `aria-labelledby`.\n- `orientation` on `RadioGroup` is `vertical` (default, a column) or `horizontal` (a wrapping row). It only changes the layout; `className` is merged with it.\n- `size` on `Radio` is `sm` (16px), `md` (20px, default) or `lg` (24px). The dot scales with the circle.\n- State is `value` / `defaultValue` with `onValueChange` on `RadioGroup`; set `name` there for form submission.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/radio-group.md"
     },
     {
       "name": "metric",
@@ -1071,7 +1071,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Metric, MetricLabel, MetricValue, MetricDelta, MetricDescription } from '@/components/ui/metric'`.\n\n- Compose in this order inside `Metric`: `MetricLabel`, `MetricValue`, then optional `MetricDelta` and `MetricDescription`. It renders a `<dl>`.\n- `MetricDelta intent` says whether the change is good (`success`) or bad (`destructive`), not whether it went up or down. Write the sign and the comparison in the text: \"+12% vs last month\".\n- `size` scales the value and the padding. Lay several metrics out in a grid of equal columns.\n\nFull reference: https://dhatu.dev/docs/components/metric.md"
+      "docs": "Import: `import { Metric, MetricLabel, MetricValue, MetricDelta, MetricDescription } from '@/components/ui/metric'`.\n\n- Compose in this order inside `Metric`: `MetricLabel`, `MetricValue`, then optional `MetricDelta` and `MetricDescription`. It renders a `<dl>`.\n- `MetricDelta intent` says whether the change is good (`success`) or bad (`destructive`), not whether it went up or down. Write the sign and the comparison in the text: \"+12% vs last month\".\n- `size` scales the value and the padding. Lay several metrics out in a grid of equal columns.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/metric.md"
     },
     {
       "name": "empty-state",
@@ -1087,7 +1087,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`.\n\n- `variant` (`outline` default, `soft`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `EmptyState`; the parts take no props.\n- Put an svg icon inside `EmptyStateIcon` and buttons inside `EmptyStateActions`. Only the title is required.\n- Say why the collection is empty (no data yet, or a filter with no results) and offer an action only when it resolves that.\n- Use `ghost` inside a card or another container that already has a border.\n\nFull reference: https://dhatu.dev/docs/components/empty-state.md"
+      "docs": "Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`.\n\n- `variant` (`outline` default, `soft`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `EmptyState`; the parts take no props.\n- Put an svg icon inside `EmptyStateIcon` and buttons inside `EmptyStateActions`. Only the title is required.\n- Say why the collection is empty (no data yet, or a filter with no results) and offer an action only when it resolves that.\n- Use `ghost` inside a card or another container that already has a border.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/empty-state.md"
     },
     {
       "name": "verification-code",
@@ -1103,7 +1103,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { VerificationCode, VerificationCodeInput, VerificationCodeSeparator } from '@/components/ui/verification-code'`.\n\n- Set `length` on `VerificationCode` and render exactly that many `VerificationCodeInput` children.\n- `size` goes on `VerificationCode`: `sm`, `md` (default) or `lg`.\n- Label the field with `<label htmlFor>` pointing at the root's `id`, or a `FieldLabel`. An `aria-label` on the first input is ignored; give every later input one (`Digit 2 of 6`).\n- Place `<VerificationCodeSeparator />` between inputs for a grouped layout such as 123-456. It is decorative and `aria-hidden`.\n- Use `onValueComplete` to react when every box is filled.\n\nFull reference: https://dhatu.dev/docs/components/verification-code.md"
+      "docs": "Import: `import { VerificationCode, VerificationCodeInput, VerificationCodeSeparator } from '@/components/ui/verification-code'`.\n\n- Set `length` on `VerificationCode` and render exactly that many `VerificationCodeInput` children.\n- `size` goes on `VerificationCode`: `sm`, `md` (default) or `lg`.\n- Label the field with `<label htmlFor>` pointing at the root's `id`, or a `FieldLabel`. An `aria-label` on the first input is ignored; give every later input one (`Digit 2 of 6`).\n- Place `<VerificationCodeSeparator />` between inputs for a grouped layout such as 123-456. It is decorative and `aria-hidden`.\n- Use `onValueComplete` to react when every box is filled.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/verification-code.md"
     },
     {
       "name": "password-input",
@@ -1135,7 +1135,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Rating } from '@/components/ui/rating'`.\n\n- `labels` is required: one accessible name per star, lowest score first. Its length is the number of stars.\n- The value is a number starting at 1. Control it with `value` and `onValueChange`, or set `defaultValue`.\n- `size` is `sm`, `md` (default) or `lg`; the option heights match Input and Button.\n- Name the group with `aria-label` or `aria-labelledby`.\n\nFull reference: https://dhatu.dev/docs/components/rating.md"
+      "docs": "Import: `import { Rating } from '@/components/ui/rating'`.\n\n- `labels` is required: one accessible name per star, lowest score first. Its length is the number of stars.\n- The value is a number starting at 1. Control it with `value` and `onValueChange`, or set `defaultValue`.\n- `size` is `sm`, `md` (default) or `lg`; the option heights match Input and Button.\n- Name the group with `aria-label` or `aria-labelledby`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/rating.md"
     },
     {
       "name": "file-picker",
@@ -1151,7 +1151,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { FilePicker } from '@/components/ui/file-picker'`.\n\n- It is an `<input type=\"file\">`: use `accept` to filter the file dialog, `multiple` to allow several files, and read `event.target.files` in `onChange`.\n- `size` is `sm`, `md` (default) or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Label the input and state the accepted formats.\n- Mark an error with `aria-invalid`.\n\nFull reference: https://dhatu.dev/docs/components/file-picker.md"
+      "docs": "Import: `import { FilePicker } from '@/components/ui/file-picker'`.\n\n- It is an `<input type=\"file\">`: use `accept` to filter the file dialog, `multiple` to allow several files, and read `event.target.files` in `onChange`.\n- `size` is `sm`, `md` (default) or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Label the input and state the accepted formats.\n- Mark an error with `aria-invalid`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/file-picker.md"
     },
     {
       "name": "color-picker",
@@ -1167,7 +1167,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { ColorPicker } from '@/components/ui/color-picker'`.\n\n- It is an `<input type=\"color\">`: the value is a six-digit hex string such as `#5b5bd6`, controlled with `value` and `onChange`.\n- `size` is `sm`, `md` (default) or `lg`.\n- Give the swatch a visible label or an `aria-label`.\n\nFull reference: https://dhatu.dev/docs/components/color-picker.md"
+      "docs": "Import: `import { ColorPicker } from '@/components/ui/color-picker'`.\n\n- It is an `<input type=\"color\">`: the value is a six-digit hex string such as `#5b5bd6`, controlled with `value` and `onChange`.\n- `size` is `sm`, `md` (default) or `lg`.\n- Give the swatch a visible label or an `aria-label`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/color-picker.md"
     },
     {
       "name": "chart",
@@ -1199,7 +1199,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { ToastProvider, ToastViewport, useToastManager } from '@/components/ui/toast'`.\n\n- Mount one `<ToastViewport />` inside `<ToastProvider>`. From a descendant call `useToastManager().add({ title, description, type })`.\n- `type` is `'primary'`, `'success'`, `'warning'` or `'destructive'`; omit it for a neutral toast. `promise()` sets `'error'`, which is styled like `'destructive'`.\n- Pass `actionProps: { children: 'Undo', onClick }` to `add()` to show an action button.\n- `position` on `ToastViewport` is `'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'` (default `'bottom-end'`). Set `dismissLabel` to localise the close button.\n\nFull reference: https://dhatu.dev/docs/components/toast.md"
+      "docs": "Import: `import { ToastProvider, ToastViewport, useToastManager } from '@/components/ui/toast'`.\n\n- Mount one `<ToastViewport />` inside `<ToastProvider>`. From a descendant call `useToastManager().add({ title, description, type })`.\n- `type` is `'primary'`, `'success'`, `'warning'` or `'destructive'`; omit it for a neutral toast. `promise()` sets `'error'`, which is styled like `'destructive'`.\n- Pass `actionProps: { children: 'Undo', onClick }` to `add()` to show an action button.\n- `position` on `ToastViewport` is `'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'` (default `'bottom-end'`). Set `dismissLabel` to localise the close button.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/toast.md"
     },
     {
       "name": "sidebar",
@@ -1215,7 +1215,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Sidebar, SidebarHeader, SidebarGroup, SidebarLabel, SidebarLink, SidebarBadge, SidebarFooter } from '@/components/ui/sidebar'`.\n\n- `Sidebar` is a `nav`: give it an `aria-label`. `variant` (`outline` default, `ghost`) and `size` (`sm`, `md` default) go on it.\n- Mark the current link with `aria-current=\"page\"`; that attribute styles it.\n- Inside `SidebarLink`, put an svg icon first and an optional `SidebarBadge` last; the link sizes the icon and pushes the badge to the end.\n- `ghost` has no border, background or padding. Use it when the surrounding layout already provides them.\n- Set the width where you place it, for example `className=\"w-64\"`.\n\nFull reference: https://dhatu.dev/docs/components/sidebar.md"
+      "docs": "Import: `import { Sidebar, SidebarHeader, SidebarGroup, SidebarLabel, SidebarLink, SidebarBadge, SidebarFooter } from '@/components/ui/sidebar'`.\n\n- `Sidebar` is a `nav`: give it an `aria-label`. `variant` (`outline` default, `ghost`) and `size` (`sm`, `md` default) go on it.\n- Mark the current link with `aria-current=\"page\"`; that attribute styles it.\n- Inside `SidebarLink`, put an svg icon first and an optional `SidebarBadge` last; the link sizes the icon and pushes the badge to the end.\n- `ghost` has no border, background or padding. Use it when the surrounding layout already provides them.\n- Set the width where you place it, for example `className=\"w-64\"`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/sidebar.md"
     },
     {
       "name": "disclosure",
@@ -1231,7 +1231,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Disclosure, DisclosureSummary, DisclosureContent } from '@/components/ui/disclosure'`.\n\n- `variant` (`outline` default, `soft`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `Disclosure`.\n- It is a native `details` element: control it with `open` and `onToggle`, and it needs no client component.\n- Use it for one optional detail with a short, specific summary. For several related sections use Accordion.\n\nFull reference: https://dhatu.dev/docs/components/disclosure.md"
+      "docs": "Import: `import { Disclosure, DisclosureSummary, DisclosureContent } from '@/components/ui/disclosure'`.\n\n- `variant` (`outline` default, `soft`, `ghost`) and `size` (`sm`, `md` default, `lg`) go on `Disclosure`.\n- It is a native `details` element: control it with `open` and `onToggle`, and it needs no client component.\n- Use it for one optional detail with a short, specific summary. For several related sections use Accordion.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/disclosure.md"
     },
     {
       "name": "toggle-group",
@@ -1247,7 +1247,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { ToggleGroup, ToggleItem } from '@/components/ui/toggle-group'`.\n\n- The value is always a `string[]`, even for single selection: `defaultValue={['week']}`. Pass `multiple` to allow several pressed items.\n- `variant` is `outline` (default, a bordered container with padding) or `ghost` (no container, items line up with Input and Button heights).\n- `size` goes on `ToggleGroup`, not on `ToggleItem`: `sm`, `md` (default) or `lg`.\n- Icons inside `ToggleItem` are sized to 16px. Name the group with `aria-label`, and give icon-only or abbreviated items an `aria-label` too.\n\nFull reference: https://dhatu.dev/docs/components/toggle-group.md"
+      "docs": "Import: `import { ToggleGroup, ToggleItem } from '@/components/ui/toggle-group'`.\n\n- The value is always a `string[]`, even for single selection: `defaultValue={['week']}`. Pass `multiple` to allow several pressed items.\n- `variant` is `outline` (default, a bordered container with padding) or `ghost` (no container, items line up with Input and Button heights).\n- `size` goes on `ToggleGroup`, not on `ToggleItem`: `sm`, `md` (default) or `lg`.\n- Icons inside `ToggleItem` are sized to 16px. Name the group with `aria-label`, and give icon-only or abbreviated items an `aria-label` too.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/toggle-group.md"
     },
     {
       "name": "drawer",
@@ -1263,7 +1263,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Drawer, DrawerTrigger, DrawerPopup, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer'`.\n\n- Set the edge with `side` on `Drawer` (`right` default, `left`, `top`, `bottom`). `DrawerPopup` reads it from the root; do not pass `side` or `swipeDirection` anywhere else.\n- `size` on `DrawerPopup` (`sm`, `md` default, `lg`) is the width of a left or right drawer and the greatest height of a top or bottom one.\n- `DrawerTrigger` and `DrawerClose` are unstyled. Compose them with `render`: `<DrawerTrigger render={<Button />}>`. Do not nest a button inside them.\n- Put scrolling content in `DrawerBody` and actions in `DrawerFooter`. Every drawer needs a `DrawerTitle` and a visible `DrawerClose`.\n\nFull reference: https://dhatu.dev/docs/components/drawer.md"
+      "docs": "Import: `import { Drawer, DrawerTrigger, DrawerPopup, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer'`.\n\n- Set the edge with `side` on `Drawer` (`right` default, `left`, `top`, `bottom`). `DrawerPopup` reads it from the root; do not pass `side` or `swipeDirection` anywhere else.\n- `size` on `DrawerPopup` (`sm`, `md` default, `lg`) is the width of a left or right drawer and the greatest height of a top or bottom one.\n- `DrawerTrigger` and `DrawerClose` are unstyled. Compose them with `render`: `<DrawerTrigger render={<Button />}>`. Do not nest a button inside them.\n- Put scrolling content in `DrawerBody` and actions in `DrawerFooter`. Every drawer needs a `DrawerTitle` and a visible `DrawerClose`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/drawer.md"
     },
     {
       "name": "calendar",
@@ -1279,7 +1279,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Calendar } from '@/components/ui/calendar'`.\n\n- Use `mode` (`single`, `multiple`, `range`) to choose a selection model. Pass `selected` and `onSelect` together for controlled selection.\n- `size` (`sm`, `md` default, `lg`) scales every day cell and nav button; use `lg` on touch screens.\n- `variant=\"outline\"` (default) is a bordered card. Use `variant=\"ghost\"` inside a popover, card or dialog that already has a border and padding.\n- Give it an `aria-label` that says what the date is for. Set `locale`, `weekStartsOn`, `disabled`, `startMonth` and `endMonth` to match booking rules.\n\nFull reference: https://dhatu.dev/docs/components/calendar.md"
+      "docs": "Import: `import { Calendar } from '@/components/ui/calendar'`.\n\n- Use `mode` (`single`, `multiple`, `range`) to choose a selection model. Pass `selected` and `onSelect` together for controlled selection.\n- `size` (`sm`, `md` default, `lg`) scales every day cell and nav button; use `lg` on touch screens.\n- `variant=\"outline\"` (default) is a bordered card. Use `variant=\"ghost\"` inside a popover, card or dialog that already has a border and padding.\n- Give it an `aria-label` that says what the date is for. Set `locale`, `weekStartsOn`, `disabled`, `startMonth` and `endMonth` to match booking rules.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/calendar.md"
     },
     {
       "name": "signature-pad",
@@ -1311,7 +1311,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Stepper, StepperItem, StepperTitle, StepperDescription } from '@/components/ui/stepper'`.\n\n- `orientation` (`horizontal` default, `vertical`) and `size` (`sm`, `md` default, `lg`) go on `Stepper`. Give it an `aria-label`.\n- Set `status` on each `StepperItem`: `upcoming` (default), `current` (also sets `aria-current=\"step\"`) or `complete` (shows a check). Mark exactly one step as current.\n- Markers are numbered by a CSS counter; do not pass an index or render a number.\n- A complete step is prefixed with visually hidden text, \"Completed\". Translate it with `completeLabel`.\n- Put a link inside `StepperTitle` only for steps the user can go back to.\n\nFull reference: https://dhatu.dev/docs/components/stepper.md"
+      "docs": "Import: `import { Stepper, StepperItem, StepperTitle, StepperDescription } from '@/components/ui/stepper'`.\n\n- `orientation` (`horizontal` default, `vertical`) and `size` (`sm`, `md` default, `lg`) go on `Stepper`. Give it an `aria-label`.\n- Set `status` on each `StepperItem`: `upcoming` (default), `current` (also sets `aria-current=\"step\"`) or `complete` (shows a check). Mark exactly one step as current.\n- Markers are numbered by a CSS counter; do not pass an index or render a number.\n- A complete step is prefixed with visually hidden text, \"Completed\". Translate it with `completeLabel`.\n- Put a link inside `StepperTitle` only for steps the user can go back to.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/stepper.md"
     },
     {
       "name": "toolbar",
@@ -1327,7 +1327,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Toolbar, ToolbarGroup, ToolbarButton, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'`.\n\n- Give `Toolbar` an `aria-label`. `variant` (`outline` default, `ghost`) and `size` (`sm`, `md` default, `lg`) go on it; buttons and links read the size.\n- Use `ToolbarButton` for actions and `ToolbarLink` for destinations. Give an icon-only button an `aria-label`.\n- A button with `aria-pressed=\"true\"` shows as pressed. For a toggle, set it yourself or pass `render={<Toggle />}` from `@base-ui/react/toggle`.\n- For a menu, pass the trigger to the button: `<ToolbarButton render={<MenuTrigger />}>`. For a tooltip, pass the button to the trigger: `<TooltipTrigger render={<ToolbarButton />}>`.\n- Wrap related buttons in `ToolbarGroup` and put a `ToolbarSeparator` between groups.\n\nFull reference: https://dhatu.dev/docs/components/toolbar.md"
+      "docs": "Import: `import { Toolbar, ToolbarGroup, ToolbarButton, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'`.\n\n- Give `Toolbar` an `aria-label`. `variant` (`outline` default, `ghost`) and `size` (`sm`, `md` default, `lg`) go on it; buttons and links read the size.\n- Use `ToolbarButton` for actions and `ToolbarLink` for destinations. Give an icon-only button an `aria-label`.\n- A button with `aria-pressed=\"true\"` shows as pressed. For a toggle, set it yourself or pass `render={<Toggle />}` from `@base-ui/react/toggle`.\n- For a menu, pass the trigger to the button: `<ToolbarButton render={<MenuTrigger />}>`. For a tooltip, pass the button to the trigger: `<TooltipTrigger render={<ToolbarButton />}>`.\n- Wrap related buttons in `ToolbarGroup` and put a `ToolbarSeparator` between groups.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/toolbar.md"
     },
     {
       "name": "rich-text-editor",
@@ -1375,7 +1375,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Chip, ChipRemove } from '@/components/ui/chip'`.\n\n- The default is an outline neutral chip at `md`. Pick `intent` for meaning and `variant` for emphasis.\n- Put `ChipRemove` last inside `Chip` and pass an icon as its child. `aria-label` is required and must include the chip's value: \"Remove Confirmed filter\".\n- `ChipRemove` draws its icon, hover fill and focus ring in the chip's text colour, so do not set a colour on it.\n- For a read-only status use Badge instead.\n\nFull reference: https://dhatu.dev/docs/components/chip.md"
+      "docs": "Import: `import { Chip, ChipRemove } from '@/components/ui/chip'`.\n\n- The default is an outline neutral chip at `md`. Pick `intent` for meaning and `variant` for emphasis.\n- Put `ChipRemove` last inside `Chip` and pass an icon as its child. `aria-label` is required and must include the chip's value: \"Remove Confirmed filter\".\n- `ChipRemove` draws its icon, hover fill and focus ring in the chip's text colour, so do not set a colour on it.\n- For a read-only status use Badge instead.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/chip.md"
     },
     {
       "name": "alert-dialog",
@@ -1391,7 +1391,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { AlertDialog, AlertDialogTrigger, AlertDialogPopup, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogClose } from '@/components/ui/alert-dialog'`.\n\n- Use it in place of Dialog when the user must answer a warning (delete, cancel, discard, refund). A click outside never closes it; Escape and `AlertDialogClose` do.\n- Compose the trigger and close buttons with `render`: `<AlertDialogClose render={<Button intent=\"destructive\" />}>`. Do not nest a button inside them.\n- Write the title as the question (\"Cancel this appointment?\") and label each button with what it does, not \"Yes\" and \"No\".\n- `size` on `AlertDialogPopup` is Dialog's scale (`sm`, `md` default, `lg`, `xl`, `full`). To keep it open while an async action runs, control it with `open` and `onOpenChange` and use a plain `Button` with `loading` for the action.\n\nFull reference: https://dhatu.dev/docs/components/alert-dialog.md"
+      "docs": "Import: `import { AlertDialog, AlertDialogTrigger, AlertDialogPopup, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogClose } from '@/components/ui/alert-dialog'`.\n\n- Use it in place of Dialog when the user must answer a warning (delete, cancel, discard, refund). A click outside never closes it; Escape and `AlertDialogClose` do.\n- Compose the trigger and close buttons with `render`: `<AlertDialogClose render={<Button intent=\"destructive\" />}>`. Do not nest a button inside them.\n- Write the title as the question (\"Cancel this appointment?\") and label each button with what it does, not \"Yes\" and \"No\".\n- `size` on `AlertDialogPopup` is Dialog's scale (`sm`, `md` default, `lg`, `xl`, `full`). To keep it open while an async action runs, control it with `open` and `onOpenChange` and use a plain `Button` with `loading` for the action.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/alert-dialog.md"
     },
     {
       "name": "preview-card",
@@ -1407,7 +1407,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { PreviewCard, PreviewCardTrigger, PreviewCardPopup } from '@/components/ui/preview-card'`.\n\n- `PreviewCardTrigger` is a styled link and needs an `href`. For a framework link, pass it to `render`.\n- The card is a visual extra for sighted mouse users. It is not shown on touch, not announced by screen readers, and its content cannot be tabbed into.\n- Everything in the card must also be on the page the link goes to. Never put required information, buttons or form fields in it; use a Popover for those.\n- `size` on `PreviewCardPopup` (`sm`, `md` default, `lg`) caps the width. Place it with `side`, `align` and `sideOffset`.\n\nFull reference: https://dhatu.dev/docs/components/preview-card.md"
+      "docs": "Import: `import { PreviewCard, PreviewCardTrigger, PreviewCardPopup } from '@/components/ui/preview-card'`.\n\n- `PreviewCardTrigger` is a styled link and needs an `href`. For a framework link, pass it to `render`.\n- The card is a visual extra for sighted mouse users. It is not shown on touch, not announced by screen readers, and its content cannot be tabbed into.\n- Everything in the card must also be on the page the link goes to. Never put required information, buttons or form fields in it; use a Popover for those.\n- `size` on `PreviewCardPopup` (`sm`, `md` default, `lg`) caps the width. Place it with `side`, `align` and `sideOffset`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/preview-card.md"
     },
     {
       "name": "context-menu",
@@ -1423,7 +1423,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuPopup, ContextMenuItem, ContextMenuSeparator, ContextMenuGroup, ContextMenuGroupLabel, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuShortcut } from '@/components/ui/context-menu'`.\n\n- `ContextMenuTrigger` wraps the area that receives the right click. It is an unstyled `<div>`; style it with `className` or pass your own element to `render`.\n- Every part after the trigger takes the same props as the Menu part it is named after, including `intent=\"destructive\"` on `ContextMenuItem`.\n- A context menu is hard to discover and to open on touch. Every action in it must also be reachable from a visible control.\n- For a submenu, use `MenuSubmenu`, `MenuSubmenuTrigger` and `MenuPopup` from `@/components/ui/menu` inside `ContextMenuPopup`.\n\nFull reference: https://dhatu.dev/docs/components/context-menu.md"
+      "docs": "Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuPopup, ContextMenuItem, ContextMenuSeparator, ContextMenuGroup, ContextMenuGroupLabel, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuShortcut } from '@/components/ui/context-menu'`.\n\n- `ContextMenuTrigger` wraps the area that receives the right click. It is an unstyled `<div>`; style it with `className` or pass your own element to `render`.\n- Every part after the trigger takes the same props as the Menu part it is named after, including `intent=\"destructive\"` on `ContextMenuItem`.\n- A context menu is hard to discover and to open on touch. Every action in it must also be reachable from a visible control.\n- For a submenu, use `MenuSubmenu`, `MenuSubmenuTrigger` and `MenuPopup` from `@/components/ui/menu` inside `ContextMenuPopup`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/context-menu.md"
     },
     {
       "name": "button-group",
@@ -1439,7 +1439,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Keep related actions together. Set orientation on the group and give it an accessible name. Full reference: https://dhatu.dev/docs/components/button-group.md"
+      "docs": "Keep related actions together. Set orientation on the group and give it an accessible name. Full reference: https://dhatu-ten.vercel.app/docs/components/button-group.md"
     },
     {
       "name": "slider",
@@ -1455,7 +1455,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Choose a numeric value with a draggable thumb. Set size and intent on the root. Full reference: https://dhatu.dev/docs/components/slider.md"
+      "docs": "Choose a numeric value with a draggable thumb. Set size and intent on the root. Full reference: https://dhatu-ten.vercel.app/docs/components/slider.md"
     },
     {
       "name": "meter",
@@ -1471,7 +1471,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Display a measurement within a known range. Supply a value and a label describing the measurement. Full reference: https://dhatu.dev/docs/components/meter.md"
+      "docs": "Display a measurement within a known range. Supply a value and a label describing the measurement. Full reference: https://dhatu-ten.vercel.app/docs/components/meter.md"
     },
     {
       "name": "scroll-area",
@@ -1487,7 +1487,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name. Full reference: https://dhatu.dev/docs/components/scroll-area.md"
+      "docs": "Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name. Full reference: https://dhatu-ten.vercel.app/docs/components/scroll-area.md"
     },
     {
       "name": "label",
@@ -1503,7 +1503,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Name a form control by matching its id with the label’s htmlFor prop. Full reference: https://dhatu.dev/docs/components/label.md"
+      "docs": "Name a form control by matching its id with the label’s htmlFor prop. Full reference: https://dhatu-ten.vercel.app/docs/components/label.md"
     },
     {
       "name": "navigation-menu",
@@ -1519,7 +1519,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Group navigation links into a popup. Render one shared popup alongside the list. Full reference: https://dhatu.dev/docs/components/navigation-menu.md"
+      "docs": "Group navigation links into a popup. Render one shared popup alongside the list. Full reference: https://dhatu-ten.vercel.app/docs/components/navigation-menu.md"
     },
     {
       "name": "menubar",
@@ -1535,7 +1535,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts. Full reference: https://dhatu.dev/docs/components/menubar.md"
+      "docs": "Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts. Full reference: https://dhatu-ten.vercel.app/docs/components/menubar.md"
     },
     {
       "name": "kbd",
@@ -1551,7 +1551,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Display key names. Wrap the keys of a chord in KbdGroup. Full reference: https://dhatu.dev/docs/components/kbd.md"
+      "docs": "Display key names. Wrap the keys of a chord in KbdGroup. Full reference: https://dhatu-ten.vercel.app/docs/components/kbd.md"
     },
     {
       "name": "checkbox-group",
@@ -1567,7 +1567,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Collect multiple selections under one name. Each checkbox supplies a distinct value. Full reference: https://dhatu.dev/docs/components/checkbox-group.md"
+      "docs": "Collect multiple selections under one name. Each checkbox supplies a distinct value. Full reference: https://dhatu-ten.vercel.app/docs/components/checkbox-group.md"
     },
     {
       "name": "toggle",
@@ -1583,7 +1583,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Switch an option between pressed and unpressed. Use defaultPressed for an initial selection. Full reference: https://dhatu.dev/docs/components/toggle.md"
+      "docs": "Switch an option between pressed and unpressed. Use defaultPressed for an initial selection. Full reference: https://dhatu-ten.vercel.app/docs/components/toggle.md"
     },
     {
       "name": "spinner",
@@ -1599,7 +1599,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Indicate an ongoing operation. Supply an accessible label describing the work. Full reference: https://dhatu.dev/docs/components/spinner.md"
+      "docs": "Indicate an ongoing operation. Supply an accessible label describing the work. Full reference: https://dhatu-ten.vercel.app/docs/components/spinner.md"
     },
     {
       "name": "fieldset",
@@ -1615,7 +1615,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Group related form controls under a visible legend. Full reference: https://dhatu.dev/docs/components/fieldset.md"
+      "docs": "Group related form controls under a visible legend. Full reference: https://dhatu-ten.vercel.app/docs/components/fieldset.md"
     },
     {
       "name": "autocomplete",
@@ -1631,7 +1631,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list. Full reference: https://dhatu.dev/docs/components/autocomplete.md"
+      "docs": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list. Full reference: https://dhatu-ten.vercel.app/docs/components/autocomplete.md"
     }
   ]
 }
