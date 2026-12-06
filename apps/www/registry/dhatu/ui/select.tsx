@@ -168,11 +168,21 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   );
 }
 
-type SelectPopupProps = Primitive.Popup.Props & Pick<Primitive.Positioner.Props, 'side' | 'align' | 'sideOffset'>;
+type SelectPopupProps = Primitive.Popup.Props &
+  Pick<Primitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> & {
+    portalContainer?: Primitive.Portal.Props['container'];
+  };
 
-function SelectPopup({ className, side, align = 'start', sideOffset = 4, ...props }: SelectPopupProps) {
+function SelectPopup({
+  className,
+  side,
+  align = 'start',
+  sideOffset = 4,
+  portalContainer,
+  ...props
+}: SelectPopupProps) {
   return (
-    <Primitive.Portal data-slot="select-portal">
+    <Primitive.Portal data-slot="select-portal" container={portalContainer}>
       <Primitive.Positioner
         data-slot="select-positioner"
         side={side}

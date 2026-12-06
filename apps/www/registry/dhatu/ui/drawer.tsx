@@ -56,12 +56,13 @@ const drawerPopupVariants = cva(
   },
 );
 
-type DrawerPopupProps = DrawerPrimitive.Popup.Props & VariantProps<typeof drawerPopupVariants>;
+type DrawerPopupProps = DrawerPrimitive.Popup.Props &
+  VariantProps<typeof drawerPopupVariants> & { portalContainer?: DrawerPrimitive.Portal.Props['container'] };
 
 // Portal, Backdrop, Viewport and Popup in one part.
-function DrawerPopup({ className, size, ...props }: DrawerPopupProps) {
+function DrawerPopup({ className, size, portalContainer, ...props }: DrawerPopupProps) {
   return (
-    <DrawerPrimitive.Portal data-slot="drawer-portal">
+    <DrawerPrimitive.Portal data-slot="drawer-portal" container={portalContainer}>
       <DrawerPrimitive.Backdrop
         data-slot="drawer-backdrop"
         className={cn(

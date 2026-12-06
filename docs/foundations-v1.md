@@ -56,3 +56,9 @@ Gemini 4 Neon reviewed the brief in AI Studio. Its URL context reached the repos
 - Distribute small compositions proven in two applications. Keep full-page layouts as reference screens while routing, data fetching, and permission conventions are still changing.
 - Exercise one cold-start agent task using the published Markdown and registry. Give it a filtered list with an edit drawer, then check imports, typechecking, focus recovery, and preservation of the consumer's theme. Generate role references from the registry where possible.
 - Include translated copy expanded by roughly 40 percent at narrow widths and test directional navigation icons in RTL. Keep manual assistive-technology results distinct from automated checks. This preparation reproduced the baseline issues in Chromium; Firefox and screen-reader verification are outstanding.
+
+## First implementation results
+
+The bookings workspace now uses one drawer per workspace, including when editing removes its trigger from the current results. Successful saves give visible and announced feedback. The date filter and drawer portal into the workspace's own scope. Display dates use the browser or application locale and retain their studio calendar day across time zones.
+
+The Chromium regression flow covers preserving the active date filter, closing by keyboard, focus recovery after a row disappears, and inheritance of workspace color and RTL direction. Component tests also mount two workspaces with separate locales. The consumer install check typechecked the generated files in fresh and branded projects and preserved the branded project's primary colors and font. Manual assistive-technology checks remain open.

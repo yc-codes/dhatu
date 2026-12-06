@@ -13,6 +13,7 @@ import {
   SelectItemText,
   SelectList,
   SelectPopup,
+  type SelectPopupProps,
   SelectTrigger,
   SelectValue,
 } from '@/registry/dhatu/ui/select';
@@ -39,7 +40,14 @@ export interface DataTableProps<T> {
   columns: readonly DataTableColumn<T>[];
   rowKey: (row: T) => Key;
   searchText: (row: T) => string;
-  filter?: { label: string; allLabel: string; values: readonly string[]; valueOf: (row: T) => string };
+  filter?: {
+    label: string;
+    allLabel: string;
+    values: readonly string[];
+    valueOf: (row: T) => string;
+    formatValue?: (value: string) => string;
+    portalContainer?: SelectPopupProps['portalContainer'];
+  };
   pageSize?: number;
   loading?: boolean;
   error?: string;
@@ -67,7 +75,7 @@ export function DataTable<T>({
   const [page, setPage] = useState(0);
   const [sort, setSort] = useState<{ id: string; descending: boolean } | null>(null);
   const needle = query.trim().toLowerCase();
-  const activeValue = filter?.values.includes(filterValue) ? filterValue : '';
+  const activeValue = filter ? filterValue : '';
   const matches = rows.filter(
     (row) => (!activeValue || filter?.valueOf(row) === activeValue) && searchText(row).toLowerCase().includes(needle),
   );
@@ -77,8 +85,14 @@ export function DataTable<T>({
   const pageCount = Math.max(1, Math.ceil(matches.length / limit));
   const current = Math.min(page, pageCount - 1);
   const start = current * limit;
+  // Keep a selected filter available when an edit removes the last matching row.
+  const values = filter?.values ?? [];
+  const visibleValues = activeValue && !values.includes(activeValue) ? [...values, activeValue] : values;
   const options = filter
-    ? [{ value: '', label: filter.allLabel }, ...filter.values.map((value) => ({ value, label: value }))]
+    ? [
+        { value: '', label: filter.allLabel },
+        ...visibleValues.map((value) => ({ value, label: filter.formatValue?.(value) ?? value })),
+      ]
     : [];
   const noMatches = rows.length > 0 && matches.length === 0;
   const message = loading ? 'Loading records…' : error || (noMatches ? 'No matching records.' : emptyMessage);
@@ -116,7 +130,7 @@ export function DataTable<T>({
               <SelectValue />
               <SelectIcon />
             </SelectTrigger>
-            <SelectPopup>
+            <SelectPopup portalContainer={filter.portalContainer}>
               <SelectList>
                 {options.map((option) => (
                   <SelectItem key={option.value} value={option.value}>

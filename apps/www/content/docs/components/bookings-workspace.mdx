@@ -22,3 +22,9 @@ Import `BookingsWorkspace` and the `Booking` type from `@/components/bookings-wo
 Pass your records to `bookings`. The `onSave(booking)` callback receives the full edited record. Persist it and update the matching row in your collection before resolving. Throw an error with a user-facing message to keep the drawer open. The demo above provides a complete in-memory implementation.
 
 Pass `loading` while fetching the schedule, `error` for a load failure, and `onRetry` to fetch again. See [Data Table](/docs/components/data-table) for the underlying collection component.
+
+## Locale, theme, and focus
+
+Pass a BCP 47 `locale` such as `en-GB` to use the same date formatting on the server and in the browser. With the default settings the browser supplies the locale after hydration. Dates and times represent the studio's local schedule. Sorting, filtering, editing, and saving use the original ISO date.
+
+The date menu and edit drawer inherit the workspace's theme and text direction. Closing the drawer returns focus to the guest who opened it. If saving moves that guest out of the current results, focus returns to the Bookings heading and a status message announces the change.
