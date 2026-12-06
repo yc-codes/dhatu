@@ -84,7 +84,7 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
       <TooltipProvider>
         <style>{swatchCss(palettes)}</style>
         {themeId !== DEFAULT_PRESET.theme && (
-          <style>{previewCss({ ...DEFAULT_PRESET, theme: themeId }, palette, {})}</style>
+          <style>{previewCss({ ...DEFAULT_PRESET, theme: themeId }, palette, {}, false)}</style>
         )}
 
         <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-6 py-14 sm:py-20">

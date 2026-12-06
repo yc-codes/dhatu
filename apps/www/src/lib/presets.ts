@@ -269,12 +269,19 @@ export function presetOverridesCss(preset: Preset, palette: Palette): string | n
 /**
  * The CSS that applies a preset to the page it is on: the palette in `:root` and `.dark`, and the
  * body font, so popups in portals and the dark-mode class both follow it.
+ * Palette-only previews can opt out of font changes.
  */
-export function previewCss(preset: Preset, palette: Palette, fontStacks: FontStacks): string {
+export function previewCss(preset: Preset, palette: Palette, fontStacks: FontStacks, applyFont = true): string {
   return [
-    block(':root', lightDeclarations(preset, palette, fontStacks)),
-    block('.dark', Object.entries(palette.dark)),
-    'body {\n  font-family: var(--font-sans);\n}',
+    block(
+      ':root',
+      lightDeclarations(preset, palette, fontStacks).filter(([name]) => applyFont || !name.startsWith('font-')),
+    ),
+    block(
+      '.dark',
+      Object.entries(palette.dark).filter(([name]) => applyFont || !name.startsWith('font-')),
+    ),
+    ...(applyFont ? ['body {\n  font-family: var(--font-sans);\n}'] : []),
   ].join('\n');
 }
 
