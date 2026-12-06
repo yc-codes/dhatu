@@ -1,6 +1,6 @@
 # Dhatu application foundations
 
-Implementation brief for the first application design-system release. The bookings workspace is the first consumer. The proposed second consumer is an incident queue with live updates and bulk actions. It tests different pressures from a bookings form.
+Implementation brief for the first application design-system release. The bookings workspace is the first consumer. The second consumer is an incident queue with live updates and bulk actions. It tests different pressures from a bookings form.
 
 ## Baseline
 
@@ -61,4 +61,6 @@ Gemini 4 Neon reviewed the brief in AI Studio. Its URL context reached the repos
 
 The bookings workspace now uses one drawer per workspace, including when editing removes its trigger from the current results. Successful saves give visible and announced feedback. The date filter and drawer portal into the workspace's own scope. Display dates use the browser or application locale and retain their studio calendar day across time zones.
 
-The Chromium regression flow covers preserving the active date filter, closing by keyboard, focus recovery after a row disappears, and inheritance of workspace color and RTL direction. Component tests also mount two workspaces with separate locales. The consumer install check typechecked the generated files in fresh and branded projects and preserved the branded project's primary colors and font. Manual assistive-technology checks remain open.
+The Chromium regression flow covers preserving the active date filter, closing by keyboard, focus recovery after a row disappears, and inheritance of workspace color and RTL direction. Component tests also mount two workspaces with separate locales. The consumer install check typechecked the generated files in fresh and branded projects and preserved the branded project's primary colors and font. The reference workspace now connects the bookings list, booking detail, display preferences, and an incident queue. The queue exercises selection by ID while simulated records arrive. The foundations registry item supplies six type roles. Field, Input, Button, and Select use shared type or spacing tokens, and every full palette exports the same defaults.
+
+In Safari on macOS, native accessibility focus moved from the named guest edit button to the named drawer, into the date field, and back to the original button on Escape. Spoken output could not be captured, so the VoiceOver announcement checks are still open. NVDA with Firefox remains unverified because no Windows test session was available.

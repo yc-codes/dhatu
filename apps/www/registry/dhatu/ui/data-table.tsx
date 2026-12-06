@@ -1,9 +1,20 @@
 'use client';
 
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  Inbox,
+  Search,
+  SearchX,
+} from 'lucide-react';
 import { type Key, type ReactNode, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/registry/dhatu/ui/button';
+import { EmptyState, EmptyStateActions, EmptyStateIcon, EmptyStateTitle } from '@/registry/dhatu/ui/empty-state';
 import { Input } from '@/registry/dhatu/ui/input';
 import {
   Select,
@@ -17,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/registry/dhatu/ui/select';
+import { Skeleton } from '@/registry/dhatu/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -30,6 +42,7 @@ import {
 export interface DataTableColumn<T> {
   id: string;
   header: string;
+  align?: 'start' | 'end';
   cell: (row: T) => ReactNode;
   compare?: (left: T, right: T) => number;
 }
@@ -97,6 +110,7 @@ export function DataTable<T>({
   const noMatches = rows.length > 0 && matches.length === 0;
   const message = loading ? 'Loading records…' : error || (noMatches ? 'No matching records.' : emptyMessage);
 
+  const StatusIcon = error ? CircleAlert : noMatches ? SearchX : Inbox;
   return (
     <div data-slot="data-table" className={cn('grid min-w-0 gap-3', className)}>
       <div data-slot="data-table-filters" className="flex flex-wrap gap-2">
@@ -154,6 +168,7 @@ export function DataTable<T>({
                   <TableHead
                     key={column.id}
                     scope="col"
+                    className={column.align === 'end' ? 'text-end' : undefined}
                     aria-sort={sorted ? (sort.descending ? 'descending' : 'ascending') : undefined}
                   >
                     {column.compare ? (
@@ -161,7 +176,11 @@ export function DataTable<T>({
                         size="sm"
                         intent="neutral"
                         variant="ghost"
-                        className="-ms-2 h-7 gap-1 px-2"
+                        className={cn(
+                          '-ms-2 h-7 gap-1 px-2',
+                          !sorted && 'text-muted-foreground',
+                          column.align === 'end' && 'ms-0 -me-2',
+                        )}
                         onClick={() => {
                           setSort({ id: column.id, descending: sorted && !sort.descending });
                           setPage(0);
@@ -179,45 +198,64 @@ export function DataTable<T>({
             </TableRow>
           </TableHeader>
           <TableBody>
+            {loading &&
+              Array.from({ length: Math.min(limit, rows.length || limit, 10) }, (_, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: static loading placeholders have no row identity
+                <TableRow key={index} aria-hidden="true">
+                  {columns.map((column) => (
+                    <TableCell key={column.id}>
+                      <Skeleton shape="text" className="max-w-28" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
             {!loading &&
               !error &&
               matches.slice(start, start + limit).map((row) => (
                 <TableRow key={rowKey(row)}>
                   {columns.map((column) => (
-                    <TableCell key={column.id}>{column.cell(row)}</TableCell>
+                    <TableCell key={column.id} className={column.align === 'end' ? 'text-end' : undefined}>
+                      {column.cell(row)}
+                    </TableCell>
                   ))}
                 </TableRow>
               ))}
           </TableBody>
         </Table>
       </TableContainer>
-      {loading || error || !matches.length ? (
-        <div
-          data-slot="data-table-status"
-          className="grid min-h-32 place-content-center justify-items-center gap-2 text-center text-sm text-muted-foreground"
-        >
-          <span role="status">{message}</span>
-          {!loading &&
-            (error
-              ? onRetry && (
-                  <Button variant="outline" size="sm" onClick={onRetry}>
-                    Retry
-                  </Button>
-                )
-              : noMatches && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      setQuery('');
-                      setFilterValue('');
-                      setPage(0);
-                    }}
-                  >
-                    Clear filters
-                  </Button>
-                ))}
-        </div>
+      {loading ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Loading records…
+        </p>
+      ) : error || !matches.length ? (
+        <EmptyState data-slot="data-table-status" variant={error ? 'outline' : 'ghost'} size="sm">
+          <EmptyStateIcon>
+            <StatusIcon aria-hidden="true" />
+          </EmptyStateIcon>
+          <EmptyStateTitle role="status">{message}</EmptyStateTitle>
+          {error && onRetry && (
+            <EmptyStateActions>
+              <Button variant="outline" size="sm" onClick={onRetry}>
+                Retry
+              </Button>
+            </EmptyStateActions>
+          )}
+          {!error && noMatches && (
+            <EmptyStateActions>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setQuery('');
+                  setFilterValue('');
+                  setPage(0);
+                }}
+              >
+                Clear filters
+              </Button>
+            </EmptyStateActions>
+          )}
+        </EmptyState>
       ) : (
         <div
           data-slot="data-table-pagination"
@@ -236,7 +274,7 @@ export function DataTable<T>({
               aria-label="Previous page"
               onClick={() => setPage(current - 1)}
             >
-              <ChevronLeft />
+              <ChevronLeft className="rtl:rotate-180" />
             </Button>
             <Button
               size="sm"
@@ -247,7 +285,7 @@ export function DataTable<T>({
               aria-label="Next page"
               onClick={() => setPage(current + 1)}
             >
-              <ChevronRight />
+              <ChevronRight className="rtl:rotate-180" />
             </Button>
           </div>
         </div>

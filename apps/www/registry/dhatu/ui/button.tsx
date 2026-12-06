@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 
 // `intent` picks the colour pair (--btn / --btn-fg); `variant` decides how that pair is painted.
 // Keeping the two axes independent means every combination works without compound variants.
@@ -8,7 +9,7 @@ import { cn } from '@/lib/utils';
 // own (for links), where there is no tailwind-merge pass to resolve the conflict.
 const buttonVariants = cva(
   [
-    'relative inline-flex shrink-0 items-center justify-center gap-2 rounded-md border font-medium whitespace-nowrap select-none',
+    'relative inline-flex shrink-0 items-center justify-center gap-2 rounded-md border whitespace-nowrap select-none',
     'text-(--btn-text) transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'active:not-data-disabled:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
@@ -33,9 +34,9 @@ const buttonVariants = cva(
         success: '[--btn:var(--success)] [--btn-fg:var(--success-foreground)]',
       },
       size: {
-        sm: 'h-8 gap-1.5 px-3 text-sm',
-        md: 'h-9 px-4 text-sm',
-        lg: 'h-11 px-6 text-base',
+        sm: ['h-control-sm gap-1.5 px-3', typography.label],
+        md: ['h-control-md px-4', typography.label],
+        lg: ['h-control-lg px-6', cn(typography.body, 'font-medium')],
       },
     },
     defaultVariants: {

@@ -42,6 +42,18 @@
   --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
+  --dhatu-caption: .75rem;
+  --dhatu-caption-leading: 1rem;
+  --dhatu-label: .875rem;
+  --dhatu-label-leading: 1.25rem;
+  --dhatu-body-small: .875rem;
+  --dhatu-body-small-leading: 1.25rem;
+  --dhatu-body: 1rem;
+  --dhatu-body-leading: 1.5rem;
+  --dhatu-section-title: 1.25rem;
+  --dhatu-section-title-leading: 1.75rem;
+  --dhatu-page-title: 2rem;
+  --dhatu-page-title-leading: 2.5rem;
 }
 
 .dark {
@@ -128,4 +140,11 @@
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
+  --spacing-control-sm: calc(var(--spacing, 0.25rem) * 8);
+  --spacing-control-md: calc(var(--spacing, 0.25rem) * 9);
+  --spacing-control-lg: calc(var(--spacing, 0.25rem) * 11);
+  --spacing-field-gap: calc(var(--spacing, 0.25rem) * 1.5);
+  --spacing-form-gap: calc(var(--spacing, 0.25rem) * 4);
+  --spacing-section-gap: calc(var(--spacing, 0.25rem) * 8);
+  --spacing-page-gutter: calc(var(--spacing, 0.25rem) * 6);
 }

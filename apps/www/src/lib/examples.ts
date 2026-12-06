@@ -8,6 +8,7 @@ export async function readExampleSource(name: ExampleName | (string & {})) {
   const source = await readFile(file, 'utf8');
   return source
     .replaceAll('@/registry/dhatu/ui/', '@/components/ui/')
+    .replaceAll('@/registry/dhatu/lib/', '@/lib/')
     .replaceAll('@/registry/dhatu/blocks/', '@/components/')
     .trim();
 }

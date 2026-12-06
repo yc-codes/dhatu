@@ -1,6 +1,7 @@
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 
 // Heights match Button, so an input and a button of the same size line up in a row.
 // Text is 16px on touch devices at every size: iOS zooms the page when a smaller field is focused.
@@ -18,9 +19,9 @@ const inputVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-8 px-2.5 text-sm',
-        md: 'h-9 px-3 text-sm',
-        lg: 'h-11 px-4 text-base',
+        sm: ['h-control-sm px-2.5', typography.bodySmall],
+        md: ['h-control-md px-3', typography.bodySmall],
+        lg: ['h-control-lg px-4', typography.body],
       },
     },
     defaultVariants: {

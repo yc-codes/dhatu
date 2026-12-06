@@ -1,7 +1,9 @@
 'use client';
 
-import { CalendarDays } from 'lucide-react';
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { CalendarDays, Pencil } from 'lucide-react';
+import { type ReactNode, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 import { Badge } from '@/registry/dhatu/ui/badge';
 import { Button } from '@/registry/dhatu/ui/button';
 import { DataTable, type DataTableColumn } from '@/registry/dhatu/ui/data-table';
@@ -32,6 +34,7 @@ type BookingsWorkspaceProps = {
   bookings: readonly Booking[];
   onSave: (booking: Booking) => Promise<void>;
   locale?: string;
+  renderDetailsLink?: (booking: Booking) => ReactNode;
   loading?: boolean;
   error?: string;
   onRetry?: () => void;
@@ -42,7 +45,15 @@ function watchLocale(notify: () => void) {
   return () => window.removeEventListener('languagechange', notify);
 }
 
-export function BookingsWorkspace({ bookings, onSave, locale, loading, error, onRetry }: BookingsWorkspaceProps) {
+export function BookingsWorkspace({
+  bookings,
+  onSave,
+  locale,
+  renderDetailsLink,
+  loading,
+  error,
+  onRetry,
+}: BookingsWorkspaceProps) {
   const browserLocale = useSyncExternalStore(
     watchLocale,
     () => navigator.language,
@@ -78,13 +89,14 @@ export function BookingsWorkspace({ bookings, onSave, locale, loading, error, on
                 variant="link"
                 size="sm"
                 intent="neutral"
-                className="h-auto justify-start whitespace-normal p-0 text-start"
+                className="h-auto min-h-6 justify-start gap-1.5 whitespace-normal p-0 text-start underline decoration-current/40 underline-offset-4"
               />
             }
           >
             {booking.guest}
+            <Pencil aria-hidden="true" className="size-3" />
           </DrawerTrigger>
-          <span className="text-xs text-muted-foreground">{booking.service}</span>
+          <span className={cn(typography.caption, 'text-muted-foreground')}>{booking.service}</span>
         </div>
       ),
     },
@@ -95,7 +107,7 @@ export function BookingsWorkspace({ bookings, onSave, locale, loading, error, on
       cell: (booking) => (
         <time dateTime={`${booking.date}T${booking.time}`} className="grid gap-0.5 font-mono text-sm">
           {booking.time}
-          <span className="text-xs text-muted-foreground">{formatDate(booking.date)}</span>
+          <span className={cn(typography.caption, 'text-muted-foreground')}>{formatDate(booking.date)}</span>
         </time>
       ),
     },
@@ -109,25 +121,25 @@ export function BookingsWorkspace({ bookings, onSave, locale, loading, error, on
       ),
     },
   ];
+  if (renderDetailsLink) columns.push({ id: 'details', header: 'Details', cell: renderDetailsLink });
   return (
     <section
       ref={workspace}
       aria-label="Bookings workspace"
       data-slot="bookings-workspace"
-      className="min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-lg"
+      className="min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground"
     >
-      <header className="relative isolate overflow-hidden bg-primary px-5 py-6 text-primary-foreground sm:px-7">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-25 [background:repeating-radial-gradient(ellipse_at_105%_145%,transparent_0_9px,var(--primary-foreground)_10px_11px,transparent_12px_18px)] [mask-image:linear-gradient(to_right,transparent_25%,currentColor_80%)]"
-        />
+      <header data-slot="bookings-header" className="border-b border-border px-5 py-4">
         <p className="flex items-center gap-2 font-mono text-xs">
           <CalendarDays aria-hidden="true" className="size-4" /> Studio calendar
         </p>
         <h2
           ref={heading}
           tabIndex={-1}
-          className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-ring mt-2 text-3xl font-semibold tracking-tight sm:text-4xl"
+          className={cn(
+            typography.sectionTitle,
+            'mt-1 w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-ring',
+          )}
         >
           Bookings
         </h2>
@@ -195,7 +207,7 @@ export function BookingsWorkspace({ bookings, onSave, locale, loading, error, on
               </DrawerDescription>
             </DrawerHeader>
             <form
-              className="flex min-h-0 flex-1 flex-col gap-5"
+              className="flex min-h-0 flex-1 flex-col gap-form-gap"
               onSubmit={async (event) => {
                 event.preventDefault();
                 if (saving) return;
@@ -212,7 +224,7 @@ export function BookingsWorkspace({ bookings, onSave, locale, loading, error, on
                 }
               }}
             >
-              <DrawerBody className="grid content-start gap-4">
+              <DrawerBody className="grid content-start gap-form-gap">
                 <Field>
                   <FieldLabel>Date</FieldLabel>
                   <Input

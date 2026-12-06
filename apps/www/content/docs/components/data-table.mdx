@@ -49,7 +49,7 @@ export function Rooms({ rooms }: { rooms: Room[] }) {
 | --- | --- |
 | `label` | Names the table and its search field. |
 | `rows`, `rowKey` | Supply the complete collection and a stable React key per record. |
-| `columns` | Each column has an `id`, `header`, `cell(row)` and optional `compare(a, b)`. Sort buttons announce direction through the column header. |
+| `columns` | Use `align: "end"` to align numeric headers and values. Each column has an `id`, `header`, `cell(row)` and optional `compare(a, b)`. Sort buttons announce direction through the column header. |
 | `searchText` | Returns the text to match per row. Search ignores case and combines with the value filter. |
 | `filter` | Optional single-choice filter. Provide a label, an all-values label, distinct nonempty string values and a row accessor. Use `formatValue` for display labels or `portalContainer` to place the menu in a scoped theme. The current filter stays selected if an edit removes its last matching row. |
 | `pageSize` | Rows per page, default 10. Changing a filter or sort starts at the first page. |

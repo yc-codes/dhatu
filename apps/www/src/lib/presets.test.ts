@@ -31,6 +31,21 @@ describe('presets', () => {
     expect(parsePreset(new URL(presetHref(preset), 'https://example.test').searchParams, palettes)).toEqual(preset);
   });
 
+  test('every exported preset supplies the same foundation roles and spacing as a standalone install', () => {
+    const tokens = registry.items.find((item) => item.name === 'tokens')?.cssVars;
+    expect(tokens).toBeDefined();
+    const roles = Object.entries(tokens?.light ?? {}).filter(([name]) => name.startsWith('dhatu-'));
+    const spacing = Object.entries(tokens?.theme ?? {}).filter(([name]) => name.startsWith('spacing-'));
+    expect(roles.length).toBeGreaterThan(0);
+    expect(spacing.length).toBeGreaterThan(0);
+    for (const palette of palettes) {
+      const css = presetCss(DEFAULT_PRESET, palette);
+      for (const [name, value] of [...roles, ...spacing]) {
+        expect(css).toContain(`--${name}: ${value};`);
+      }
+    }
+  });
+
   test('CSS drops invalid custom property values and names', () => {
     const unsafe = {
       ...palette,

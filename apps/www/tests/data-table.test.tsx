@@ -36,6 +36,9 @@ test('loading and request errors take precedence over empty and filtered results
   const retry = mock();
   const { rerender } = render(<DataTable {...props} rows={[]} loading error="Offline" onRetry={retry} />);
   expect(screen.getByRole('status').textContent).toBe('Loading records…');
+  expect(screen.getByRole('table').getAttribute('aria-busy')).toBe('true');
+  expect(screen.getAllByRole('row')).toHaveLength(1);
+  expect(screen.getByRole('table').querySelectorAll('tbody tr[aria-hidden="true"]')).toHaveLength(props.pageSize ?? 0);
   expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
   rerender(<DataTable {...props} rows={[]} error="Offline" onRetry={retry} />);
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }));

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { type Booking, BookingsWorkspace } from '@/registry/dhatu/blocks/bookings-workspace';
 
-const schedule: Booking[] = [
+export const studioSchedule: Booking[] = [
   { id: 'bk-01', guest: 'Mira Shah', service: 'Design review', date: '2026-12-10', time: '09:30', status: 'Confirmed' },
   { id: 'bk-02', guest: 'Theo Park', service: 'Studio session', date: '2026-12-10', time: '11:00', status: 'Pending' },
   { id: 'bk-03', guest: 'Ada Brooks', service: 'Consultation', date: '2026-12-10', time: '14:15', status: 'Confirmed' },
@@ -13,7 +13,7 @@ const schedule: Booking[] = [
 ];
 
 export default function BookingsWorkspaceDemo() {
-  const [bookings, setBookings] = useState(schedule);
+  const [bookings, setBookings] = useState(studioSchedule);
   return (
     <BookingsWorkspace
       bookings={bookings}

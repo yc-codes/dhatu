@@ -20,7 +20,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -63,7 +70,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.008 285)",
@@ -123,7 +142,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -166,7 +192,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.002 265)",
@@ -226,7 +264,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -269,7 +314,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.008 256)",
@@ -329,7 +386,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -372,7 +436,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.006 165)",
@@ -432,7 +508,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -475,7 +558,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.006 60)",
@@ -535,7 +630,14 @@
           "shadow-sm": "var(--shadow-sm)",
           "shadow-md": "var(--shadow-md)",
           "shadow-lg": "var(--shadow-lg)",
-          "shadow-xl": "var(--shadow-xl)"
+          "shadow-xl": "var(--shadow-xl)",
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
           "radius": "0.5rem",
@@ -578,7 +680,19 @@
           "shadow-sm": "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
           "shadow-md": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
           "shadow-lg": "0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1)",
-          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)"
+          "shadow-xl": "0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "background": "oklch(0.16 0.005 5)",
@@ -633,7 +747,19 @@
           "success-foreground": "oklch(0.99 0.01 160)",
           "warning": "oklch(0.8 0.15 80)",
           "warning-foreground": "oklch(0.27 0.06 70)",
-          "overlay": "oklch(0.21 0.02 285 / 0.5)"
+          "overlay": "oklch(0.21 0.02 285 / 0.5)",
+          "dhatu-caption": ".75rem",
+          "dhatu-caption-leading": "1rem",
+          "dhatu-label": ".875rem",
+          "dhatu-label-leading": "1.25rem",
+          "dhatu-body-small": ".875rem",
+          "dhatu-body-small-leading": "1.25rem",
+          "dhatu-body": "1rem",
+          "dhatu-body-leading": "1.5rem",
+          "dhatu-section-title": "1.25rem",
+          "dhatu-section-title-leading": "1.75rem",
+          "dhatu-page-title": "2rem",
+          "dhatu-page-title-leading": "2.5rem"
         },
         "dark": {
           "destructive-foreground": "oklch(0.2 0.05 27)",
@@ -642,8 +768,32 @@
           "warning": "oklch(0.83 0.14 82)",
           "warning-foreground": "oklch(0.25 0.05 70)",
           "overlay": "oklch(0 0 0 / 0.6)"
+        },
+        "theme": {
+          "spacing-control-sm": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-control-md": "calc(var(--spacing, 0.25rem) * 9)",
+          "spacing-control-lg": "calc(var(--spacing, 0.25rem) * 11)",
+          "spacing-field-gap": "calc(var(--spacing, 0.25rem) * 1.5)",
+          "spacing-form-gap": "calc(var(--spacing, 0.25rem) * 4)",
+          "spacing-section-gap": "calc(var(--spacing, 0.25rem) * 8)",
+          "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         }
       }
+    },
+    {
+      "name": "foundations",
+      "type": "registry:lib",
+      "title": "Application foundations",
+      "description": "Type roles for application text, with shared control sizing and layout tokens.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
+      "files": [
+        {
+          "path": "registry/dhatu/lib/foundations.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Import { typography } from @/lib/foundations. Use the role for appearance and the native HTML element for semantics. See https://dhatu-ten.vercel.app/docs/foundations.md"
     },
     {
       "name": "button",
@@ -651,7 +801,7 @@
       "title": "Button",
       "description": "Triggers an action. Two independent axes, variant (solid, soft, outline, ghost, link) and intent (primary, neutral, destructive, success), plus three sizes and a built-in loading state.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["actions"],
       "files": [
         {
@@ -705,7 +855,8 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/input.md"
+      "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/input.md",
+      "registryDependencies": ["@dhatu/foundations"]
     },
     {
       "name": "textarea",
@@ -736,7 +887,8 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Field, FieldLabel, FieldDescription, FieldError } from '@/components/ui/field'`.\n\n- Order: `FieldLabel`, the control, `FieldDescription`, `FieldError`. Do not set `id`, `htmlFor` or `aria-describedby` yourself.\n- For a Checkbox or Switch, put the control inside `FieldLabel`.\n- `FieldError` with no children shows the browser's validation message. Pass `match` (for example `match=\"valueMissing\"`) to write your own.\n- Validation runs on submit inside a Base UI `Form`; set `validationMode=\"onBlur\"` to validate without one.\n- For a server error, pass `invalid` to `Field` and `match` to `FieldError`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/field.md"
+      "docs": "Import: `import { Field, FieldLabel, FieldDescription, FieldError } from '@/components/ui/field'`.\n\n- Order: `FieldLabel`, the control, `FieldDescription`, `FieldError`. Do not set `id`, `htmlFor` or `aria-describedby` yourself.\n- For a Checkbox or Switch, put the control inside `FieldLabel`.\n- `FieldError` with no children shows the browser's validation message. Pass `match` (for example `match=\"valueMissing\"`) to write your own.\n- Validation runs on submit inside a Base UI `Form`; set `validationMode=\"onBlur\"` to validate without one.\n- For a server error, pass `invalid` to `Field` and `match` to `FieldError`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/field.md",
+      "registryDependencies": ["@dhatu/foundations"]
     },
     {
       "name": "checkbox",
@@ -855,7 +1007,14 @@
       "title": "Data Table",
       "description": "A client-side table with search, a value filter, sortable columns, pagination and separate loading, error and empty states.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["@dhatu/table", "@dhatu/button", "@dhatu/input", "@dhatu/select"],
+      "registryDependencies": [
+        "@dhatu/table",
+        "@dhatu/button",
+        "@dhatu/input",
+        "@dhatu/select",
+        "@dhatu/empty-state",
+        "@dhatu/skeleton"
+      ],
       "categories": ["display"],
       "files": [
         {
@@ -877,7 +1036,8 @@
         "@dhatu/field",
         "@dhatu/input",
         "@dhatu/badge",
-        "@dhatu/button"
+        "@dhatu/button",
+        "@dhatu/foundations"
       ],
       "categories": ["blocks"],
       "files": [
@@ -1022,7 +1182,7 @@
       "title": "Select",
       "description": "A compact picker for a predefined set of choices. The trigger looks like an Input and takes `size` (`sm`, `md`, `lg`); parts cover the chevron, the selected tick, groups and separators.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {

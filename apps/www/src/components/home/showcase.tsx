@@ -128,7 +128,9 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
                 </div>
               </div>
               <div className="grid min-w-0 content-center gap-4 border-t border-border bg-muted/40 px-3 py-6 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:12px_12px] sm:px-8 sm:py-9 lg:border-s lg:border-t-0">
-                <BookingsWorkspaceDemo />
+                <div className="[&_[data-slot=bookings-header]]:bg-primary [&_[data-slot=bookings-header]]:text-primary-foreground [&_[data-slot=bookings-header]]:py-6 [&_[data-slot=bookings-header]]:[background-image:repeating-radial-gradient(ellipse_at_120%_170%,transparent_0_15px,color-mix(in_oklab,var(--primary-foreground)_14%,transparent)_16px_17px)] [&_[data-slot=bookings-workspace]]:shadow-lg">
+                  <BookingsWorkspaceDemo />
+                </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <fieldset className="flex flex-wrap items-center gap-1">
                     <legend className="sr-only">Workspace palette</legend>
@@ -165,10 +167,10 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
             </div>
             <div className="grid items-center gap-4 border-t border-border py-4 sm:grid-cols-2 sm:gap-8">
               <Link
-                href="/docs/components/bookings-workspace"
+                href="/workspace/bookings"
                 className="group w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
               >
-                <span className="block font-mono text-xs text-muted-foreground">Explore the example</span>
+                <span className="block font-mono text-xs text-muted-foreground">Open the reference app</span>
                 <span className="mt-1 flex items-center gap-2 font-medium group-hover:underline">
                   Bookings workspace <ArrowUpRight aria-hidden="true" className="size-4" />
                 </span>

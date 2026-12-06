@@ -28,3 +28,5 @@ Pass `loading` while fetching the schedule, `error` for a load failure, and `onR
 Pass a BCP 47 `locale` such as `en-GB` to use the same date formatting on the server and in the browser. With the default settings the browser supplies the locale after hydration. Dates and times represent the studio's local schedule. Sorting, filtering, editing, and saving use the original ISO date.
 
 The date menu and edit drawer inherit the workspace's theme and text direction. Closing the drawer returns focus to the guest who opened it. If saving moves that guest out of the current results, focus returns to the Bookings heading and a status message announces the change.
+
+Pass `renderDetailsLink(booking)` to add an application-owned detail link. The [reference workspace](/workspace/bookings) keeps the list mounted during detail navigation, preserving the search, sort, and page.

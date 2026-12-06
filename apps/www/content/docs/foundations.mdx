@@ -1,0 +1,61 @@
+---
+title: Application foundations
+description: Compose type, controls, and layout into accessible application screens.
+---
+
+[Open the reference workspace](/workspace/bookings) to try the booking list, its detail pages, display settings, and an incident queue. Sample edits and preferences last while navigating the workspace. Reloading restores the fixtures.
+
+## Type roles
+
+Install the roles separately or get them with Field, Button, Input, or Select.
+
+```bash
+bunx shadcn@latest add @dhatu/foundations
+```
+
+```tsx
+import { typography } from '@/lib/foundations';
+
+<h1 className={typography.pageTitle}>Workspace settings</h1>
+```
+
+| Role | Size / line height in rem | Weight | Use |
+| --- | --- | --- | --- |
+| `caption` | 0.75 / 1 | Regular | Supporting dates and service names |
+| `label` | 0.875 / 1.25 | Medium | Form labels and control text |
+| `bodySmall` | 0.875 / 1.25 | Regular | Field help and dense lists |
+| `body` | 1 / 1.5 | Regular | Instructions and settings values |
+| `sectionTitle` | 1.25 / 1.75 | Semibold | Groups within a page |
+| `pageTitle` | 2 / 2.5 | Semibold | Main application heading |
+
+Select headings according to the document outline. Each role inherits the application's font family. For example, set `--dhatu-caption` and `--dhatu-caption-leading` in a workspace to customize supporting text. Installing foundations preserves the host palette.
+
+## Compose a settings form
+
+In [Display preferences](/workspace/settings), the label, selector, and help text form one field. Save applies the draft. Cancel restores the last saved value. Only the primary action uses solid emphasis.
+
+```tsx
+<form className="grid gap-section-gap" onSubmit={savePreferences}>
+  <section className="grid gap-form-gap">
+    <h2 className={typography.sectionTitle}>Profile</h2>
+    <Field>
+      <FieldLabel>Display name</FieldLabel>
+      <Input required value={draft} onChange={(event) => setDraft(event.target.value)} />
+      <FieldDescription>Shown to your teammates.</FieldDescription>
+    </Field>
+  </section>
+  <div className="flex gap-2">
+    <Button type="submit">Save changes</Button>
+    <Button type="button" variant="ghost" intent="neutral" onClick={resetDraft}>Cancel</Button>
+  </div>
+</form>
+```
+
+Field uses `gap-field-gap` between its parts. Use `gap-form-gap` between fields and `gap-section-gap` between sections. At default density these are 6, 16, and 32 CSS pixels. `px-page-gutter` provides 24 pixels at default density. Each follows the theme's spacing unit. Control sizes use `h-control-sm`, `h-control-md`, and `h-control-lg` (32, 36, and 44 pixels by default). Keep a toolbar's controls at the same size. Increasing text size or reducing density should still leave the action reachable.
+
+## Choose the next action
+
+- In a record list, give editing a persistent affordance. In Bookings the guest name is underlined and has a pencil. A separate detail link supports deep linking.
+- For a destructive row action use a quiet destructive trigger. In its confirmation dialog give the destructive action solid emphasis and Cancel a neutral treatment. See the [Alert Dialog example](/docs/components/alert-dialog).
+- For a queue, retain selection by record ID when new items arrive. The [incident queue](/workspace/incidents) simulates three incoming incidents and lets you acknowledge several at once.
+- In a [Data Table](/docs/components/data-table), reserve row space during loading. On a failed request provide Retry. With no matches preserve the query and offer Clear filters. An empty collection can explain what normally appears there.

@@ -33,7 +33,13 @@ export default function DataTableDemo() {
         rows={state === 'Empty' ? [] : rows}
         columns={[
           { id: 'room', header: 'Room', cell: (room) => room.name, compare: (a, b) => a.name.localeCompare(b.name) },
-          { id: 'seats', header: 'Seats', cell: (room) => room.seats, compare: (a, b) => a.seats - b.seats },
+          {
+            id: 'seats',
+            header: 'Seats',
+            align: 'end',
+            cell: (room) => room.seats,
+            compare: (a, b) => a.seats - b.seats,
+          },
         ]}
         rowKey={(room) => room.id}
         searchText={(room) => room.name}

@@ -1,4 +1,13 @@
 {
   "title": "Dhatu",
-  "pages": ["---Get started---", "index", "installation", "theming", "agents", "---Components---", "...components"]
+  "pages": [
+    "---Get started---",
+    "index",
+    "installation",
+    "theming",
+    "foundations",
+    "agents",
+    "---Components---",
+    "...components"
+  ]
 }
