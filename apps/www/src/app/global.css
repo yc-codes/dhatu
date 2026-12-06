@@ -8,6 +8,8 @@ html {
 }
 
 html > body[data-scroll-locked] {
+  /* biome-ignore lint/complexity/noImportantStyles: overrides inline scroll-lock spacing when scrollbar-gutter is stable. */
   margin-right: 0px !important;
+  /* biome-ignore lint/complexity/noImportantStyles: overrides inline scroll-lock spacing when scrollbar-gutter is stable. */
   --removed-body-scroll-bar-size: 0px !important;
 }
