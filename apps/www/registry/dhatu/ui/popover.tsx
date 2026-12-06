@@ -40,7 +40,9 @@ function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
 // An arrow sits outside the popup's box, so a popup that has one must not clip its overflow.
 const popoverPopupVariants = cva(
   [
-    'relative max-h-(--available-height) overflow-auto rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md',
+    'relative max-h-(--available-height) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md',
+    'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-instant:transition-none',
+    'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
     'has-[>[data-slot=popover-arrow]]:overflow-visible',
   ],
   {

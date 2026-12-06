@@ -31,7 +31,9 @@ function MenuPopup({ className, side, align = 'start', sideOffset = 4, alignOffs
           data-slot="menu-popup"
           {...props}
           className={cn(
-            'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
+            'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
+            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             className,
           )}
         />

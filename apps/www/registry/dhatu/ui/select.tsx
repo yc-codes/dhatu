@@ -184,7 +184,10 @@ function SelectPopup({ className, side, align = 'start', sideOffset = 4, ...prop
           data-slot="select-popup"
           {...props}
           className={cn(
-            'rounded-lg border border-border bg-popover text-popover-foreground shadow-md p-1 min-w-(--anchor-width) max-h-(--available-height) max-w-(--available-width) overflow-auto',
+            'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
+            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
+            'data-[side=none]:data-starting-style:scale-100 data-[side=none]:data-starting-style:opacity-100 data-[side=none]:data-starting-style:transition-none data-[side=none]:data-ending-style:transition-none',
             className,
           )}
         />

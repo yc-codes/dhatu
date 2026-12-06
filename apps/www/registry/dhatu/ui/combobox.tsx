@@ -301,7 +301,9 @@ function ComboboxPopup({ className, side, align = 'start', sideOffset = 4, ...pr
           data-slot="combobox-popup"
           {...props}
           className={cn(
-            'rounded-lg border border-border bg-popover text-popover-foreground shadow-md p-1 min-w-(--anchor-width) max-h-(--available-height) max-w-(--available-width) overflow-auto',
+            'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
+            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             className,
           )}
         />

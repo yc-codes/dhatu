@@ -7,12 +7,12 @@ import { cn } from '@/lib/utils';
 const sidebarVariants = cva('flex flex-col gap-4 text-sidebar-foreground', {
   variants: {
     variant: {
-      outline: 'rounded-lg border border-sidebar-border bg-sidebar p-3',
+      outline: 'rounded-lg border border-sidebar-border bg-sidebar p-3 shadow-xs',
       ghost: '',
     },
     size: {
       sm: '[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(1.5)] text-xs',
-      md: '[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(2)] text-sm',
+      md: '[--sidebar-link-px:--spacing(2.5)] [--sidebar-link-py:--spacing(2)] text-sm',
     },
   },
   defaultVariants: {
@@ -46,7 +46,7 @@ function SidebarHeader({ className, ...props }: SidebarHeaderProps) {
 type SidebarGroupProps = ComponentProps<'div'>;
 
 function SidebarGroup({ className, ...props }: SidebarGroupProps) {
-  return <div data-slot="sidebar-group" {...props} className={cn('grid gap-1', className)} />;
+  return <div data-slot="sidebar-group" {...props} className={cn('grid gap-0.5', className)} />;
 }
 
 type SidebarLabelProps = ComponentProps<'div'>;
@@ -56,7 +56,7 @@ function SidebarLabel({ className, ...props }: SidebarLabelProps) {
     <div
       data-slot="sidebar-label"
       {...props}
-      className={cn('px-(--sidebar-link-px) text-xs font-semibold text-muted-foreground', className)}
+      className={cn('mb-1 px-(--sidebar-link-px) text-xs font-semibold text-muted-foreground', className)}
     />
   );
 }
@@ -69,7 +69,7 @@ function SidebarLink({ className, ...props }: SidebarLinkProps) {
       data-slot="sidebar-link"
       {...props}
       className={cn(
-        'flex items-center gap-2 rounded-md px-(--sidebar-link-px) py-(--sidebar-link-py)',
+        'relative flex items-center gap-2 rounded-md px-(--sidebar-link-px) py-(--sidebar-link-py)',
         'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
         'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         'aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground',
@@ -99,6 +99,14 @@ function SidebarBadge({ className, ...props }: SidebarBadgeProps) {
   );
 }
 
+type SidebarSeparatorProps = ComponentProps<'hr'>;
+
+function SidebarSeparator({ className, ...props }: SidebarSeparatorProps) {
+  return (
+    <hr data-slot="sidebar-separator" {...props} className={cn('border-0 border-t border-sidebar-border', className)} />
+  );
+}
+
 type SidebarFooterProps = ComponentProps<'div'>;
 
 function SidebarFooter({ className, ...props }: SidebarFooterProps) {
@@ -106,7 +114,7 @@ function SidebarFooter({ className, ...props }: SidebarFooterProps) {
     <div
       data-slot="sidebar-footer"
       {...props}
-      className={cn('mt-auto grid gap-1 border-t border-sidebar-border pt-3', className)}
+      className={cn('mt-auto grid gap-0.5 border-t border-sidebar-border pt-3', className)}
     />
   );
 }
@@ -126,5 +134,7 @@ export {
   SidebarLink,
   type SidebarLinkProps,
   type SidebarProps,
+  SidebarSeparator,
+  type SidebarSeparatorProps,
   sidebarVariants,
 };

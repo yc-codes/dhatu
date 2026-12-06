@@ -1,21 +1,24 @@
+'use client';
+
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { type ChangeEvent, type ComponentProps, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
-// Heights match Input and Button, so the swatch lines up with the controls beside it.
+// Heights match Input and Button, so the control lines up cleanly in a form row.
 const colorPickerVariants = cva(
   [
-    'shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-1 shadow-xs',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-    'aria-invalid:border-destructive',
-    'disabled:cursor-not-allowed disabled:opacity-50',
+    'inline-flex shrink-0 items-center rounded-md border border-input bg-transparent text-foreground shadow-xs',
+    'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+    'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring',
+    'has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive',
+    'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
   ],
   {
     variants: {
       size: {
-        sm: 'h-8 w-12',
-        md: 'h-9 w-14',
-        lg: 'h-11 w-16',
+        sm: 'h-8 gap-1.5 px-1.5 text-xs [--color-swatch:--spacing(5)]',
+        md: 'h-9 gap-2 px-1.5 text-sm [--color-swatch:--spacing(6)]',
+        lg: 'h-11 gap-2.5 px-2 text-base [--color-swatch:--spacing(7)]',
       },
     },
     defaultVariants: {
@@ -24,12 +27,140 @@ const colorPickerVariants = cva(
   },
 );
 
-// The native `size` attribute does nothing on a colour input, so the `size` variant takes its name.
-type ColorPickerProps = Omit<ComponentProps<'input'>, 'type' | 'size'> & VariantProps<typeof colorPickerVariants>;
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
-function ColorPicker({ className, size, ...props }: ColorPickerProps) {
+type ColorPickerProps = Omit<ComponentProps<'input'>, 'type' | 'size'> &
+  VariantProps<typeof colorPickerVariants> & {
+    /** Preset hex swatches rendered below the picker for one-click selection. */
+    presets?: readonly string[];
+    /** Show the editable hex value beside the colour swatch. */
+    showValue?: boolean;
+    /** Fires with the lowercase six-digit hex string whenever the colour changes. */
+    onValueChange?: (value: string) => void;
+    /** Accessible label for the hex text input when `showValue` is enabled. */
+    hexInputLabel?: string;
+  };
+
+function ColorPicker({
+  className,
+  size,
+  value,
+  defaultValue = '#000000',
+  onChange,
+  onValueChange,
+  presets,
+  showValue = true,
+  disabled,
+  hexInputLabel = 'Hex color value',
+  ...props
+}: ColorPickerProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const controlled = typeof value === 'string';
+  const [internal, setInternal] = useState(typeof defaultValue === 'string' ? defaultValue : '#000000');
+  const currentColor = controlled ? value : internal;
+  const [hexDraft, setHexDraft] = useState(currentColor);
+
+  useEffect(() => {
+    setHexDraft(currentColor);
+  }, [currentColor]);
+
+  function commitColor(next: string) {
+    const normalized = next.toLowerCase();
+    if (!controlled) setInternal(normalized);
+    setHexDraft(normalized);
+    onValueChange?.(normalized);
+
+    const node = inputRef.current;
+    if (node && node.value !== normalized) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      setter?.call(node, normalized);
+      node.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  function handleNativeChange(event: ChangeEvent<HTMLInputElement>) {
+    const next = event.target.value.toLowerCase();
+    if (!controlled) setInternal(next);
+    setHexDraft(next);
+    onChange?.(event);
+    onValueChange?.(next);
+  }
+
   return (
-    <input data-slot="color-picker" {...props} type="color" className={cn(colorPickerVariants({ size }), className)} />
+    <div data-slot="color-picker-root" className="inline-flex flex-col gap-2">
+      <div data-slot="color-picker-group" className={cn(colorPickerVariants({ size }), className)}>
+        <input
+          ref={inputRef}
+          data-slot="color-picker"
+          {...props}
+          type="color"
+          disabled={disabled}
+          value={controlled ? value : undefined}
+          defaultValue={controlled ? undefined : defaultValue}
+          onChange={handleNativeChange}
+          className={cn(
+            'size-(--color-swatch) shrink-0 cursor-pointer appearance-none rounded-sm border border-border bg-transparent p-0 outline-hidden',
+            'disabled:cursor-not-allowed',
+            '[&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-[calc(var(--radius-sm)-1px)] [&::-webkit-color-swatch]:border-0',
+            '[&::-moz-color-swatch]:rounded-[calc(var(--radius-sm)-1px)] [&::-moz-color-swatch]:border-0',
+          )}
+        />
+        {showValue && (
+          <input
+            data-slot="color-picker-hex"
+            type="text"
+            inputMode="text"
+            spellCheck={false}
+            maxLength={7}
+            disabled={disabled}
+            aria-label={hexInputLabel}
+            value={hexDraft}
+            onChange={(event) => {
+              const raw = event.target.value;
+              setHexDraft(raw);
+              const candidate = raw.startsWith('#') ? raw : `#${raw}`;
+              if (HEX_RE.test(candidate)) commitColor(candidate);
+            }}
+            onBlur={() => {
+              const candidate = hexDraft.startsWith('#') ? hexDraft : `#${hexDraft}`;
+              if (HEX_RE.test(candidate)) {
+                commitColor(candidate);
+              } else {
+                setHexDraft(currentColor);
+              }
+            }}
+            className="w-[7.5ch] min-w-0 bg-transparent font-mono text-foreground uppercase outline-hidden disabled:cursor-not-allowed"
+          />
+        )}
+      </div>
+      {presets && presets.length > 0 && (
+        <div data-slot="color-picker-presets" className="flex flex-wrap items-center gap-1.5">
+          {presets.map((preset) => {
+            const selected = currentColor.toLowerCase() === preset.toLowerCase();
+            return (
+              <button
+                key={preset}
+                type="button"
+                data-slot="color-picker-preset"
+                data-selected={selected || undefined}
+                disabled={disabled}
+                aria-label={`Select color ${preset}`}
+                aria-pressed={selected}
+                onClick={() => commitColor(preset)}
+                style={{ backgroundColor: preset }}
+                className={cn(
+                  'size-5 shrink-0 cursor-pointer rounded-sm border border-border shadow-xs',
+                  'transition-[scale,box-shadow] duration-150 ease-out motion-reduce:transition-none',
+                  'hover:not-disabled:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'data-selected:ring-2 data-selected:ring-ring data-selected:ring-offset-1 data-selected:ring-offset-background',
+                  'disabled:cursor-not-allowed disabled:opacity-50',
+                )}
+              />
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 

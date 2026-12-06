@@ -1109,9 +1109,9 @@
       "name": "password-input",
       "type": "registry:ui",
       "title": "Password Input",
-      "description": "A password field with a visibility toggle.",
+      "description": "A password field with an inline visibility toggle.",
       "dependencies": [],
-      "registryDependencies": ["@dhatu/input", "@dhatu/button"],
+      "registryDependencies": ["@dhatu/input"],
       "files": [
         {
           "path": "registry/dhatu/ui/password-input.tsx",
@@ -1174,7 +1174,7 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "A responsive chart for reports with an accessible data disclosure.",
-      "dependencies": ["echarts@^6"],
+      "dependencies": ["echarts@^6", "class-variance-authority"],
       "registryDependencies": ["@dhatu/tokens"],
       "files": [
         {

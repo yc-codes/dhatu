@@ -48,6 +48,7 @@ import ChipIntents from './chip-intents';
 import ChipSizes from './chip-sizes';
 import ChipVariants from './chip-variants';
 import ColorPickerDemo from './color-picker-demo';
+import ColorPickerPresets from './color-picker-presets';
 import ColorPickerSizes from './color-picker-sizes';
 import ComboboxDemo from './combobox-demo';
 import ComboboxGroups from './combobox-groups';
@@ -75,6 +76,7 @@ import FieldInvalid from './field-invalid';
 import FieldValidation from './field-validation';
 import FieldsetDemo from './fieldset-demo';
 import FilePickerDemo from './file-picker-demo';
+import FilePickerDropzone from './file-picker-dropzone';
 import FilePickerSizes from './file-picker-sizes';
 import InputButton from './input-button';
 import InputDemo from './input-demo';
@@ -229,6 +231,7 @@ export const examples = {
   'chip-sizes': ChipSizes,
   'chip-variants': ChipVariants,
   'color-picker-demo': ColorPickerDemo,
+  'color-picker-presets': ColorPickerPresets,
   'color-picker-sizes': ColorPickerSizes,
   'combobox-demo': ComboboxDemo,
   'combobox-groups': ComboboxGroups,
@@ -255,6 +258,7 @@ export const examples = {
   'field-invalid': FieldInvalid,
   'field-validation': FieldValidation,
   'file-picker-demo': FilePickerDemo,
+  'file-picker-dropzone': FilePickerDropzone,
   'file-picker-sizes': FilePickerSizes,
   'input-button': InputButton,
   'input-demo': InputDemo,
