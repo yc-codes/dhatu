@@ -27,6 +27,8 @@ bun run build        # production build (also rebuilds the registry)
 bun run registry:build
 bun run typecheck
 bun run lint
+bun run contrast     # light and dark palette contrast
+bun test             # registry, presets and interactive regression tests
 ```
 
 ## Layout

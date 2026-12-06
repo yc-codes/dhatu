@@ -28,6 +28,12 @@ function oklabToLinear(l: number, a: number, b: number): Rgb {
   ];
 }
 
+function toLab(value: string): Rgb {
+  const { l, c, h } = parseOklch(value);
+  const hue = (h * Math.PI) / 180;
+  return [l, c * Math.cos(hue), c * Math.sin(hue)];
+}
+
 function toColor(value: string): Color {
   const { l, c, h, alpha } = parseOklch(value);
   const hue = (h * Math.PI) / 180;
@@ -114,6 +120,20 @@ function check(palette: Palette) {
       const ratio = contrast(color(token).rgb, tint);
       if (ratio < AA) failures.push(`--${token} on its ${percent}% tint over --${surface}: ${ratio.toFixed(2)}`);
     }
+    // Warning ink is a 50/50 OKLab mix with foreground, not the raw warning token.
+    const warning = toLab(palette.warning);
+    const foreground = toLab(palette.foreground);
+    const mix = warning.map((channel, i) => (channel + foreground[i]) / 2) as Rgb;
+    const ink = oklabToLinear(...mix).map((channel) => Math.min(1, Math.max(0, channel))) as Rgb;
+    for (const percent of [0, 8, 10]) {
+      const tint = over(color('warning').rgb, percent / 100, color(surface).rgb);
+      const ratio = contrast(ink, tint);
+      if (ratio < AA) failures.push(`warning ink on a ${percent}% warning tint over --${surface}: ${ratio.toFixed(2)}`);
+    }
+    const neutralTint = over(color('foreground').rgb, 0.08, color(surface).rgb);
+    const neutralRatio = contrast(color('muted-foreground').rgb, neutralTint);
+    if (neutralRatio < AA)
+      failures.push(`--muted-foreground on an 8% foreground tint over --${surface}: ${neutralRatio.toFixed(2)}`);
     // Neutral text on the tints Alert and Toast use.
     for (const token of ['primary', 'destructive', 'success', 'warning']) {
       const tint = over(color(token).rgb, 0.1, color(surface).rgb);

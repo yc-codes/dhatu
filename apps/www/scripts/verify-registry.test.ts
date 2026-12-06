@@ -1,0 +1,64 @@
+import { expect, test } from 'bun:test';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import meta from '../content/docs/components/meta.json';
+import registry from '../registry.json';
+
+const root = path.join(import.meta.dirname, '..');
+const ui = path.join(root, 'registry/dhatu/ui');
+const examples = readFileSync(path.join(root, 'registry/dhatu/examples/index.ts'), 'utf8');
+
+// These components deliberately separate border width from its colour (variant/intent
+// classes, or a conditional state class). Check that the file still declares a colour.
+const composedBorders = new Set([
+  'alert',
+  'badge',
+  'button',
+  'chip',
+  'disclosure',
+  'drawer',
+  'empty-state',
+  'lightbox',
+  'stepper',
+  'toggle',
+]);
+const borderWidth = /(?:^|\s)(?:\S+:)?border(?:-[tbselrxy])?(?:\s|$)/;
+const borderColor =
+  /(?:^|\s)(?:\S+:)?border-(?:border|input|transparent|primary|destructive|muted|foreground|sidebar-border|current|\(--[\w-]+\))(?:\/\d+)?(?:\s|$)/;
+const divideWidth = /(?:^|\s)(?:\S+:)?divide-[xy](?:\s|$)/;
+const divideColor = /(?:^|\s)(?:\S+:)?divide-border(?:\s|$)/;
+
+for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
+  const name = file.slice(0, -4);
+  const source = readFileSync(path.join(ui, file), 'utf8');
+  const code = source.replace(/^\s*\/\/.*$/gm, '');
+  const strings = Array.from(code.matchAll(/(['"`])((?:\\.|(?!\1)[^\n])*?)\1/g), (match) => match[2]);
+
+  test(`${name}: registry, docs, examples and source guardrails`, () => {
+    expect(
+      registry.items.some(
+        (item) => item.name === name && item.files?.some((entry) => entry.path === `registry/dhatu/ui/${file}`),
+      ),
+    ).toBe(true);
+    expect(meta.pages).toContain(name);
+    expect(existsSync(path.join(root, 'content/docs/components', `${name}.mdx`))).toBe(true);
+    expect(examples).toContain(`'./${name}-`);
+    expect(source).toContain('data-slot');
+    expect(code).not.toContain('compoundVariants');
+    if (composedBorders.has(name)) expect(strings.some((value) => borderColor.test(value))).toBe(true);
+    for (const value of strings) {
+      expect(value).not.toMatch(/(?:^|\s)(?:[\w-]+:)*outline-none(?:\s|$)/);
+      expect(value).not.toMatch(/(?:^|\s)dark:[^\s]+/);
+      if (value.includes(' ') && borderWidth.test(value) && !composedBorders.has(name))
+        expect(value).toMatch(borderColor);
+      if (divideWidth.test(value)) expect(value).toMatch(divideColor);
+      // Literal hex values inside the colour input are user values rather than styling.
+      if (!(name === 'color-picker' && value === '#000000') && !(name === 'chart' && value.startsWith('rgba(${'))) {
+        expect(value).not.toMatch(/#[\da-f]{3,8}\b|\b(?:oklch|rgb|rgba)\(/i);
+      }
+    }
+    if (source.startsWith("'use client'")) {
+      expect(source).toMatch(/\buse[A-Z]\w*\s*\(|from ['"](?:@tiptap\/react|echarts|signature_pad)/);
+    }
+  });
+}

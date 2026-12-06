@@ -8,7 +8,7 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 
 **Package manager:** Bun. Use `bun` / `bunx`, never `npm` / `npx`.
 
-**Verify with:** `bun run build`, `bun run typecheck` and `bun run lint`. There is no test runner yet.
+**Verify with:** `bun run build`, `bun run typecheck` and `bun run lint`. Run regression tests with `bun test` and palette contrast checks with `bun run contrast`.
 
 ## Stack facts that differ from older training data
 
