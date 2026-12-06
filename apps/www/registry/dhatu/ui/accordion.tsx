@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 const accordionVariants = cva('group/accordion w-full', {
   variants: {
     variant: {
-      outline: 'divide-y rounded-lg border px-4',
+      outline: 'divide-y divide-border rounded-lg border border-border px-4',
       separated: 'grid gap-2',
-      ghost: 'divide-y',
+      ghost: 'divide-y divide-border',
     },
     size: {
       sm: '[--accordion-py:--spacing(2)] text-sm',
@@ -45,7 +45,7 @@ function AccordionItem({ className, ...props }: AccordionItemProps) {
       data-slot="accordion-item"
       {...props}
       className={cn(
-        'min-w-0 group-data-[variant=separated]/accordion:rounded-lg group-data-[variant=separated]/accordion:border group-data-[variant=separated]/accordion:px-4',
+        'min-w-0 group-data-[variant=separated]/accordion:rounded-lg group-data-[variant=separated]/accordion:border border-border group-data-[variant=separated]/accordion:px-4',
         className,
       )}
     />

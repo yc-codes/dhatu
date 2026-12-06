@@ -53,7 +53,7 @@ function AvatarGroup({ className, ...props }: AvatarGroupProps) {
       data-slot="avatar-group"
       {...props}
       className={cn(
-        'flex w-fit items-center -space-x-1 *:data-[slot=avatar]:min-w-8 *:data-[slot=avatar]:min-h-8 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card',
+        'flex w-fit items-center -space-x-1 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card',
         className,
       )}
     />

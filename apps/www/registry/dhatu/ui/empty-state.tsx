@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const emptyStateVariants = cva('grid justify-items-center rounded-lg border text-center', {
   variants: {
     variant: {
-      outline: '[--empty-state-tile:var(--muted)] border-dashed',
+      outline: '[--empty-state-tile:var(--muted)] border-dashed border-border',
       soft: '[--empty-state-tile:var(--background)] border-transparent bg-muted',
       ghost: '[--empty-state-tile:var(--muted)] border-transparent',
     },

@@ -16,21 +16,16 @@ const filePickerVariants = cva(
   {
     variants: {
       variant: {
-        input: 'flex items-center overflow-hidden',
+        input: 'flex h-(--file-picker-height) items-center overflow-hidden',
         dropzone:
-          'grid cursor-pointer justify-items-center gap-1.5 border-dashed p-6 text-center hover:border-foreground/30 hover:bg-muted/40 data-dragging:border-primary data-dragging:bg-primary/5',
+          'grid cursor-pointer justify-items-center gap-1.5 border-dashed p-(--file-picker-padding) text-center hover:not-disabled:border-foreground/30 hover:not-disabled:bg-muted/40 data-dragging:border-primary data-dragging:bg-primary/5',
       },
       size: {
-        sm: '',
-        md: '',
-        lg: '',
+        sm: '[--file-picker-height:--spacing(8)] [--file-picker-padding:--spacing(4)] text-sm',
+        md: '[--file-picker-height:--spacing(9)] [--file-picker-padding:--spacing(6)] text-sm',
+        lg: '[--file-picker-height:--spacing(11)] [--file-picker-padding:--spacing(8)] text-base',
       },
     },
-    compoundVariants: [
-      { variant: 'input', size: 'sm', className: 'h-8 text-sm' },
-      { variant: 'input', size: 'md', className: 'h-9 text-sm' },
-      { variant: 'input', size: 'lg', className: 'h-11 text-base' },
-    ],
     defaultVariants: {
       variant: 'input',
       size: 'md',
@@ -43,6 +38,27 @@ const triggerPadding = {
   md: 'px-3 text-sm',
   lg: 'px-4 text-base',
 } as const;
+
+function matchesAccept(file: File, accept?: string): boolean {
+  const patterns = accept
+    ?.split(',')
+    .map((pattern) => pattern.trim().toLowerCase())
+    .filter(Boolean);
+  if (!patterns?.length) return true;
+  const mime = file.type.toLowerCase();
+  const name = file.name.toLowerCase();
+  return patterns.some((pattern) =>
+    pattern.startsWith('.')
+      ? name.endsWith(pattern)
+      : pattern.endsWith('/*')
+        ? mime.startsWith(pattern.slice(0, -1))
+        : mime === pattern,
+  );
+}
+
+function fileKey(file: File): string {
+  return JSON.stringify([file.name, file.size, file.lastModified, file.type]);
+}
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -86,13 +102,13 @@ function FilePicker({
   const resolvedSize = size ?? 'md';
 
   function syncInputFiles(nextFiles: File[]) {
-    setFiles(nextFiles);
-    onFilesChange?.(nextFiles);
     const node = inputRef.current;
     if (!node || typeof DataTransfer === 'undefined') return;
     const transfer = new DataTransfer();
     for (const file of nextFiles) transfer.items.add(file);
     node.files = transfer.files;
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    node.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -106,7 +122,7 @@ function FilePicker({
     event.preventDefault();
     setDragging(false);
     if (disabled) return;
-    const dropped = Array.from(event.dataTransfer.files ?? []);
+    const dropped = Array.from(event.dataTransfer.files ?? []).filter((file) => matchesAccept(file, accept));
     if (dropped.length === 0) return;
     const next = multiple ? [...files, ...dropped] : [dropped[0]];
     syncInputFiles(next);
@@ -117,6 +133,7 @@ function FilePicker({
     syncInputFiles(next);
   }
 
+  const occurrences = new Map<string, number>();
   const summary =
     files.length === 0
       ? (placeholder ?? (multiple ? 'No files selected' : 'No file selected'))
@@ -158,7 +175,10 @@ function FilePicker({
               event.preventDefault();
               setDragging(true);
             }}
-            onDragLeave={() => setDragging(false)}
+            onDragLeave={(event) => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget))
+                setDragging(false);
+            }}
             onDrop={handleDrop}
             onClick={() => inputRef.current?.click()}
             className={cn(
@@ -169,7 +189,7 @@ function FilePicker({
               className,
             )}
           >
-            <span className="grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
+            <span className="pointer-events-none grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
               <svg
                 aria-hidden="true"
                 className="size-5"
@@ -185,10 +205,10 @@ function FilePicker({
                 <line x1="12" x2="12" y1="3" y2="15" />
               </svg>
             </span>
-            <span className="text-sm font-medium">
+            <span className="pointer-events-none font-medium">
               {placeholder ?? (multiple ? 'Drop files here or click to browse' : 'Drop a file here or click to browse')}
             </span>
-            {accept && <span className="text-xs text-muted-foreground">Accepted: {accept}</span>}
+            {accept && <span className="pointer-events-none text-xs text-muted-foreground">Accepted: {accept}</span>}
           </button>
         ) : (
           <>
@@ -260,36 +280,41 @@ function FilePicker({
 
       {files.length > 0 && (resolvedVariant === 'dropzone' || files.length > 1) && (
         <ul data-slot="file-picker-list" className="grid gap-1.5">
-          {files.map((file, index) => (
-            <li
-              key={`${file.name}-${file.size}-${file.lastModified}`}
-              data-slot="file-picker-item"
-              className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-1.5 text-sm"
-            >
-              <span className="min-w-0 truncate font-medium">{file.name}</span>
-              <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">
-                {formatBytes(file.size)}
-              </span>
-              <button
-                type="button"
-                disabled={disabled}
-                aria-label={`${removeLabel} ${file.name}`}
-                onClick={() => removeFile(index)}
-                className="inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+          {files.map((file, index) => {
+            const key = fileKey(file);
+            const occurrence = occurrences.get(key) ?? 0;
+            occurrences.set(key, occurrence + 1);
+            return (
+              <li
+                key={`${key}-${occurrence}`}
+                data-slot="file-picker-item"
+                className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-1.5 text-sm"
               >
-                <svg
-                  aria-hidden="true"
-                  className="size-3.5"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
+                <span className="min-w-0 truncate font-medium">{file.name}</span>
+                <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {formatBytes(file.size)}
+                </span>
+                <button
+                  type="button"
+                  disabled={disabled}
+                  aria-label={`${removeLabel} ${file.name}`}
+                  onClick={() => removeFile(index)}
+                  className="inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
-                  <path d="m4 4 8 8m0-8-8 8" strokeLinecap="round" />
-                </svg>
-              </button>
-            </li>
-          ))}
+                  <svg
+                    aria-hidden="true"
+                    className="size-3.5"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path d="m4 4 8 8m0-8-8 8" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

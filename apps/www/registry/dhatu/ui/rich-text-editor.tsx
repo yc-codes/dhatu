@@ -9,6 +9,9 @@ type RichTextEditorProps = {
   editor: Editor | null;
   label: string;
   toolbarLabel?: string;
+  formattingGroupLabel?: string;
+  structureGroupLabel?: string;
+  historyGroupLabel?: string;
   boldLabel?: string;
   italicLabel?: string;
   codeLabel?: string;
@@ -26,6 +29,9 @@ function RichTextEditor({
   editor,
   label,
   toolbarLabel = 'Formatting',
+  formattingGroupLabel = 'Text formatting',
+  structureGroupLabel = 'Structure',
+  historyGroupLabel = 'History',
   boldLabel = 'Bold',
   italicLabel = 'Italic',
   codeLabel = 'Code',
@@ -47,6 +53,7 @@ function RichTextEditor({
       role: 'textbox',
       'aria-multiline': 'true',
       'aria-labelledby': id,
+      'aria-invalid': String(invalid),
       'data-slot': 'rich-text-editor-content',
     };
     const previous = Object.keys(attributes).map((name) => [name, element.getAttribute(name)] as const);
@@ -57,7 +64,7 @@ function RichTextEditor({
         else element.setAttribute(name, value);
       }
     };
-  }, [editor, id]);
+  }, [editor, id, invalid]);
 
   const state = useEditorState({
     editor,
@@ -79,7 +86,8 @@ function RichTextEditor({
 
   return (
     <div data-slot="rich-text-editor" className={cn('grid w-full gap-1.5', className)}>
-      <span id={id} className="text-sm font-medium">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the labelled textbox itself is keyboard focusable. */}
+      <span id={id} className="text-sm font-medium" onClick={() => editor?.commands.focus()}>
         {label}
       </span>
       <div
@@ -99,7 +107,7 @@ function RichTextEditor({
           size="sm"
           className="w-full rounded-none border-b border-border bg-muted/40 px-2 py-1.5"
         >
-          <ToolbarGroup aria-label="Text formatting">
+          <ToolbarGroup aria-label={formattingGroupLabel}>
             <ToolbarButton
               type="button"
               disabled={!editable}
@@ -165,7 +173,7 @@ function RichTextEditor({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarSeparator />
-          <ToolbarGroup aria-label="Structure">
+          <ToolbarGroup aria-label={structureGroupLabel}>
             <ToolbarButton
               type="button"
               disabled={!editable}
@@ -264,7 +272,7 @@ function RichTextEditor({
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarSeparator />
-          <ToolbarGroup aria-label="History">
+          <ToolbarGroup aria-label={historyGroupLabel}>
             <ToolbarButton
               type="button"
               disabled={!editable || !state?.canUndo}

@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Input, type InputProps } from '@/registry/dhatu/ui/input';
 
 type PasswordInputProps = Omit<InputProps, 'type'> & {
+  inputClassName?: string;
   showLabel?: string;
   hideLabel?: string;
 };
@@ -25,6 +26,7 @@ function PasswordInput({
   showLabel = 'Show password',
   hideLabel = 'Hide password',
   className,
+  inputClassName,
   disabled,
   size = 'md',
   ...props
@@ -33,13 +35,13 @@ function PasswordInput({
   const resolvedSize = size ?? 'md';
 
   return (
-    <div data-slot="password-input-group" className="relative flex w-full min-w-0 items-center">
+    <div data-slot="password-input-group" className={cn('relative flex w-full min-w-0 items-center', className)}>
       <Input
         data-slot="password-input"
         type={visible ? 'text' : 'password'}
         size={resolvedSize}
         disabled={disabled}
-        className={cn(toggleEndPadding[resolvedSize], className)}
+        className={cn(toggleEndPadding[resolvedSize], inputClassName)}
         {...props}
       />
       <button

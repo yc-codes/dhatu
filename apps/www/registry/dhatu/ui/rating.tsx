@@ -1,8 +1,7 @@
 import { Radio as Primitive } from '@base-ui/react/radio';
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
-import { RadioGroup } from '@/registry/dhatu/ui/radio-group';
+import { RadioGroup, type RadioGroupProps } from '@/registry/dhatu/ui/radio-group';
 
 // `size` sets two variables on the group: the side of each option and the size of the star in it.
 const ratingVariants = cva('inline-flex flex-wrap gap-1', {
@@ -18,7 +17,7 @@ const ratingVariants = cva('inline-flex flex-wrap gap-1', {
   },
 });
 
-type RatingProps = Omit<ComponentProps<typeof RadioGroup>, 'children' | 'orientation'> &
+type RatingProps = Omit<RadioGroupProps<number>, 'children' | 'orientation'> &
   VariantProps<typeof ratingVariants> & {
     /** One accessible name per score, lowest first. The number of labels is the number of stars. */
     labels: readonly string[];
@@ -42,7 +41,7 @@ function Rating({ labels, className, size, ...props }: RatingProps) {
             'group/rating-option grid size-(--rating-size) place-items-center rounded-md border border-input text-muted-foreground',
             'transition-[color,border-color] duration-150 ease-out motion-reduce:transition-none',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-            'data-checked:border-primary data-checked:text-primary',
+            'data-checked:border-primary data-checked:text-primary has-[~[data-checked]]:text-primary has-[~[data-checked]]:[&_svg]:fill-current',
             'data-disabled:cursor-not-allowed data-disabled:opacity-50',
           )}
         >

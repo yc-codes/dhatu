@@ -55,9 +55,12 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const syncing = useRef(false);
   const controlled = typeof value === 'string';
-  const [internal, setInternal] = useState(typeof defaultValue === 'string' ? defaultValue : '#000000');
-  const currentColor = controlled ? value : internal;
+  const [internal, setInternal] = useState(
+    typeof defaultValue === 'string' && HEX_RE.test(defaultValue) ? defaultValue.toLowerCase() : '#000000',
+  );
+  const currentColor = controlled ? (HEX_RE.test(value) ? value.toLowerCase() : '#000000') : internal;
   const [hexDraft, setHexDraft] = useState(currentColor);
 
   useEffect(() => {
@@ -65,25 +68,33 @@ function ColorPicker({
   }, [currentColor]);
 
   function commitColor(next: string) {
+    if (!HEX_RE.test(next)) return;
     const normalized = next.toLowerCase();
+    setHexDraft(controlled ? currentColor : normalized);
+    if (normalized === currentColor) return;
     if (!controlled) setInternal(normalized);
-    setHexDraft(normalized);
-    onValueChange?.(normalized);
 
     const node = inputRef.current;
     if (node && node.value !== normalized) {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
       setter?.call(node, normalized);
-      node.dispatchEvent(new Event('input', { bubbles: true }));
+      syncing.current = true;
+      try {
+        node.dispatchEvent(new Event('input', { bubbles: true }));
+        node.dispatchEvent(new Event('change', { bubbles: true }));
+      } finally {
+        syncing.current = false;
+      }
     }
+    onValueChange?.(normalized);
   }
 
   function handleNativeChange(event: ChangeEvent<HTMLInputElement>) {
     const next = event.target.value.toLowerCase();
     if (!controlled) setInternal(next);
-    setHexDraft(next);
+    setHexDraft(controlled ? currentColor : next);
     onChange?.(event);
-    onValueChange?.(next);
+    if (!syncing.current) onValueChange?.(next);
   }
 
   return (
@@ -95,8 +106,7 @@ function ColorPicker({
           {...props}
           type="color"
           disabled={disabled}
-          value={controlled ? value : undefined}
-          defaultValue={controlled ? undefined : defaultValue}
+          value={currentColor}
           onChange={handleNativeChange}
           className={cn(
             'size-(--color-swatch) shrink-0 cursor-pointer appearance-none rounded-sm border border-border bg-transparent p-0 outline-hidden',
@@ -122,12 +132,7 @@ function ColorPicker({
               if (HEX_RE.test(candidate)) commitColor(candidate);
             }}
             onBlur={() => {
-              const candidate = hexDraft.startsWith('#') ? hexDraft : `#${hexDraft}`;
-              if (HEX_RE.test(candidate)) {
-                commitColor(candidate);
-              } else {
-                setHexDraft(currentColor);
-              }
+              setHexDraft(currentColor);
             }}
             className="w-[7.5ch] min-w-0 bg-transparent font-mono text-foreground uppercase outline-hidden disabled:cursor-not-allowed"
           />
@@ -135,29 +140,31 @@ function ColorPicker({
       </div>
       {presets && presets.length > 0 && (
         <div data-slot="color-picker-presets" className="flex flex-wrap items-center gap-1.5">
-          {presets.map((preset) => {
-            const selected = currentColor.toLowerCase() === preset.toLowerCase();
-            return (
-              <button
-                key={preset}
-                type="button"
-                data-slot="color-picker-preset"
-                data-selected={selected || undefined}
-                disabled={disabled}
-                aria-label={`Select color ${preset}`}
-                aria-pressed={selected}
-                onClick={() => commitColor(preset)}
-                style={{ backgroundColor: preset }}
-                className={cn(
-                  'size-5 shrink-0 cursor-pointer rounded-sm border border-border shadow-xs',
-                  'transition-[scale,box-shadow] duration-150 ease-out motion-reduce:transition-none',
-                  'hover:not-disabled:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                  'data-selected:ring-2 data-selected:ring-ring data-selected:ring-offset-1 data-selected:ring-offset-background',
-                  'disabled:cursor-not-allowed disabled:opacity-50',
-                )}
-              />
-            );
-          })}
+          {presets
+            .filter((preset) => HEX_RE.test(preset))
+            .map((preset) => {
+              const selected = currentColor.toLowerCase() === preset.toLowerCase();
+              return (
+                <button
+                  key={preset}
+                  type="button"
+                  data-slot="color-picker-preset"
+                  data-selected={selected || undefined}
+                  disabled={disabled}
+                  aria-label={`Select color ${preset}`}
+                  aria-pressed={selected}
+                  onClick={() => commitColor(preset)}
+                  style={{ backgroundColor: preset }}
+                  className={cn(
+                    'size-5 shrink-0 cursor-pointer rounded-sm border border-border shadow-xs',
+                    'transition-[scale,box-shadow] duration-150 ease-out motion-reduce:transition-none',
+                    'hover:not-disabled:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                    'data-selected:ring-2 data-selected:ring-ring data-selected:ring-offset-1 data-selected:ring-offset-background',
+                    'disabled:cursor-not-allowed disabled:opacity-50',
+                  )}
+                />
+              );
+            })}
         </div>
       )}
     </div>

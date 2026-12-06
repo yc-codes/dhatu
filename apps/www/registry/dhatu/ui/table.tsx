@@ -60,7 +60,11 @@ type TableHeaderProps = ComponentProps<'thead'>;
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
   return (
-    <thead data-slot="table-header" {...props} className={cn('border-b bg-muted text-muted-foreground', className)} />
+    <thead
+      data-slot="table-header"
+      {...props}
+      className={cn('border-b border-border bg-muted text-muted-foreground', className)}
+    />
   );
 }
 
@@ -72,7 +76,7 @@ function TableBody({ className, ...props }: TableBodyProps) {
       data-slot="table-body"
       {...props}
       className={cn(
-        'group-data-[variant=lines]/table:divide-y group-data-[variant=striped]/table:*:even:bg-muted/50',
+        'group-data-[variant=lines]/table:divide-y divide-border group-data-[variant=striped]/table:*:even:bg-muted/50',
         className,
       )}
     />
@@ -82,7 +86,13 @@ function TableBody({ className, ...props }: TableBodyProps) {
 type TableFooterProps = ComponentProps<'tfoot'>;
 
 function TableFooter({ className, ...props }: TableFooterProps) {
-  return <tfoot data-slot="table-footer" {...props} className={cn('border-t bg-muted font-medium', className)} />;
+  return (
+    <tfoot
+      data-slot="table-footer"
+      {...props}
+      className={cn('border-t border-border bg-muted font-medium', className)}
+    />
+  );
 }
 
 type TableRowProps = ComponentProps<'tr'>;
@@ -99,7 +109,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
       data-slot="table-head"
       {...props}
       className={cn(
-        'px-(--table-cell-px) py-(--table-cell-py) text-start font-medium group-data-[variant=grid]/table:border',
+        'px-(--table-cell-px) py-(--table-cell-py) text-start font-medium group-data-[variant=grid]/table:border border-border',
         className,
       )}
     />
@@ -114,7 +124,7 @@ function TableCell({ className, ...props }: TableCellProps) {
       data-slot="table-cell"
       {...props}
       className={cn(
-        'px-(--table-cell-px) py-(--table-cell-py) tabular-nums group-data-[variant=grid]/table:border',
+        'px-(--table-cell-px) py-(--table-cell-py) tabular-nums group-data-[variant=grid]/table:border border-border',
         className,
       )}
     />

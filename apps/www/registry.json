@@ -831,7 +831,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'`.\n\n- Put `AvatarImage` and `AvatarFallback` inside `Avatar`. The fallback shows until the image loads and when it fails.\n- `size` and `shape` go on `Avatar`; the fallback text scales with the size.\n- Wrap avatars in `AvatarGroup` to overlap them. On a surface other than the page pass `className=\"*:data-[slot=avatar]:ring-card\"`.\n- Use descriptive `alt` text for a standalone portrait. Hide the avatar with `aria-hidden` when adjacent text already names the person.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/avatar.md"
+      "docs": "Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'`.\n\n- Put `AvatarImage` and `AvatarFallback` inside `Avatar`. The fallback shows until the image loads and when it fails.\n- `size` and `shape` go on `Avatar`; the fallback text scales with the size.\n- Wrap avatars in `AvatarGroup` to overlap them. The ring defaults to the card surface; on the page use `className=\"*:data-[slot=avatar]:ring-background\"`.\n- Use descriptive `alt` text for a standalone portrait. Hide the avatar with `aria-hidden` when adjacent text already names the person.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/avatar.md"
     },
     {
       "name": "card",
@@ -1141,7 +1141,7 @@
       "name": "file-picker",
       "type": "registry:ui",
       "title": "File Picker",
-      "description": "The native file chooser styled to match Input, with `size` (`sm`, `md`, `lg`).",
+      "description": "A native file chooser with an inline input or drag-and-drop dropzone, a selected-file list, and three sizes.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [],
       "categories": ["forms"],
@@ -1151,13 +1151,13 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { FilePicker } from '@/components/ui/file-picker'`.\n\n- It is an `<input type=\"file\">`: use `accept` to filter the file dialog, `multiple` to allow several files, and read `event.target.files` in `onChange`.\n- `size` is `sm`, `md` (default) or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Label the input and state the accepted formats.\n- Mark an error with `aria-invalid`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/file-picker.md"
+      "docs": "Import: `import { FilePicker } from '@/components/ui/file-picker'`.\n\n- It is an `<input type=\"file\">`: use `accept` to filter the file dialog and dropped files, `multiple` to allow several files, and read `event.target.files` in `onChange` or use `onFilesChange(files)`. Use `variant=\"dropzone\"` to enable drag-and-drop. Always validate files on the server.\n- `size` is `sm`, `md` (default) or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Label the input and state the accepted formats.\n- Mark an error with `aria-invalid`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/file-picker.md"
     },
     {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color Picker",
-      "description": "A swatch that opens the platform colour picker, with `size` (`sm`, `md`, `lg`) matching Input heights.",
+      "description": "A native colour swatch with an optional editable hex field and preset swatches, in three sizes matching Input.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [],
       "categories": ["forms"],
@@ -1167,7 +1167,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { ColorPicker } from '@/components/ui/color-picker'`.\n\n- It is an `<input type=\"color\">`: the value is a six-digit hex string such as `#5b5bd6`, controlled with `value` and `onChange`.\n- `size` is `sm`, `md` (default) or `lg`.\n- Give the swatch a visible label or an `aria-label`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/color-picker.md"
+      "docs": "Import: `import { ColorPicker } from '@/components/ui/color-picker'`.\n\n- It is an `<input type=\"color\">`: the value is a six-digit hex string such as `#5b5bd6`, controlled with `value` and `onChange` or `onValueChange`. Use `presets` for quick picks and `showValue={false}` to hide the hex field.\n- `size` is `sm`, `md` (default) or `lg`.\n- Give the swatch a visible label or an `aria-label`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/color-picker.md"
     },
     {
       "name": "chart",
@@ -1431,7 +1431,7 @@
       "title": "Button Group",
       "description": "Keep related actions together. Set orientation on the group and give it an accessible name.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["actions"],
       "files": [
         {
@@ -1479,7 +1479,7 @@
       "title": "Scroll Area",
       "description": "Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["layout"],
       "files": [
         {
@@ -1495,7 +1495,7 @@
       "title": "Label",
       "description": "Name a form control by matching its id with the label’s htmlFor prop.",
       "dependencies": [],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["forms"],
       "files": [
         {
@@ -1511,7 +1511,7 @@
       "title": "Navigation Menu",
       "description": "Group navigation links into a popup. Render one shared popup alongside the list.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["navigation"],
       "files": [
         {
@@ -1527,7 +1527,7 @@
       "title": "Menubar",
       "description": "Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens", "@dhatu/menu"],
+      "registryDependencies": ["@dhatu/menu"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1543,7 +1543,7 @@
       "title": "Kbd",
       "description": "Display key names. Wrap the keys of a chord in KbdGroup.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["typography"],
       "files": [
         {
@@ -1559,7 +1559,7 @@
       "title": "Checkbox Group",
       "description": "Collect multiple selections under one name. Each checkbox supplies a distinct value.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["forms"],
       "files": [
         {
@@ -1575,7 +1575,7 @@
       "title": "Toggle",
       "description": "Switch an option between pressed and unpressed. Use defaultPressed for an initial selection.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["actions"],
       "files": [
         {
@@ -1591,7 +1591,7 @@
       "title": "Spinner",
       "description": "Indicate an ongoing operation. Supply an accessible label describing the work.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["feedback"],
       "files": [
         {
@@ -1607,7 +1607,7 @@
       "title": "Fieldset",
       "description": "Group related form controls under a visible legend.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["forms"],
       "files": [
         {
@@ -1623,7 +1623,7 @@
       "title": "Autocomplete",
       "description": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": [],
       "categories": ["forms"],
       "files": [
         {

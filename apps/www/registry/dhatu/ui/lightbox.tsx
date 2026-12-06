@@ -58,10 +58,11 @@ function Gallery({
       size="xl"
       className={cn('max-w-4xl', className)}
       onKeyDown={(event) => {
-        if (event.key === 'ArrowLeft' && current > 0) {
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+        if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft') && current > 0) {
           event.preventDefault();
           select(current - 1);
-        } else if (event.key === 'ArrowRight' && current < images.length - 1) {
+        } else if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && current < images.length - 1) {
           event.preventDefault();
           select(current + 1);
         }
@@ -87,10 +88,7 @@ function Gallery({
                   data-slot="lightbox-image"
                   src={image.src}
                   alt={image.alt}
-                  className={cn(
-                    'transition-transform duration-150 ease-out motion-reduce:transition-none',
-                    zoom ? 'w-[200%] max-w-none' : 'mx-auto max-h-[60dvh] max-w-full object-contain',
-                  )}
+                  className={cn(zoom ? 'w-[200%] max-w-none' : 'mx-auto max-h-[60dvh] max-w-full object-contain')}
                 />
               </button>
             </div>
@@ -123,7 +121,7 @@ function Gallery({
                   className={cn(
                     'relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border bg-muted',
                     'transition-[border-color,opacity] duration-150 ease-out motion-reduce:transition-none',
-                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                    'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
                     active
                       ? 'border-primary opacity-100 ring-1 ring-primary'
                       : 'border-border opacity-60 hover:opacity-100',
@@ -149,6 +147,7 @@ function Gallery({
               >
                 <svg
                   aria-hidden="true"
+                  className="rtl:rotate-180"
                   viewBox="0 0 16 16"
                   fill="none"
                   stroke="currentColor"
@@ -173,6 +172,7 @@ function Gallery({
                 {labels?.next ?? 'Next'}
                 <svg
                   aria-hidden="true"
+                  className="rtl:rotate-180"
                   viewBox="0 0 16 16"
                   fill="none"
                   stroke="currentColor"

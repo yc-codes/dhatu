@@ -38,7 +38,7 @@ function Switch({ className, size, ...props }: SwitchProps) {
         className={cn(
           'size-(--switch-thumb) rounded-full bg-muted-foreground',
           'transition-[translate,background-color] duration-150 ease-out motion-reduce:transition-none',
-          'data-checked:translate-x-(--switch-thumb) data-checked:bg-primary-foreground',
+          'data-checked:translate-x-(--switch-thumb) rtl:data-checked:-translate-x-(--switch-thumb) data-checked:bg-primary-foreground',
         )}
       />
     </SwitchPrimitive.Root>

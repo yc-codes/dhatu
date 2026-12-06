@@ -52,20 +52,38 @@ type ChartProps = VariantProps<typeof chartVariants> & {
 function chartTheme(node: HTMLElement) {
   const styles = getComputedStyle(node);
   const token = (name: string) => styles.getPropertyValue(`--${name}`).trim();
+  // zrender's color arithmetic understands sRGB, not CSS Color 4 spaces like OKLCH.
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  const cache = new Map<string, string>();
+  function color(name: string) {
+    const value = token(name);
+    if (!context || !value || !CSS.supports('color', value)) return value;
+    const cached = cache.get(value);
+    if (cached) return cached;
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = value;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+    const resolved = `rgba(${r}, ${g}, ${b}, ${a / 255})`;
+    cache.set(value, resolved);
+    return resolved;
+  }
   const axis = {
-    axisLabel: { color: token('muted-foreground') },
-    axisLine: { lineStyle: { color: token('border') } },
-    splitLine: { lineStyle: { color: token('border') } },
+    axisLabel: { color: color('muted-foreground') },
+    axisLine: { lineStyle: { color: color('border') } },
+    splitLine: { lineStyle: { color: color('border') } },
   };
   return {
-    color: ['primary', 'success', 'warning', 'destructive', 'foreground'].map(token),
-    textStyle: { color: token('foreground'), fontFamily: token('font-sans') },
-    legend: { textStyle: { color: token('muted-foreground') } },
+    color: ['primary', 'success', 'warning', 'destructive', 'foreground'].map(color),
+    textStyle: { color: color('foreground'), fontFamily: token('font-sans') },
+    legend: { textStyle: { color: color('muted-foreground') } },
     tooltip: {
-      backgroundColor: token('popover'),
-      borderColor: token('border'),
+      backgroundColor: color('popover'),
+      borderColor: color('border'),
       borderWidth: 1,
-      textStyle: { color: token('popover-foreground') },
+      textStyle: { color: color('popover-foreground') },
     },
     categoryAxis: axis,
     valueAxis: axis,
@@ -89,16 +107,38 @@ function Chart({
   useEffect(() => {
     const node = viewport.current;
     if (!node) return;
-    const chart = init(node, chartTheme(node), { renderer: 'svg' });
+    let theme = chartTheme(node);
+    const chart = init(node, theme, { renderer: 'svg' });
     instance.current = chart;
     const resize = new ResizeObserver(() => chart.resize());
     resize.observe(node);
-    const observer = new MutationObserver(() => chart.setTheme(chartTheme(node)));
+    const updateTheme = () => {
+      const next = chartTheme(node);
+      if (JSON.stringify(next) === JSON.stringify(theme)) return;
+      theme = next;
+      chart.setTheme(next);
+    };
+    const observer = new MutationObserver(updateTheme);
+    // The preset builder replaces style text rather than changing ancestor attributes.
+    const stylesObserver = new MutationObserver((records) => {
+      if (
+        records.some(
+          (record) =>
+            (record.target instanceof Element ? record.target : record.target.parentElement)?.closest('style') ||
+            [...record.addedNodes, ...record.removedNodes].some(
+              (child) => child instanceof Element && (child.matches('style') || child.querySelector('style')),
+            ),
+        )
+      )
+        updateTheme();
+    });
+    stylesObserver.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     for (let ancestor: HTMLElement | null = node; ancestor; ancestor = ancestor.parentElement) {
       observer.observe(ancestor, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
     }
     return () => {
       observer.disconnect();
+      stylesObserver.disconnect();
       resize.disconnect();
       chart.dispose();
       instance.current = null;

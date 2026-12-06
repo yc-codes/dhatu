@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const disclosureVariants = cva('w-full rounded-md border', {
   variants: {
     variant: {
-      outline: 'p-(--disclosure-pad)',
+      outline: 'border-border p-(--disclosure-pad)',
       soft: 'border-transparent bg-muted p-(--disclosure-pad)',
       ghost: 'border-transparent py-(--disclosure-pad)',
     },

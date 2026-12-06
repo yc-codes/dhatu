@@ -110,7 +110,7 @@ function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
       data-slot="autocomplete-item"
       {...props}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm px-3 py-2 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'relative flex cursor-default items-center gap-2 rounded-sm px-3 py-2 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}

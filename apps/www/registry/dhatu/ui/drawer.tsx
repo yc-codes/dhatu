@@ -34,7 +34,7 @@ function DrawerClose(props: DrawerCloseProps) {
 const drawerPopupVariants = cva(
   [
     'absolute flex flex-col gap-4 overflow-y-auto overscroll-contain border-border bg-popover p-5 text-popover-foreground shadow-lg',
-    '[transform:translate(var(--drawer-swipe-movement-x),calc(var(--drawer-snap-point-offset)+var(--drawer-swipe-movement-y)))]',
+    '[transform:translate(var(--drawer-swipe-movement-x,0px),calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))]',
     'transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:select-none',
     'data-starting-style:[transform:translate(var(--drawer-closed))] data-ending-style:[transform:translate(var(--drawer-closed))]',
     'data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-(--drawer-size) data-[swipe-direction=right]:max-w-full data-[swipe-direction=right]:border-l data-[swipe-direction=right]:[--drawer-closed:100%,0]',

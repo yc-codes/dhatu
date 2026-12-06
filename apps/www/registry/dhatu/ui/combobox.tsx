@@ -221,7 +221,7 @@ function ComboboxItem({ className, ...props }: ComboboxItemProps) {
       data-slot="combobox-item"
       {...props}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
+        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}

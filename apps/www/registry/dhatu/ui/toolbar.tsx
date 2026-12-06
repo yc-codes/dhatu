@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const toolbarVariants = cva('inline-flex flex-wrap items-center gap-1 rounded-lg', {
   variants: {
     variant: {
-      outline: 'border p-1',
+      outline: 'border border-border p-1',
       ghost: '',
     },
     size: {
