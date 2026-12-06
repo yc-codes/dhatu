@@ -1,7 +1,7 @@
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { PreviewStage } from '@/components/preview-stage';
 import { readExampleSource } from '@/lib/examples';
-import { cn } from '@/lib/utils';
 import { type ExampleName, examples } from '@/registry/dhatu/examples';
 
 export async function ComponentPreview({ name, className }: { name: ExampleName; className?: string }) {
@@ -10,10 +10,10 @@ export async function ComponentPreview({ name, className }: { name: ExampleName;
 
   return (
     <Tabs items={['Preview', 'Code']} className="not-prose">
-      <Tab value="Preview">
-        <div className={cn('flex min-h-40 items-center justify-center bg-background p-8 text-foreground', className)}>
+      <Tab value="Preview" className="p-0">
+        <PreviewStage code={code} className={className}>
           <Example />
-        </div>
+        </PreviewStage>
       </Tab>
       <Tab value="Code">
         <ServerCodeBlock lang="tsx" code={code} />
