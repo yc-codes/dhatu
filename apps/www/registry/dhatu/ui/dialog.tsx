@@ -23,8 +23,8 @@ const dialogPopupVariants = cva(
   [
     'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto',
     'rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-lg focus-visible:outline-2 focus-visible:outline-ring',
-    'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
-    'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
+    'transition-[opacity,scale,transform] duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none',
+    'motion-safe:data-starting-style:scale-[0.97] motion-safe:data-starting-style:transform-[translateY(4px)] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[0.97] motion-safe:data-ending-style:transform-[translateY(4px)] data-ending-style:opacity-0',
   ],
   {
     variants: {
@@ -51,7 +51,7 @@ function DialogPopup({ className, size, ...props }: DialogPopupProps) {
       <DialogPrimitive.Backdrop
         data-slot="dialog-backdrop"
         className={cn(
-          'fixed inset-0 z-50 bg-overlay transition-opacity duration-150 ease-out motion-reduce:transition-none',
+          'fixed inset-0 z-50 bg-overlay transition-opacity duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none',
           'data-starting-style:opacity-0 data-ending-style:opacity-0',
         )}
       />

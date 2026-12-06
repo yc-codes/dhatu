@@ -46,14 +46,14 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
 
 type AvatarGroupProps = ComponentProps<'div'>;
 
-// Each avatar gets a ring in the page colour, which reads as a gap between the overlapping shapes.
+// Each avatar gets a ring in the card surface colour, which reads as a gap between the overlapping shapes.
 function AvatarGroup({ className, ...props }: AvatarGroupProps) {
   return (
     <div
       data-slot="avatar-group"
       {...props}
       className={cn(
-        'flex w-fit items-center -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+        'flex w-fit items-center -space-x-1 *:data-[slot=avatar]:min-w-8 *:data-[slot=avatar]:min-h-8 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card',
         className,
       )}
     />

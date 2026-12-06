@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 const badgeVariants = cva(
   [
     'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border px-2 py-0.5',
-    'text-xs font-medium whitespace-nowrap text-(--badge-text)',
+    'text-xs font-medium tabular-nums whitespace-nowrap text-(--badge-text)',
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
   ],
   {

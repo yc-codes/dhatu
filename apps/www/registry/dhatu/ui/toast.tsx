@@ -66,8 +66,11 @@ function ToastViewport({ dismissLabel = 'Dismiss', position, className, ...props
               'data-[type=warning]:[--toast:var(--warning)] data-[type=destructive]:[--toast:var(--destructive)]',
               'data-[type=error]:[--toast:var(--destructive)]',
               'translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y)',
-              'transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
-              'data-ending-style:opacity-0 data-limited:hidden data-starting-style:opacity-0 data-swiping:transition-none',
+              'transition-[opacity,translate,scale,transform] duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none',
+              (position ?? 'bottom-end').startsWith('top')
+                ? 'motion-safe:data-starting-style:transform-[translateY(-4px)] motion-safe:data-ending-style:transform-[translateY(-4px)]'
+                : 'motion-safe:data-starting-style:transform-[translateY(4px)] motion-safe:data-ending-style:transform-[translateY(4px)]',
+              'motion-safe:data-starting-style:scale-[0.97] motion-safe:data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-limited:hidden data-starting-style:opacity-0 data-swiping:transition-none',
             )}
           >
             <Primitive.Content data-slot="toast-content" className="flex items-center gap-3">

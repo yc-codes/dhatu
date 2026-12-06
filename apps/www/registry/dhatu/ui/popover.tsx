@@ -41,8 +41,10 @@ function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
 const popoverPopupVariants = cva(
   [
     'relative max-h-(--available-height) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md',
-    'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-instant:transition-none',
-    'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
+    'transition-[opacity,scale,translate] duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none data-instant:transition-none',
+    'motion-safe:data-starting-style:data-[side=top]:translate-y-1 motion-safe:data-starting-style:data-[side=bottom]:-translate-y-1 motion-safe:data-starting-style:data-[side=left]:translate-x-1 motion-safe:data-starting-style:data-[side=right]:-translate-x-1',
+    'motion-safe:data-ending-style:data-[side=top]:translate-y-1 motion-safe:data-ending-style:data-[side=bottom]:-translate-y-1 motion-safe:data-ending-style:data-[side=left]:translate-x-1 motion-safe:data-ending-style:data-[side=right]:-translate-x-1',
+    'motion-safe:data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[0.97] data-ending-style:opacity-0',
     'has-[>[data-slot=popover-arrow]]:overflow-visible',
   ],
   {
