@@ -12,6 +12,8 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
 import { source } from '@/lib/source';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from '@/registry/dhatu/ui/button';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -19,6 +21,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  const utilityClass = cn(buttonVariants({ variant: 'outline', intent: 'neutral', size: 'sm' }), 'bg-background');
   const markdownUrl = `${page.url}.md`;
 
   return (
@@ -26,8 +29,9 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <MarkdownCopyButton markdownUrl={markdownUrl} className={utilityClass} />
         <ViewOptionsPopover
+          className={utilityClass}
           markdownUrl={markdownUrl}
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/apps/www/content/docs/${encodeURI(page.path)}`}
         />

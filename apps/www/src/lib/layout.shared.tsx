@@ -17,8 +17,8 @@ export function baseOptions(): BaseLayoutProps {
       ),
     },
     links: [
-      { text: 'Docs', url: '/docs', active: 'nested-url' },
-      { text: 'Components', url: '/docs/components/button', active: 'nested-url' },
+      { text: 'Docs', url: '/docs', active: 'url' },
+      { text: 'Components', url: '/docs/components/button', active: 'url' },
       { text: 'Theme builder', url: '/create', active: 'url' },
       { text: 'For agents', url: '/docs/agents', active: 'url' },
     ],
