@@ -1,0 +1,24 @@
+---
+title: Bookings Workspace
+description: An installable studio schedule with searchable bookings, a date filter and an edit drawer.
+---
+
+<ComponentPreview name="bookings-workspace-demo" />
+
+Select a guest to edit their booking. To try a failed save, open Mira Shah and move the start time to 11:00 on December 10. The demo keeps your draft when the slot is taken. Choose an available time and save again. Demo edits last until you reload.
+
+## Installation
+
+[Register the Dhatu namespace](/docs/installation), then install the block and its component dependencies:
+
+```bash
+bunx shadcn@latest add @dhatu/bookings-workspace
+```
+
+## Connect your data
+
+Import `BookingsWorkspace` and the `Booking` type from `@/components/bookings-workspace` in a client component. Each booking has a stable `id`, guest name, service, local date (`YYYY-MM-DD`), local time (`HH:mm`), and a status of `Confirmed` or `Pending`.
+
+Pass your records to `bookings`. The `onSave(booking)` callback receives the full edited record. Persist it and update the matching row in your collection before resolving. Throw an error with a user-facing message to keep the drawer open. The demo above provides a complete in-memory implementation.
+
+Pass `loading` while fetching the schedule, `error` for a load failure, and `onRetry` to fetch again. See [Data Table](/docs/components/data-table) for the underlying collection component.

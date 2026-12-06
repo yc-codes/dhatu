@@ -850,6 +850,45 @@
       "docs": "Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from '@/components/ui/card'`.\n\n- Order: `CardHeader` (with `CardTitle`, `CardDescription` and optionally `CardAction`), then `CardContent`, then `CardFooter` for actions.\n- `size` sets the padding of every part through `--card-pad`. Do not add padding classes to the parts; use `className=\"p-0\"` on `CardContent` for edge-to-edge content.\n- `CardTitle` renders an `<h3>`. `CardAction` sits at the end of the header row.\n- Do not nest an outline card in another; use `variant=\"soft\"` or `\"ghost\"` for the inner one.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/card.md"
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A client-side table with search, a value filter, sortable columns, pagination and separate loading, error and empty states.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/table", "@dhatu/button", "@dhatu/input", "@dhatu/select"],
+      "categories": ["display"],
+      "files": [
+        {
+          "path": "registry/dhatu/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Import DataTable from @/components/ui/data-table. Pass rows, columns, rowKey, searchText, and a label. Only columns with a compare function sort. Full example: https://dhatu-ten.vercel.app/docs/components/data-table.md"
+    },
+    {
+      "name": "bookings-workspace",
+      "type": "registry:block",
+      "title": "Bookings Workspace",
+      "description": "A studio bookings workspace with date and guest filters, sorting, pagination and an editable booking drawer.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@dhatu/data-table",
+        "@dhatu/drawer",
+        "@dhatu/field",
+        "@dhatu/input",
+        "@dhatu/badge",
+        "@dhatu/button"
+      ],
+      "categories": ["blocks"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/bookings-workspace.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import BookingsWorkspace from @/components/bookings-workspace. Supply bookings and an async onSave callback. Update your rows on success and reject with a user-facing error to keep the draft open. Full example: https://dhatu-ten.vercel.app/docs/components/bookings-workspace.md"
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",

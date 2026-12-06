@@ -1,0 +1,60 @@
+---
+title: Data Table
+description: Search, filter, sort and paginate a collection of records in the browser.
+---
+
+<ComponentPreview name="data-table-demo" />
+
+Search for a room, sort by seats, or switch the example to **Failed** and retry. A search with no matches offers to clear the filters. An empty collection shows its own message.
+
+## Installation
+
+[Register the Dhatu namespace](/docs/installation), then run:
+
+```bash
+bunx shadcn@latest add @dhatu/data-table
+```
+
+## Usage
+
+Render the table from a client component. Supply a stable key for each row and column. Each column controls its displayed content and can provide a comparison function for sorting.
+
+```tsx
+'use client';
+
+import { DataTable } from '@/components/ui/data-table';
+
+type Room = { id: string; name: string; floor: string };
+
+export function Rooms({ rooms }: { rooms: Room[] }) {
+  return (
+    <DataTable
+      label="Rooms"
+      rows={rooms}
+      rowKey={(room) => room.id}
+      searchText={(room) => room.name}
+      columns={[
+        { id: 'name', header: 'Room', cell: (room) => room.name, compare: (a, b) => a.name.localeCompare(b.name) },
+        { id: 'floor', header: 'Floor', cell: (room) => room.floor },
+      ]}
+      filter={{ label: 'Filter by floor', allLabel: 'All floors', values: ['Ground', 'Upper'], valueOf: (room) => room.floor }}
+    />
+  );
+}
+```
+
+## API
+
+| Prop | Behavior |
+| --- | --- |
+| `label` | Names the table and its search field. |
+| `rows`, `rowKey` | Supply the complete collection and a stable React key per record. |
+| `columns` | Each column has an `id`, `header`, `cell(row)` and optional `compare(a, b)`. Sort buttons announce direction through the column header. |
+| `searchText` | Returns the text to match per row. Search ignores case and combines with the value filter. |
+| `filter` | Optional single-choice filter. Provide a label, an all-values label, distinct nonempty string values and a row accessor. |
+| `pageSize` | Rows per page, default 10. Changing a filter or sort starts at the first page. |
+| `loading`, `error`, `onRetry` | Control the loading message, error message and retry action. |
+| `emptyMessage` | Text for an empty collection. |
+| `className` | Style the outer `data-slot="data-table"` container. |
+
+Use [Table](/docs/components/table) for static reports or to implement server-side pagination. The [Bookings Workspace](/docs/components/bookings-workspace) uses Data Table with an editable drawer in a cell.

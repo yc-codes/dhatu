@@ -1,17 +1,25 @@
 'use client';
 
-import { ArrowRight, Bell, Layers, Palette as PaletteIcon, ShieldCheck, Terminal } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  Check,
+  Layers,
+  Palette as PaletteIcon,
+  ShieldCheck,
+  Terminal,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useId, useState } from 'react';
 import { InstallCommand } from '@/components/install-command';
 import { DEFAULT_PRESET, findPalette, type Palette, previewCss, swatchCss, swatchVars } from '@/lib/presets';
 import { cn } from '@/lib/utils';
+import BookingsWorkspaceDemo from '@/registry/dhatu/examples/bookings-workspace-demo';
 import { Alert, AlertDescription, AlertTitle } from '@/registry/dhatu/ui/alert';
-import { Avatar, AvatarFallback, AvatarGroup } from '@/registry/dhatu/ui/avatar';
-import { Badge } from '@/registry/dhatu/ui/badge';
 import { Button, buttonVariants } from '@/registry/dhatu/ui/button';
 import { Calendar } from '@/registry/dhatu/ui/calendar';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/registry/dhatu/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/registry/dhatu/ui/card';
 import { ColorPicker } from '@/registry/dhatu/ui/color-picker';
 import {
   Dialog,
@@ -70,9 +78,8 @@ function ToastTriggerButton() {
 
 const OTP_POSITIONS = [1, 2, 3, 4];
 
-export function HomeShowcase({ palettes, description }: { palettes: Palette[]; description: string }) {
+export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
   const [themeId, setThemeId] = useState(DEFAULT_PRESET.theme);
-  const [loadingDemo, setLoadingDemo] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(() => new Date(2026, 11, 10));
   const [accentColor, setAccentColor] = useState('#5b5bd6');
   const otpId = useId();
@@ -87,158 +94,87 @@ export function HomeShowcase({ palettes, description }: { palettes: Palette[]; d
           <style>{previewCss({ ...DEFAULT_PRESET, theme: themeId }, palette, {}, false)}</style>
         )}
 
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-6 py-14 sm:py-20">
-          {/* Hero */}
-          <section className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
-            <div className="flex min-w-0 flex-col gap-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="soft" intent="primary">
-                  धातु · root, element
-                </Badge>
-                <Badge variant="outline" intent="neutral">
-                  62 components · Base UI + Tailwind v4
-                </Badge>
-              </div>
-              <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-                The roots every interface is built from.
-              </h1>
-              <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
-                {description} Copy-paste source code you own, styled from semantic OKLCH tokens with accessibility from
-                Base UI.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/docs" className={buttonVariants({ size: 'lg' })}>
-                  Get started
-                  <ArrowRight />
-                </Link>
-                <Link
-                  href="/docs/components/button"
-                  className={buttonVariants({ variant: 'outline', intent: 'neutral', size: 'lg' })}
+        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-14 px-4 pb-16 pt-6 sm:gap-20 sm:px-8 lg:px-12 lg:pt-10">
+          <section aria-labelledby="home-title" className="border-y border-border">
+            <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+              <div className="flex min-w-0 flex-col items-start justify-center py-10 sm:py-14 lg:pe-10">
+                <p className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
+                  <span lang="sa" className="font-serif text-2xl text-primary">
+                    धातु
+                  </span>
+                  <span aria-hidden="true" className="h-px w-7 bg-border" />
+                  root, element
+                </p>
+                <h1
+                  id="home-title"
+                  className="mt-5 text-[clamp(3.8rem,7.8vw,7.25rem)] leading-[0.91] font-semibold tracking-[-0.075em]"
                 >
-                  Browse components
-                </Link>
-                <Link
-                  href={`/create${themeId !== DEFAULT_PRESET.theme ? `?theme=${themeId}` : ''}`}
-                  className={buttonVariants({ variant: 'ghost', size: 'lg' })}
-                >
-                  Theme builder
-                </Link>
+                  Interface{' '}
+                  <span className="block font-serif font-normal italic tracking-[-0.065em] text-primary">
+                    elements.
+                  </span>
+                </h1>
+                <p className="mt-6 max-w-sm text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  Open-source React components for forms, tables, and the screens they make together. Install the source
+                  and make it yours.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-2">
+                  <Link href="/docs/installation" className={buttonVariants({ size: 'lg' })}>
+                    Get started <ArrowRight />
+                  </Link>
+                  <Link href="/docs/agents" className={buttonVariants({ variant: 'ghost', intent: 'neutral' })}>
+                    For agents <ArrowUpRight />
+                  </Link>
+                </div>
               </div>
-
-              <InstallCommand command="shadcn@latest add @dhatu/button" className="max-w-md" terminal />
-            </div>
-
-            {/* Live palette switcher + axes card */}
-            <Card className="shadow-sm">
-              <CardHeader>
-                <CardTitle>Try a palette live</CardTitle>
-                <CardDescription>Every component on this page reads the same CSS variables.</CardDescription>
-                <CardAction>
-                  <Badge variant="soft" intent="success">
-                    WCAG AA
-                  </Badge>
-                </CardAction>
-              </CardHeader>
-              <CardContent className="grid gap-5">
-                <div className="grid grid-cols-3 gap-2">
-                  {palettes.map((item) => {
-                    const vars = swatchVars(item);
-                    const active = themeId === item.id;
-                    return (
+              <div className="grid min-w-0 content-center gap-4 border-t border-border bg-muted/40 px-3 py-6 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:12px_12px] sm:px-8 sm:py-9 lg:border-s lg:border-t-0">
+                <BookingsWorkspaceDemo />
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <fieldset className="flex flex-wrap items-center gap-1">
+                    <legend className="sr-only">Workspace palette</legend>
+                    {palettes.map((item) => (
                       <button
                         key={item.id}
                         type="button"
-                        aria-pressed={active}
+                        aria-label={`Use ${item.label} palette`}
+                        title={item.label}
+                        aria-pressed={item.id === themeId}
                         onClick={() => setThemeId(item.id)}
                         className={cn(
-                          'inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-1.5 py-1.5 sm:px-3 text-xs font-medium',
-                          'transition-[border-color,background-color] duration-150 ease-out motion-reduce:transition-none',
-                          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                          active
-                            ? 'border-primary bg-primary/10 text-foreground'
-                            : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
+                          'grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                          item.id === themeId && 'ring-1 ring-foreground',
                         )}
                       >
                         <span
-                          aria-hidden="true"
-                          className="size-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: `var(${vars.primary})` }}
-                        />
-                        {item.label}
+                          className="grid size-5 place-items-center rounded-full text-primary-foreground"
+                          style={{ backgroundColor: `var(${swatchVars(item).primary})` }}
+                        >
+                          {item.id === themeId && <Check aria-hidden="true" className="size-3.5" />}
+                        </span>
                       </button>
-                    );
-                  })}
+                    ))}
+                  </fieldset>
+                  <Link
+                    href={`/create?theme=${themeId}`}
+                    className={buttonVariants({ size: 'sm', variant: 'link', intent: 'neutral' })}
+                  >
+                    Theme builder <ArrowUpRight />
+                  </Link>
                 </div>
-
-                <div className="grid gap-3 rounded-lg border border-border bg-muted/30 p-3 sm:p-4">
-                  <p className="text-xs font-medium text-muted-foreground">Variants</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button size="sm">Solid</Button>
-                    <Button size="sm" variant="soft">
-                      Soft
-                    </Button>
-                    <Button size="sm" variant="outline">
-                      Outline
-                    </Button>
-                    <Button size="sm" variant="ghost">
-                      Ghost
-                    </Button>
-                  </div>
-                  <p className="text-xs font-medium text-muted-foreground">Intents</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button size="sm" variant="soft" intent="neutral">
-                      Neutral
-                    </Button>
-                    <Button size="sm" variant="soft" intent="success">
-                      Success
-                    </Button>
-                    <Button size="sm" variant="soft" intent="destructive">
-                      Destructive
-                    </Button>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-                    <span className="text-xs font-medium text-muted-foreground">State</span>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      loading={loadingDemo}
-                      onClick={() => {
-                        setLoadingDemo(true);
-                        window.setTimeout(() => setLoadingDemo(false), 1100);
-                      }}
-                    >
-                      Test loading
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <AvatarGroup>
-                    <Avatar size="sm">
-                      <AvatarFallback>DH</AvatarFallback>
-                    </Avatar>
-                    <Avatar size="sm">
-                      <AvatarFallback>AT</AvatarFallback>
-                    </Avatar>
-                    <Avatar size="sm">
-                      <AvatarFallback>UI</AvatarFallback>
-                    </Avatar>
-                  </AvatarGroup>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="solid" intent="primary">
-                      Beta
-                    </Badge>
-                    <Badge variant="soft" intent="warning">
-                      2 pending
-                    </Badge>
-                    <Badge variant="outline" intent="success">
-                      Passing
-                    </Badge>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+            <div className="grid items-center gap-4 border-t border-border py-4 sm:grid-cols-2 sm:gap-8">
+              <Link
+                href="/docs/components/bookings-workspace"
+                className="group w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <span className="block font-mono text-xs text-muted-foreground">Explore the example</span>
+                <span className="mt-1 flex items-center gap-2 font-medium group-hover:underline">
+                  Bookings workspace <ArrowUpRight aria-hidden="true" className="size-4" />
+                </span>
+              </Link>
+              <InstallCommand command="shadcn@latest add @dhatu/bookings-workspace" terminal />
+            </div>
           </section>
 
           {/* Bento showcase */}

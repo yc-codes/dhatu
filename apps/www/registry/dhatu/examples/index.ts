@@ -18,6 +18,7 @@ import BadgeDemo from './badge-demo';
 import BadgeIcons from './badge-icons';
 import BadgeIntents from './badge-intents';
 import BadgeLink from './badge-link';
+import BookingsWorkspaceDemo from './bookings-workspace-demo';
 import BreadcrumbCollapsed from './breadcrumb-collapsed';
 import BreadcrumbCustomSeparator from './breadcrumb-custom-separator';
 import BreadcrumbDemo from './breadcrumb-demo';
@@ -56,6 +57,7 @@ import ComboboxMultiple from './combobox-multiple';
 import ComboboxSizes from './combobox-sizes';
 import ContextMenuDemo from './context-menu-demo';
 import ContextMenuOptions from './context-menu-options';
+import DataTableDemo from './data-table-demo';
 import DialogControlled from './dialog-controlled';
 import DialogDemo from './dialog-demo';
 import DialogForm from './dialog-form';
@@ -203,6 +205,8 @@ export const examples = {
   'badge-icons': BadgeIcons,
   'badge-intents': BadgeIntents,
   'badge-link': BadgeLink,
+  'bookings-workspace-demo': BookingsWorkspaceDemo,
+  'data-table-demo': DataTableDemo,
   'breadcrumb-collapsed': BreadcrumbCollapsed,
   'breadcrumb-custom-separator': BreadcrumbCustomSeparator,
   'breadcrumb-demo': BreadcrumbDemo,

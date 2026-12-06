@@ -1,0 +1,243 @@
+'use client';
+
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { type Key, type ReactNode, useState } from 'react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/registry/dhatu/ui/button';
+import { Input } from '@/registry/dhatu/ui/input';
+import {
+  Select,
+  SelectIcon,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectList,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@/registry/dhatu/ui/select';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/registry/dhatu/ui/table';
+
+export interface DataTableColumn<T> {
+  id: string;
+  header: string;
+  cell: (row: T) => ReactNode;
+  compare?: (left: T, right: T) => number;
+}
+
+export interface DataTableProps<T> {
+  label: string;
+  rows: readonly T[];
+  columns: readonly DataTableColumn<T>[];
+  rowKey: (row: T) => Key;
+  searchText: (row: T) => string;
+  filter?: { label: string; allLabel: string; values: readonly string[]; valueOf: (row: T) => string };
+  pageSize?: number;
+  loading?: boolean;
+  error?: string;
+  onRetry?: () => void;
+  emptyMessage?: string;
+  className?: string;
+}
+
+export function DataTable<T>({
+  label,
+  rows,
+  columns,
+  rowKey,
+  searchText,
+  filter,
+  pageSize = 10,
+  loading,
+  error,
+  onRetry,
+  emptyMessage = 'No records yet.',
+  className,
+}: DataTableProps<T>) {
+  const [query, setQuery] = useState('');
+  const [filterValue, setFilterValue] = useState('');
+  const [page, setPage] = useState(0);
+  const [sort, setSort] = useState<{ id: string; descending: boolean } | null>(null);
+  const needle = query.trim().toLowerCase();
+  const activeValue = filter?.values.includes(filterValue) ? filterValue : '';
+  const matches = rows.filter(
+    (row) => (!activeValue || filter?.valueOf(row) === activeValue) && searchText(row).toLowerCase().includes(needle),
+  );
+  const compare = columns.find((column) => column.id === sort?.id)?.compare;
+  if (compare) matches.sort((a, b) => (sort?.descending ? compare(b, a) : compare(a, b)));
+  const limit = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 10;
+  const pageCount = Math.max(1, Math.ceil(matches.length / limit));
+  const current = Math.min(page, pageCount - 1);
+  const start = current * limit;
+  const options = filter
+    ? [{ value: '', label: filter.allLabel }, ...filter.values.map((value) => ({ value, label: value }))]
+    : [];
+  const noMatches = rows.length > 0 && matches.length === 0;
+  const message = loading ? 'Loading records…' : error || (noMatches ? 'No matching records.' : emptyMessage);
+
+  return (
+    <div data-slot="data-table" className={cn('grid min-w-0 gap-3', className)}>
+      <div data-slot="data-table-filters" className="flex flex-wrap gap-2">
+        <div className="relative min-w-36 flex-1">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            type="search"
+            aria-label={`Search ${label}`}
+            placeholder={`Search ${label.toLowerCase()}…`}
+            className="ps-9"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(0);
+            }}
+          />
+        </div>
+        {filter && (
+          <Select
+            items={options}
+            value={activeValue}
+            onValueChange={(value) => {
+              setFilterValue(value ?? '');
+              setPage(0);
+            }}
+          >
+            <SelectTrigger aria-label={filter.label}>
+              <SelectValue />
+              <SelectIcon />
+            </SelectTrigger>
+            <SelectPopup>
+              <SelectList>
+                {options.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    <SelectItemText>{option.label}</SelectItemText>
+                    <SelectItemIndicator />
+                  </SelectItem>
+                ))}
+              </SelectList>
+            </SelectPopup>
+          </Select>
+        )}
+      </div>
+      <TableContainer aria-label={`${label} results`}>
+        <Table aria-label={label} aria-busy={loading || undefined}>
+          <TableHeader>
+            <TableRow>
+              {columns.map((column) => {
+                const sorted = sort?.id === column.id;
+                const Icon = sorted ? (sort.descending ? ArrowDown : ArrowUp) : ArrowUpDown;
+                return (
+                  <TableHead
+                    key={column.id}
+                    scope="col"
+                    aria-sort={sorted ? (sort.descending ? 'descending' : 'ascending') : undefined}
+                  >
+                    {column.compare ? (
+                      <Button
+                        size="sm"
+                        intent="neutral"
+                        variant="ghost"
+                        className="-ms-2 h-7 gap-1 px-2"
+                        onClick={() => {
+                          setSort({ id: column.id, descending: sorted && !sort.descending });
+                          setPage(0);
+                        }}
+                      >
+                        {column.header}
+                        <Icon aria-hidden="true" className="size-3" />
+                      </Button>
+                    ) : (
+                      column.header
+                    )}
+                  </TableHead>
+                );
+              })}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {!loading &&
+              !error &&
+              matches.slice(start, start + limit).map((row) => (
+                <TableRow key={rowKey(row)}>
+                  {columns.map((column) => (
+                    <TableCell key={column.id}>{column.cell(row)}</TableCell>
+                  ))}
+                </TableRow>
+              ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      {loading || error || !matches.length ? (
+        <div
+          data-slot="data-table-status"
+          className="grid min-h-32 place-content-center justify-items-center gap-2 text-center text-sm text-muted-foreground"
+        >
+          <span role="status">{message}</span>
+          {!loading &&
+            (error
+              ? onRetry && (
+                  <Button variant="outline" size="sm" onClick={onRetry}>
+                    Retry
+                  </Button>
+                )
+              : noMatches && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setQuery('');
+                      setFilterValue('');
+                      setPage(0);
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                ))}
+        </div>
+      ) : (
+        <div
+          data-slot="data-table-pagination"
+          className="flex items-center justify-between gap-2 border-t border-border pt-2 text-xs text-muted-foreground"
+        >
+          <span aria-live="polite" className="tabular-nums">
+            {start + 1}–{Math.min(start + limit, matches.length)} of {matches.length}
+          </span>
+          <div className="flex gap-1">
+            <Button
+              size="sm"
+              intent="neutral"
+              variant="ghost"
+              className="size-8 p-0"
+              disabled={current === 0}
+              aria-label="Previous page"
+              onClick={() => setPage(current - 1)}
+            >
+              <ChevronLeft />
+            </Button>
+            <Button
+              size="sm"
+              intent="neutral"
+              variant="ghost"
+              className="size-8 p-0"
+              disabled={current + 1 >= pageCount}
+              aria-label="Next page"
+              onClick={() => setPage(current + 1)}
+            >
+              <ChevronRight />
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

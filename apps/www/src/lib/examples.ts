@@ -6,7 +6,10 @@ import type { ExampleName } from '@/registry/dhatu/examples';
 export async function readExampleSource(name: ExampleName | (string & {})) {
   const file = path.join(process.cwd(), 'registry/dhatu/examples', `${name}.tsx`);
   const source = await readFile(file, 'utf8');
-  return source.replaceAll('@/registry/dhatu/ui/', '@/components/ui/').trim();
+  return source
+    .replaceAll('@/registry/dhatu/ui/', '@/components/ui/')
+    .replaceAll('@/registry/dhatu/blocks/', '@/components/')
+    .trim();
 }
 
 const previewTag = /<ComponentPreview\s+name="([^"]+)"[^>]*\/>/g;
