@@ -6,12 +6,12 @@ Implementation brief for the first application design-system release. The bookin
 
 The working registry has 63 UI items, one bookings block, six full palettes, and a separate extension-token item. Components install into existing shadcn projects. The registry build generates the site stylesheet. The public Markdown examples rewrite imports to consumer paths.
 
-| Existing decision | First migration |
-| --- | --- |
-| Button, Input, and Select repeat heights of 8, 9, and 11 spacing units. | Define small, medium, and large control sizes in one place. Retain the current dimensions at default density and check input, trigger, and button together in one toolbar. |
-| Field labels use small medium-weight text. Help and error messages use small regular text. Dialog titles use larger semibold text. | Name the roles and give each a size, line height, weight, and intended use. Preserve heading levels and native label relationships. |
-| Density presets change the base spacing unit. | Check what shrinks at each density, including icon buttons, touch targets, row padding, and gaps. Keep text readable when a user increases their default font size. |
-| A component can install extension tokens without installing a Dhatu palette. | Verify typography and layout defaults on an existing shadcn theme and in an app with the full Dhatu theme installed. Preserve consumer colors and fonts. |
+| Existing decision                                                                                                                  | First migration                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button, Input, and Select repeat heights of 8, 9, and 11 spacing units.                                                            | Define small, medium, and large control sizes in one place. Retain the current dimensions at default density and check input, trigger, and button together in one toolbar. |
+| Field labels use small medium-weight text. Help and error messages use small regular text. Dialog titles use larger semibold text. | Name the roles and give each a size, line height, weight, and intended use. Preserve heading levels and native label relationships.                                        |
+| Density presets change the base spacing unit.                                                                                      | Check what shrinks at each density, including icon buttons, touch targets, row padding, and gaps. Keep text readable when a user increases their default font size.        |
+| A component can install extension tokens without installing a Dhatu palette.                                                       | Verify typography and layout defaults on an existing shadcn theme and in an app with the full Dhatu theme installed. Preserve consumer colors and fonts.                   |
 
 ## Three reproducible gaps
 
@@ -30,14 +30,14 @@ These observations come from the local production build in Chromium with the cur
 
 ## Release evidence
 
-| Check | Passing result |
-| --- | --- |
-| Consumer install | Install the block into a fresh project and a project with an existing theme. Both typecheck. The existing project's brand overrides survive. |
-| Keyboard | Tab to a booking, open it, submit a conflicting time, correct it, and save. Verify focus and feedback both when the row stays and when it leaves the filter. |
+| Check                | Passing result                                                                                                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Consumer install     | Install the block into a fresh project and a project with an existing theme. Both typecheck. The existing project's brand overrides survive.                                                                       |
+| Keyboard             | Tab to a booking, open it, submit a conflicting time, correct it, and save. Verify focus and feedback both when the row stays and when it leaves the filter.                                                       |
 | Assistive technology | Record a VoiceOver/Safari and NVDA/Firefox pass for the core edit flow. Check the field name, error, dialog title, sort direction, and save announcement. Record manual results separately from automated results. |
-| Visual preferences | Exercise light, dark, forced colors, reduced motion, enlarged text, and a narrow viewport. Focus remains visible and the action needed to finish the workflow is reachable. |
-| Localization | Compare US and UK date displays, a long translated label, Arabic RTL navigation, and an input containing mixed-direction text. Check ordering and overlays alongside copy. |
-| Agent and human docs | A developer or agent can find the pattern, install it, identify the persistence callback, and build the second screen from published docs. Test the same example through the page and its Markdown response. |
+| Visual preferences   | Exercise light, dark, forced colors, reduced motion, enlarged text, and a narrow viewport. Focus remains visible and the action needed to finish the workflow is reachable.                                        |
+| Localization         | Compare US and UK date displays, a long translated label, Arabic RTL navigation, and an input containing mixed-direction text. Check ordering and overlays alongside copy.                                         |
+| Agent and human docs | A developer or agent can find the pattern, install it, identify the persistence callback, and build the second screen from published docs. Test the same example through the page and its Markdown response.       |
 
 ## Implementation entry points
 
