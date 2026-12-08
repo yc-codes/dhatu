@@ -8,11 +8,18 @@ import { type Booking, BookingsWorkspace } from '@/registry/dhatu/blocks/booking
 import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-demo';
 import { typography } from '@/registry/dhatu/lib/foundations';
 
+export type StudioPreferences = {
+  name: string;
+  locale: string;
+  compact: boolean;
+  showCounts: boolean;
+};
+
 const StudioContext = createContext<{
   bookings: Booking[];
   save: (booking: Booking) => Promise<void>;
-  locale: string;
-  setLocale: (locale: string) => void;
+  preferences: StudioPreferences;
+  setPreferences: (preferences: StudioPreferences) => void;
 } | null>(null);
 
 export function useStudio() {
@@ -23,6 +30,8 @@ export function useStudio() {
 
 const sections = [
   ['/workspace/bookings', 'Bookings'],
+  ['/workspace/agenda', 'Agenda'],
+  ['/workspace/services', 'Services'],
   ['/workspace/incidents', 'Incident queue'],
   ['/workspace/settings', 'Settings'],
 ] as const;
@@ -30,7 +39,12 @@ const sections = [
 export function StudioShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const [bookings, setBookings] = useState(studioSchedule);
-  const [locale, setLocale] = useState('en-GB');
+  const [preferences, setPreferences] = useState<StudioPreferences>({
+    name: 'Studio',
+    locale: 'en-GB',
+    compact: false,
+    showCounts: true,
+  });
   async function save(updated: Booking) {
     if (bookings.some((row) => row.id !== updated.id && row.date === updated.date && row.time === updated.time)) {
       throw new Error('That time is already booked. Choose another start time.');
@@ -38,11 +52,11 @@ export function StudioShell({ children }: { children: ReactNode }) {
     setBookings((current) => current.map((row) => (row.id === updated.id ? updated : row)));
   }
   return (
-    <StudioContext.Provider value={{ bookings, save, locale, setLocale }}>
+    <StudioContext.Provider value={{ bookings, save, preferences, setPreferences }}>
       <div className="mx-auto grid w-full max-w-6xl gap-section-gap px-4 py-6 sm:px-page-gutter lg:grid-cols-[12rem_minmax(0,1fr)]">
         <aside className="min-w-0 border-b border-border pb-3 lg:border-b-0 lg:border-e lg:pe-4">
-          <p className={cn(typography.sectionTitle, 'mb-4')}>Studio</p>
-          <nav aria-label="Studio workspace" className="flex flex-wrap gap-1 lg:flex-col">
+          <p className={cn(typography.sectionTitle, 'mb-4 wrap-anywhere')}>{preferences.name}</p>
+          <nav aria-label={`${preferences.name} workspace`} className="flex flex-wrap gap-1 lg:flex-col">
             {sections.map(([href, label]) => (
               <Link
                 key={href}
@@ -70,14 +84,18 @@ export function BookingPages({ children }: { children: ReactNode }) {
   const path = usePathname();
   const onList = path === '/workspace/bookings';
   const origin = useRef<HTMLAnchorElement>(null);
-  const { bookings, save, locale } = useStudio();
+  const {
+    bookings,
+    save,
+    preferences: { locale, name },
+  } = useStudio();
   useEffect(() => {
     if (onList && origin.current?.isConnected) origin.current.focus();
   }, [onList]);
   return (
     <>
       <div hidden={!onList} className="min-w-0">
-        <h1 className={cn(typography.pageTitle, 'mb-form-gap')}>Studio schedule</h1>
+        <h1 className={cn(typography.pageTitle, 'mb-form-gap')}>{name} schedule</h1>
         <BookingsWorkspace
           bookings={bookings}
           onSave={save}
@@ -102,7 +120,10 @@ export function BookingPages({ children }: { children: ReactNode }) {
 }
 
 export function BookingDetail({ id }: { id: string }) {
-  const { bookings, locale } = useStudio();
+  const {
+    bookings,
+    preferences: { locale },
+  } = useStudio();
   const booking = bookings.find((row) => row.id === id);
   return (
     <>
