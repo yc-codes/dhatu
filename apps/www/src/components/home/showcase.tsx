@@ -3,18 +3,14 @@ import Link from 'next/link';
 import { InstallCommand } from '@/components/install-command';
 import type { Palette } from '@/lib/presets';
 import BookingsWorkspaceDemo from '@/registry/dhatu/examples/bookings-workspace-demo';
-import { typography } from '@/registry/dhatu/lib/foundations';
 import { buttonVariants } from '@/registry/dhatu/ui/button';
 import separator from '../../../public/r/separator.json';
 import { HomeFaq } from './faq';
 import { Foundations } from './foundations';
 import { Gallery } from './gallery';
 import { PaletteSpecimen } from './palette-specimen';
+import { body, eyebrow, sectionTitle, textLink } from './styles';
 
-const sectionTitle = 'text-balance font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.04] tracking-tight';
-const body = `${typography.body} max-w-md text-pretty text-muted-foreground`;
-const textLink =
-  'inline-flex w-fit items-center gap-2 rounded-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-ring';
 export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
   return (
     <main className="mx-auto w-full max-w-[100rem] min-w-0 px-4 pb-10 sm:px-8 lg:px-12">
@@ -45,7 +41,7 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
       <section className="border-t border-border py-8">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="mb-2 font-mono text-xs text-muted-foreground">Reference workspace</p>
+            <p className={`mb-2 ${eyebrow}`}>Reference workspace</p>
             <h2 className={sectionTitle}>A day in the studio.</h2>
           </div>
           <Link className={textLink} href="/workspace">
@@ -85,7 +81,7 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
       <Foundations />
       <section className="grid gap-5 border-t border-border py-8 lg:grid-cols-2">
         <div className="grid content-center justify-items-start gap-4">
-          <p className="font-mono text-xs text-muted-foreground">The shadcn registry</p>
+          <p className={eyebrow}>The shadcn registry</p>
           <h2 className={sectionTitle}>From CLI to source.</h2>
           <p className={body}>
             Register the Dhatu namespace, then add a separator. The CLI writes the React file into your components
@@ -117,7 +113,7 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
         </figure>
       </section>
       <HomeFaq />
-      <section className="mt-12 grid items-center gap-section-gap rounded-xl bg-muted px-page-gutter py-9 sm:p-10 lg:grid-cols-2 lg:gap-10">
+      <section className="mt-4 grid items-center gap-section-gap rounded-xl bg-muted px-page-gutter py-9 sm:p-10 lg:grid-cols-2 lg:gap-10">
         <div className="grid justify-items-start gap-4">
           <h2 className={sectionTitle}>Take the source.</h2>
           <p className={body}>

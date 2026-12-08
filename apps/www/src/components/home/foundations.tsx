@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/registry/dhatu/ui/select';
 import { Switch } from '@/registry/dhatu/ui/switch';
+import { sectionTitle } from './styles';
 
 const pane = 'min-w-0 bg-card p-5 text-card-foreground';
 const sub = 'mb-4 font-mono text-xs text-muted-foreground';
@@ -30,7 +31,7 @@ export function Foundations() {
   return (
     <section className="border-t border-border py-8">
       <header className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-serif text-4xl tracking-tight sm:text-5xl">Foundation specimens</h2>
+        <h2 className={sectionTitle}>Foundation specimens</h2>
         <Link
           href="/docs/foundations"
           className="rounded-sm text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"

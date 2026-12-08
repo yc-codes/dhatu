@@ -12,6 +12,7 @@ import ToggleGroupDemo from '@/registry/dhatu/examples/toggle-group-demo';
 import { Disclosure, DisclosureContent, DisclosureSummary } from '@/registry/dhatu/ui/disclosure';
 import { Capacity } from './capacity';
 import { ReleaseConsole } from './release-console';
+import { sectionTitle } from './styles';
 
 function Tile({
   title,
@@ -55,7 +56,7 @@ export function Gallery() {
   return (
     <section className="border-t border-border py-8">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-serif text-4xl tracking-tight sm:text-5xl">Component gallery</h2>
+        <h2 className={sectionTitle}>Component gallery</h2>
         <p className="text-sm text-muted-foreground">Explore each composition, then inspect its parts.</p>
       </div>
       <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-[5fr_4fr_3fr]">

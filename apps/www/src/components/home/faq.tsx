@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
@@ -7,6 +8,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/registry/dhatu/ui/accordion';
+import { body, eyebrow, sectionTitle, textLink } from './styles';
 
 const linkClass =
   'underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -65,20 +67,27 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
 
 export function HomeFaq() {
   return (
-    <section aria-labelledby="home-faq" className="grid gap-6 border-t border-border pt-10 lg:grid-cols-3">
-      <div className="grid content-start gap-1.5">
-        <h2 id="home-faq" className="text-xl font-semibold tracking-tight">
-          Questions
+    <section
+      aria-labelledby="home-faq"
+      className="grid gap-x-10 gap-y-6 border-t border-border py-8 lg:grid-cols-[1fr_1.4fr]"
+    >
+      <div className="grid content-start justify-items-start gap-4">
+        <p className={eyebrow}>FAQ</p>
+        <h2 id="home-faq" className={sectionTitle}>
+          Questions, answered.
         </h2>
-        <p className="text-sm text-muted-foreground">What Dhatu is, where it fits, and what it leaves to you.</p>
+        <p className={body}>What Dhatu is, where it fits, and what it leaves to you.</p>
+        <Link href="/docs" className={textLink}>
+          Read the docs <ArrowUpRight size={14} />
+        </Link>
       </div>
-      <Accordion className="lg:col-span-2">
+      <Accordion variant="ghost" size="lg" defaultValue={[questions[0].id]} className="border-y border-border">
         {questions.map(({ id, question, answer }) => (
           <AccordionItem key={id} value={id}>
             <AccordionHeader>
-              <AccordionTrigger>{question}</AccordionTrigger>
+              <AccordionTrigger className="hover:text-primary">{question}</AccordionTrigger>
             </AccordionHeader>
-            <AccordionPanel className="text-muted-foreground">{answer}</AccordionPanel>
+            <AccordionPanel className="max-w-prose text-pretty pe-8">{answer}</AccordionPanel>
           </AccordionItem>
         ))}
       </Accordion>
