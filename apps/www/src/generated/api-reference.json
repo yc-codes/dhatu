@@ -926,22 +926,26 @@
           "name": "dataLabel",
           "type": "string",
           "default": "'View chart data'",
+          "description": "The label of the data disclosure.",
           "source": "dhatu"
         },
         {
           "name": "description",
           "type": "string",
+          "description": "A line under the title: the period, the unit or the source.",
           "source": "dhatu"
         },
         {
           "name": "option",
           "type": "EChartsCoreOption",
+          "description": "The Apache ECharts option. Colours, fonts, axes and the tooltip are themed from the tokens.",
           "required": true,
           "source": "dhatu"
         },
         {
           "name": "title",
           "type": "string",
+          "description": "The caption, and the accessible name of the chart.",
           "required": true,
           "source": "dhatu"
         },
@@ -949,6 +953,25 @@
           "name": "variant",
           "type": "'outline' | 'ghost'",
           "default": "'outline'",
+          "source": "dhatu"
+        }
+      ]
+    },
+    {
+      "name": "ChartTable",
+      "props": [
+        {
+          "name": "columns",
+          "type": "string[]",
+          "description": "The column headings, in order.",
+          "required": true,
+          "source": "dhatu"
+        },
+        {
+          "name": "rows",
+          "type": "(string | number)[][]",
+          "description": "One array per row. The first cell is the row heading.",
+          "required": true,
           "source": "dhatu"
         }
       ]

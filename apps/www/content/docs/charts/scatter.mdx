@@ -1,0 +1,24 @@
+---
+title: Scatter chart
+description: Points placed by two values, to show how they relate.
+---
+
+A scatter chart plots one point per record on two value axes. Name both axes, since neither is a category.
+
+<ComponentPreview name="chart-scatter" />
+
+## Bubble
+
+A `symbolSize` on each point adds a third value. Scale by the square root so the area of the bubble, and not its radius, is proportional.
+
+<ComponentPreview name="chart-scatter-bubble" />
+
+## Guidelines
+
+- Lower the `opacity` of the points so overlaps read as density.
+- Set `tooltip: { trigger: 'item' }`; an axis tooltip has no category to group by.
+- Label the bubbles when there are fewer than ten, and rely on the tooltip otherwise.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

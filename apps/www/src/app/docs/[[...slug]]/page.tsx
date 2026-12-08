@@ -29,8 +29,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const utilityClass = cn(buttonVariants({ variant: 'outline', intent: 'neutral', size: 'sm' }), 'bg-background');
   const markdownUrl = `${page.url}.md`;
 
-  const item =
-    params.slug?.[0] === 'components' ? registry.items.find((entry) => entry.name === params.slug?.[1]) : undefined;
+  // Every page of the Charts section documents the one `chart` item.
+  const itemName =
+    params.slug?.[0] === 'components' ? params.slug[1] : params.slug?.[0] === 'charts' ? 'chart' : undefined;
+  const item = itemName ? registry.items.find((entry) => entry.name === itemName) : undefined;
   const sourceFile = item?.files?.find((file) => file.type === 'registry:ui');
   const repo = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/apps/www`;
   const primitiveUrl = item?.dependencies?.some((dependency) => dependency === '@base-ui/react')

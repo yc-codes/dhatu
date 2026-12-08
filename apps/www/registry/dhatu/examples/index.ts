@@ -39,7 +39,35 @@ import CardDemo from './card-demo';
 import CardSizes from './card-sizes';
 import CardVariants from './card-variants';
 import CardWithAction from './card-with-action';
+import ChartArea from './chart-area';
+import ChartAreaStacked from './chart-area-stacked';
+import ChartAreaStep from './chart-area-step';
+import ChartBar from './chart-bar';
+import ChartBarGrouped from './chart-bar-grouped';
+import ChartBarHorizontal from './chart-bar-horizontal';
+import ChartBarNegative from './chart-bar-negative';
+import ChartBarStacked from './chart-bar-stacked';
+import ChartBarTarget from './chart-bar-target';
+import ChartCandlestick from './chart-candlestick';
+import ChartCombined from './chart-combined';
 import ChartDemo from './chart-demo';
+import ChartFunnel from './chart-funnel';
+import ChartHeatmap from './chart-heatmap';
+import ChartLine from './chart-line';
+import ChartLineLabels from './chart-line-labels';
+import ChartLineMultiple from './chart-line-multiple';
+import ChartLineStep from './chart-line-step';
+import ChartPie from './chart-pie';
+import ChartPieDonut from './chart-pie-donut';
+import ChartPieRose from './chart-pie-rose';
+import ChartRadar from './chart-radar';
+import ChartRadarMultiple from './chart-radar-multiple';
+import ChartRadial from './chart-radial';
+import ChartRadialGauge from './chart-radial-gauge';
+import ChartRadialMeter from './chart-radial-meter';
+import ChartSankey from './chart-sankey';
+import ChartScatter from './chart-scatter';
+import ChartScatterBubble from './chart-scatter-bubble';
 import CheckboxDemo from './checkbox-demo';
 import CheckboxDisabled from './checkbox-disabled';
 import CheckboxGroupDemo from './checkbox-group-demo';
@@ -227,7 +255,35 @@ export const examples = {
   'card-sizes': CardSizes,
   'card-variants': CardVariants,
   'card-with-action': CardWithAction,
+  'chart-area': ChartArea,
+  'chart-area-stacked': ChartAreaStacked,
+  'chart-area-step': ChartAreaStep,
+  'chart-bar': ChartBar,
+  'chart-bar-grouped': ChartBarGrouped,
+  'chart-bar-horizontal': ChartBarHorizontal,
+  'chart-bar-negative': ChartBarNegative,
+  'chart-bar-stacked': ChartBarStacked,
+  'chart-bar-target': ChartBarTarget,
+  'chart-candlestick': ChartCandlestick,
+  'chart-combined': ChartCombined,
   'chart-demo': ChartDemo,
+  'chart-funnel': ChartFunnel,
+  'chart-heatmap': ChartHeatmap,
+  'chart-line': ChartLine,
+  'chart-line-labels': ChartLineLabels,
+  'chart-line-multiple': ChartLineMultiple,
+  'chart-line-step': ChartLineStep,
+  'chart-pie': ChartPie,
+  'chart-pie-donut': ChartPieDonut,
+  'chart-pie-rose': ChartPieRose,
+  'chart-radar': ChartRadar,
+  'chart-radar-multiple': ChartRadarMultiple,
+  'chart-radial': ChartRadial,
+  'chart-radial-gauge': ChartRadialGauge,
+  'chart-radial-meter': ChartRadialMeter,
+  'chart-sankey': ChartSankey,
+  'chart-scatter': ChartScatter,
+  'chart-scatter-bubble': ChartScatterBubble,
   'checkbox-demo': CheckboxDemo,
   'checkbox-disabled': CheckboxDisabled,
   'checkbox-indeterminate': CheckboxIndeterminate,

@@ -7,6 +7,7 @@ import { appName, gitConfig } from './shared';
 const links = [
   { text: 'Docs', url: '/docs', section: '/docs' },
   { text: 'Components', url: '/docs/components/button', section: '/docs/components' },
+  { text: 'Charts', url: '/docs/charts', section: '/docs/charts' },
   { text: 'Theme builder', url: '/create', section: '/create' },
   { text: 'For agents', url: '/docs/agents', section: '/docs/agents' },
 ];

@@ -11,6 +11,8 @@ bunx shadcn@latest add @dhatu/dialog
 
 ## 8 December 2026
 
+**Charts.** A [Charts](/docs/charts) section with examples of twelve chart types: area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey, candlestick and combined. [Chart](/docs/components/chart) registers the scatter, radar, gauge, sankey and candlestick series, themes them from the tokens, gains `ChartTable` for the values behind a chart and reads its height from `--chart-height`.
+
 **Type roles in components.** Components read their text sizes from the type tokens (`--dhatu-caption`, `--dhatu-label`, `--dhatu-body-small`, `--dhatu-body`), so changing a token restyles the library. The defaults are unchanged. `@/lib/foundations` gains `typeScale`, the size and line height of each role without a weight. Components that use it now install `@dhatu/foundations`.
 
 **Motion and layer tokens.** Transition timing and the overlay `z-index` moved from literal classes to `--dhatu-duration`, `--dhatu-duration-enter`, `--dhatu-duration-exit`, `--dhatu-ease-enter` and `--dhatu-layer-overlay`. The defaults are unchanged. Components that use them now install `@dhatu/tokens`. See [Animation](/docs/handbook/animation).

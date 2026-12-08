@@ -1,0 +1,26 @@
+---
+title: Radar chart
+description: Several measures of one subject on axes that share a centre.
+---
+
+A radar chart compares a subject across measures that share a scale. The `radar` option lists the axes as `indicator` entries, each with a `max`.
+
+<ComponentPreview name="chart-radar" />
+
+Radar charts need more height than a cartesian chart. Set `--chart-height` in `className`.
+
+## Multiple series
+
+Add entries to the series `data` to overlay subjects. Keep the fills light so the shapes underneath stay visible.
+
+<ComponentPreview name="chart-radar-multiple" />
+
+## Guidelines
+
+- Use five to eight measures on the same scale.
+- Overlay at most three subjects.
+- The order of the axes changes the shape. Place related measures next to each other.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

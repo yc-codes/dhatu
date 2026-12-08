@@ -1,0 +1,32 @@
+---
+title: Area chart
+description: A line with the space under it filled, for a total that changes over time.
+---
+
+An area chart is a `line` series with an `areaStyle`. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
+
+<ComponentPreview name="chart-area" />
+
+Set `boundaryGap: false` on the category axis so the area starts and ends at the edges of the plot.
+
+## Stacked
+
+Give each series the same `stack` name to show the parts of a total. The top edge is the total, so put the largest and steadiest series at the bottom.
+
+<ComponentPreview name="chart-area-stacked" />
+
+## Step
+
+`step: 'end'` holds each value until the next one. Use it for a quantity that changes at a moment and then stays put, such as capacity or a price.
+
+<ComponentPreview name="chart-area-step" />
+
+## Guidelines
+
+- Keep the fill light (`opacity` around 0.16, or 0.24 when stacked) so gridlines and overlapping series stay visible.
+- Stack no more than four series. Beyond that, the upper bands are hard to compare.
+- Start the value axis at zero. A filled area with a cut-off axis overstates the change.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

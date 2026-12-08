@@ -1,0 +1,18 @@
+---
+title: Heatmap
+description: A grid of cells shaded by value, for patterns across two categories.
+---
+
+A heatmap shades each cell of a grid from `muted` to `primary`. It takes `[x, y, value]` triples and a `visualMap` with the `min` and `max` of the scale.
+
+<ComponentPreview name="chart-heatmap" />
+
+## Guidelines
+
+- Set `min` and `max` on `visualMap` to the range of the data, so the scale uses its full depth.
+- Keep the `visualMap` visible; it is the legend of the chart.
+- Shade alone does not give exact figures. The data table matters more here than on any other chart.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

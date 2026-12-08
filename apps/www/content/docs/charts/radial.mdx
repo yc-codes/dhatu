@@ -1,0 +1,32 @@
+---
+title: Radial chart
+description: Bars bent around a centre, and gauges for one value against a limit.
+---
+
+A radial chart shows progress towards a limit. Bars on a `polar` coordinate system compare a few values; a `gauge` series shows one.
+
+<ComponentPreview name="chart-radial" />
+
+A `bar` series with `coordinateSystem: 'polar'` draws rings. `showBackground` draws the track each ring fills.
+
+## Gauge
+
+A `gauge` with `progress` and no pointer is a progress ring with the figure in its centre.
+
+<ComponentPreview name="chart-radial-gauge" />
+
+## Meter
+
+Keep the axis labels and a pointer for a dial. A short triangle on the arc leaves the centre free for the figure.
+
+<ComponentPreview name="chart-radial-meter" />
+
+## Guidelines
+
+- Use a radial chart for a value with a known maximum, such as a percentage.
+- Outer rings are longer than inner rings for the same value. For an exact comparison use a [horizontal bar chart](/docs/charts/bar#horizontal).
+- For a single value inside a form or a table, [Meter](/docs/components/meter) and [Progress](/docs/components/progress) are lighter than a chart.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

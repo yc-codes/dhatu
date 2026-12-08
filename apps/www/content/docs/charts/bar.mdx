@@ -1,0 +1,51 @@
+---
+title: Bar chart
+description: Bars for comparing amounts across categories or periods.
+---
+
+A bar chart is the default for comparing amounts. Each bar starts at zero, so length is the value.
+
+<ComponentPreview name="chart-bar" />
+
+Cap the width with `barMaxWidth` so a chart with few categories does not turn into blocks.
+
+## Grouped
+
+Two or more `bar` series on the same axis sit side by side. Add a `legend` to name them.
+
+<ComponentPreview name="chart-bar-grouped" />
+
+## Stacked
+
+Give the series the same `stack` name to show how a total divides. Round only the top series.
+
+<ComponentPreview name="chart-bar-stacked" />
+
+## Horizontal
+
+Put the categories on `yAxis` for long labels or a ranking. `inverse: true` places the first row at the top.
+
+<ComponentPreview name="chart-bar-horizontal" />
+
+## Target line
+
+`markLine` draws a reference value across the plot. Leave room for its label with `grid.right`.
+
+<ComponentPreview name="chart-bar-target" />
+
+## Negative values
+
+Bars below zero hang from the axis. Round the end that points away from it.
+
+<ComponentPreview name="chart-bar-negative" />
+
+## Guidelines
+
+- Sort a ranking by value. Keep time and other ordered categories in their own order.
+- Use a horizontal chart when category labels are longer than a word.
+- Group at most three series. For more, use a [stacked](#stacked) chart or small multiples.
+- Start the value axis at zero.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

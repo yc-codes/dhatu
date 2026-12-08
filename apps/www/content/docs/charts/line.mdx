@@ -1,0 +1,36 @@
+---
+title: Line chart
+description: Points joined by a line, for a trend over time.
+---
+
+A line chart shows how a value moves. The slope carries the message, so it works for rates, scores and counts alike.
+
+<ComponentPreview name="chart-line" />
+
+## Multiple series
+
+Each `line` series takes the next colour of the palette. `smooth: true` and `showSymbol: false` suit dense data; the tooltip still reads every point.
+
+<ComponentPreview name="chart-line-multiple" />
+
+## Step
+
+`step: 'end'` draws a value that holds until it changes.
+
+<ComponentPreview name="chart-line-step" />
+
+## Value labels
+
+With few points, label them and hide the value axis. `color: 'inherit'` gives the label the colour of its series.
+
+<ComponentPreview name="chart-line-labels" />
+
+## Guidelines
+
+- Keep to four lines or fewer. The palette has five colours, and lines that cross often are hard to follow.
+- Use `smooth` for a trend and straight segments when readers need the exact value at each point.
+- A value axis that does not start at zero is fine for a line; say so in the `description` when the range is narrow.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

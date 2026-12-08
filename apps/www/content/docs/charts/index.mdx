@@ -1,0 +1,84 @@
+---
+title: Charts
+description: Area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey and candlestick charts, themed by your tokens.
+---
+
+Charts are built on one component, [`Chart`](/docs/components/chart), which wraps [Apache ECharts](https://echarts.apache.org). It reads the colours, the font and the borders from your theme, follows light and dark mode, and pairs every chart with a table of its values. Each page in this section is a set of examples to copy.
+
+<ComponentPreview name="chart-combined" />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
+## Chart types
+
+- [Area](/docs/charts/area): a total over time, plain, stacked or stepped.
+- [Bar](/docs/charts/bar): amounts across categories: grouped, stacked, horizontal, with a target or below zero.
+- [Line](/docs/charts/line): a trend over time, for one series or several.
+- [Pie](/docs/charts/pie): parts of a whole as a pie, a donut or a rose.
+- [Radar](/docs/charts/radar): several measures of one subject.
+- [Radial](/docs/charts/radial): rings, progress gauges and dials.
+- [Scatter](/docs/charts/scatter): the relation between two values, with bubbles for a third.
+- [Funnel](/docs/charts/funnel): the stages of a process.
+- [Heatmap](/docs/charts/heatmap): patterns across two categories.
+- [Sankey](/docs/charts/sankey): flows between groups.
+- [Candlestick](/docs/charts/candlestick): a range and a direction for each period.
+- [Combined](/docs/charts/combined): bars and a line on two axes.
+
+## How a chart is put together
+
+```tsx
+import { Chart, ChartTable } from '@/components/ui/chart';
+
+<Chart
+  title="Completed visits"
+  description="January to June"
+  option={{
+    xAxis: { type: 'category', data: months },
+    yAxis: { type: 'value' },
+    series: [{ type: 'line', name: 'Visits', data: visits }],
+  }}
+>
+  <ChartTable columns={['Month', 'Visits']} rows={months.map((month, index) => [month, visits[index]])} />
+</Chart>
+```
+
+- `title` and `description` are the caption. The title is also the accessible name of the chart.
+- `option` is an ECharts option. Leave colours out of it: the theme supplies them.
+- The children are the values behind the chart. They appear under "View chart data".
+
+## Colour
+
+Series take their colours in this order: `primary`, `success`, `warning`, `destructive`, `foreground`. A sixth series starts again at `primary`, so keep a chart to five series or fewer.
+
+Axis labels and legends use `muted-foreground`, gridlines use `border`, and the tooltip uses `popover`. A heatmap runs from `muted` to `primary`. A candlestick is `success` when it rises and `destructive` when it falls. Change a token and every chart follows; nothing in an example names a colour.
+
+Inside an option, `color: 'inherit'` gives a label the colour of its series.
+
+## Height
+
+A chart fills the width of its container and is 16rem tall. Set `--chart-height` for a chart that needs more room, such as a radar or a sankey:
+
+```tsx
+<Chart className="[--chart-height:20rem]" title="Patient feedback" option={option}>
+  ...
+</Chart>
+```
+
+## Tooltips
+
+The tooltip groups the series at one position on the axis. Charts without a category axis (pie, radar, scatter, funnel, heatmap and sankey) set `tooltip: { trigger: 'item' }` to describe the mark under the pointer.
+
+## Formatters and server components
+
+An option that holds only data can be written in a server component. A formatter function, such as `valueFormatter` or a callback for `symbolSize`, cannot cross from a server component into `Chart`: put that chart in a file that starts with `'use client'`, or use a string template such as `formatter: '{value}%'`.
+
+## Accessibility
+
+- A chart is exposed as one image named by `title`. Write a title that says what is measured.
+- The data table is the accessible form of the chart. Include every value the chart plots, with units.
+- Colour is never the only signal: name each series in a legend and keep the sign in figures such as "+12".
+- Animation is turned off for people who ask for reduced motion.

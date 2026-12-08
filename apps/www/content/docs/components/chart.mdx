@@ -1,6 +1,6 @@
 ---
 title: Chart
-description: A responsive Apache ECharts container themed with CSS tokens and paired with an accessible data disclosure.
+description: A responsive Apache ECharts container themed by your tokens, with a table of the values behind the chart.
 ---
 
 <ComponentPreview name="chart-demo" />
@@ -14,46 +14,64 @@ bunx shadcn@latest add @dhatu/chart
 ## Usage
 
 ```tsx
-import { Chart } from '@/components/ui/chart';
+import { Chart, ChartTable } from '@/components/ui/chart';
+
+const days = ['Mon', 'Tue', 'Wed'];
+const visits = [18, 23, 16];
 
 <Chart
   title="Visits by weekday"
   description="Completed appointments this week"
   option={{
-    grid: { top: 12, left: 40, right: 12, bottom: 32 },
-    xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed'] },
+    grid: { top: 16, right: 16, bottom: 28, left: 36 },
+    xAxis: { type: 'category', data: days },
     yAxis: { type: 'value' },
-    series: [{ type: 'bar', data: [18, 23, 16] }],
+    series: [{ type: 'bar', name: 'Visits', data: visits }],
   }}
 >
-  <dl>
-    <div><dt>Monday</dt><dd>18</dd></div>
-    <div><dt>Tuesday</dt><dd>23</dd></div>
-    <div><dt>Wednesday</dt><dd>16</dd></div>
-  </dl>
+  <ChartTable columns={['Day', 'Visits']} rows={days.map((day, index) => [day, visits[index]])} />
 </Chart>
 ```
 
-`Chart` reads Dhatu's semantic tokens (`--primary`, `--success`, `--warning`, `--destructive`, `--foreground`, `--border`, `--popover`) at runtime and updates automatically when light/dark mode or theme variables change.
+`Chart` reads Dhatu's semantic tokens at runtime and updates when light or dark mode or a theme variable changes. See [Charts](/docs/charts) for the colour order and an example of every chart type.
+
+## Anatomy
+
+```tsx
+<Chart>
+  <ChartTable />
+</Chart>
+```
+
+## Chart types
+
+`option` is an [Apache ECharts option](https://echarts.apache.org/en/option.html). These series types are registered: `bar`, `line`, `pie`, `scatter`, `radar`, `gauge`, `funnel`, `heatmap`, `sankey` and `candlestick`, with the `grid`, `polar`, `radar`, `legend`, `tooltip`, `visualMap`, `markLine` and `dataset` components. To use another, import it from `echarts/charts` or `echarts/components` and add it to the `use([...])` call at the top of `chart.tsx`. Remove the ones you do not use to keep the bundle small.
+
+| Chart | Examples |
+| --- | --- |
+| [Area](/docs/charts/area) | Plain, stacked, step |
+| [Bar](/docs/charts/bar) | Plain, grouped, stacked, horizontal, target line, negative values |
+| [Line](/docs/charts/line) | Plain, multiple series, step, value labels |
+| [Pie](/docs/charts/pie) | Pie, donut, rose |
+| [Radar](/docs/charts/radar) | One subject, several subjects |
+| [Radial](/docs/charts/radial) | Rings, gauge, meter |
+| [Scatter](/docs/charts/scatter) | Points, bubbles |
+| [Funnel](/docs/charts/funnel), [Heatmap](/docs/charts/heatmap), [Sankey](/docs/charts/sankey), [Candlestick](/docs/charts/candlestick), [Combined](/docs/charts/combined) | One each |
+
+## Data table
+
+`ChartTable` renders the values behind the chart from `columns` and `rows`. The first cell of each row is its heading, so make it unique. Any other content works as children too, such as a definition list for a single figure.
 
 ## Guidelines
 
-- Always provide `children` containing the chart's underlying table or definition list so screen-reader and keyboard users can inspect exact figures.
+- Always provide `children` with the chart's underlying values so screen-reader and keyboard users can inspect exact figures.
 - Use `variant="ghost"` when embedding a chart inside a `Card` that already supplies a border and padding.
 - Keep `title` descriptive so the chart viewport (`role="img"`) has a clear accessible name.
+- Leave colours out of `option`. The theme supplies the palette, and `color: 'inherit'` gives a label the colour of its series.
 
 ## API
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `title` | `string` | Required |
-| `description` | `string` | |
-| `option` | `EChartsCoreOption` | Required |
-| `children` | `ReactNode` | Required |
-| `variant` | `'outline' \| 'ghost'` | `'outline'` |
-| `dataLabel` | `string` | `'View chart data'` |
-
-`chartVariants({ variant })` returns the outer `<figure>` class names.
+`chartVariants({ variant })` returns the class names of the outer `<figure>`. `ChartTable` renders a `<table>` and accepts every prop of one except `children`.
 
 ### Props
 
@@ -68,3 +86,6 @@ import { Chart } from '@/components/ui/chart';
 | `data-slot="chart-description"` | The optional subtitle |
 | `data-slot="chart-viewport"` | The ECharts SVG container |
 | `data-slot="chart-data"` | The `<details>` disclosure holding `children` |
+| `data-slot="chart-table"` | The `<table>` rendered by `ChartTable` |
+
+`--chart-height` is the height of the viewport, `16rem` by default. Override it in `className`: `className="[--chart-height:20rem]"`.

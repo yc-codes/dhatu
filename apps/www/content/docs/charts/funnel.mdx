@@ -1,0 +1,20 @@
+---
+title: Funnel chart
+description: Stages of a process, each narrower than the last.
+---
+
+A funnel chart shows how many records reach each stage of a sequence, such as the steps of a booking flow.
+
+<ComponentPreview name="chart-funnel" />
+
+Labels sit beside the stages. Narrow the series with `width` to leave room for them.
+
+## Guidelines
+
+- Use it only when each stage is a subset of the one before.
+- Put the conversion from the first stage in the data table; widths are hard to read as percentages.
+- With more than six stages, use a [horizontal bar chart](/docs/charts/bar#horizontal).
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

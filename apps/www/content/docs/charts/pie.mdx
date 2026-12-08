@@ -1,0 +1,30 @@
+---
+title: Pie chart
+description: Slices of a whole, as a pie, a donut or a rose.
+---
+
+A pie chart shows how one total divides into a few parts. Set `tooltip: { trigger: 'item' }` so the tooltip follows the slice under the pointer.
+
+<ComponentPreview name="chart-pie" />
+
+## Donut
+
+Pass two values to `radius` for a ring. The hole can hold the total, with a `legend` naming the slices.
+
+<ComponentPreview name="chart-pie-donut" />
+
+## Rose
+
+`roseType: 'radius'` scales the radius of each slice as well as its angle, which separates slices of similar size.
+
+<ComponentPreview name="chart-pie-rose" />
+
+## Guidelines
+
+- Use five slices or fewer, and combine the rest into "Other".
+- Order the slices from largest to smallest.
+- Choose a [bar chart](/docs/charts/bar) when readers need to compare parts with each other and not only with the whole.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

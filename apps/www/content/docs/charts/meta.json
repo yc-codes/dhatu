@@ -1,0 +1,18 @@
+{
+  "title": "Charts",
+  "pages": [
+    "index",
+    "area",
+    "bar",
+    "line",
+    "pie",
+    "radar",
+    "radial",
+    "scatter",
+    "funnel",
+    "heatmap",
+    "sankey",
+    "candlestick",
+    "combined"
+  ]
+}

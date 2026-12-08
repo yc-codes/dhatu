@@ -1,0 +1,20 @@
+---
+title: Combined chart
+description: Bars and a line on one plot, each with its own axis.
+---
+
+Series of different types can share a grid. A common pairing is a count as bars and a rate as a line.
+
+<ComponentPreview name="chart-combined" />
+
+Give `yAxis` two entries and point the second series at one with `yAxisIndex`. Hide the `splitLine` of the second axis so the gridlines belong to one scale.
+
+## Guidelines
+
+- Combine at most two scales, and name each series in the `legend`.
+- Format the labels of the second axis with its unit so readers can tell the scales apart.
+- If the two measures are not related, use two charts.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.

@@ -1,0 +1,20 @@
+---
+title: Candlestick chart
+description: The opening, closing, lowest and highest value of each period.
+---
+
+A candlestick chart shows a range and a direction for each period. Each item is `[open, close, lowest, highest]`. A period that closes higher takes `success`, and one that closes lower takes `destructive`.
+
+<ComponentPreview name="chart-candlestick" />
+
+`scale: true` lets the value axis start near the data and not at zero.
+
+## Guidelines
+
+- Colour carries the direction, which is why the data table lists the first and last value of every period.
+- The colours say a rise is good. When a rise is bad, as with wait times, say so in the `description` or use a [line chart](/docs/charts/line).
+- Use it for a range with a start and an end. For a spread without a direction, plot the minimum and maximum as two lines.
+
+## Reference
+
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
