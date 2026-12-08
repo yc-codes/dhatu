@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const filePickerVariants = cva(
   [
     'w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
-    'transition-[border-color,background-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[border-color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring',
     'has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive',
     'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
@@ -220,7 +220,7 @@ function FilePicker({
               onClick={() => inputRef.current?.click()}
               className={cn(
                 'inline-flex h-full shrink-0 cursor-pointer items-center gap-1.5 border-e border-input bg-muted font-medium text-foreground',
-                'transition-[background-color] duration-150 ease-out motion-reduce:transition-none',
+                'transition-[background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
                 'hover:not-disabled:bg-accent disabled:cursor-not-allowed',
                 triggerPadding[resolvedSize],
               )}
@@ -260,7 +260,7 @@ function FilePicker({
                 disabled={disabled}
                 aria-label="Clear selected files"
                 onClick={() => syncInputFiles([])}
-                className="me-1.5 inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                className="me-1.5 inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-(--dhatu-duration) ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
               >
                 <svg
                   aria-hidden="true"
@@ -299,7 +299,7 @@ function FilePicker({
                   disabled={disabled}
                   aria-label={`${removeLabel} ${file.name}`}
                   onClick={() => removeFile(index)}
-                  className="inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-(--dhatu-duration) ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
                   <svg
                     aria-hidden="true"

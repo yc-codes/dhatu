@@ -35,7 +35,7 @@ const tabsListVariants = cva(
 );
 
 const tabsIndicatorVariants = cva(
-  'absolute -z-1 transition-[translate] duration-150 ease-out motion-reduce:transition-none',
+  'absolute -z-1 transition-[translate] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   {
     variants: {
       variant: {
@@ -78,7 +78,7 @@ function TabsTab({ className, ...props }: TabsTabProps) {
       {...props}
       className={cn(
         'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground select-none',
-        'transition-[color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:text-foreground data-active:text-foreground',
         'focus-visible:outline-2 focus-visible:outline-ring',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',

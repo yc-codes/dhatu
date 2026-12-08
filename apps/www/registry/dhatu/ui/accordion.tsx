@@ -76,7 +76,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionTriggerPro
       <svg
         data-slot="accordion-chevron"
         aria-hidden="true"
-        className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
+        className="size-4 shrink-0 text-muted-foreground transition-transform duration-(--dhatu-duration) ease-out group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"

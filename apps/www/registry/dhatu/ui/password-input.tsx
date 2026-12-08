@@ -53,7 +53,7 @@ function PasswordInput({
         onClick={() => setVisible((prev) => !prev)}
         className={cn(
           'absolute inline-grid place-items-center rounded-sm text-muted-foreground',
-          'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+          'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
           'hover:not-disabled:bg-muted hover:not-disabled:text-foreground',
           'focus-visible:outline-2 focus-visible:outline-ring',
           'disabled:cursor-not-allowed disabled:opacity-50',

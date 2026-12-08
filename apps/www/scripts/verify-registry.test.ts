@@ -49,6 +49,9 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
     for (const value of strings) {
       expect(value).not.toMatch(/(?:^|\s)(?:[\w-]+:)*outline-none(?:\s|$)/);
       expect(value).not.toMatch(/(?:^|\s)dark:[^\s]+/);
+      // Timing and the overlay layer come from tokens, so a theme can change them in one place.
+      expect(value).not.toMatch(/(?:^|[\s:])duration-(?:[1-9]\d*|\[)/);
+      expect(value).not.toMatch(/(?:^|[\s:])z-(?:[2-9]\d|\d{3,})(?:\s|$)/);
       if (value.includes(' ') && borderWidth.test(value) && !composedBorders.has(name))
         expect(value).toMatch(borderColor);
       if (divideWidth.test(value)) expect(value).toMatch(divideColor);
@@ -56,6 +59,10 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
       if (!(name === 'color-picker' && value === '#000000') && !(name === 'chart' && value.startsWith('rgba(${'))) {
         expect(value).not.toMatch(/#[\da-f]{3,8}\b|\b(?:oklch|rgb|rgba)\(/i);
       }
+    }
+    if (/--dhatu-(?:duration|ease|layer)/.test(code)) {
+      const item = registry.items.find((entry) => entry.name === name);
+      expect(item?.registryDependencies ?? []).toContain('@dhatu/tokens');
     }
     if (source.startsWith("'use client'")) {
       expect(source).toMatch(/\buse[A-Z]\w*\s*\(|from ['"](?:@tiptap\/react|echarts|signature_pad)/);

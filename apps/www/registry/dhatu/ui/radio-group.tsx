@@ -33,7 +33,7 @@ function RadioGroup<Value>({ className, orientation, ...props }: RadioGroupProps
 const radioVariants = cva(
   [
     'inline-grid shrink-0 place-items-center rounded-full border border-input',
-    'transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[background-color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'data-checked:border-primary data-checked:bg-primary',
     'data-invalid:border-destructive aria-invalid:border-destructive',

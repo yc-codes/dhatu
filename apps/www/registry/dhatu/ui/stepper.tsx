@@ -51,7 +51,7 @@ function Stepper({ className, orientation = 'horizontal', size, ...props }: Step
 const stepperMarkerVariants = cva(
   [
     'grid size-(--stepper-marker) shrink-0 place-items-center rounded-full border text-[0.85em] leading-none font-medium tabular-nums',
-    'transition-[color,background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[color,background-color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   ],
   {
     variants: {

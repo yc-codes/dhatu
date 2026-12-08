@@ -59,7 +59,7 @@ function PaginationLink({ className, ...props }: PaginationLinkProps) {
       {...props}
       className={cn(
         'inline-flex min-h-(--pagination-size) min-w-(--pagination-size) items-center justify-center gap-1 rounded-md border border-transparent px-(--pagination-px) tabular-nums',
-        'transition-[color,background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-aria-[current=page]:bg-muted',
         'aria-[current=page]:border-(--pagination-current-border) aria-[current=page]:bg-(--pagination-current-bg) aria-[current=page]:font-medium aria-[current=page]:text-(--pagination-current-fg)',
         // A link without a destination (the first page has no previous page) is marked, not removed.

@@ -46,7 +46,7 @@ function NumberFieldInput({ className, ...props }: NumberFieldInputProps) {
       {...props}
       className={cn(
         'h-(--number-field-h) w-24 min-w-0 rounded-md border border-input bg-transparent px-(--number-field-px) text-center text-(length:--number-field-text) text-foreground tabular-nums shadow-xs',
-        'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'placeholder:text-muted-foreground pointer-coarse:text-base',
         'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
         'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
@@ -61,7 +61,7 @@ function NumberFieldInput({ className, ...props }: NumberFieldInputProps) {
 // Square at rest, so an icon sits in the middle. A text label makes the button wider.
 const stepButtonClass = [
   'inline-flex h-(--number-field-h) min-w-(--number-field-h) shrink-0 items-center justify-center rounded-md border border-input bg-transparent px-2 text-(length:--number-field-text) text-foreground shadow-xs select-none',
-  'transition-[background-color] duration-150 ease-out motion-reduce:transition-none',
+  'transition-[background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   'hover:not-data-disabled:bg-muted',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',

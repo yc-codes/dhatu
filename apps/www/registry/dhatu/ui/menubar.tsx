@@ -38,7 +38,7 @@ function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
       data-slot="menubar-trigger"
       className={cn(
         'inline-flex h-(--menubar-item-h) shrink-0 items-center justify-center gap-2 rounded-md px-(--menubar-item-px) font-medium whitespace-nowrap text-foreground select-none',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:not-data-popup-open:bg-muted',
         'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',

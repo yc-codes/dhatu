@@ -60,7 +60,7 @@ function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps) {
       data-slot="breadcrumb-link"
       {...props}
       className={cn(
-        'rounded-sm text-muted-foreground underline underline-offset-4 transition-[color] duration-150 ease-out hover:text-foreground motion-reduce:transition-none',
+        'rounded-sm text-muted-foreground underline underline-offset-4 transition-[color] duration-(--dhatu-duration) ease-out hover:text-foreground motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         className,
       )}

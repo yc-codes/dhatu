@@ -10,7 +10,7 @@ type ScrollAreaProps = Primitive.Root.Props & {
 // scrolling shows at once instead of fading in, so the thumb never trails the content.
 const scrollbarClassName = cn(
   'flex touch-none p-0.5 opacity-0 select-none pointer-events-none',
-  'transition-opacity duration-150 ease-out motion-reduce:transition-none',
+  'transition-opacity duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   'data-hovering:pointer-events-auto data-hovering:opacity-100',
   'data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0',
   'data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5',
@@ -20,7 +20,7 @@ const scrollbarClassName = cn(
 // horizontal one stretches to the bar's height on its own.
 const thumbClassName = cn(
   'rounded-full bg-muted-foreground/40 data-[orientation=vertical]:w-full',
-  'transition-[background-color] duration-150 ease-out motion-reduce:transition-none',
+  'transition-[background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   'hover:bg-muted-foreground/60 active:bg-muted-foreground/60',
 );
 

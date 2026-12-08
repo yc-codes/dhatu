@@ -42,7 +42,7 @@ function ToggleItem({ className, ...props }: ToggleItemProps) {
       className={cn(
         'inline-flex min-h-(--toggle-h,--spacing(9)) shrink-0 items-center justify-center gap-1.5 rounded-md px-(--toggle-px,--spacing(3))',
         'text-(length:--toggle-text,var(--text-sm)) whitespace-nowrap select-none',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-pressed:not-data-disabled:bg-muted data-pressed:bg-primary data-pressed:text-primary-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',

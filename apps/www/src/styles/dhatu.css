@@ -54,6 +54,11 @@
   --dhatu-section-title-leading: 1.75rem;
   --dhatu-page-title: 2rem;
   --dhatu-page-title-leading: 2.5rem;
+  --dhatu-duration: 150ms;
+  --dhatu-duration-enter: 170ms;
+  --dhatu-duration-exit: 100ms;
+  --dhatu-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --dhatu-layer-overlay: 50;
 }
 
 .dark {

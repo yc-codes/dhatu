@@ -39,7 +39,7 @@ function Rating({ labels, className, size, ...props }: RatingProps) {
           aria-label={label}
           className={cn(
             'group/rating-option grid size-(--rating-size) place-items-center rounded-md border border-input text-muted-foreground',
-            'transition-[color,border-color] duration-150 ease-out motion-reduce:transition-none',
+            'transition-[color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
             'data-checked:border-primary data-checked:text-primary has-[~[data-checked]]:text-primary has-[~[data-checked]]:[&_svg]:fill-current',
             'data-disabled:cursor-not-allowed data-disabled:opacity-50',

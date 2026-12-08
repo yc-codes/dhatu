@@ -32,7 +32,7 @@ const comboboxInputVariants = cva(
   [
     'w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
     '[--combobox-end:calc(var(--combobox-clear,0px)+var(--combobox-trigger,0px))]',
-    'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'placeholder:text-muted-foreground pointer-coarse:text-base',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
@@ -64,7 +64,7 @@ function ComboboxInput({ className, size, ...props }: ComboboxInputProps) {
 
 const inputButtonClass = [
   'absolute inset-y-1 grid max-h-9 w-7 place-items-center rounded-sm text-muted-foreground',
-  'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+  'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
   'hover:not-data-disabled:bg-muted hover:not-data-disabled:text-foreground',
   'focus-visible:outline-2 focus-visible:outline-ring',
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',
@@ -119,7 +119,7 @@ const comboboxChipsVariants = cva(
   [
     'flex w-full min-w-0 cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-transparent py-1 text-foreground shadow-xs',
     '[--combobox-end:calc(var(--combobox-clear,0px)+var(--combobox-trigger,0px))]',
-    'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring',
     'has-[input[data-invalid]]:border-destructive has-[input[data-invalid]:focus-visible]:outline-destructive',
     'has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive',
@@ -172,7 +172,7 @@ function ComboboxChipRemove({ className, children, ...props }: ComboboxChipRemov
       {...props}
       className={cn(
         'inline-grid size-5 shrink-0 place-items-center rounded-sm text-muted-foreground',
-        'transition-[color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:text-foreground',
         'focus-visible:outline-2 focus-visible:outline-ring',
         "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
@@ -295,14 +295,14 @@ function ComboboxPopup({ className, side, align = 'start', sideOffset = 4, ...pr
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-50"
+        className="z-(--dhatu-layer-overlay)"
       >
         <Primitive.Popup
           data-slot="combobox-popup"
           {...props}
           className={cn(
             'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
-            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'transition-[opacity,scale] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
             'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             className,
           )}

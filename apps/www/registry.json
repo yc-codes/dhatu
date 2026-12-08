@@ -82,7 +82,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.008 285)",
@@ -204,7 +209,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.002 265)",
@@ -326,7 +336,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.008 256)",
@@ -448,7 +463,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.006 165)",
@@ -570,7 +590,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.006 60)",
@@ -692,7 +717,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "background": "oklch(0.16 0.005 5)",
@@ -759,7 +789,12 @@
           "dhatu-section-title": "1.25rem",
           "dhatu-section-title-leading": "1.75rem",
           "dhatu-page-title": "2rem",
-          "dhatu-page-title-leading": "2.5rem"
+          "dhatu-page-title-leading": "2.5rem",
+          "dhatu-duration": "150ms",
+          "dhatu-duration-enter": "170ms",
+          "dhatu-duration-exit": "100ms",
+          "dhatu-ease-enter": "cubic-bezier(0.2, 0, 0, 1)",
+          "dhatu-layer-overlay": "50"
         },
         "dark": {
           "destructive-foreground": "oklch(0.2 0.05 27)",
@@ -856,7 +891,7 @@
         }
       ],
       "docs": "Import: `import { Input } from '@/components/ui/input'`.\n\n- Every input needs a label: wrap it in `Field` with a `FieldLabel`, or pass `aria-label`.\n- `size` is `sm`, `md` or `lg`, not the native character width. Set a width with a class such as `w-64`.\n- Mark an error with `aria-invalid`, or let `Field` do it.\n- Use `onValueChange` to read the value as a string.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/input.md",
-      "registryDependencies": ["@dhatu/foundations"]
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/tokens"]
     },
     {
       "name": "textarea",
@@ -864,7 +899,7 @@
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content, with `size` (`sm`, `md`, `lg`) for padding, text size and starting height. Works on its own or inside Field.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -896,7 +931,7 @@
       "title": "Checkbox",
       "description": "A control for turning one option on or off, or for picking several from a list, with `size` (`sm`, `md`, `lg`). Supports an indeterminate state.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -912,7 +947,7 @@
       "title": "Switch",
       "description": "A control that turns a setting on or off with immediate effect, with `size` (`sm`, `md`, `lg`).",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -935,7 +970,8 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/tabs.md"
+      "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/tabs.md",
+      "registryDependencies": ["@dhatu/tokens"]
     },
     {
       "name": "tooltip",
@@ -943,7 +979,7 @@
       "title": "Tooltip",
       "description": "A short text label that appears when an element is hovered or focused. Two popup variants (solid, outline).",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1070,7 +1106,7 @@
       "title": "Breadcrumb",
       "description": "An ordered path to the current page, with separator and ellipsis parts and two sizes (sm, md).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1086,7 +1122,7 @@
       "title": "Pagination",
       "description": "Links between pages of a collection. Three variants for the current page (solid, soft, outline) and three sizes (sm, md, lg) set on Pagination, with previous, next and ellipsis parts.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1150,7 +1186,7 @@
       "title": "Number Field",
       "description": "A numeric input with decrement and increment buttons and locale-aware parsing. `size` (`sm`, `md`, `lg`) on the root sizes the input and both buttons to match Input.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1166,7 +1202,7 @@
       "title": "Accordion",
       "description": "Collapsible sections with keyboard-operable headings. Three variants (outline, separated, ghost) and three sizes (sm, md, lg) set on Accordion; triggers draw a chevron that turns when open.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["display"],
       "files": [
         {
@@ -1182,7 +1218,7 @@
       "title": "Select",
       "description": "A compact picker for a predefined set of choices. The trigger looks like an Input and takes `size` (`sm`, `md`, `lg`); parts cover the chevron, the selected tick, groups and separators.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/foundations"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1198,7 +1234,7 @@
       "title": "Combobox",
       "description": "A text field that filters a list of choices as the user types. The input looks like an Input and takes `size` (`sm`, `md`, `lg`); parts cover clear and open buttons, the selected tick, groups and chips for multiple selection.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1214,7 +1250,7 @@
       "title": "Menu",
       "description": "A keyboard-navigable list of actions that opens from a button. Items take `intent` (neutral, destructive); also groups with labels, checkbox and radio items, submenus and shortcut hints.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1230,7 +1266,7 @@
       "title": "Popover",
       "description": "A small panel anchored to a button, for help text, short forms and filters. Three popup sizes (sm, md, lg) and an optional arrow.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1246,7 +1282,7 @@
       "title": "Radio Group",
       "description": "A single choice from a short list of options. `Radio` takes `size` (`sm`, `md`, `lg`) and `RadioGroup` takes `orientation` (`vertical`, `horizontal`) for layout.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1294,7 +1330,7 @@
       "title": "Verification Code",
       "description": "A one-time code input with one box per character. `size` (`sm`, `md`, `lg`) on the root sizes every box to match Input, and a separator part splits a long code into groups.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1310,7 +1346,7 @@
       "title": "Password Input",
       "description": "A password field with an inline visibility toggle.",
       "dependencies": [],
-      "registryDependencies": ["@dhatu/input"],
+      "registryDependencies": ["@dhatu/input", "@dhatu/tokens"],
       "files": [
         {
           "path": "registry/dhatu/ui/password-input.tsx",
@@ -1326,7 +1362,7 @@
       "title": "Rating",
       "description": "A row of stars for picking one score, built on Radio Group, with `size` (`sm`, `md`, `lg`).",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/radio-group"],
+      "registryDependencies": ["@dhatu/radio-group", "@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1342,7 +1378,7 @@
       "title": "File Picker",
       "description": "A native file chooser with an inline input or drag-and-drop dropzone, a selected-file list, and three sizes.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1358,7 +1394,7 @@
       "title": "Color Picker",
       "description": "A native colour swatch with an optional editable hex field and preset swatches, in three sizes matching Input.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1406,7 +1442,7 @@
       "title": "Sidebar",
       "description": "Groups persistent links to application sections. Two variants (outline, ghost) and two sizes (sm, md) set on Sidebar, with header, footer, icon and count badge support.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1438,7 +1474,7 @@
       "title": "Toggle Group",
       "description": "A set of toggle buttons for single or multiple selection. `ToggleGroup` takes `size` (`sm`, `md`, `lg`), which reaches every item, and `variant` (`outline`, `ghost`) for the container.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {
@@ -1486,7 +1522,7 @@
       "title": "Signature Pad",
       "description": "A responsive drawing surface for capturing a handwritten mark.",
       "dependencies": ["signature_pad@^5"],
-      "registryDependencies": ["@dhatu/button"],
+      "registryDependencies": ["@dhatu/button", "@dhatu/tokens"],
       "files": [
         {
           "path": "registry/dhatu/ui/signature-pad.tsx",
@@ -1502,7 +1538,7 @@
       "title": "Stepper",
       "description": "Shows progress through an ordered workflow. Horizontal or vertical, three sizes (sm, md, lg), numbered markers and a status (upcoming, current, complete) on each step.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1518,7 +1554,7 @@
       "title": "Toolbar",
       "description": "Groups related actions in one tab stop with arrow-key navigation. Two variants (outline, ghost) and three sizes (sm, md, lg) set on Toolbar, with button, link, group and separator parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1534,7 +1570,7 @@
       "title": "Rich Text Editor",
       "description": "A labeled rich text editing surface with a formatting toolbar.",
       "dependencies": ["@tiptap/react@^3", "@tiptap/starter-kit@^3", "@tiptap/pm@^3"],
-      "registryDependencies": ["@dhatu/toolbar"],
+      "registryDependencies": ["@dhatu/toolbar", "@dhatu/tokens"],
       "files": [
         {
           "path": "registry/dhatu/ui/rich-text-editor.tsx",
@@ -1550,7 +1586,7 @@
       "title": "Lightbox",
       "description": "An image gallery in a focus-managed dialog with zoom and keyboard-operable navigation.",
       "dependencies": [],
-      "registryDependencies": ["@dhatu/dialog", "@dhatu/button"],
+      "registryDependencies": ["@dhatu/dialog", "@dhatu/button", "@dhatu/tokens"],
       "files": [
         {
           "path": "registry/dhatu/ui/lightbox.tsx",
@@ -1598,7 +1634,7 @@
       "title": "Preview Card",
       "description": "A card that previews where a link goes when the link is hovered. Three popup sizes (sm, md, lg) on the same surface as Popover.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/popover"],
+      "registryDependencies": ["@dhatu/popover", "@dhatu/tokens"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1678,7 +1714,7 @@
       "title": "Scroll Area",
       "description": "Contain overflowing content in a region with styled scrollbars. Set a height and give the viewport a name.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["layout"],
       "files": [
         {
@@ -1710,7 +1746,7 @@
       "title": "Navigation Menu",
       "description": "Group navigation links into a popup. Render one shared popup alongside the list.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1726,7 +1762,7 @@
       "title": "Menubar",
       "description": "Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/menu"],
+      "registryDependencies": ["@dhatu/menu", "@dhatu/tokens"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1774,7 +1810,7 @@
       "title": "Toggle",
       "description": "Switch an option between pressed and unpressed. Use defaultPressed for an initial selection.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["actions"],
       "files": [
         {
@@ -1822,7 +1858,7 @@
       "title": "Autocomplete",
       "description": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/tokens"],
       "categories": ["forms"],
       "files": [
         {

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const colorPickerVariants = cva(
   [
     'inline-flex shrink-0 items-center rounded-md border border-input bg-transparent text-foreground shadow-xs',
-    'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring',
     'has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive',
     'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
@@ -157,7 +157,7 @@ function ColorPicker({
                   style={{ backgroundColor: preset }}
                   className={cn(
                     'size-5 shrink-0 cursor-pointer rounded-sm border border-border shadow-xs',
-                    'transition-[scale,box-shadow] duration-150 ease-out motion-reduce:transition-none',
+                    'transition-[scale,box-shadow] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
                     'hover:not-disabled:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                     'data-selected:ring-2 data-selected:ring-ring data-selected:ring-offset-1 data-selected:ring-offset-background',
                     'disabled:cursor-not-allowed disabled:opacity-50',

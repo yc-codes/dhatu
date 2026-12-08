@@ -7,7 +7,7 @@ import { buttonVariants } from '@/registry/dhatu/ui/button';
 const ToastProvider = Primitive.Provider;
 const useToastManager = Primitive.useToastManager;
 
-const toastViewportVariants = cva('fixed z-50 grid w-80 max-w-[calc(100vw-2rem)] gap-2', {
+const toastViewportVariants = cva('fixed z-(--dhatu-layer-overlay) grid w-80 max-w-[calc(100vw-2rem)] gap-2', {
   variants: {
     position: {
       'top-start': 'start-4 top-4',
@@ -66,7 +66,7 @@ function ToastViewport({ dismissLabel = 'Dismiss', position, className, ...props
               'data-[type=warning]:[--toast:var(--warning)] data-[type=destructive]:[--toast:var(--destructive)]',
               'data-[type=error]:[--toast:var(--destructive)]',
               'translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y)',
-              'transition-[opacity,translate,scale,transform] duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none',
+              'transition-[opacity,translate,scale,transform] duration-(--dhatu-duration-enter) ease-(--dhatu-ease-enter) data-ending-style:duration-(--dhatu-duration-exit) motion-reduce:transition-none',
               (position ?? 'bottom-end').startsWith('top')
                 ? 'motion-safe:data-starting-style:transform-[translateY(-4px)] motion-safe:data-ending-style:transform-[translateY(-4px)]'
                 : 'motion-safe:data-starting-style:transform-[translateY(4px)] motion-safe:data-ending-style:transform-[translateY(4px)]',
@@ -88,7 +88,7 @@ function ToastViewport({ dismissLabel = 'Dismiss', position, className, ...props
                 aria-label={dismissLabel}
                 className={cn(
                   'inline-grid size-6 shrink-0 place-items-center self-start rounded-sm text-muted-foreground',
-                  'transition-[color] duration-150 ease-out hover:text-foreground motion-reduce:transition-none',
+                  'transition-[color] duration-(--dhatu-duration) ease-out hover:text-foreground motion-reduce:transition-none',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                 )}
               >

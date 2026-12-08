@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const switchVariants = cva(
   [
     'inline-flex shrink-0 items-center rounded-full bg-input p-0.5',
-    'transition-[background-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'data-checked:bg-primary',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
@@ -37,7 +37,7 @@ function Switch({ className, size, ...props }: SwitchProps) {
         data-slot="switch-thumb"
         className={cn(
           'size-(--switch-thumb) rounded-full bg-muted-foreground',
-          'transition-[translate,background-color] duration-150 ease-out motion-reduce:transition-none',
+          'transition-[translate,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
           'data-checked:translate-x-(--switch-thumb) rtl:data-checked:-translate-x-(--switch-thumb) data-checked:bg-primary-foreground',
         )}
       />

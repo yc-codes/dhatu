@@ -35,7 +35,7 @@ const drawerPopupVariants = cva(
   [
     'absolute flex flex-col gap-4 overflow-y-auto overscroll-contain border-border bg-popover p-5 text-popover-foreground shadow-lg',
     '[transform:translate(var(--drawer-swipe-movement-x,0px),calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))]',
-    'transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:select-none',
+    'transition-transform duration-(--dhatu-duration) ease-out motion-reduce:transition-none data-swiping:select-none',
     'data-starting-style:[transform:translate(var(--drawer-closed))] data-ending-style:[transform:translate(var(--drawer-closed))]',
     'data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-(--drawer-size) data-[swipe-direction=right]:max-w-full data-[swipe-direction=right]:border-l data-[swipe-direction=right]:[--drawer-closed:100%,0]',
     'data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-(--drawer-size) data-[swipe-direction=left]:max-w-full data-[swipe-direction=left]:border-r data-[swipe-direction=left]:[--drawer-closed:-100%,0]',
@@ -66,12 +66,15 @@ function DrawerPopup({ className, size, portalContainer, ...props }: DrawerPopup
       <DrawerPrimitive.Backdrop
         data-slot="drawer-backdrop"
         className={cn(
-          'fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))]',
-          'transition-opacity duration-150 ease-out motion-reduce:transition-none data-swiping:transition-none',
+          'fixed inset-0 z-(--dhatu-layer-overlay) bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))]',
+          'transition-opacity duration-(--dhatu-duration) ease-out motion-reduce:transition-none data-swiping:transition-none',
           'data-starting-style:opacity-0 data-ending-style:opacity-0',
         )}
       />
-      <DrawerPrimitive.Viewport data-slot="drawer-viewport" className="fixed inset-0 z-50 overflow-hidden">
+      <DrawerPrimitive.Viewport
+        data-slot="drawer-viewport"
+        className="fixed inset-0 z-(--dhatu-layer-overlay) overflow-hidden"
+      >
         <DrawerPrimitive.Popup
           data-slot="drawer-popup"
           {...props}

@@ -25,14 +25,14 @@ function MenuPopup({ className, side, align = 'start', sideOffset = 4, alignOffs
         align={align}
         sideOffset={sideOffset}
         alignOffset={alignOffset}
-        className="z-50"
+        className="z-(--dhatu-layer-overlay)"
       >
         <MenuPrimitive.Popup
           data-slot="menu-popup"
           {...props}
           className={cn(
             'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
-            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'transition-[opacity,scale] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
             'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             className,
           )}

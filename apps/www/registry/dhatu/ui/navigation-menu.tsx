@@ -32,7 +32,7 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
       {...props}
       className={cn(
         'inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium whitespace-nowrap select-none',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:not-data-popup-open:bg-muted',
         'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -44,7 +44,7 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
       {children}
       <Primitive.Icon
         data-slot="navigation-menu-icon"
-        className="flex text-muted-foreground transition-transform duration-150 ease-out data-popup-open:rotate-180 motion-reduce:transition-none"
+        className="flex text-muted-foreground transition-transform duration-(--dhatu-duration) ease-out data-popup-open:rotate-180 motion-reduce:transition-none"
       >
         <svg
           aria-hidden="true"
@@ -74,7 +74,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuContentPro
       {...props}
       className={cn(
         'h-full w-max max-w-(--available-width) p-2',
-        'transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[opacity,translate] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'data-starting-style:opacity-0 data-ending-style:opacity-0',
         'data-starting-style:data-[activation-direction=left]:-translate-x-6 data-starting-style:data-[activation-direction=right]:translate-x-6',
         'data-ending-style:data-[activation-direction=left]:translate-x-6 data-ending-style:data-[activation-direction=right]:-translate-x-6',
@@ -96,7 +96,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
       {...props}
       className={cn(
         'flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm font-medium',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-aria-[current=page]:bg-muted',
         'aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -133,8 +133,8 @@ function NavigationMenuPopup({
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         className={cn(
-          'z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
-          'transition-[top,left,right,bottom] duration-150 ease-out motion-reduce:transition-none data-instant:transition-none',
+          'z-(--dhatu-layer-overlay) h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
+          'transition-[top,left,right,bottom] duration-(--dhatu-duration) ease-out motion-reduce:transition-none data-instant:transition-none',
           "before:absolute before:content-['']",
           'data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-3 data-[side=bottom]:before:h-3',
           'data-[side=top]:before:inset-x-0 data-[side=top]:before:-bottom-3 data-[side=top]:before:h-3',
@@ -147,7 +147,7 @@ function NavigationMenuPopup({
           {...props}
           className={cn(
             'relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-md',
-            'transition-[opacity,scale,width,height] duration-150 ease-out motion-reduce:transition-none',
+            'transition-[opacity,scale,width,height] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
             'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             className,
           )}

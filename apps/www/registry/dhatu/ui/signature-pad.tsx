@@ -111,7 +111,7 @@ function SignaturePad({
         data-disabled={disabled || undefined}
         className={cn(
           'relative overflow-hidden rounded-md border border-input bg-background shadow-xs',
-          'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+          'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
           'data-invalid:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50',
         )}
       >

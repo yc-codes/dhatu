@@ -15,7 +15,7 @@ function PreviewCardTrigger({ className, ...props }: PreviewCardTriggerProps) {
       {...props}
       className={cn(
         'rounded-sm text-primary underline decoration-primary/40 underline-offset-4',
-        'transition-[text-decoration-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[text-decoration-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:decoration-primary data-popup-open:decoration-primary',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         className,
@@ -37,7 +37,7 @@ function PreviewCardPopup({ className, size, side, align = 'start', sideOffset =
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-50"
+        className="z-(--dhatu-layer-overlay)"
       >
         <PreviewCardPrimitive.Popup
           data-slot="preview-card-popup"

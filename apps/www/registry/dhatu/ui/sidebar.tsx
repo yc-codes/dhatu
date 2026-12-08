@@ -70,7 +70,7 @@ function SidebarLink({ className, ...props }: SidebarLinkProps) {
       {...props}
       className={cn(
         'relative flex items-center gap-2 rounded-md px-(--sidebar-link-px) py-(--sidebar-link-py)',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         'aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',

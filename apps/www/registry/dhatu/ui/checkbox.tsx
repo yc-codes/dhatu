@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 const checkboxVariants = cva(
   [
     'group/checkbox inline-flex shrink-0 items-center justify-center rounded-sm border border-input text-primary-foreground shadow-xs',
-    'transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[background-color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary',
     'data-invalid:border-destructive aria-invalid:border-destructive',
@@ -34,7 +34,7 @@ function Checkbox({ className, size, ...props }: CheckboxProps) {
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
         className={cn(
-          'flex transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+          'flex transition-[opacity,scale] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
           'data-starting-style:scale-50 data-starting-style:opacity-0 data-ending-style:scale-50 data-ending-style:opacity-0',
         )}
       >

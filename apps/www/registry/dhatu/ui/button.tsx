@@ -10,7 +10,7 @@ import { typography } from '@/registry/dhatu/lib/foundations';
 const buttonVariants = cva(
   [
     'relative inline-flex shrink-0 items-center justify-center gap-2 rounded-md border whitespace-nowrap select-none',
-    'text-(--btn-text) transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out',
+    'text-(--btn-text) transition-[color,background-color,border-color,box-shadow,scale] duration-(--dhatu-duration) ease-out',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'active:not-data-disabled:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
     'data-disabled:not-aria-busy:cursor-not-allowed data-disabled:not-aria-busy:opacity-50',

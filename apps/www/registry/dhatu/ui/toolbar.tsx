@@ -48,7 +48,7 @@ function ToolbarButton({ className, ...props }: ToolbarButtonProps) {
       {...props}
       className={cn(
         'inline-flex h-(--toolbar-item-h) min-w-(--toolbar-item-h) shrink-0 items-center justify-center gap-2 rounded-md px-(--toolbar-item-px) font-medium whitespace-nowrap text-foreground select-none',
-        'transition-[color,background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:not-aria-pressed:not-data-popup-open:bg-muted',
         'aria-pressed:bg-accent aria-pressed:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-accent-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -69,7 +69,7 @@ function ToolbarLink({ className, ...props }: ToolbarLinkProps) {
       {...props}
       className={cn(
         'inline-flex h-(--toolbar-item-h) shrink-0 items-center gap-2 rounded-md px-(--toolbar-item-px) font-medium whitespace-nowrap text-foreground',
-        'transition-[color,background-color] duration-150 ease-out hover:bg-muted motion-reduce:transition-none',
+        'transition-[color,background-color] duration-(--dhatu-duration) ease-out hover:bg-muted motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,

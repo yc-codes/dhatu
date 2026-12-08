@@ -56,7 +56,7 @@ function ChipRemove({ className, ...props }: ChipRemoveProps) {
         // Everything is drawn in the chip's own text colour, so the button stays legible on every
         // fill. That includes the focus ring: `outline-ring` would vanish on a solid primary chip.
         'relative -me-1 inline-grid size-(--chip-remove) shrink-0 place-items-center rounded-full',
-        'transition-[background-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'after:absolute after:-inset-1 hover:not-data-disabled:bg-current/15',
         'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-current',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',

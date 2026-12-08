@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const toggleVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border whitespace-nowrap select-none',
-    'transition-[color,background-color,border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[color,background-color,border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'hover:not-data-pressed:not-data-disabled:bg-muted data-pressed:bg-primary data-pressed:text-primary-foreground',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',

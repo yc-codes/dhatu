@@ -9,7 +9,7 @@ const Select = Primitive.Root;
 const selectTriggerVariants = cva(
   [
     'inline-flex min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-transparent text-foreground shadow-xs select-none',
-    'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+    'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
     'pointer-coarse:text-base',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
@@ -189,14 +189,14 @@ function SelectPopup({
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-50"
+        className="z-(--dhatu-layer-overlay)"
       >
         <Primitive.Popup
           data-slot="select-popup"
           {...props}
           className={cn(
             'max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md',
-            'transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+            'transition-[opacity,scale] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
             'data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
             'data-[side=none]:data-starting-style:scale-100 data-[side=none]:data-starting-style:opacity-100 data-[side=none]:data-starting-style:transition-none data-[side=none]:data-ending-style:transition-none',
             className,

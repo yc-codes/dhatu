@@ -71,7 +71,7 @@ function ProgressIndicator({ className, ...props }: ProgressIndicatorProps) {
       data-slot="progress-indicator"
       {...props}
       className={cn(
-        'h-full rounded-full bg-(--progress) transition-[width] duration-150 motion-reduce:transition-none',
+        'h-full rounded-full bg-(--progress) transition-[width] duration-(--dhatu-duration) motion-reduce:transition-none',
         className,
       )}
     />

@@ -69,7 +69,7 @@ function MeterIndicator({ className, ...props }: MeterIndicatorProps) {
       data-slot="meter-indicator"
       {...props}
       className={cn(
-        'h-full rounded-full bg-(--meter) transition-[width] duration-150 motion-reduce:transition-none',
+        'h-full rounded-full bg-(--meter) transition-[width] duration-(--dhatu-duration) motion-reduce:transition-none',
         className,
       )}
     />

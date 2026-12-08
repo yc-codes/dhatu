@@ -38,7 +38,7 @@ function VerificationCodeInput({ className, ...props }: VerificationCodeInputPro
       {...props}
       className={cn(
         'h-(--verification-code-h) w-[calc(var(--verification-code-h)+--spacing(1))] rounded-md border border-input bg-transparent text-center font-mono text-(length:--verification-code-text) text-foreground shadow-xs',
-        'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+        'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'placeholder:text-muted-foreground pointer-coarse:text-base',
         'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
         'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',

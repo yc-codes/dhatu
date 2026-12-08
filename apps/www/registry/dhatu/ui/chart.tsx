@@ -172,7 +172,7 @@ function Chart({
       </figcaption>
       <div data-slot="chart-viewport" ref={viewport} role="img" aria-label={title} className="h-64 w-full min-w-0" />
       <details data-slot="chart-data" className="group border-t border-border pt-3 text-sm">
-        <summary className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm font-medium text-muted-foreground transition-[color] duration-150 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
+        <summary className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm font-medium text-muted-foreground transition-[color] duration-(--dhatu-duration) ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
           {dataLabel}
         </summary>
         <div className="mt-3 overflow-x-auto">{children}</div>

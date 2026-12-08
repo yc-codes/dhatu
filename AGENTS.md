@@ -21,7 +21,7 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 1. Source goes in `apps/www/registry/dhatu/ui/<name>.tsx`. Import `cn` from `@/lib/utils` and sibling components from `@/registry/dhatu/ui/<name>`.
 2. Add the item to `apps/www/registry.json` with `title`, `description`, `dependencies`, `registryDependencies` and a short `docs` note.
 3. Add examples in `registry/dhatu/examples/<name>-<case>.tsx` and register them in `examples/index.ts`.
-4. Add `content/docs/components/<name>.mdx` and list it in `components/meta.json`. Show examples with `<ComponentPreview name="..." />`.
+4. Add `content/docs/components/<name>.mdx` and list it in `components/meta.json`. Show examples with `<ComponentPreview name="..." />`. A component with more than one part gets an `## Anatomy` section after `## Usage`: a bare JSX tree of every exported part.
 5. Run `bun run build`.
 
 ## Component rules
@@ -33,7 +33,8 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 - **Every part gets a `data-slot`.**
 - **Focus rings are `focus-visible:outline-2 focus-visible:outline-ring`, with no `outline-none`.** In Tailwind v4 `outline-none` sets the outline style to `none`, which also hides the `focus-visible` outline.
 - **Set a prop on the Base UI part only when the component has a value for it.** A part passed to `render` (`<DialogTrigger render={<Button />}>`) gets `children`, `disabled` and the rest from its parent, and when it is rendered on the server any value it sets itself, even `undefined` children, replaces them.
-- **Motion is CSS transitions only**, 150ms by default, and must respect `motion-reduce`.
+- **Motion is CSS transitions only**, timed by tokens and respecting `motion-reduce`. Use `duration-(--dhatu-duration)` for state changes, and `duration-(--dhatu-duration-enter)`, `data-ending-style:duration-(--dhatu-duration-exit)` and `ease-(--dhatu-ease-enter)` for popups. No literal durations.
+- **Overlays use `z-(--dhatu-layer-overlay)`.** One shared layer; portal order decides what is on top. A component that uses a motion or layer token lists `@dhatu/tokens` in `registryDependencies`.
 - **Accessibility comes from Base UI.** Do not reimplement focus management, keyboard handling or ARIA wiring.
 - **Colour pairs must meet WCAG AA** (4.5:1) in light and dark.
 - `src/styles/dhatu.css` and `public/r/` are generated. Never edit them by hand.

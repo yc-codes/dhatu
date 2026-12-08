@@ -120,7 +120,7 @@ function Gallery({
                   onClick={() => select(itemIndex)}
                   className={cn(
                     'relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border bg-muted',
-                    'transition-[border-color,opacity] duration-150 ease-out motion-reduce:transition-none',
+                    'transition-[border-color,opacity] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
                     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
                     active
                       ? 'border-primary opacity-100 ring-1 ring-primary'

@@ -95,7 +95,7 @@ function RichTextEditor({
         data-disabled={!editable || undefined}
         className={cn(
           'overflow-hidden rounded-md border border-input bg-transparent shadow-xs',
-          'transition-[border-color] duration-150 ease-out motion-reduce:transition-none',
+          'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
           'has-[.tiptap:focus-visible]:outline-2 has-[.tiptap:focus-visible]:-outline-offset-1 has-[.tiptap:focus-visible]:outline-ring',
           'data-invalid:border-destructive has-[.tiptap:focus-visible]:data-invalid:outline-destructive',
           'data-disabled:opacity-60',

@@ -41,7 +41,7 @@ function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
 const popoverPopupVariants = cva(
   [
     'relative max-h-(--available-height) origin-(--transform-origin) overflow-auto rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md',
-    'transition-[opacity,scale,translate] duration-[170ms] ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:duration-100 motion-reduce:transition-none data-instant:transition-none',
+    'transition-[opacity,scale,translate] duration-(--dhatu-duration-enter) ease-(--dhatu-ease-enter) data-ending-style:duration-(--dhatu-duration-exit) motion-reduce:transition-none data-instant:transition-none',
     'motion-safe:data-starting-style:data-[side=top]:translate-y-1 motion-safe:data-starting-style:data-[side=bottom]:-translate-y-1 motion-safe:data-starting-style:data-[side=left]:translate-x-1 motion-safe:data-starting-style:data-[side=right]:-translate-x-1',
     'motion-safe:data-ending-style:data-[side=top]:translate-y-1 motion-safe:data-ending-style:data-[side=bottom]:-translate-y-1 motion-safe:data-ending-style:data-[side=left]:translate-x-1 motion-safe:data-ending-style:data-[side=right]:-translate-x-1',
     'motion-safe:data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[0.97] data-ending-style:opacity-0',
@@ -74,7 +74,7 @@ function PopoverPopup({ className, size, side, align = 'start', sideOffset = 4, 
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-50"
+        className="z-(--dhatu-layer-overlay)"
       >
         <PopoverPrimitive.Popup
           data-slot="popover-popup"
