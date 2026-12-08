@@ -4,6 +4,7 @@ import { Terminal } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import { CopyAction } from '@/components/copy-action';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const runners = { bun: 'bunx', pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx' } as const;
 type Manager = keyof typeof runners;
@@ -62,8 +63,10 @@ export function InstallCommand({
   const manager = usePackageManager();
   const value = formatInstallCommand(manager, command);
   return (
-    <div className={cn('not-prose grid w-full min-w-0 gap-1.5', className)}>
-      <fieldset className="grid min-w-0 grid-cols-4 gap-1 rounded-lg bg-muted p-1">
+    <div
+      className={cn('not-prose grid w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card', className)}
+    >
+      <fieldset className="flex min-w-0 gap-1 border-b border-border bg-muted p-1.5">
         <legend className="sr-only">Package manager</legend>
         {managers.map((item) => (
           <button
@@ -72,7 +75,8 @@ export function InstallCommand({
             aria-pressed={manager === item}
             onClick={() => setManager(item)}
             className={cn(
-              'rounded-md px-1.5 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-ring transition-colors duration-150 motion-reduce:transition-none',
+              typeScale.caption,
+              'rounded-md px-3 py-1 font-medium focus-visible:outline-2 focus-visible:outline-ring transition-colors duration-(--dhatu-duration) motion-reduce:transition-none',
               manager === item
                 ? 'bg-background text-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground',
@@ -82,11 +86,14 @@ export function InstallCommand({
           </button>
         ))}
       </fieldset>
-      <div className="flex w-full min-w-0 items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 ps-3 shadow-xs">
+      <div className="flex w-full min-w-0 items-center gap-1.5 p-2 ps-4">
         {terminal && <Terminal aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />}
         <code
           title={value}
-          className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-sm font-mono text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className={cn(
+            typeScale.caption,
+            'min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-sm font-mono  text-foreground focus-visible:outline-2 focus-visible:outline-ring',
+          )}
         >
           {value}
         </code>

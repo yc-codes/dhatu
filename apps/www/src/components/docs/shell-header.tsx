@@ -1,0 +1,85 @@
+'use client';
+
+import { resolveLinkItems } from 'fumadocs-ui/layouts/shared';
+import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
+import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
+import { Menu as MenuIcon } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
+import { Button } from '@/registry/dhatu/ui/button';
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/dhatu/ui/menu';
+
+interface Props {
+  brand: ReactNode;
+  links: { text: string; url: string; section: string }[];
+  githubUrl: string;
+  drawerItem?: ReactNode;
+}
+
+export function ShellHeader({ brand, links, githubUrl, drawerItem }: Props) {
+  const github = resolveLinkItems({ githubUrl }).find((link) => link.type === 'icon');
+  const pathname = usePathname();
+  const active = links.findLast(({ section }) => pathname === section || pathname.startsWith(`${section}/`));
+  const navLinks = links.map((link) => (
+    <Link
+      key={link.url}
+      href={link.url}
+      aria-current={active === link ? 'location' : undefined}
+      className="rounded-md px-2 py-2 text-muted-foreground hover:text-foreground aria-[current]:text-foreground"
+    >
+      {link.text}
+    </Link>
+  ));
+  return (
+    <header id="nd-nav" className="sticky top-0 z-40 bg-background">
+      <nav
+        aria-label="Main navigation"
+        className={cn(typeScale.bodySmall, 'mx-auto flex h-14 max-w-[1400px] items-center gap-6 px-4')}
+      >
+        <Link href="/" aria-label="Dhatu home">
+          {brand}
+        </Link>
+        <div className="hidden items-center gap-2 md:flex">{navLinks}</div>
+        <div className="ms-auto flex items-center gap-1.5">
+          <FullSearchTrigger className="hidden h-8 w-44 rounded-md border-0 bg-muted px-2.5 lg:inline-flex" />
+          <SearchTrigger className="lg:hidden" />
+          <ThemeSwitch className="border-0" />
+          <a
+            href={githubUrl}
+            aria-label="Dhatu on GitHub"
+            className="inline-flex size-8 items-center justify-center [&_svg]:size-4 text-muted-foreground hover:text-foreground"
+          >
+            {github?.icon}
+          </a>
+          <div className="md:hidden">
+            <Menu>
+              <MenuTrigger
+                render={
+                  <Button size="sm" variant="ghost" intent="neutral" aria-label="Open navigation">
+                    <MenuIcon />
+                  </Button>
+                }
+              />
+              <MenuPopup align="end" className="min-w-48">
+                {links.map((link) => (
+                  <MenuItem
+                    key={link.url}
+                    render={<Link href={link.url} />}
+                    aria-current={link === active ? 'location' : undefined}
+                    className="aria-[current]:bg-muted"
+                  >
+                    {link.text}
+                  </MenuItem>
+                ))}
+                {drawerItem}
+              </MenuPopup>
+            </Menu>
+          </div>
+        </div>
+      </nav>
+    </header>
+  );
+}

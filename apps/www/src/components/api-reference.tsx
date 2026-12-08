@@ -1,5 +1,13 @@
-import { TypeTable } from 'fumadocs-ui/components/type-table';
 import { apiParts, plainParts } from '@/lib/api-reference';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/registry/dhatu/ui/table';
 
 function InlineCode({ text }: { text: string }) {
   return text.split(/(`[^`]+`)/).map((piece, index) =>
@@ -25,19 +33,38 @@ export function ApiReference({ name }: { name: string }) {
             <h4>
               <code>{part.name}</code>
             </h4>
-            <TypeTable
-              type={Object.fromEntries(
-                part.props.map((prop) => [
-                  prop.name,
-                  {
-                    type: prop.type,
-                    default: prop.default,
-                    required: prop.required,
-                    description: prop.description ? <InlineCode text={prop.description} /> : undefined,
-                  },
-                ]),
-              )}
-            />
+            <TableContainer aria-label={`${part.name} props table`} className="not-prose border border-border">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead scope="col">Prop</TableHead>
+                    <TableHead scope="col">Type and behaviour</TableHead>
+                    <TableHead scope="col">Default</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {part.props.map((prop) => (
+                    <TableRow key={prop.name} className="align-top">
+                      <TableHead scope="row">
+                        <code>{prop.name}</code>
+                        {prop.required && <span className="block font-normal">Required</span>}
+                      </TableHead>
+                      <TableCell className="min-w-48">
+                        <code className="wrap-anywhere text-primary">{prop.type}</code>
+                        {prop.description && (
+                          <p className="mt-1 text-muted-foreground">
+                            <InlineCode text={prop.description} />
+                          </p>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <code>{prop.default ?? '—'}</code>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
           </section>
         ))}
       {plain && (

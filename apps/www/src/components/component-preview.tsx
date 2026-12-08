@@ -25,7 +25,7 @@ export async function ComponentPreview({ name, className }: { name: ExampleName;
         <ServerCodeBlock
           lang="tsx"
           code={code}
-          codeblock={{ allowCopy: false, className: 'rounded-t-none border-0 shadow-none' }}
+          codeblock={{ allowCopy: false, title: `${name}.tsx`, className: 'm-0 rounded-t-none border-0 shadow-none' }}
         />
       }
     >

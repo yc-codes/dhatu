@@ -1,11 +1,50 @@
 ---
 title: Introduction
-description: What Dhatu is and how it differs from other copy-paste component libraries.
+description: Root components for React applications. Install the source, set the tokens and make the interface your own.
 ---
 
-Dhatu (धातु, "root" or "element") is an open-source set of React components for building application interfaces: forms, dialogs, tables and the screens made from them.
+Dhatu (धातु, “root” or “element”) is an open-source collection of accessible components for application interfaces, from a single form field to a complete bookings workspace. The [shadcn CLI](https://ui.shadcn.com/docs/cli) copies the source into your project. You own every line.
 
-Components are copied into your project as source code with the [shadcn CLI](https://ui.shadcn.com/docs/cli), so you own every line and can change it.
+## Start building
+
+- [Installation](/docs/installation)
+  Connect the registry and install your first component.
+- [Theming](/docs/theming)
+  Set the palette, radius and density of your interface.
+- [Foundations](/docs/foundations)
+  Explore the tokens behind type, space and colour.
+- [Design system guidelines](/docs/design-system-guidelines)
+  Compose screens and choose how actions behave.
+- [Handbook](/docs/handbook/composition)
+  Work through composition, styling, forms, motion and accessibility.
+- [For agents](/docs/agents)
+  Find Markdown references and registry instructions for coding tools.
+
+## Component directory
+
+Each reference includes a working preview, source, an installation command and an API.
+
+- **Actions**
+
+  [Button](/docs/components/button), [Button Group](/docs/components/button-group) and [Toggle](/docs/components/toggle).
+- **Forms**
+
+  [Field](/docs/components/field), [Combobox](/docs/components/combobox) and [Calendar](/docs/components/calendar).
+- **Display**
+
+  [Table](/docs/components/table), [Data Table](/docs/components/data-table) and [Chart](/docs/components/chart).
+- **Feedback**
+
+  [Alert](/docs/components/alert), [Progress](/docs/components/progress) and [Toast](/docs/components/toast).
+- **Navigation**
+
+  [Breadcrumb](/docs/components/breadcrumb), [Tabs](/docs/components/tabs) and [Sidebar](/docs/components/sidebar).
+- **Overlays**
+
+  [Dialog](/docs/components/dialog), [Drawer](/docs/components/drawer) and [Popover](/docs/components/popover).
+- **Layout & typography**
+
+  [Kbd](/docs/components/kbd), [Scroll Area](/docs/components/scroll-area) and [Separator](/docs/components/separator).
 
 ## What it is built on
 
@@ -19,11 +58,7 @@ Components are copied into your project as source code with the [shadcn CLI](htt
 
 ## Principles
 
-- **Tokens only.** Components never use a raw colour. Change a CSS variable and every component follows.
-- **Independent axes.** A prop controls one thing. On Button, `variant` sets emphasis and `intent` sets meaning, and every combination works.
-- **States built in.** Loading, disabled and focus behaviour ship with the component instead of being left to each screen.
+- **Tokens only.** Change a colour variable and every component that uses it follows.
+- **Independent axes.** A prop controls one thing. On Button, `variant` sets emphasis and `intent` sets meaning.
+- **States built in.** Loading, disabled and focus behaviour ship with the component.
 - **Readable by agents.** Every page is also served as Markdown, and every component has a short, stable API.
-
-## Status
-
-Start with [Field](/docs/components/field) and [Combobox](/docs/components/combobox) for forms, [Calendar](/docs/components/calendar) for scheduling, or [Table](/docs/components/table) and [Chart](/docs/components/chart) for reports. Each component page includes a working preview, source and installation command.

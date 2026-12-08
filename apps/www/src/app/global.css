@@ -14,8 +14,23 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
+.shell-sidebar > :first-child {
+  order: 1;
+  padding-block: 0.25rem 0.75rem;
+}
+.shell-sidebar :where(a:empty) {
+  display: none;
+}
+.shell-sidebar :where([data-id$="-viewport"]) {
+  padding-block-start: 2.5rem;
+}
+
+#nd-nav {
+  font-family: Inter, "Inter Fallback", sans-serif;
+}
+
 /* Fumadocs header controls use the same keyboard focus treatment as Dhatu parts. */
-#nd-nav a {
+:where(#nd-nav) a {
   border-radius: var(--radius-md);
 }
 
@@ -34,7 +49,13 @@ html > body[data-scroll-locked] {
 
 /* The Fumadocs viewport is scrollable; leave a soft edge above its footer. */
 #nd-sidebar [data-id$="-viewport"] {
-  mask-image: linear-gradient(to bottom, transparent, black 8px, black calc(100% - 16px), transparent);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--foreground) 8px,
+    var(--foreground) calc(100% - 16px),
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -51,4 +72,283 @@ html > body[data-scroll-locked] {
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+.shell-layout {
+  --fd-layout-width: 100rem;
+  --fd-banner-height: 3.5rem;
+}
+.shell-layout :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+#nd-sidebar.shell-sidebar,
+#nd-sidebar-mobile {
+  background: var(--background);
+  border: 0;
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] p {
+  padding-inline: 0.625rem;
+  margin-block: 1.75rem 0.35rem;
+  font-size: var(--dhatu-caption);
+  line-height: var(--dhatu-caption-leading);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] p:where(:first-child) {
+  margin-top: 0;
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a {
+  padding-block: 0.4rem;
+  padding-inline-end: 0.625rem;
+  border-radius: var(--radius-md);
+  font-size: var(--dhatu-body-small);
+  line-height: var(--dhatu-body-small-leading);
+  color: var(--muted-foreground);
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a:where(:hover) {
+  background: transparent;
+  color: var(--foreground);
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a:where([aria-current="page"]) {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 500;
+}
+.shell-sidebar {
+  padding-inline: 0.5rem;
+  align-items: stretch;
+}
+.shell-sidebar > * {
+  max-width: 100%;
+}
+.shell-sidebar button[aria-controls="nd-sidebar"] {
+  margin-inline-start: auto;
+}
+.shell-toc {
+  font-size: var(--dhatu-body-small);
+}
+.shell-crumb :last-child {
+  color: var(--muted-foreground);
+}
+.shell-page {
+  gap: 1rem;
+}
+.shell-crumb {
+  min-height: 1.4rem;
+}
+.shell-hero {
+  position: relative;
+  padding-block: 0.5rem 0.75rem;
+}
+.shell-title,
+.shell-prose > h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.shell-title {
+  font-size: clamp(calc(var(--dhatu-page-title) * 1.45), 5vw, calc(var(--dhatu-page-title) * 2.3));
+  line-height: 1.04;
+}
+.shell-deck {
+  max-width: 55ch;
+  margin: 1rem 0 0;
+  text-wrap: pretty;
+}
+.shell-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--border);
+}
+.shell-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+}
+.shell-intro-hero {
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.shell-intro-hero .shell-deck {
+  max-width: 37ch;
+  color: inherit;
+}
+.shell-letter {
+  position: absolute;
+  z-index: -1;
+  inset: auto -0.05em -0.17em auto;
+  font: 500 clamp(10rem, 21vw, 21rem) / 1 serif;
+  opacity: 0.13;
+  user-select: none;
+}
+.shell-prose {
+  min-width: 0;
+  font-size: var(--dhatu-body);
+}
+.shell-prose > p {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.shell-prose > h2 {
+  margin-block: 2.75rem 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.75rem;
+  font-size: calc(var(--dhatu-section-title) * 1.7);
+  line-height: 1.15;
+}
+.shell-prose > h3 {
+  margin-top: 2rem;
+  font-size: var(--dhatu-section-title);
+}
+.shell-prose > :is(ul, ol) > li {
+  margin-block: 0.5em;
+}
+.shell-prose :where(p, li, td) > a {
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+.shell-prose :where(p, li, td) > code {
+  color: var(--foreground);
+  background: var(--muted);
+  overflow-wrap: anywhere;
+}
+.shell-prose > figure.shiki {
+  background: var(--card);
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+}
+.shell-prose > blockquote {
+  border-inline-start-color: var(--primary);
+  background: var(--muted);
+  padding: 1rem;
+}
+.shell-pagination {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.shell-pagination a {
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.shell-pagination a:hover {
+  border-color: var(--primary);
+}
+.shell-stage {
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+.shell-intro #start-building + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.shell-intro #start-building + ul > li {
+  list-style: none;
+  position: relative;
+  padding: 1rem 1.25rem;
+  margin: 0;
+  background: var(--card);
+  font-size: var(--dhatu-body-small);
+  color: var(--muted-foreground);
+}
+.shell-intro #start-building + ul a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+  margin-bottom: 0.4rem;
+}
+.shell-intro #start-building + ul a::after {
+  content: "↗";
+  color: var(--primary);
+}
+.shell-intro #start-building + ul a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.shell-intro #start-building + ul li:has(a:hover, a:focus-visible) {
+  background: var(--muted);
+}
+@media (max-width: 40rem) {
+  .shell-intro #start-building + ul {
+    grid-template-columns: 1fr;
+  }
+  .shell-tools {
+    align-items: flex-start;
+  }
+  .shell-prose > h2 {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+}
+
+.shell-stage:has(table) {
+  background-image: none;
+  background-color: var(--card);
+}
+.shell-layout {
+  --color-fd-info: var(--primary);
+  --color-fd-warning: var(--warning);
+  --color-fd-error: var(--destructive);
+  --color-fd-success: var(--success);
+  --color-fd-idea: var(--primary);
+}
+.shell-layout :where(button, a) {
+  transition-duration: var(--dhatu-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-layout :where(button, a) {
+    transition: none;
+  }
+}
+
+.shell-intro #component-directory + p + ul {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.shell-intro #component-directory + p + ul > :where(li) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--dhatu-body-small);
+}
+.shell-intro #component-directory + p + ul p {
+  margin: 0;
+}
+.shell-toc #toc-title {
+  font-size: var(--dhatu-caption);
+  font-weight: 500;
+}
+@media (max-width: 40rem) {
+  .shell-intro #component-directory + p + ul {
+    column-gap: 0.9rem;
+  }
+}
+
+.shell-layout [data-sidebar-panel] [data-search] {
+  display: none;
 }
