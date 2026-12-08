@@ -1,47 +1,227 @@
 ---
 title: For AI agents
-description: How coding agents can read the Dhatu docs and install components.
+description: Connect your coding agent to Dhatu’s component registry and give it the same examples, APIs and design rules you use.
 ---
 
-Dhatu is designed to be used by coding agents such as Claude Code, Codex and Cursor as well as by people.
-
-## Machine-readable docs
-
-| URL | Contents |
-| --- | --- |
-| [`/llms.txt`](/llms.txt) | An index of every docs page |
-| [`/llms-full.txt`](/llms-full.txt) | Every docs page in one file |
-| `/docs/<page>.md` | One page as Markdown, with example code inlined |
-| `/r/registry.json` | Every installable item |
-| `/r/<name>.json` | One item: its source, dependencies and usage notes |
-
-Any docs URL also returns Markdown when the request sends `Accept: text/markdown`.
+Claude Code, Codex and Cursor can read Dhatu as plain Markdown. Give your agent the [docs index](/llms.txt) to find a component, or [this guide as Markdown](/docs/agents.md) to start with the whole workflow. Connect the shadcn MCP server when you want the agent to search, inspect and install components by name.
 
 ## MCP
 
-The shadcn CLI ships an MCP server that works with any registered registry. Once the `@dhatu` namespace is in `components.json` (see [Installation](/docs/installation)), start it with:
+### 1. Register Dhatu in your project
+
+Run this in the app that owns `components.json`. For a new project, follow [Installation](/docs/installation) to initialize shadcn first.
 
 ```bash
-bunx shadcn@latest mcp init
+bunx shadcn@latest registry add '@dhatu=https://dhatu-ten.vercel.app/r/{name}.json'
 ```
 
-The agent can then search, view and install Dhatu components by name.
+### 2. Connect your client
+
+The shadcn CLI ships the MCP server and reads registered namespaces from your project. Run the command for your client in that same directory, or use the interactive initializer, `bunx shadcn@latest mcp init`.
+
+<AgentsClients>
+<section>
+
+**Claude Code** · Project configuration
+
+```bash
+bunx shadcn@latest mcp init --client claude
+```
+
+Restart Claude Code. Run `/mcp` and check that `shadcn` shows **Connected**.
+
+</section>
+<section>
+
+**Cursor** · Project configuration
+
+```bash
+bunx shadcn@latest mcp init --client cursor
+```
+
+Open Cursor Settings and enable the **shadcn** MCP server.
+
+</section>
+<section>
+
+**Codex** · User configuration
+
+```bash
+bunx shadcn@latest mcp init --client codex
+```
+
+Add this entry to `~/.codex/config.toml` manually, then restart Codex in your project.
+
+```toml
+[mcp_servers.shadcn]
+command = "bunx"
+args = ["shadcn@latest", "mcp"]
+```
+
+</section>
+</AgentsClients>
+
+### 3. Check the connection
+
+Ask **“Find button in the @dhatu registry and tell me which registry dependencies it declares.”** The Button item lists `@dhatu/tokens` and `@dhatu/foundations`. For client settings and troubleshooting, see the [shadcn MCP guide](https://ui.shadcn.com/docs/mcp).
+
+## Build a screen
+
+Paste this into your agent after connecting the registry. The same sequence works with the CLI if you install components yourself.
+
+```text title="Prompt"
+Build an appointment form with a guest name, a notes field and a Save action.
+
+1. Read https://dhatu-ten.vercel.app/llms.txt and find the Field, Input,
+   Textarea and Button pages. Read each .md page for its imports and examples.
+2. Find the matching items in @dhatu. Inspect their dependencies and install
+   the four components into this project using its existing shadcn aliases.
+3. Read https://dhatu-ten.vercel.app/docs/foundations.md. Compose the form
+   with its type roles and spacing tokens. Give each control a visible label.
+4. Show the pending state on Save. Check keyboard navigation and verify
+   that clicking each field label focuses its control.
+```
+
+## Machine-readable docs
+
+Follow one component from the docs index to its source. Each request below links to the live resource and shows an excerpt of its response.
+
+<AgentsReference>
+
+<details open>
+<summary>Find a page · <code>/llms.txt</code></summary>
+
+The index lists every docs page with a relative Markdown URL. Resolve links against the site origin. [Open resource](/llms.txt).
+
+```bash title="Request"
+curl -fsS https://dhatu-ten.vercel.app/llms.txt
+```
+
+```text title="Response excerpt"
+- [Installation](/docs/installation.md): Add Dhatu components to a React project that uses Tailwind CSS v4.
+```
+
+</details>
+
+<details>
+<summary>Read one page · <code>/docs/components/button.md</code></summary>
+
+Append `.md` to a docs URL for its text and inlined example code. [Open resource](/docs/components/button.md).
+
+```bash title="Request"
+curl -fsS https://dhatu-ten.vercel.app/docs/components/button.md
+```
+
+```text title="Response excerpt"
+import { Button } from '@/components/ui/button';
+
+export default function ButtonDemo() {
+  return <Button>Save changes</Button>;
+}
+```
+
+</details>
+
+<details>
+<summary>Request Markdown by header · <code>/docs/components/button</code></summary>
+
+Send `Accept: text/markdown` to the ordinary page URL for the same Markdown body. [Open resource](/docs/components/button).
+
+```bash title="Request"
+curl -fsS -H 'Accept: text/markdown' https://dhatu-ten.vercel.app/docs/components/button
+```
+
+```text title="Response excerpt"
+# Button (/docs/components/button)
+```
+
+</details>
+
+<details>
+<summary>List installable items · <code>/r/registry.json</code></summary>
+
+Read the registry index and search its `items` array by name, type or description. [Open resource](/r/registry.json).
+
+```bash title="Request"
+curl -fsS https://dhatu-ten.vercel.app/r/registry.json
+```
+
+```text title="Response excerpt"
+  "name": "dhatu",
+  "homepage": "https://dhatu-ten.vercel.app",
+  "items": [
+```
+
+</details>
+
+<details>
+<summary>Inspect an item · <code>/r/button.json</code></summary>
+
+Use `/r/<name>.json` for source in `files[].content`, package dependencies, registry dependencies and usage notes in `docs`. [Open resource](/r/button.json).
+
+```bash title="Request"
+curl -fsS https://dhatu-ten.vercel.app/r/button.json
+```
+
+```text title="Response excerpt"
+  "registryDependencies": [
+    "@dhatu/tokens",
+    "@dhatu/foundations"
+  ],
+```
+
+</details>
+
+</AgentsReference>
+
+For a single download containing every docs page, fetch [the full Markdown collection](/llms-full.txt).
 
 ## Rules for generated code
 
-Add these to the project's `AGENTS.md` or `CLAUDE.md` so generated screens stay consistent:
+Copy these rules into the project's `AGENTS.md` or `CLAUDE.md` so the next screen follows the same conventions.
 
-```md
-- Use Dhatu components from `@/components/ui` before writing new markup.
-- Never use raw colours (`bg-blue-500`, hex values). Use tokens: `bg-primary`, `text-muted-foreground`, `border-border`.
-- Button: `variant` sets emphasis, `intent` sets meaning. One solid primary button per view.
-- Pass `loading` to a Button while its action runs. Do not build a custom spinner.
-- For navigation, style a link with `buttonVariants()`; do not wrap a link in a Button.
-- Badge takes the same `variant` and `intent` props as Button. The text must say what the status is.
-- Wrap every Input and Textarea in a Field with a FieldLabel. Do not set `id`, `htmlFor` or `aria-describedby` by hand.
-- Checkbox and Switch use `checked` and `onCheckedChange`, and need a label around them. Checkbox for a form, Switch for a setting that applies at once.
-- Compose triggers with `render`: `<DialogTrigger render={<Button />}>Open</DialogTrigger>`. Do not nest a Button inside a trigger.
-- Every Dialog needs a DialogTitle. An icon-only button needs an `aria-label` even when it has a Tooltip.
+```md title="Project instructions"
+- Start with Dhatu components from `@/components/ui` before writing new
+  markup. They carry the shared behavior and styles.
+- Use semantic tokens such as `bg-primary`, `text-muted-foreground` and
+  `border-border`. Raw colours such as `bg-blue-500` or hex values bypass
+  the theme.
+- On Button, use `variant` for emphasis and `intent` for meaning. Give each
+  view one solid primary button so the main action is easy to find.
+- Pass `loading` to Button while its action runs. The built-in pending state
+  handles the spinner.
+- Style navigation links with `buttonVariants()`. Wrapping a link in a
+  Button nests two interactive controls.
+- Badge uses the same `variant` and `intent` axes as Button. Name the status
+  in text so it is understandable without colour.
+- Wrap each Input and Textarea in a Field with a FieldLabel. Field wires the
+  label and description, so omit manual `id`, `htmlFor` and
+  `aria-describedby`.
+- Label Checkbox and Switch by wrapping each in a label. Use `checked` and
+  `onCheckedChange` for controlled values. Choose Checkbox for a form and
+  Switch for a setting that applies immediately.
+- Compose a trigger with `render={<Button />}` so a single element handles
+  focus and activation. Do not nest a Button inside a trigger.
+- Give every Dialog a DialogTitle to name it. Give each icon-only button an
+  `aria-label` to name the action, even when a Tooltip is present.
 ```
 
-Use [Application foundations](/docs/foundations) for type roles, field spacing, control sizes, and examples of composed workflows. Its Markdown endpoint is `/docs/foundations.md`.
+### Keep one focus target
+
+```tsx title="Do"
+<a href="/appointments" className={buttonVariants({ variant: 'outline' })}>
+  Appointments
+</a>
+<DialogTrigger render={<Button />}>New appointment</DialogTrigger>
+```
+
+```tsx title="Avoid"
+<Button><a href="/appointments">Appointments</a></Button>
+<DialogTrigger><Button>New appointment</Button></DialogTrigger>
+```
+
+## Continue reading
+
+- [Application foundations](/docs/foundations) covers type roles, control sizes, field spacing and composed workflows. Give an agent [the Markdown version](/docs/foundations.md).
+- [Design system guidelines](/docs/design-system-guidelines) walks through hierarchy, actions and feedback in a booking screen.
+- [Installation](/docs/installation) covers CLI setup, file conflicts and the optional Dhatu theme.
