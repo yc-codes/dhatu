@@ -1,23 +1,41 @@
+'use client';
+
+import { areaY, defineChart, lineY } from '@tanstack/charts';
+import { d3Curve } from '@tanstack/charts/d3/shape';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { scalePoint } from '@tanstack/charts/scales/point';
+import { tooltip } from '@tanstack/charts/tooltip';
+import { curveStepAfter } from 'd3-shape';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const rooms = [6, 6, 8, 8, 8, 11];
+const rows = [
+  { month: 'Jan', rooms: 6 },
+  { month: 'Feb', rooms: 6 },
+  { month: 'Mar', rooms: 8 },
+  { month: 'Apr', rooms: 8 },
+  { month: 'May', rooms: 8 },
+  { month: 'Jun', rooms: 11 },
+];
+
+// Each value holds until the next month, then the line steps.
+const stepAfter = d3Curve(curveStepAfter);
+
+const definition = defineChart({
+  marks: [
+    areaY(rows, { x: 'month', y: 'rooms', curve: stepAfter, fillOpacity: 0.16 }),
+    lineY(rows, { x: 'month', y: 'rooms', curve: stepAfter }),
+  ],
+  scales: {
+    x: { scale: scalePoint },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Rooms in use"
-      description="Capacity changes when a location opens"
-      option={{
-        grid: { top: 16, right: 16, bottom: 28, left: 44 },
-        xAxis: { type: 'category', data: months, boundaryGap: false },
-        yAxis: { type: 'value', minInterval: 1 },
-        series: [
-          { type: 'line', name: 'Rooms', data: rooms, step: 'end', showSymbol: false, areaStyle: { opacity: 0.16 } },
-        ],
-      }}
-    >
-      <ChartTable columns={['Month', 'Rooms']} rows={months.map((month, index) => [month, rooms[index]])} />
+    <Chart title="Rooms in use" description="Capacity changes when a location opens" definition={definition}>
+      <ChartTable columns={['Month', 'Rooms']} rows={rows.map((row) => [row.month, row.rooms])} />
     </Chart>
   );
 }

@@ -76,7 +76,7 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
       expect(item?.registryDependencies ?? []).toContain('@dhatu/tokens');
     }
     if (source.startsWith("'use client'")) {
-      expect(source).toMatch(/\buse[A-Z]\w*\s*\(|from ['"](?:@tiptap\/react|echarts|signature_pad)/);
+      expect(source).toMatch(/\buse[A-Z]\w*\s*\(|from ['"](?:@tiptap\/react|signature_pad)/);
     }
   });
 }

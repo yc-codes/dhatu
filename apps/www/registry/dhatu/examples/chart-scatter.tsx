@@ -1,6 +1,12 @@
+'use client';
+
+import { defineChart, dot } from '@tanstack/charts';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const visits = [
+// [visit length in minutes, wait in minutes]
+const visits: [number, number][] = [
   [10, 4],
   [15, 6],
   [15, 3],
@@ -19,19 +25,18 @@ const visits = [
   [90, 24],
 ];
 
+const definition = defineChart({
+  marks: [dot(visits, { x: ([length]) => length, y: ([, wait]) => wait, r: 5, fillOpacity: 0.72 })],
+  scales: {
+    x: { scale: scaleLinear, nice: true, grid: true, axis: { label: 'Visit length (min)' } },
+    y: { scale: scaleLinear, nice: true, grid: true, axis: { label: 'Wait (min)' } },
+  },
+  tooltip,
+});
+
 export default function Demo() {
   return (
-    <Chart
-      title="Wait time by visit length"
-      description="Each point is one visit this morning"
-      option={{
-        grid: { top: 16, right: 16, bottom: 44, left: 52 },
-        tooltip: { trigger: 'item' },
-        xAxis: { type: 'value', name: 'Visit length (min)', nameLocation: 'middle', nameGap: 28 },
-        yAxis: { type: 'value', name: 'Wait (min)', nameLocation: 'middle', nameGap: 32 },
-        series: [{ type: 'scatter', name: 'Visits', data: visits, symbolSize: 10, itemStyle: { opacity: 0.72 } }],
-      }}
-    >
+    <Chart title="Wait time by visit length" description="Each point is one visit this morning" definition={definition}>
       <ChartTable
         columns={['Visit', 'Length (min)', 'Wait (min)']}
         rows={visits.map(([length, wait], index) => [`Visit ${index + 1}`, length, wait])}

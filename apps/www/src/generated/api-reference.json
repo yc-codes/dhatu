@@ -930,16 +930,16 @@
           "source": "dhatu"
         },
         {
-          "name": "description",
-          "type": "string",
-          "description": "A line under the title: the period, the unit or the source.",
+          "name": "definition",
+          "type": "Omit<StaticChartDefinition<TDatum, TXValue, TYValue, 'dom'>, 'tooltip'> & { tooltip?: false | ChartTooltipInput<TDatum, TXValue, TYValue, 'dom'> | undefined; } | Omit<ResponsiveChartDefinition<TDatum, TXValue, TYValue, 'dom'>, 'tooltip'> & { tooltip?: false | ChartTooltipInput<TDatum, TXValue, TYValue, 'dom'> | undefined; }",
+          "description": "A TanStack Charts definition from `defineChart`. Leave colours out: series take the theme palette.",
+          "required": true,
           "source": "dhatu"
         },
         {
-          "name": "option",
-          "type": "EChartsCoreOption",
-          "description": "The Apache ECharts option. Colours, fonts, axes and the tooltip are themed from the tokens.",
-          "required": true,
+          "name": "description",
+          "type": "string",
+          "description": "A line under the title: the period, the unit or the source. Also the accessible description of the chart.",
           "source": "dhatu"
         },
         {

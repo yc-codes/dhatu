@@ -1,23 +1,32 @@
+'use client';
+
+import { barY, defineChart } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-const visits = [18, 23, 16, 27, 21];
+const rows = [
+  { day: 'Mon', visits: 18 },
+  { day: 'Tue', visits: 23 },
+  { day: 'Wed', visits: 16 },
+  { day: 'Thu', visits: 27 },
+  { day: 'Fri', visits: 21 },
+];
+
+const definition = defineChart({
+  marks: [barY(rows, { x: 'day', y: 'visits', maxThickness: 32, radius: { end: 4 } })],
+  scales: {
+    x: { scale: () => scaleBand().padding(0.3) },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Visits by weekday"
-      description="Completed appointments this week"
-      option={{
-        grid: { top: 16, right: 16, bottom: 28, left: 36 },
-        xAxis: { type: 'category', data: days, axisTick: { show: false } },
-        yAxis: { type: 'value' },
-        series: [
-          { type: 'bar', name: 'Visits', data: visits, barMaxWidth: 32, itemStyle: { borderRadius: [4, 4, 0, 0] } },
-        ],
-      }}
-    >
-      <ChartTable columns={['Day', 'Visits']} rows={days.map((day, index) => [day, visits[index]])} />
+    <Chart title="Visits by weekday" description="Completed appointments this week" definition={definition}>
+      <ChartTable columns={['Day', 'Visits']} rows={rows.map((row) => [row.day, row.visits])} />
     </Chart>
   );
 }

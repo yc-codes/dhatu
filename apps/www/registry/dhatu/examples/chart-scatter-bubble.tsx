@@ -1,6 +1,11 @@
+'use client';
+
+import { defineChart, dot, text } from '@tanstack/charts';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-// [average wait in minutes, satisfaction out of 5, visits]
+// [clinic, average wait in minutes, satisfaction out of 5, visits]
 const clinics: [string, number, number, number][] = [
   ['North', 8, 4.7, 412],
   ['South', 14, 4.3, 286],
@@ -9,47 +14,49 @@ const clinics: [string, number, number, number][] = [
   ['Central', 17, 4.1, 520],
 ];
 
+// Area, not radius, is proportional to the number of visits.
+const radius = (visits: number) => Math.sqrt(visits) * 0.9;
+
+const definition = defineChart({
+  marks: [
+    dot(clinics, {
+      x: ([, wait]) => wait,
+      y: ([, , score]) => score,
+      r: ([, , , visits]) => visits,
+      rScale: radius,
+      key: ([name]) => name,
+      fillOpacity: 0.6,
+    }),
+    // The clinic name above each bubble.
+    text(clinics, {
+      x: ([, wait]) => wait,
+      y: ([, , score]) => score,
+      text: ([name]) => name,
+      key: ([name]) => name,
+      dy: ([, , , visits]) => -(radius(visits) + 8),
+    }),
+  ],
+  scales: {
+    x: {
+      scale: scaleLinear().domain([5, 25]),
+      grid: true,
+      axis: { label: 'Average wait (min)', ticks: { values: [5, 10, 15, 20, 25] } },
+    },
+    y: {
+      scale: scaleLinear().domain([3.5, 5]),
+      grid: true,
+      axis: { label: 'Satisfaction', ticks: { values: [3.5, 4, 4.5, 5] } },
+    },
+  },
+  tooltip,
+});
+
 export default function Demo() {
   return (
     <Chart
       title="Satisfaction against wait time"
       description="Bubble area shows the number of visits"
-      option={{
-        grid: { top: 24, right: 24, bottom: 44, left: 52 },
-        tooltip: { trigger: 'item' },
-        xAxis: {
-          type: 'value',
-          name: 'Average wait (min)',
-          nameLocation: 'middle',
-          nameGap: 28,
-          min: 5,
-          max: 25,
-          interval: 5,
-        },
-        yAxis: {
-          type: 'value',
-          name: 'Satisfaction',
-          nameLocation: 'middle',
-          nameGap: 32,
-          min: 3.5,
-          max: 5,
-          interval: 0.5,
-        },
-        series: [
-          {
-            type: 'scatter',
-            name: 'Clinics',
-            // Area, not radius, is proportional to the number of visits.
-            data: clinics.map(([name, wait, score, visits]) => ({
-              name,
-              value: [wait, score, visits],
-              symbolSize: Math.sqrt(visits) * 1.8,
-            })),
-            itemStyle: { opacity: 0.6 },
-            label: { show: true, position: 'top', formatter: '{b}', color: 'inherit' },
-          },
-        ],
-      }}
+      definition={definition}
     >
       <ChartTable columns={['Clinic', 'Average wait (min)', 'Satisfaction', 'Visits']} rows={clinics} />
     </Chart>

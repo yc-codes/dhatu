@@ -1,33 +1,45 @@
+'use client';
+
+import { barY, defineChart, ruleY } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const change = [18, -6, 24, -12, 9, 31];
+const rows = [
+  { month: 'Jan', change: 18 },
+  { month: 'Feb', change: -6 },
+  { month: 'Mar', change: 24 },
+  { month: 'Apr', change: -12 },
+  { month: 'May', change: 9 },
+  { month: 'Jun', change: 31 },
+];
+
+const definition = defineChart({
+  marks: [
+    // radius.end rounds the end away from zero, so bars below zero round at the bottom.
+    barY(rows, {
+      x: 'month',
+      y: 'change',
+      maxThickness: 32,
+      radius: { end: 4 },
+      fill: (row) => (row.change < 0 ? 'var(--ts-chart-4)' : 'var(--ts-chart-1)'),
+    }),
+    ruleY([0], { strokeOpacity: 1, stroke: 'var(--border)' }),
+  ],
+  scales: {
+    x: { scale: () => scaleBand().padding(0.3) },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Net new patients"
-      description="New registrations minus patients who left"
-      option={{
-        grid: { top: 16, right: 16, bottom: 28, left: 44 },
-        xAxis: { type: 'category', data: months, axisTick: { show: false } },
-        yAxis: { type: 'value' },
-        series: [
-          {
-            type: 'bar',
-            name: 'Net change',
-            barMaxWidth: 32,
-            data: change.map((value) => ({
-              value,
-              itemStyle: { borderRadius: value < 0 ? [0, 0, 4, 4] : [4, 4, 0, 0] },
-            })),
-          },
-        ],
-      }}
-    >
+    <Chart title="Net new patients" description="New registrations minus patients who left" definition={definition}>
       <ChartTable
         columns={['Month', 'Net change']}
-        rows={months.map((month, index) => [month, change[index] > 0 ? `+${change[index]}` : change[index]])}
+        rows={rows.map((row) => [row.month, row.change > 0 ? `+${row.change}` : row.change])}
       />
     </Chart>
   );

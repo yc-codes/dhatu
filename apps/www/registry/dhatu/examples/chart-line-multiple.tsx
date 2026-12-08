@@ -1,28 +1,50 @@
+'use client';
+
+import { colorLegend, defineChart, lineY, ruleY } from '@tanstack/charts';
+import { d3Curve } from '@tanstack/charts/d3/shape';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { scalePoint } from '@tanstack/charts/scales/point';
+import { tooltip } from '@tanstack/charts/tooltip';
+import { curveMonotoneX } from 'd3-shape';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const clinic = [320, 342, 365, 351, 388, 412];
-const video = [84, 96, 121, 138, 152, 171];
+const months = [
+  { month: 'Jan', clinic: 320, video: 84 },
+  { month: 'Feb', clinic: 342, video: 96 },
+  { month: 'Mar', clinic: 365, video: 121 },
+  { month: 'Apr', clinic: 351, video: 138 },
+  { month: 'May', clinic: 388, video: 152 },
+  { month: 'Jun', clinic: 412, video: 171 },
+];
+
+// One row per month and channel: the channel names the series, its colour and its legend entry.
+const rows = months.flatMap(({ month, clinic, video }) => [
+  { month, channel: 'In clinic', visits: clinic },
+  { month, channel: 'Video', visits: video },
+]);
+
+// The rule at zero keeps the value axis starting at zero; lines alone fit their data.
+const smooth = d3Curve(curveMonotoneX);
+
+const definition = defineChart({
+  marks: [
+    ruleY([0], { stroke: 'var(--border)' }),
+    lineY(rows, { x: 'month', y: 'visits', z: 'channel', curve: smooth }),
+  ],
+  scales: {
+    x: { scale: scalePoint },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  color: { legend: colorLegend({ placement: 'bottom' }) },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Visits by channel"
-      description="January to June"
-      option={{
-        grid: { top: 16, right: 16, bottom: 64, left: 44 },
-        legend: { bottom: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10 },
-        xAxis: { type: 'category', data: months, boundaryGap: false },
-        yAxis: { type: 'value' },
-        series: [
-          { type: 'line', name: 'In clinic', data: clinic, smooth: true, showSymbol: false },
-          { type: 'line', name: 'Video', data: video, smooth: true, showSymbol: false },
-        ],
-      }}
-    >
+    <Chart title="Visits by channel" description="January to June" definition={definition}>
       <ChartTable
         columns={['Month', 'In clinic', 'Video']}
-        rows={months.map((month, index) => [month, clinic[index], video[index]])}
+        rows={months.map((row) => [row.month, row.clinic, row.video])}
       />
     </Chart>
   );

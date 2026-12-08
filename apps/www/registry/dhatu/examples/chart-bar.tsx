@@ -1,23 +1,33 @@
+'use client';
+
+import { barY, defineChart } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const visits = [404, 438, 486, 489, 540, 583];
+const rows = [
+  { month: 'Jan', visits: 404 },
+  { month: 'Feb', visits: 438 },
+  { month: 'Mar', visits: 486 },
+  { month: 'Apr', visits: 489 },
+  { month: 'May', visits: 540 },
+  { month: 'Jun', visits: 583 },
+];
+
+const definition = defineChart({
+  marks: [barY(rows, { x: 'month', y: 'visits', maxThickness: 32, radius: { end: 4 } })],
+  scales: {
+    x: { scale: () => scaleBand().padding(0.3) },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Completed visits"
-      description="January to June, all locations"
-      option={{
-        grid: { top: 16, right: 16, bottom: 28, left: 44 },
-        xAxis: { type: 'category', data: months, axisTick: { show: false } },
-        yAxis: { type: 'value' },
-        series: [
-          { type: 'bar', name: 'Visits', data: visits, barMaxWidth: 32, itemStyle: { borderRadius: [4, 4, 0, 0] } },
-        ],
-      }}
-    >
-      <ChartTable columns={['Month', 'Visits']} rows={months.map((month, index) => [month, visits[index]])} />
+    <Chart title="Completed visits" description="January to June, all locations" definition={definition}>
+      <ChartTable columns={['Month', 'Visits']} rows={rows.map((row) => [row.month, row.visits])} />
     </Chart>
   );
 }

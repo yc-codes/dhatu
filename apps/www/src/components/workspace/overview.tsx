@@ -1,8 +1,12 @@
 'use client';
 
+import { barY, defineChart } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { ArrowRight, CalendarCheck, Check } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button, buttonVariants } from '@/registry/dhatu/ui/button';
@@ -40,17 +44,38 @@ export default function Overview() {
 
   // The week is the three days already held plus whatever the live schedule holds, so editing a
   // booking anywhere in the studio moves these figures.
-  const week = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'].map((date) => {
-    const held = earlierThisWeek.find((day) => day.date === date)?.sessions.map((service) => ({ service })) ?? [];
-    const sessions = [...held, ...bookings.filter((row) => row.date === date)];
-    return {
-      date,
-      day: new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(new Date(date)),
-      count: sessions.length,
-      revenue: sessions.reduce((sum, session) => sum + serviceOf(session).price, 0),
-      minutes: sessions.reduce((sum, session) => sum + serviceOf(session).minutes, 0),
-    };
-  });
+  const week = useMemo(
+    () =>
+      ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'].map((date) => {
+        const held = earlierThisWeek.find((day) => day.date === date)?.sessions.map((service) => ({ service })) ?? [];
+        const sessions = [...held, ...bookings.filter((row) => row.date === date)];
+        return {
+          date,
+          day: new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(new Date(date)),
+          count: sessions.length,
+          revenue: sessions.reduce((sum, session) => sum + serviceOf(session).price, 0),
+          minutes: sessions.reduce((sum, session) => sum + serviceOf(session).minutes, 0),
+        };
+      }),
+    [bookings, locale],
+  );
+  const sessionsChart = useMemo(
+    () =>
+      defineChart({
+        marks: [barY(week, { x: 'day', y: 'count', maxThickness: 36, radius: { end: 4 } })],
+        scales: {
+          x: { scale: () => scaleBand().padding(0.3) },
+          y: {
+            scale: scaleLinear,
+            nice: true,
+            grid: true,
+            axis: { ticks: { format: (value) => (Number.isInteger(value) ? String(value) : '') } },
+          },
+        },
+        tooltip,
+      }),
+    [week],
+  );
   const sessions = week.reduce((sum, day) => sum + day.count, 0);
   const revenue = week.reduce((sum, day) => sum + day.revenue, 0);
   const hours = week.reduce((sum, day) => sum + day.minutes, 0) / 60;
@@ -297,20 +322,7 @@ export default function Overview() {
         <Chart
           title="Sessions per day"
           description={`This week, ${sessions} sessions worth ${money(locale, revenue)}`}
-          option={{
-            grid: { top: 16, right: 16, bottom: 28, left: 32 },
-            xAxis: { type: 'category', data: week.map((day) => day.day), axisTick: { show: false } },
-            yAxis: { type: 'value', minInterval: 1 },
-            series: [
-              {
-                type: 'bar',
-                name: 'Sessions',
-                data: week.map((day) => day.count),
-                barMaxWidth: 36,
-                itemStyle: { borderRadius: [4, 4, 0, 0] },
-              },
-            ],
-          }}
+          definition={sessionsChart}
         >
           <ChartTable
             columns={['Day', 'Sessions', 'Revenue']}

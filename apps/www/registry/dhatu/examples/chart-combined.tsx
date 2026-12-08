@@ -1,37 +1,47 @@
+'use client';
+
+import { barY, colorLegend, defineChart, lineY } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const visits = [404, 438, 486, 489, 540, 583];
-const noShows = [6.2, 5.8, 5.1, 5.6, 4.4, 3.9];
+const rows = [
+  { month: 'Jan', visits: 404, noShows: 6.2 },
+  { month: 'Feb', visits: 438, noShows: 5.8 },
+  { month: 'Mar', visits: 486, noShows: 5.1 },
+  { month: 'Apr', visits: 489, noShows: 5.6 },
+  { month: 'May', visits: 540, noShows: 4.4 },
+  { month: 'Jun', visits: 583, noShows: 3.9 },
+];
+
+// Visits use the left axis. The no-show rate is bound to a second y scale on the right.
+// Each mark names its series through `color`, which picks its palette colour and its legend entry.
+const definition = defineChart({
+  marks: [
+    barY(rows, { x: 'month', y: 'visits', color: () => 'Visits', maxThickness: 32, radius: { end: 4 } }),
+    lineY(rows, { x: 'month', y: 'noShows', yScale: 'rate', color: () => 'No-show rate (%)', points: true }),
+  ],
+  scales: {
+    x: { scale: () => scaleBand<string>().padding(0.3), axis: { ticks: { line: false } } },
+    y: { scale: scaleLinear, nice: true, grid: true },
+    rate: {
+      channel: 'y',
+      side: 'right',
+      scale: scaleLinear().domain([0, 8]),
+      axis: { ticks: { format: (value: number) => `${value}%` } },
+    },
+  },
+  color: { legend: colorLegend({ placement: 'bottom' }) },
+  tooltip,
+});
 
 export default function Demo() {
   return (
-    <Chart
-      title="Visits and no-show rate"
-      description="January to June"
-      option={{
-        grid: { top: 16, right: 48, bottom: 64, left: 44 },
-        legend: { bottom: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10 },
-        xAxis: { type: 'category', data: months, axisTick: { show: false } },
-        yAxis: [
-          { type: 'value' },
-          { type: 'value', max: 8, splitLine: { show: false }, axisLabel: { formatter: '{value}%' } },
-        ],
-        series: [
-          { type: 'bar', name: 'Visits', data: visits, barMaxWidth: 32, itemStyle: { borderRadius: [4, 4, 0, 0] } },
-          {
-            type: 'line',
-            name: 'No-show rate (%)',
-            data: noShows,
-            yAxisIndex: 1,
-            symbolSize: 6,
-          },
-        ],
-      }}
-    >
+    <Chart title="Visits and no-show rate" description="January to June" definition={definition}>
       <ChartTable
         columns={['Month', 'Visits', 'No-show rate']}
-        rows={months.map((month, index) => [month, visits[index], `${noShows[index]}%`])}
+        rows={rows.map((row) => [row.month, row.visits, `${row.noShows}%`])}
       />
     </Chart>
   );

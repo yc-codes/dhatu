@@ -1411,7 +1411,7 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "Area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey and candlestick charts themed by tokens, each with a table of its values.",
-      "dependencies": ["echarts@^6", "class-variance-authority"],
+      "dependencies": ["@tanstack/charts@^1.5", "class-variance-authority"],
       "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "files": [
         {
@@ -1419,7 +1419,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Chart, ChartTable } from '@/components/ui/chart'`.\n\n- Set `title` and `option` (an Apache ECharts option), and pass the underlying values as children: `<ChartTable columns={[...]} rows={[...]} />`.\n- Registered series: `bar`, `line` (and area), `pie`, `scatter`, `radar`, `gauge`, `funnel`, `heatmap`, `sankey` and `candlestick`. Polar bars, `visualMap`, `markLine` and `legend` are available.\n- Leave colours out of `option`: series take `primary`, `success`, `warning`, `destructive` and `foreground` in that order. Use `color: 'inherit'` for a label in its series colour.\n- Charts without a category axis set `tooltip: { trigger: 'item' }`.\n- Height is `--chart-height` (16rem): `className=\"[--chart-height:20rem]\"`.\n\nExamples of every chart type: https://dhatu-ten.vercel.app/docs/charts.md\nFull reference: https://dhatu-ten.vercel.app/docs/components/chart.md",
+      "docs": "Import: `import { Chart, ChartTable } from '@/components/ui/chart'`.\n\n- Set `title` and `definition` (a TanStack Charts `defineChart(...)` result), and pass the underlying values as children: `<ChartTable columns={[...]} rows={[...]} />`.\n- Definitions hold functions, so build them in a file that starts with `'use client'`, at module scope or in `useMemo`.\n- Add `tooltip` from `@tanstack/charts/tooltip` to the definition. Polar charts come from `@tanstack/charts/polar` and Sankey diagrams from `@tanstack/charts/network/sankey`; smooth, step and closed curves use `d3Curve` with `d3-shape`.\n- Leave colours out: series take `primary`, `success`, `warning`, `destructive` and `foreground` in that order through `--ts-chart-1` to `--ts-chart-5`. Use `var(--ts-chart-2)` or a token such as `var(--muted-foreground)` for a fixed paint.\n- Height is `--chart-height` (16rem): `className=\"[--chart-height:20rem]\"`.\n\nExamples of every chart type: https://dhatu-ten.vercel.app/docs/charts.md\nFull reference: https://dhatu-ten.vercel.app/docs/components/chart.md",
       "categories": ["display"]
     },
     {

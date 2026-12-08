@@ -1,8 +1,72 @@
+'use client';
+
+import { colorLegend, defineChart } from '@tanstack/charts';
+import { decorative } from '@tanstack/charts/mark/decorative';
+import { angleGrid, focusGroupAngle, polar, radialArea, radialGrid, radialLine } from '@tanstack/charts/polar';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { scalePoint } from '@tanstack/charts/scales/point';
+import { tooltip } from '@tanstack/charts/tooltip';
+import { curveLinearClosed } from 'd3-shape';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
 const measures = ['Punctuality', 'Listening', 'Clarity', 'Facilities', 'Follow-up', 'Booking'];
 const north = [4.6, 4.8, 4.2, 3.9, 4.1, 4.5];
 const south = [4.1, 4.4, 4.6, 4.7, 3.6, 4.2];
+const rows = [
+  ...measures.map((measure, index) => ({ measure, score: north[index] ?? 0, location: 'North clinic' })),
+  ...measures.map((measure, index) => ({ measure, score: south[index] ?? 0, location: 'South clinic' })),
+];
+
+const radiusRatio = 0.66;
+const scales = {
+  angle: { scale: scalePoint<string>().domain(measures) },
+  radius: { scale: scaleLinear().domain([0, 5]) },
+};
+
+const definition = defineChart({
+  marks: [
+    // The grid and the filled area are background; the outline and its points take focus.
+    decorative(
+      polar({
+        radiusRatio,
+        scales,
+        guides: [
+          radialGrid({ values: [1, 2, 3, 4, 5], shape: 'polygon', stroke: 'var(--border)' }),
+          angleGrid({ labels: true, labelOffset: 12, stroke: 'var(--border)' }),
+        ],
+        marks: [
+          radialArea(rows, {
+            angle: 'measure',
+            radius: 'score',
+            z: 'location',
+            color: 'location',
+            curve: curveLinearClosed,
+            fillOpacity: 0.12,
+          }),
+        ],
+      }),
+    ),
+    polar({
+      radiusRatio,
+      scales,
+      marks: [
+        radialLine(rows, {
+          angle: 'measure',
+          radius: 'score',
+          z: 'location',
+          color: 'location',
+          curve: curveLinearClosed,
+          strokeWidth: 2,
+          points: true,
+        }),
+      ],
+    }),
+  ],
+  scales: { x: null, y: null },
+  color: { legend: colorLegend({ placement: 'bottom' }) },
+  focus: focusGroupAngle,
+  tooltip,
+});
 
 export default function Demo() {
   return (
@@ -10,20 +74,7 @@ export default function Demo() {
       className="[--chart-height:20rem]"
       title="Patient feedback by location"
       description="Average score out of 5, this quarter"
-      option={{
-        tooltip: { trigger: 'item' },
-        legend: { bottom: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10 },
-        radar: { radius: '62%', center: ['50%', '46%'], indicator: measures.map((name) => ({ name, max: 5 })) },
-        series: [
-          {
-            type: 'radar',
-            data: [
-              { name: 'North clinic', value: north, areaStyle: { opacity: 0.12 } },
-              { name: 'South clinic', value: south, areaStyle: { opacity: 0.12 } },
-            ],
-          },
-        ],
-      }}
+      definition={definition}
     >
       <ChartTable
         columns={['Measure', 'North clinic', 'South clinic']}
