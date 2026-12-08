@@ -4,6 +4,15 @@ import type { MDXComponents } from 'mdx/types';
 import { type ComponentProps, isValidElement, type ReactNode } from 'react';
 import { ApiReference } from '@/components/api-reference';
 import { ComponentPreview } from '@/components/component-preview';
+import { ScreenAnatomy, SpacingSpecimen, TokenSwatches, TypeSpecimen } from '@/components/docs/guideline-foundations';
+import {
+  ActionComparison,
+  DialogComparison,
+  FieldComparison,
+  MotionSpecimen,
+  StateMatrix,
+  StateRow,
+} from '@/components/docs/guideline-patterns';
 import { InstallCommand } from '@/components/install-command';
 
 // Preserve the original fenced commands in the Markdown served to agents, while
@@ -28,6 +37,16 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     ApiReference,
     ComponentPreview,
+    ScreenAnatomy,
+    SpacingSpecimen,
+    TokenSwatches,
+    TypeSpecimen,
+    ActionComparison,
+    DialogComparison,
+    FieldComparison,
+    MotionSpecimen,
+    StateMatrix,
+    StateRow,
     pre: DocsCodeBlock,
     Tab,
     Tabs,
