@@ -12,6 +12,7 @@ import AlertWithActions from './alert-with-actions';
 import AutocompleteDemo from './autocomplete-demo';
 import AvatarDemo from './avatar-demo';
 import AvatarGrouped from './avatar-grouped';
+import AvatarIcons from './avatar-icons';
 import AvatarShapes from './avatar-shapes';
 import AvatarSizes from './avatar-sizes';
 import BadgeDemo from './badge-demo';
@@ -200,6 +201,7 @@ export const examples = {
   'avatar-demo': AvatarDemo,
   'avatar-grouped': AvatarGrouped,
   'avatar-shapes': AvatarShapes,
+  'avatar-icons': AvatarIcons,
   'avatar-sizes': AvatarSizes,
   'badge-demo': BadgeDemo,
   'badge-icons': BadgeIcons,
