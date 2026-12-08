@@ -3,6 +3,7 @@
 import { type Editor, EditorContent, useEditorState } from '@tiptap/react';
 import { useEffect, useId } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@/registry/dhatu/ui/toolbar';
 
 type RichTextEditorProps = {
@@ -87,7 +88,7 @@ function RichTextEditor({
   return (
     <div data-slot="rich-text-editor" className={cn('grid w-full gap-1.5', className)}>
       {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the labelled textbox itself is keyboard focusable. */}
-      <span id={id} className="text-sm font-medium" onClick={() => editor?.commands.focus()}>
+      <span id={id} className={cn(typeScale.label, 'font-medium')} onClick={() => editor?.commands.focus()}>
         {label}
       </span>
       <div
@@ -318,7 +319,8 @@ function RichTextEditor({
         <EditorContent
           editor={editor}
           className={cn(
-            'text-sm [&_.tiptap]:min-h-32 [&_.tiptap]:p-3 [&_.tiptap]:outline-hidden',
+            typeScale.bodySmall,
+            '[&_.tiptap]:min-h-32 [&_.tiptap]:p-3 [&_.tiptap]:outline-hidden',
             '[&_.tiptap_p+p]:mt-2 [&_.tiptap_h2]:mt-3 [&_.tiptap_h2]:mb-1.5 [&_.tiptap_h2]:text-base [&_.tiptap_h2]:font-semibold',
             '[&_.tiptap_ul]:my-2 [&_.tiptap_ul]:list-disc [&_.tiptap_ul]:ps-5',
             '[&_.tiptap_ol]:my-2 [&_.tiptap_ol]:list-decimal [&_.tiptap_ol]:ps-5',

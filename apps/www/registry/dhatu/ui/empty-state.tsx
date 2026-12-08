@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the padding here and, through local variables, the title size and the icon tile.
 // The border is always present so the three variants have the same outer dimensions.
@@ -12,8 +13,8 @@ const emptyStateVariants = cva('grid justify-items-center rounded-lg border text
       ghost: '[--empty-state-tile:var(--muted)] border-transparent',
     },
     size: {
-      sm: '[--empty-state-icon:--spacing(8)] [--empty-state-title:var(--text-sm)] gap-1.5 p-4',
-      md: '[--empty-state-icon:--spacing(10)] [--empty-state-title:var(--text-base)] gap-2 p-6',
+      sm: '[--empty-state-icon:--spacing(8)] [--empty-state-title:var(--dhatu-label)] gap-1.5 p-4',
+      md: '[--empty-state-icon:--spacing(10)] [--empty-state-title:var(--dhatu-body)] gap-2 p-6',
       lg: '[--empty-state-icon:--spacing(12)] [--empty-state-title:var(--text-lg)] gap-3 p-10',
     },
   },
@@ -64,7 +65,7 @@ function EmptyStateDescription({ className, ...props }: EmptyStateDescriptionPro
     <div
       data-slot="empty-state-description"
       {...props}
-      className={cn('max-w-prose text-sm text-muted-foreground', className)}
+      className={cn(typeScale.bodySmall, 'max-w-prose text-muted-foreground', className)}
     />
   );
 }

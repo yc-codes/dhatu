@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the cell padding through two variables that TableHead and TableCell read.
 // `variant` cannot be a variable (it changes which elements carry a border), so the table exposes
 // `data-variant` and the body and cells style themselves from it.
-const tableVariants = cva('group/table w-full border-collapse text-start text-sm', {
+const tableVariants = cva(['group/table w-full border-collapse text-start', typeScale.bodySmall], {
   variants: {
     size: {
       sm: '[--table-cell-px:--spacing(2)] [--table-cell-py:--spacing(1)]',

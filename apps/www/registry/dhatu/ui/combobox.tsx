@@ -1,6 +1,7 @@
 import { Combobox as Primitive } from '@base-ui/react/combobox';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const Combobox = Primitive.Root;
 
@@ -33,7 +34,7 @@ const comboboxInputVariants = cva(
     'w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
     '[--combobox-end:calc(var(--combobox-clear,0px)+var(--combobox-trigger,0px))]',
     'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-    'placeholder:text-muted-foreground pointer-coarse:text-base',
+    'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
     'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
@@ -42,9 +43,9 @@ const comboboxInputVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-8 ps-2.5 pe-[calc(--spacing(2.5)+var(--combobox-end))] text-sm',
-        md: 'h-9 ps-3 pe-[calc(--spacing(3)+var(--combobox-end))] text-sm',
-        lg: 'h-11 ps-4 pe-[calc(--spacing(4)+var(--combobox-end))] text-base',
+        sm: ['h-8 ps-2.5 pe-[calc(--spacing(2.5)+var(--combobox-end))]', typeScale.bodySmall],
+        md: ['h-9 ps-3 pe-[calc(--spacing(3)+var(--combobox-end))]', typeScale.bodySmall],
+        lg: ['h-11 ps-4 pe-[calc(--spacing(4)+var(--combobox-end))]', typeScale.body],
       },
     },
     defaultVariants: {
@@ -128,9 +129,18 @@ const comboboxChipsVariants = cva(
   {
     variants: {
       size: {
-        sm: 'min-h-8 ps-1 pe-[calc(--spacing(1)+var(--combobox-end))] text-sm [--combobox-chip-h:--spacing(5)]',
-        md: 'min-h-9 ps-1.5 pe-[calc(--spacing(1.5)+var(--combobox-end))] text-sm [--combobox-chip-h:--spacing(6)]',
-        lg: 'min-h-11 ps-2.5 pe-[calc(--spacing(2.5)+var(--combobox-end))] text-base [--combobox-chip-h:--spacing(7)]',
+        sm: [
+          'min-h-8 ps-1 pe-[calc(--spacing(1)+var(--combobox-end))] [--combobox-chip-h:--spacing(5)]',
+          typeScale.bodySmall,
+        ],
+        md: [
+          'min-h-9 ps-1.5 pe-[calc(--spacing(1.5)+var(--combobox-end))] [--combobox-chip-h:--spacing(6)]',
+          typeScale.bodySmall,
+        ],
+        lg: [
+          'min-h-11 ps-2.5 pe-[calc(--spacing(2.5)+var(--combobox-end))] [--combobox-chip-h:--spacing(7)]',
+          typeScale.body,
+        ],
       },
     },
     defaultVariants: {
@@ -199,7 +209,7 @@ function ComboboxChipsInput({ className, ...props }: ComboboxChipsInputProps) {
       {...props}
       className={cn(
         'h-(--combobox-chip-h) min-w-16 flex-1 bg-transparent px-1.5 text-foreground outline-hidden',
-        'placeholder:text-muted-foreground pointer-coarse:text-base data-disabled:cursor-not-allowed',
+        'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading) data-disabled:cursor-not-allowed',
         className,
       )}
     />
@@ -221,7 +231,8 @@ function ComboboxItem({ className, ...props }: ComboboxItemProps) {
       data-slot="combobox-item"
       {...props}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
+        typeScale.label,
+        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
@@ -268,7 +279,7 @@ function ComboboxGroupLabel({ className, ...props }: ComboboxGroupLabelProps) {
     <Primitive.GroupLabel
       data-slot="combobox-group-label"
       {...props}
-      className={cn('px-3 py-1.5 text-xs font-medium text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'px-3 py-1.5 font-medium text-muted-foreground', className)}
     />
   );
 }
@@ -280,7 +291,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps) {
     <Primitive.Empty
       data-slot="combobox-empty"
       {...props}
-      className={cn('px-3 py-2 text-sm text-muted-foreground empty:hidden', className)}
+      className={cn(typeScale.bodySmall, 'px-3 py-2 text-muted-foreground empty:hidden', className)}
     />
   );
 }

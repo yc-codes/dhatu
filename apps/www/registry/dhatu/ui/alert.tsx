@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Same two-axis model as Badge. `intent` sets the fill (--alert), the text on the fill (--alert-fg)
 // and the text on a tint or on the page (--alert-ink). `variant` decides which are painted and sets
@@ -47,13 +48,19 @@ function Alert({ className, variant, intent, ...props }: AlertProps) {
 type AlertTitleProps = ComponentProps<'div'>;
 
 function AlertTitle({ className, ...props }: AlertTitleProps) {
-  return <div data-slot="alert-title" {...props} className={cn('text-sm font-semibold', className)} />;
+  return <div data-slot="alert-title" {...props} className={cn(typeScale.label, 'font-semibold', className)} />;
 }
 
 type AlertDescriptionProps = ComponentProps<'div'>;
 
 function AlertDescription({ className, ...props }: AlertDescriptionProps) {
-  return <div data-slot="alert-description" {...props} className={cn('text-sm text-(--alert-desc)', className)} />;
+  return (
+    <div
+      data-slot="alert-description"
+      {...props}
+      className={cn(typeScale.bodySmall, 'text-(--alert-desc)', className)}
+    />
+  );
 }
 
 type AlertActionsProps = ComponentProps<'div'>;

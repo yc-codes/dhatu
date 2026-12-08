@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { type Key, type ReactNode, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 import { EmptyState, EmptyStateActions, EmptyStateIcon, EmptyStateTitle } from '@/registry/dhatu/ui/empty-state';
 import { Input } from '@/registry/dhatu/ui/input';
@@ -224,7 +225,7 @@ export function DataTable<T>({
         </Table>
       </TableContainer>
       {loading ? (
-        <p role="status" className="text-sm text-muted-foreground">
+        <p role="status" className={cn(typeScale.bodySmall, 'text-muted-foreground')}>
           Loading records…
         </p>
       ) : error || !matches.length ? (
@@ -259,7 +260,10 @@ export function DataTable<T>({
       ) : (
         <div
           data-slot="data-table-pagination"
-          className="flex items-center justify-between gap-2 border-t border-border pt-2 text-xs text-muted-foreground"
+          className={cn(
+            typeScale.caption,
+            'flex items-center justify-between gap-2 border-t border-border pt-2 text-muted-foreground',
+          )}
         >
           <span aria-live="polite" className="tabular-nums">
             {start + 1}–{Math.min(start + limit, matches.length)} of {matches.length}

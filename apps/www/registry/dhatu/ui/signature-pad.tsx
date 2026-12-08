@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import SignatureCanvas from 'signature_pad';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 
 type SignaturePadProps = {
@@ -129,7 +130,7 @@ function SignaturePad({
         />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-muted-foreground">{hint}</span>
+        <span className={cn(typeScale.caption, 'text-muted-foreground')}>{hint}</span>
         <div className="flex items-center gap-2">
           <Button
             data-slot="signature-pad-undo"

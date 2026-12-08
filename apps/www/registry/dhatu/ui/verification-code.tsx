@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 const verificationCodeVariants = cva('flex flex-wrap items-center gap-1.5', {
   variants: {
     size: {
-      sm: '[--verification-code-h:--spacing(8)] [--verification-code-text:var(--text-sm)]',
-      md: '[--verification-code-h:--spacing(9)] [--verification-code-text:var(--text-sm)]',
-      lg: '[--verification-code-h:--spacing(11)] [--verification-code-text:var(--text-base)]',
+      sm: '[--verification-code-h:--spacing(8)] [--verification-code-text:var(--dhatu-body-small)]',
+      md: '[--verification-code-h:--spacing(9)] [--verification-code-text:var(--dhatu-body-small)]',
+      lg: '[--verification-code-h:--spacing(11)] [--verification-code-text:var(--dhatu-body)]',
     },
   },
   defaultVariants: {
@@ -39,7 +39,7 @@ function VerificationCodeInput({ className, ...props }: VerificationCodeInputPro
       className={cn(
         'h-(--verification-code-h) w-[calc(var(--verification-code-h)+--spacing(1))] rounded-md border border-input bg-transparent text-center font-mono text-(length:--verification-code-text) text-foreground shadow-xs',
         'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-        'placeholder:text-muted-foreground pointer-coarse:text-base',
+        'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
         'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
         'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
         'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',

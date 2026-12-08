@@ -2,6 +2,7 @@
 import { Toast as Primitive } from '@base-ui/react/toast';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { buttonVariants } from '@/registry/dhatu/ui/button';
 
 const ToastProvider = Primitive.Provider;
@@ -75,8 +76,11 @@ function ToastViewport({ dismissLabel = 'Dismiss', position, className, ...props
           >
             <Primitive.Content data-slot="toast-content" className="flex items-center gap-3">
               <div className="grid min-w-0 flex-1 gap-0.5">
-                <Primitive.Title data-slot="toast-title" className="text-sm font-semibold" />
-                <Primitive.Description data-slot="toast-description" className="text-sm text-muted-foreground" />
+                <Primitive.Title data-slot="toast-title" className={cn(typeScale.label, 'font-semibold')} />
+                <Primitive.Description
+                  data-slot="toast-description"
+                  className={cn(typeScale.bodySmall, 'text-muted-foreground')}
+                />
               </div>
               {/* Renders nothing unless the toast was added with `actionProps`. */}
               <Primitive.Action

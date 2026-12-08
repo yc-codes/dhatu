@@ -1,6 +1,7 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 /** Shares one open delay between nearby tooltips, so moving from one to the next shows it at once. */
 const TooltipProvider = TooltipPrimitive.Provider;
@@ -17,7 +18,8 @@ function TooltipTrigger(props: TooltipTriggerProps) {
 // bordered surface as a popover.
 const tooltipPopupVariants = cva(
   [
-    'max-w-xs origin-(--transform-origin) rounded-md px-2.5 py-1.5 text-xs text-balance shadow-md',
+    'max-w-xs origin-(--transform-origin) rounded-md px-2.5 py-1.5 text-balance shadow-md',
+    typeScale.caption,
     'transition-[opacity,scale,translate] duration-(--dhatu-duration-enter) ease-(--dhatu-ease-enter) data-ending-style:duration-(--dhatu-duration-exit) motion-reduce:transition-none data-instant:transition-none',
     'motion-safe:data-starting-style:data-[side=top]:translate-y-1 motion-safe:data-starting-style:data-[side=bottom]:-translate-y-1 motion-safe:data-starting-style:data-[side=left]:translate-x-1 motion-safe:data-starting-style:data-[side=right]:-translate-x-1',
     'motion-safe:data-ending-style:data-[side=top]:translate-y-1 motion-safe:data-ending-style:data-[side=bottom]:-translate-y-1 motion-safe:data-ending-style:data-[side=left]:translate-x-1 motion-safe:data-ending-style:data-[side=right]:-translate-x-1',

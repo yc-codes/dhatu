@@ -1,13 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the text size, which every part inherits, and the gap that the list and items read.
 const breadcrumbVariants = cva('', {
   variants: {
     size: {
-      sm: '[--breadcrumb-gap:--spacing(1.5)] text-xs',
-      md: '[--breadcrumb-gap:--spacing(2)] text-sm',
+      sm: ['[--breadcrumb-gap:--spacing(1.5)]', typeScale.caption],
+      md: ['[--breadcrumb-gap:--spacing(2)]', typeScale.label],
     },
   },
   defaultVariants: {

@@ -9,7 +9,7 @@ const inputVariants = cva(
   [
     'w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
     'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-    'placeholder:text-muted-foreground pointer-coarse:text-base',
+    'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
     'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',

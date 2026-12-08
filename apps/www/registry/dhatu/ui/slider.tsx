@@ -1,6 +1,7 @@
 import { Slider as Primitive } from '@base-ui/react/slider';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Both axes are set on the root and reach the track, the fill and the thumbs through local
 // variables: `intent` sets the fill colour (--slider) and `size` sets the track thickness
@@ -8,7 +9,8 @@ import { cn } from '@/lib/utils';
 // orientation, so the horizontal and vertical rules never meet on one element.
 const sliderVariants = cva(
   [
-    'gap-2 text-sm data-disabled:opacity-50',
+    'gap-2 data-disabled:opacity-50',
+    typeScale.label,
     'data-[orientation=horizontal]:grid data-[orientation=horizontal]:w-full data-[orientation=horizontal]:grid-cols-[1fr_auto]',
     'data-[orientation=vertical]:inline-flex data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-center',
   ],

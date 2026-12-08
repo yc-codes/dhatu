@@ -1,6 +1,7 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const Popover = PopoverPrimitive.Root;
 
@@ -20,7 +21,11 @@ type PopoverTitleProps = PopoverPrimitive.Title.Props;
 
 function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
-    <PopoverPrimitive.Title data-slot="popover-title" {...props} className={cn('text-sm font-semibold', className)} />
+    <PopoverPrimitive.Title
+      data-slot="popover-title"
+      {...props}
+      className={cn(typeScale.label, 'font-semibold', className)}
+    />
   );
 }
 
@@ -31,7 +36,7 @@ function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
     <PopoverPrimitive.Description
       data-slot="popover-description"
       {...props}
-      className={cn('py-2 text-sm text-muted-foreground', className)}
+      className={cn(typeScale.bodySmall, 'py-2 text-muted-foreground', className)}
     />
   );
 }

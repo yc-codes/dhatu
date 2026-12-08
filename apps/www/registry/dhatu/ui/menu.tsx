@@ -2,6 +2,7 @@ import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const Menu = MenuPrimitive.Root;
 
@@ -47,7 +48,8 @@ function MenuPopup({ className, side, align = 'start', sideOffset = 4, alignOffs
 // shares this one class list, so a checkbox item or a submenu trigger lines up with a plain item.
 const menuItemVariants = cva(
   [
-    'flex cursor-default items-center gap-2 rounded-sm px-3 py-2 text-sm text-(--menu-item-ink) select-none',
+    'flex cursor-default items-center gap-2 rounded-sm px-3 py-2 text-(--menu-item-ink) select-none',
+    typeScale.label,
     'data-highlighted:bg-(--menu-item) data-highlighted:text-(--menu-item-fg)',
     'data-popup-open:bg-(--menu-item) data-popup-open:text-(--menu-item-fg)',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:opacity-50',
@@ -145,7 +147,7 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
     <MenuPrimitive.GroupLabel
       data-slot="menu-group-label"
       {...props}
-      className={cn('px-3 py-1.5 text-xs font-medium text-muted-foreground select-none', className)}
+      className={cn(typeScale.caption, 'px-3 py-1.5 font-medium text-muted-foreground select-none', className)}
     />
   );
 }
@@ -192,7 +194,7 @@ function MenuShortcut({ className, ...props }: ComponentProps<'span'>) {
     <span
       data-slot="menu-shortcut"
       {...props}
-      className={cn('ms-auto ps-4 text-xs tracking-widest text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'ms-auto ps-4 tracking-widest text-muted-foreground', className)}
     />
   );
 }

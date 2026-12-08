@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `min-w` equals the height, so a single character sits in a square key.
 const kbdVariants = cva(
@@ -12,8 +13,8 @@ const kbdVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-5 min-w-5 px-1 text-xs',
-        md: 'h-6 min-w-6 px-1.5 text-sm',
+        sm: ['h-5 min-w-5 px-1', typeScale.caption],
+        md: ['h-6 min-w-6 px-1.5', typeScale.label],
       },
     },
     defaultVariants: {
@@ -37,7 +38,7 @@ function KbdGroup({ className, ...props }: KbdGroupProps) {
     <kbd
       data-slot="kbd-group"
       {...props}
-      className={cn('inline-flex items-center gap-1 font-sans text-xs text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'inline-flex items-center gap-1 font-sans text-muted-foreground', className)}
     />
   );
 }

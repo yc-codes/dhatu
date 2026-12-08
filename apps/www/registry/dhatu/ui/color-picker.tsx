@@ -3,6 +3,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ChangeEvent, type ComponentProps, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Heights match Input and Button, so the control lines up cleanly in a form row.
 const colorPickerVariants = cva(
@@ -16,9 +17,9 @@ const colorPickerVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-8 gap-1.5 px-1.5 text-xs [--color-swatch:--spacing(5)]',
-        md: 'h-9 gap-2 px-1.5 text-sm [--color-swatch:--spacing(6)]',
-        lg: 'h-11 gap-2.5 px-2 text-base [--color-swatch:--spacing(7)]',
+        sm: ['h-8 gap-1.5 px-1.5 [--color-swatch:--spacing(5)]', typeScale.caption],
+        md: ['h-9 gap-2 px-1.5 [--color-swatch:--spacing(6)]', typeScale.bodySmall],
+        lg: ['h-11 gap-2.5 px-2 [--color-swatch:--spacing(7)]', typeScale.body],
       },
     },
     defaultVariants: {

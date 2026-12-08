@@ -1,10 +1,11 @@
 import { Progress as Primitive } from '@base-ui/react/progress';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Both axes are set on the root and reach the track and the indicator through local variables:
 // `intent` sets the bar colour (--progress) and `size` sets its thickness (--progress-height).
-const progressVariants = cva('grid w-full grid-cols-[1fr_auto] gap-2 text-sm', {
+const progressVariants = cva(['grid w-full grid-cols-[1fr_auto] gap-2', typeScale.label], {
   variants: {
     intent: {
       primary: '[--progress:var(--primary)]',

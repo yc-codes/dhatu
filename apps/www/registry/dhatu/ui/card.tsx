@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets one padding variable on the root. The header, content and footer all read it, so the
 // parts stay aligned with each other at every size.
@@ -59,7 +60,13 @@ function CardTitle({ className, children, ...props }: CardTitleProps) {
 type CardDescriptionProps = ComponentProps<'p'>;
 
 function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return <p data-slot="card-description" {...props} className={cn('text-sm text-muted-foreground', className)} />;
+  return (
+    <p
+      data-slot="card-description"
+      {...props}
+      className={cn(typeScale.bodySmall, 'text-muted-foreground', className)}
+    />
+  );
 }
 
 type CardActionProps = ComponentProps<'div'>;

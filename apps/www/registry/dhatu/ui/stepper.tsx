@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // The list numbers its own steps with a CSS counter, so items never need an index prop.
 // `orientation` is mostly geometry, so it is passed down as variables: where the connector line
@@ -23,9 +24,9 @@ const stepperVariants = cva('group/stepper flex [counter-reset:step]', {
       ],
     },
     size: {
-      sm: '[--stepper-marker:--spacing(6)] [--stepper-description:var(--text-xs)] text-sm',
-      md: '[--stepper-marker:--spacing(8)] [--stepper-description:var(--text-xs)] text-sm',
-      lg: '[--stepper-marker:--spacing(10)] [--stepper-description:var(--text-sm)] text-base',
+      sm: ['[--stepper-marker:--spacing(6)] [--stepper-description:var(--dhatu-caption)]', typeScale.label],
+      md: ['[--stepper-marker:--spacing(8)] [--stepper-description:var(--dhatu-caption)]', typeScale.label],
+      lg: ['[--stepper-marker:--spacing(10)] [--stepper-description:var(--dhatu-body-small)]', typeScale.body],
     },
   },
   defaultVariants: {

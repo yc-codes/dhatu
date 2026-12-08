@@ -2,6 +2,7 @@ import { Avatar as Primitive } from '@base-ui/react/avatar';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // The text size is set on the root with the box size, so the fallback's initials scale with it.
 const avatarVariants = cva(
@@ -9,9 +10,9 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
-        sm: 'size-7 text-xs',
-        md: 'size-9 text-sm',
-        lg: 'size-11 text-base',
+        sm: ['size-7', typeScale.caption],
+        md: ['size-9', typeScale.label],
+        lg: ['size-11', typeScale.body],
         xl: 'size-14 text-lg',
       },
       shape: {

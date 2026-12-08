@@ -1,7 +1,7 @@
 import { Select as Primitive } from '@base-ui/react/select';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { typography } from '@/registry/dhatu/lib/foundations';
+import { typeScale, typography } from '@/registry/dhatu/lib/foundations';
 
 const Select = Primitive.Root;
 
@@ -10,7 +10,7 @@ const selectTriggerVariants = cva(
   [
     'inline-flex min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-transparent text-foreground shadow-xs select-none',
     'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-    'pointer-coarse:text-base',
+    'pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
     'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
@@ -99,7 +99,8 @@ function SelectItem({ className, ...props }: SelectItemProps) {
       data-slot="select-item"
       {...props}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
+        typeScale.label,
+        'relative flex cursor-default items-center gap-2 rounded-sm py-2 ps-3 pe-8 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-selected:font-semibold',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
@@ -152,7 +153,7 @@ function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
     <Primitive.GroupLabel
       data-slot="select-group-label"
       {...props}
-      className={cn('px-3 py-1.5 text-xs font-medium text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'px-3 py-1.5 font-medium text-muted-foreground', className)}
     />
   );
 }

@@ -12,9 +12,9 @@ const toggleGroupVariants = cva('inline-flex flex-wrap gap-1 data-[orientation=v
       ghost: '',
     },
     size: {
-      sm: '[--toggle-h:--spacing(8)] [--toggle-px:--spacing(2.5)] [--toggle-text:var(--text-sm)]',
-      md: '[--toggle-h:--spacing(9)] [--toggle-px:--spacing(3)] [--toggle-text:var(--text-sm)]',
-      lg: '[--toggle-h:--spacing(11)] [--toggle-px:--spacing(4)] [--toggle-text:var(--text-base)]',
+      sm: '[--toggle-h:--spacing(8)] [--toggle-px:--spacing(2.5)] [--toggle-text:var(--dhatu-label)]',
+      md: '[--toggle-h:--spacing(9)] [--toggle-px:--spacing(3)] [--toggle-text:var(--dhatu-label)]',
+      lg: '[--toggle-h:--spacing(11)] [--toggle-px:--spacing(4)] [--toggle-text:var(--dhatu-body)]',
     },
   },
   defaultVariants: {
@@ -41,7 +41,7 @@ function ToggleItem({ className, ...props }: ToggleItemProps) {
       {...props}
       className={cn(
         'inline-flex min-h-(--toggle-h,--spacing(9)) shrink-0 items-center justify-center gap-1.5 rounded-md px-(--toggle-px,--spacing(3))',
-        'text-(length:--toggle-text,var(--text-sm)) whitespace-nowrap select-none',
+        'text-(length:--toggle-text,var(--dhatu-label)) whitespace-nowrap select-none',
         'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-pressed:not-data-disabled:bg-muted data-pressed:bg-primary data-pressed:text-primary-foreground',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',

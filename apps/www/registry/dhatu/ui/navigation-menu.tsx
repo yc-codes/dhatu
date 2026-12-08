@@ -1,5 +1,6 @@
 import { NavigationMenu as Primitive } from '@base-ui/react/navigation-menu';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 type NavigationMenuProps = Primitive.Root.Props;
 
@@ -31,7 +32,8 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
       data-slot="navigation-menu-trigger"
       {...props}
       className={cn(
-        'inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium whitespace-nowrap select-none',
+        typeScale.label,
+        'inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md px-3 font-medium whitespace-nowrap select-none',
         'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:not-data-popup-open:bg-muted',
         'data-popup-open:bg-accent data-popup-open:text-accent-foreground',
@@ -95,7 +97,8 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
       data-slot="navigation-menu-link"
       {...props}
       className={cn(
-        'flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm font-medium',
+        typeScale.label,
+        'flex flex-col gap-0.5 rounded-md px-3 py-2 font-medium',
         'transition-[color,background-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-aria-[current=page]:bg-muted',
         'aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground',

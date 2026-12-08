@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the text size, which links inherit, and the link padding through two variables.
 // `ghost` drops the padding along with the panel, so the links line up with the column it sits in.
@@ -11,8 +12,8 @@ const sidebarVariants = cva('flex flex-col gap-4 text-sidebar-foreground', {
       ghost: '',
     },
     size: {
-      sm: '[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(1.5)] text-xs',
-      md: '[--sidebar-link-px:--spacing(2.5)] [--sidebar-link-py:--spacing(2)] text-sm',
+      sm: ['[--sidebar-link-px:--spacing(2)] [--sidebar-link-py:--spacing(1.5)]', typeScale.caption],
+      md: ['[--sidebar-link-px:--spacing(2.5)] [--sidebar-link-py:--spacing(2)]', typeScale.label],
     },
   },
   defaultVariants: {
@@ -56,7 +57,7 @@ function SidebarLabel({ className, ...props }: SidebarLabelProps) {
     <div
       data-slot="sidebar-label"
       {...props}
-      className={cn('mb-1 px-(--sidebar-link-px) text-xs font-semibold text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'mb-1 px-(--sidebar-link-px) font-semibold text-muted-foreground', className)}
     />
   );
 }
@@ -91,8 +92,9 @@ function SidebarBadge({ className, ...props }: SidebarBadgeProps) {
       data-slot="sidebar-badge"
       {...props}
       className={cn(
+        typeScale.caption,
         'ms-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-sidebar-border bg-sidebar px-1.5',
-        'text-xs font-medium text-sidebar-foreground tabular-nums',
+        'font-medium text-sidebar-foreground tabular-nums',
         className,
       )}
     />

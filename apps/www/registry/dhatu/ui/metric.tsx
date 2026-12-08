@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the padding here and the value's font size through --metric-value, which MetricValue reads.
 const metricVariants = cva('grid gap-2 rounded-xl border border-border bg-card text-card-foreground', {
@@ -25,7 +26,7 @@ function Metric({ className, size, ...props }: MetricProps) {
 type MetricLabelProps = ComponentProps<'dt'>;
 
 function MetricLabel({ className, ...props }: MetricLabelProps) {
-  return <dt data-slot="metric-label" {...props} className={cn('text-sm text-muted-foreground', className)} />;
+  return <dt data-slot="metric-label" {...props} className={cn(typeScale.label, 'text-muted-foreground', className)} />;
 }
 
 type MetricValueProps = ComponentProps<'dd'>;
@@ -43,7 +44,8 @@ function MetricValue({ className, ...props }: MetricValueProps) {
 // Plain text on the card surface, so the intents are the ones whose colour passes AA as text.
 const metricDeltaVariants = cva(
   [
-    'inline-flex w-fit items-center gap-1 text-sm font-medium tabular-nums',
+    'inline-flex w-fit items-center gap-1 font-medium tabular-nums',
+    typeScale.label,
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
   {
@@ -69,7 +71,13 @@ function MetricDelta({ className, intent, ...props }: MetricDeltaProps) {
 type MetricDescriptionProps = ComponentProps<'dd'>;
 
 function MetricDescription({ className, ...props }: MetricDescriptionProps) {
-  return <dd data-slot="metric-description" {...props} className={cn('text-sm text-muted-foreground', className)} />;
+  return (
+    <dd
+      data-slot="metric-description"
+      {...props}
+      className={cn(typeScale.bodySmall, 'text-muted-foreground', className)}
+    />
+  );
 }
 
 export {

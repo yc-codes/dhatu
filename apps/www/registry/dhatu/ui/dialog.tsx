@@ -2,6 +2,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const Dialog = DialogPrimitive.Root;
 
@@ -108,7 +109,7 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
     <DialogPrimitive.Description
       data-slot="dialog-description"
       {...props}
-      className={cn('text-sm text-muted-foreground', className)}
+      className={cn(typeScale.bodySmall, 'text-muted-foreground', className)}
     />
   );
 }

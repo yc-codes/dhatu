@@ -1,6 +1,7 @@
 import { Accordion as Primitive } from '@base-ui/react/accordion';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the text size, which the trigger and panel inherit, and one variable for their
 // vertical padding. `variant` moves the border from the root to each item (`separated`), which a
@@ -13,9 +14,9 @@ const accordionVariants = cva('group/accordion w-full', {
       ghost: 'divide-y divide-border',
     },
     size: {
-      sm: '[--accordion-py:--spacing(2)] text-sm',
-      md: '[--accordion-py:--spacing(3)] text-sm',
-      lg: '[--accordion-py:--spacing(4)] text-base',
+      sm: ['[--accordion-py:--spacing(2)]', typeScale.bodySmall],
+      md: ['[--accordion-py:--spacing(3)]', typeScale.bodySmall],
+      lg: ['[--accordion-py:--spacing(4)]', typeScale.body],
     },
   },
   defaultVariants: {

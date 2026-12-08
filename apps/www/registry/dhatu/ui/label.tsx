@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 type LabelProps = ComponentProps<'label'>;
 
@@ -14,7 +15,8 @@ function Label({ className, ...props }: LabelProps) {
       data-slot="label"
       {...props}
       className={cn(
-        'flex w-fit items-center gap-2 text-sm font-medium text-foreground select-none',
+        typeScale.label,
+        'flex w-fit items-center gap-2 font-medium text-foreground select-none',
         'has-[:disabled]:cursor-not-allowed has-[:disabled]:text-foreground/50',
         'has-[+:disabled,+[data-disabled]]:cursor-not-allowed has-[+:disabled,+[data-disabled]]:opacity-50',
         'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',

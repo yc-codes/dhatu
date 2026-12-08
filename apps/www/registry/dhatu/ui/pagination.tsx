@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Both axes are set on the nav and read by the links through local variables: `size` gives the
 // link its minimum box and padding, and `variant` gives the current page its three colours.
@@ -14,9 +15,9 @@ const paginationVariants = cva('flex flex-wrap items-center gap-1', {
         '[--pagination-current-bg:transparent] [--pagination-current-border:var(--primary)] [--pagination-current-fg:var(--primary)]',
     },
     size: {
-      sm: '[--pagination-px:--spacing(1.5)] [--pagination-size:--spacing(8)] text-sm',
-      md: '[--pagination-px:--spacing(2)] [--pagination-size:--spacing(9)] text-sm',
-      lg: '[--pagination-px:--spacing(3)] [--pagination-size:--spacing(11)] text-base',
+      sm: ['[--pagination-px:--spacing(1.5)] [--pagination-size:--spacing(8)]', typeScale.label],
+      md: ['[--pagination-px:--spacing(2)] [--pagination-size:--spacing(9)]', typeScale.label],
+      lg: ['[--pagination-px:--spacing(3)] [--pagination-size:--spacing(11)]', typeScale.body],
     },
   },
   defaultVariants: {

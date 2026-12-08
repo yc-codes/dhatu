@@ -2,6 +2,7 @@
 
 import { type ComponentProps, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '@/registry/dhatu/ui/dialog';
 
@@ -95,14 +96,19 @@ function Gallery({
             {image.caption && (
               <p
                 data-slot="lightbox-caption"
-                className="border-t border-border bg-popover/90 px-3 py-2 text-xs text-muted-foreground"
+                className={cn(
+                  typeScale.caption,
+                  'border-t border-border bg-popover/90 px-3 py-2 text-muted-foreground',
+                )}
               >
                 {image.caption}
               </p>
             )}
           </div>
         ) : (
-          <p className="py-8 text-center text-sm text-muted-foreground">{labels?.empty ?? 'No images'}</p>
+          <p className={cn(typeScale.bodySmall, 'py-8 text-center text-muted-foreground')}>
+            {labels?.empty ?? 'No images'}
+          </p>
         )}
 
         {images.length > 1 && (
@@ -159,7 +165,7 @@ function Gallery({
                 </svg>
                 {labels?.previous ?? 'Previous'}
               </Button>
-              <span aria-live="polite" className="px-1 text-sm text-muted-foreground tabular-nums">
+              <span aria-live="polite" className={cn(typeScale.bodySmall, 'px-1 text-muted-foreground tabular-nums')}>
                 {current + 1} / {images.length}
               </span>
               <Button

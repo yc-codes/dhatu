@@ -1,6 +1,7 @@
 import { Autocomplete as Primitive } from '@base-ui/react/autocomplete';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // The parts and their classes mirror Combobox, so the two fields look the same side by side. The
 // difference is the value: here it is the text in the input, and the list only suggests ways to
@@ -35,7 +36,7 @@ const autocompleteInputVariants = cva(
   [
     'w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
     'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-    'placeholder:text-muted-foreground pointer-coarse:text-base',
+    'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
     'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
@@ -44,9 +45,9 @@ const autocompleteInputVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-8 ps-2.5 pe-[calc(--spacing(2.5)+var(--autocomplete-clear,0px))] text-sm',
-        md: 'h-9 ps-3 pe-[calc(--spacing(3)+var(--autocomplete-clear,0px))] text-sm',
-        lg: 'h-11 ps-4 pe-[calc(--spacing(4)+var(--autocomplete-clear,0px))] text-base',
+        sm: ['h-8 ps-2.5 pe-[calc(--spacing(2.5)+var(--autocomplete-clear,0px))]', typeScale.bodySmall],
+        md: ['h-9 ps-3 pe-[calc(--spacing(3)+var(--autocomplete-clear,0px))]', typeScale.bodySmall],
+        lg: ['h-11 ps-4 pe-[calc(--spacing(4)+var(--autocomplete-clear,0px))]', typeScale.body],
       },
     },
     defaultVariants: {
@@ -110,7 +111,8 @@ function AutocompleteItem({ className, ...props }: AutocompleteItemProps) {
       data-slot="autocomplete-item"
       {...props}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm px-3 py-2 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+        typeScale.label,
+        'relative flex cursor-default items-center gap-2 rounded-sm px-3 py-2 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
@@ -131,7 +133,7 @@ function AutocompleteGroupLabel({ className, ...props }: AutocompleteGroupLabelP
     <Primitive.GroupLabel
       data-slot="autocomplete-group-label"
       {...props}
-      className={cn('px-3 py-1.5 text-xs font-medium text-muted-foreground', className)}
+      className={cn(typeScale.caption, 'px-3 py-1.5 font-medium text-muted-foreground', className)}
     />
   );
 }
@@ -143,7 +145,7 @@ function AutocompleteEmpty({ className, ...props }: AutocompleteEmptyProps) {
     <Primitive.Empty
       data-slot="autocomplete-empty"
       {...props}
-      className={cn('px-3 py-2 text-sm text-muted-foreground empty:hidden', className)}
+      className={cn(typeScale.bodySmall, 'px-3 py-2 text-muted-foreground empty:hidden', className)}
     />
   );
 }
@@ -157,7 +159,11 @@ function AutocompleteStatus({ className, ...props }: AutocompleteStatusProps) {
     <Primitive.Status
       data-slot="autocomplete-status"
       {...props}
-      className={cn('flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground empty:hidden', className)}
+      className={cn(
+        typeScale.bodySmall,
+        'flex items-center gap-2 px-3 py-2 text-muted-foreground empty:hidden',
+        className,
+      )}
     />
   );
 }

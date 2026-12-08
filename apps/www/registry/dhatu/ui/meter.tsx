@@ -1,10 +1,11 @@
 import { Meter as Primitive } from '@base-ui/react/meter';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // The same model as Progress. Both axes are set on the root and reach the track and the indicator
 // through local variables: `intent` sets the bar colour (--meter) and `size` its thickness (--meter-height).
-const meterVariants = cva('grid w-full grid-cols-[1fr_auto] gap-2 text-sm', {
+const meterVariants = cva(['grid w-full grid-cols-[1fr_auto] gap-2', typeScale.label], {
   variants: {
     intent: {
       primary: '[--meter:var(--primary)]',

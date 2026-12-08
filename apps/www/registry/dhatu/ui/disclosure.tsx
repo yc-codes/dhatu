@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the text size, which the summary and content inherit, and one padding variable.
 // `variant` decides where that padding goes: `ghost` has no box to inset from, so it only pads
@@ -13,9 +14,9 @@ const disclosureVariants = cva('w-full rounded-md border', {
       ghost: 'border-transparent py-(--disclosure-pad)',
     },
     size: {
-      sm: '[--disclosure-pad:--spacing(2)] text-sm',
-      md: '[--disclosure-pad:--spacing(3)] text-sm',
-      lg: '[--disclosure-pad:--spacing(4)] text-base',
+      sm: ['[--disclosure-pad:--spacing(2)]', typeScale.bodySmall],
+      md: ['[--disclosure-pad:--spacing(3)]', typeScale.bodySmall],
+      lg: ['[--disclosure-pad:--spacing(4)]', typeScale.body],
     },
   },
   defaultVariants: {

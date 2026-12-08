@@ -2,13 +2,14 @@ import { Field as FieldPrimitive } from '@base-ui/react/field';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Padding and text size follow Input's scale. Text is 16px on touch devices at every size, as in Input.
 const textareaVariants = cva(
   [
     'field-sizing-content w-full min-w-0 rounded-md border border-input bg-transparent text-foreground shadow-xs',
     'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-    'placeholder:text-muted-foreground pointer-coarse:text-base',
+    'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
     'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
     'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
     'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
@@ -17,9 +18,9 @@ const textareaVariants = cva(
   {
     variants: {
       size: {
-        sm: 'min-h-16 px-2.5 py-1.5 text-sm',
-        md: 'min-h-20 px-3 py-2 text-sm',
-        lg: 'min-h-24 px-4 py-2.5 text-base',
+        sm: ['min-h-16 px-2.5 py-1.5', typeScale.bodySmall],
+        md: ['min-h-20 px-3 py-2', typeScale.bodySmall],
+        lg: ['min-h-24 px-4 py-2.5', typeScale.body],
       },
     },
     defaultVariants: {

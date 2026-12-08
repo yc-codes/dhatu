@@ -1,6 +1,7 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // The hover and pressed looks are ToggleItem's, so a lone Toggle and one in a ToggleGroup match.
 // `variant` only decides whether the border shows at rest; `size` uses the form control heights.
@@ -20,9 +21,9 @@ const toggleVariants = cva(
         outline: 'border-border data-pressed:border-transparent',
       },
       size: {
-        sm: 'h-8 px-2.5 text-sm',
-        md: 'h-9 px-3 text-sm',
-        lg: 'h-11 px-4 text-base',
+        sm: ['h-8 px-2.5', typeScale.label],
+        md: ['h-9 px-3', typeScale.label],
+        lg: ['h-11 px-4', typeScale.body],
       },
     },
     defaultVariants: {

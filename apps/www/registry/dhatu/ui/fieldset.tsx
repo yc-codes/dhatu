@@ -1,5 +1,6 @@
 import { Fieldset as FieldsetPrimitive } from '@base-ui/react/fieldset';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 type FieldsetProps = FieldsetPrimitive.Root.Props;
 
@@ -21,7 +22,7 @@ function FieldsetLegend({ className, ...props }: FieldsetLegendProps) {
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
       {...props}
-      className={cn('text-base font-medium text-foreground data-disabled:opacity-50', className)}
+      className={cn(typeScale.body, 'font-medium text-foreground data-disabled:opacity-50', className)}
     />
   );
 }

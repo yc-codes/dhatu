@@ -852,7 +852,7 @@
       "title": "Badge",
       "description": "A small label for a status, count or category. The same two axes as Button: variant (solid, soft, outline) and intent (neutral, primary, destructive, success, warning).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -875,7 +875,8 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Separator } from '@/components/ui/separator'`.\n\n- Horizontal by default. Pass `orientation=\"vertical\"` inside a flex row; it stretches to the row's height.\n- Use spacing, not a separator, when the groups are already visually distinct.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/separator.md"
+      "docs": "Import: `import { Separator } from '@/components/ui/separator'`.\n\n- Horizontal by default. Pass `orientation=\"vertical\"` inside a flex row; it stretches to the row's height.\n- Use spacing, not a separator, when the groups are already visually distinct.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/separator.md",
+      "registryDependencies": []
     },
     {
       "name": "input",
@@ -899,7 +900,7 @@
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content, with `size` (`sm`, `md`, `lg`) for padding, text size and starting height. Works on its own or inside Field.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -971,7 +972,7 @@
         }
       ],
       "docs": "Import: `import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'`.\n\n- Give every `TabsTab` and its `TabsPanel` the same `value`, and set `defaultValue` on `Tabs`.\n- `variant` goes on `TabsList`: `underline` for page sections, `pill` for a compact switcher.\n- Tabs switch content on one page. For links to different pages, render the tab as a link: `<TabsTab nativeButton={false} render={<Link href=\"...\" />} value=\"...\">`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/tabs.md",
-      "registryDependencies": ["@dhatu/tokens"]
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"]
     },
     {
       "name": "tooltip",
@@ -979,7 +980,7 @@
       "title": "Tooltip",
       "description": "A short text label that appears when an element is hovered or focused. Two popup variants (solid, outline).",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["overlays"],
       "files": [
         {
@@ -995,7 +996,7 @@
       "title": "Dialog",
       "description": "A modal window that asks for a decision or a small amount of input, with focus trapping, scroll locking and dismissal handled. Five popup sizes (sm, md, lg, xl, full) and a scrolling body part.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1011,7 +1012,7 @@
       "title": "Avatar",
       "description": "An image with an initials fallback. Two axes, size (sm, md, lg, xl) and shape (circle, square), plus AvatarGroup for an overlapping stack.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1027,7 +1028,7 @@
       "title": "Card",
       "description": "Groups related content on a surface. Two axes, variant (outline, elevated, soft, ghost) and size (sm, md, lg), with parts for the title, description, header action, content and footer.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1049,7 +1050,8 @@
         "@dhatu/input",
         "@dhatu/select",
         "@dhatu/empty-state",
-        "@dhatu/skeleton"
+        "@dhatu/skeleton",
+        "@dhatu/foundations"
       ],
       "categories": ["display"],
       "files": [
@@ -1090,7 +1092,7 @@
       "title": "Table",
       "description": "A semantic table for reports and lists. Three sizes (sm, md, lg) and three variants (lines, striped, grid) set on Table, plus a footer and a focusable scroll container.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1106,7 +1108,7 @@
       "title": "Breadcrumb",
       "description": "An ordered path to the current page, with separator and ellipsis parts and two sizes (sm, md).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1122,7 +1124,7 @@
       "title": "Pagination",
       "description": "Links between pages of a collection. Three variants for the current page (solid, soft, outline) and three sizes (sm, md, lg) set on Pagination, with previous, next and ellipsis parts.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1154,7 +1156,7 @@
       "title": "Alert",
       "description": "A titled notice. Two independent axes, intent (neutral, primary, destructive, success, warning) and variant (soft, outline, solid), plus an optional leading icon and an actions row.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["feedback"],
       "files": [
         {
@@ -1170,7 +1172,7 @@
       "title": "Progress",
       "description": "Shows how much of a task has finished. Set intent (primary, neutral, destructive, success, warning) and size (sm, md, lg) once on the root.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["feedback"],
       "files": [
         {
@@ -1202,7 +1204,7 @@
       "title": "Accordion",
       "description": "Collapsible sections with keyboard-operable headings. Three variants (outline, separated, ghost) and three sizes (sm, md, lg) set on Accordion; triggers draw a chevron that turns when open.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1234,7 +1236,7 @@
       "title": "Combobox",
       "description": "A text field that filters a list of choices as the user types. The input looks like an Input and takes `size` (`sm`, `md`, `lg`); parts cover clear and open buttons, the selected tick, groups and chips for multiple selection.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1250,7 +1252,7 @@
       "title": "Menu",
       "description": "A keyboard-navigable list of actions that opens from a button. Items take `intent` (neutral, destructive); also groups with labels, checkbox and radio items, submenus and shortcut hints.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1266,7 +1268,7 @@
       "title": "Popover",
       "description": "A small panel anchored to a button, for help text, short forms and filters. Three popup sizes (sm, md, lg) and an optional arrow.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1298,7 +1300,7 @@
       "title": "Metric",
       "description": "Pairs a report figure with its label, change and context. Metric takes size (sm, md, lg); MetricDelta takes intent (neutral, success, destructive).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1314,7 +1316,7 @@
       "title": "Empty State",
       "description": "Explains an empty collection and its next action. Three variants (outline, soft, ghost) and three sizes (sm, md, lg), with icon, title, description and actions parts.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["feedback"],
       "files": [
         {
@@ -1378,7 +1380,7 @@
       "title": "File Picker",
       "description": "A native file chooser with an inline input or drag-and-drop dropzone, a selected-file list, and three sizes.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1394,7 +1396,7 @@
       "title": "Color Picker",
       "description": "A native colour swatch with an optional editable hex field and preset swatches, in three sizes matching Input.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1410,7 +1412,7 @@
       "title": "Chart",
       "description": "A responsive chart for reports with an accessible data disclosure.",
       "dependencies": ["echarts@^6", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "files": [
         {
           "path": "registry/dhatu/ui/chart.tsx",
@@ -1426,7 +1428,7 @@
       "title": "Toast",
       "description": "Transient notifications. A toast's type (primary, success, warning, destructive) is shown as an accent bar, a toast can carry an action button, and the viewport has six positions.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/button", "@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/button", "@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["feedback"],
       "files": [
         {
@@ -1442,7 +1444,7 @@
       "title": "Sidebar",
       "description": "Groups persistent links to application sections. Two variants (outline, ghost) and two sizes (sm, md) set on Sidebar, with header, footer, icon and count badge support.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1458,7 +1460,7 @@
       "title": "Disclosure",
       "description": "Expands supplementary details inline, built on the native details element. Three variants (outline, soft, ghost) and three sizes (sm, md, lg).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["display"],
       "files": [
         {
@@ -1490,7 +1492,7 @@
       "title": "Drawer",
       "description": "A panel that slides in from an edge of the screen and closes with a swipe. `side` (right, left, top, bottom) on the root, three popup sizes (sm, md, lg), and header, body and footer parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["overlays"],
       "files": [
         {
@@ -1506,7 +1508,7 @@
       "title": "Calendar",
       "description": "A month grid for single dates, multiple dates and date ranges. Three sizes (sm, md, lg) and two variants (outline, ghost).",
       "dependencies": ["react-day-picker@^9", "class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1522,7 +1524,7 @@
       "title": "Signature Pad",
       "description": "A responsive drawing surface for capturing a handwritten mark.",
       "dependencies": ["signature_pad@^5"],
-      "registryDependencies": ["@dhatu/button", "@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/button", "@dhatu/tokens", "@dhatu/foundations"],
       "files": [
         {
           "path": "registry/dhatu/ui/signature-pad.tsx",
@@ -1538,7 +1540,7 @@
       "title": "Stepper",
       "description": "Shows progress through an ordered workflow. Horizontal or vertical, three sizes (sm, md, lg), numbered markers and a status (upcoming, current, complete) on each step.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1554,7 +1556,7 @@
       "title": "Toolbar",
       "description": "Groups related actions in one tab stop with arrow-key navigation. Two variants (outline, ghost) and three sizes (sm, md, lg) set on Toolbar, with button, link, group and separator parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1570,7 +1572,7 @@
       "title": "Rich Text Editor",
       "description": "A labeled rich text editing surface with a formatting toolbar.",
       "dependencies": ["@tiptap/react@^3", "@tiptap/starter-kit@^3", "@tiptap/pm@^3"],
-      "registryDependencies": ["@dhatu/toolbar", "@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/toolbar", "@dhatu/tokens", "@dhatu/foundations"],
       "files": [
         {
           "path": "registry/dhatu/ui/rich-text-editor.tsx",
@@ -1586,7 +1588,7 @@
       "title": "Lightbox",
       "description": "An image gallery in a focus-managed dialog with zoom and keyboard-operable navigation.",
       "dependencies": [],
-      "registryDependencies": ["@dhatu/dialog", "@dhatu/button", "@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/dialog", "@dhatu/button", "@dhatu/tokens", "@dhatu/foundations"],
       "files": [
         {
           "path": "registry/dhatu/ui/lightbox.tsx",
@@ -1602,7 +1604,7 @@
       "title": "Chip",
       "description": "A compact label for a filter or a selected value, with an optional remove button. Three axes: variant (outline, soft, solid), intent (neutral, primary, destructive, success, warning) and size (sm, md).",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1682,7 +1684,7 @@
       "title": "Slider",
       "description": "Choose a numeric value with a draggable thumb. Set size and intent on the root.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1698,7 +1700,7 @@
       "title": "Meter",
       "description": "Display a measurement within a known range. Supply a value and a label describing the measurement.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["feedback"],
       "files": [
         {
@@ -1730,7 +1732,7 @@
       "title": "Label",
       "description": "Name a form control by matching its id with the label’s htmlFor prop.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1746,7 +1748,7 @@
       "title": "Navigation Menu",
       "description": "Group navigation links into a popup. Render one shared popup alongside the list.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1762,7 +1764,7 @@
       "title": "Menubar",
       "description": "Place related menus in a keyboard-navigable bar. Compose each trigger with the Menu parts.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/menu", "@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/menu", "@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["navigation"],
       "files": [
         {
@@ -1778,7 +1780,7 @@
       "title": "Kbd",
       "description": "Display key names. Wrap the keys of a chord in KbdGroup.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["typography"],
       "files": [
         {
@@ -1810,7 +1812,7 @@
       "title": "Toggle",
       "description": "Switch an option between pressed and unpressed. Use defaultPressed for an initial selection.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["actions"],
       "files": [
         {
@@ -1842,7 +1844,7 @@
       "title": "Fieldset",
       "description": "Group related form controls under a visible legend.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {
@@ -1858,7 +1860,7 @@
       "title": "Autocomplete",
       "description": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@dhatu/tokens"],
+      "registryDependencies": ["@dhatu/tokens", "@dhatu/foundations"],
       "categories": ["forms"],
       "files": [
         {

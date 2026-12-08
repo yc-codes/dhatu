@@ -28,6 +28,8 @@ import { typography } from '@/lib/foundations';
 | `sectionTitle` | 1.25 / 1.75 | Semibold | Groups within a page |
 | `pageTitle` | 2 / 2.5 | Semibold | Main application heading |
 
+Each role sets a size, a line height and a weight. `typeScale` from the same file has the size and line height alone, for text that should keep the weight it inherits. Dhatu components use it, so changing a role's variables also changes the components.
+
 Select headings according to the document outline. Each role inherits the application's font family. For example, set `--dhatu-caption` and `--dhatu-caption-leading` in a workspace to customize supporting text. Installing foundations preserves the host palette.
 
 ## Compose a settings form

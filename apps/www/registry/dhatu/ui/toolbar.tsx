@@ -1,6 +1,7 @@
 import { Toolbar as Primitive } from '@base-ui/react/toolbar';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // `size` sets the text size, which items inherit, and the item height and padding through two
 // variables that ToolbarButton and ToolbarLink read. The heights match Button and Input.
@@ -12,9 +13,9 @@ const toolbarVariants = cva('inline-flex flex-wrap items-center gap-1 rounded-lg
       ghost: '',
     },
     size: {
-      sm: '[--toolbar-item-h:--spacing(8)] [--toolbar-item-px:--spacing(2.5)] text-sm',
-      md: '[--toolbar-item-h:--spacing(9)] [--toolbar-item-px:--spacing(3)] text-sm',
-      lg: '[--toolbar-item-h:--spacing(11)] [--toolbar-item-px:--spacing(4)] text-base',
+      sm: ['[--toolbar-item-h:--spacing(8)] [--toolbar-item-px:--spacing(2.5)]', typeScale.label],
+      md: ['[--toolbar-item-h:--spacing(9)] [--toolbar-item-px:--spacing(3)]', typeScale.label],
+      lg: ['[--toolbar-item-h:--spacing(11)] [--toolbar-item-px:--spacing(4)]', typeScale.body],
     },
   },
   defaultVariants: {

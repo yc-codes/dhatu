@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 const numberFieldVariants = cva('inline-flex flex-col', {
   variants: {
     size: {
-      sm: '[--number-field-h:--spacing(8)] [--number-field-px:--spacing(2.5)] [--number-field-text:var(--text-sm)]',
-      md: '[--number-field-h:--spacing(9)] [--number-field-px:--spacing(3)] [--number-field-text:var(--text-sm)]',
-      lg: '[--number-field-h:--spacing(11)] [--number-field-px:--spacing(4)] [--number-field-text:var(--text-base)]',
+      sm: '[--number-field-h:--spacing(8)] [--number-field-px:--spacing(2.5)] [--number-field-text:var(--dhatu-body-small)]',
+      md: '[--number-field-h:--spacing(9)] [--number-field-px:--spacing(3)] [--number-field-text:var(--dhatu-body-small)]',
+      lg: '[--number-field-h:--spacing(11)] [--number-field-px:--spacing(4)] [--number-field-text:var(--dhatu-body)]',
     },
   },
   defaultVariants: {
@@ -47,7 +47,7 @@ function NumberFieldInput({ className, ...props }: NumberFieldInputProps) {
       className={cn(
         'h-(--number-field-h) w-24 min-w-0 rounded-md border border-input bg-transparent px-(--number-field-px) text-center text-(length:--number-field-text) text-foreground tabular-nums shadow-xs',
         'transition-[border-color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
-        'placeholder:text-muted-foreground pointer-coarse:text-base',
+        'placeholder:text-muted-foreground pointer-coarse:text-(length:--dhatu-body) pointer-coarse:leading-(--dhatu-body-leading)',
         'focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring',
         'data-invalid:border-destructive data-invalid:focus-visible:outline-destructive',
         'aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',

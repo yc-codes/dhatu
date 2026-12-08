@@ -1,6 +1,7 @@
 import { Menubar as MenubarPrimitive } from '@base-ui/react/menubar';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { MenuTrigger, type MenuTriggerProps } from '@/registry/dhatu/ui/menu';
 
 // A bordered bar of menu triggers, framed like an outline Toolbar. `size` sets the text size, which
@@ -11,8 +12,8 @@ const menubarVariants = cva(
   {
     variants: {
       size: {
-        sm: '[--menubar-item-h:--spacing(8)] [--menubar-item-px:--spacing(2.5)] text-sm',
-        md: '[--menubar-item-h:--spacing(9)] [--menubar-item-px:--spacing(3)] text-sm',
+        sm: ['[--menubar-item-h:--spacing(8)] [--menubar-item-px:--spacing(2.5)]', typeScale.label],
+        md: ['[--menubar-item-h:--spacing(9)] [--menubar-item-px:--spacing(3)]', typeScale.label],
       },
     },
     defaultVariants: {

@@ -2,6 +2,7 @@ import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 const swipeDirections = { right: 'right', left: 'left', top: 'up', bottom: 'down' } as const;
 
@@ -127,7 +128,7 @@ function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
     <DrawerPrimitive.Description
       data-slot="drawer-description"
       {...props}
-      className={cn('text-sm text-muted-foreground', className)}
+      className={cn(typeScale.bodySmall, 'text-muted-foreground', className)}
     />
   );
 }

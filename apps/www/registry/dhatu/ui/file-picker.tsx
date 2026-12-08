@@ -3,6 +3,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ChangeEvent, type ComponentProps, type DragEvent, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Heights match Input and Button in `input` mode; `dropzone` renders a larger drag-and-drop target.
 const filePickerVariants = cva(
@@ -21,9 +22,9 @@ const filePickerVariants = cva(
           'grid cursor-pointer justify-items-center gap-1.5 border-dashed p-(--file-picker-padding) text-center hover:not-disabled:border-foreground/30 hover:not-disabled:bg-muted/40 data-dragging:border-primary data-dragging:bg-primary/5',
       },
       size: {
-        sm: '[--file-picker-height:--spacing(8)] [--file-picker-padding:--spacing(4)] text-sm',
-        md: '[--file-picker-height:--spacing(9)] [--file-picker-padding:--spacing(6)] text-sm',
-        lg: '[--file-picker-height:--spacing(11)] [--file-picker-padding:--spacing(8)] text-base',
+        sm: ['[--file-picker-height:--spacing(8)] [--file-picker-padding:--spacing(4)]', typeScale.bodySmall],
+        md: ['[--file-picker-height:--spacing(9)] [--file-picker-padding:--spacing(6)]', typeScale.bodySmall],
+        lg: ['[--file-picker-height:--spacing(11)] [--file-picker-padding:--spacing(8)]', typeScale.body],
       },
     },
     defaultVariants: {
@@ -34,9 +35,9 @@ const filePickerVariants = cva(
 );
 
 const triggerPadding = {
-  sm: 'px-2.5 text-sm',
-  md: 'px-3 text-sm',
-  lg: 'px-4 text-base',
+  sm: `px-2.5 ${typeScale.label}`,
+  md: `px-3 ${typeScale.label}`,
+  lg: `px-4 ${typeScale.body}`,
 } as const;
 
 function matchesAccept(file: File, accept?: string): boolean {
@@ -208,7 +209,11 @@ function FilePicker({
             <span className="pointer-events-none font-medium">
               {placeholder ?? (multiple ? 'Drop files here or click to browse' : 'Drop a file here or click to browse')}
             </span>
-            {accept && <span className="pointer-events-none text-xs text-muted-foreground">Accepted: {accept}</span>}
+            {accept && (
+              <span className={cn(typeScale.caption, 'pointer-events-none text-muted-foreground')}>
+                Accepted: {accept}
+              </span>
+            )}
           </button>
         ) : (
           <>
@@ -288,10 +293,13 @@ function FilePicker({
               <li
                 key={`${key}-${occurrence}`}
                 data-slot="file-picker-item"
-                className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-1.5 text-sm"
+                className={cn(
+                  typeScale.bodySmall,
+                  'flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-1.5',
+                )}
               >
                 <span className="min-w-0 truncate font-medium">{file.name}</span>
-                <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+                <span className={cn(typeScale.caption, 'ms-auto shrink-0 text-muted-foreground tabular-nums')}>
                   {formatBytes(file.size)}
                 </span>
                 <button

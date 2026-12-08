@@ -13,6 +13,7 @@ import { type EChartsCoreOption, init, use } from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 use([
   BarChart,
@@ -161,17 +162,17 @@ function Chart({
   return (
     <figure data-slot="chart" className={cn(chartVariants({ variant }), className)}>
       <figcaption className="grid gap-0.5">
-        <span data-slot="chart-title" className="text-base font-semibold tracking-tight">
+        <span data-slot="chart-title" className={cn(typeScale.body, 'font-semibold tracking-tight')}>
           {title}
         </span>
         {description && (
-          <span data-slot="chart-description" className="text-sm text-muted-foreground">
+          <span data-slot="chart-description" className={cn(typeScale.bodySmall, 'text-muted-foreground')}>
             {description}
           </span>
         )}
       </figcaption>
       <div data-slot="chart-viewport" ref={viewport} role="img" aria-label={title} className="h-64 w-full min-w-0" />
-      <details data-slot="chart-data" className="group border-t border-border pt-3 text-sm">
+      <details data-slot="chart-data" className={cn(typeScale.bodySmall, 'group border-t border-border pt-3')}>
         <summary className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm font-medium text-muted-foreground transition-[color] duration-(--dhatu-duration) ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
           {dataLabel}
         </summary>

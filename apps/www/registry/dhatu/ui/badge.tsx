@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Same two-axis model as Button. `intent` sets three local colours: the fill (--badge), the text
 // that sits on the fill (--badge-fg) and the text used on a tint or on the page (--badge-ink).
@@ -9,7 +10,8 @@ import { cn } from '@/lib/utils';
 const badgeVariants = cva(
   [
     'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border px-2 py-0.5',
-    'text-xs font-medium tabular-nums whitespace-nowrap text-(--badge-text)',
+    typeScale.caption,
+    'font-medium tabular-nums whitespace-nowrap text-(--badge-text)',
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
   ],
   {

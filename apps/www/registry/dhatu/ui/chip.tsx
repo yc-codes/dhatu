@@ -2,6 +2,7 @@ import { Button as Primitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 // Same colour model as Badge: `intent` sets --chip, --chip-fg and --chip-ink, and `variant` decides
 // which of them are painted. `size` also sets --chip-remove, the diameter of the remove button.
@@ -27,8 +28,8 @@ const chipVariants = cva(
           '[--chip:var(--warning)] [--chip-fg:var(--warning-foreground)] [--chip-ink:color-mix(in_oklab,var(--warning)_50%,var(--foreground))]',
       },
       size: {
-        sm: 'h-6 px-2 text-xs [--chip-remove:--spacing(4)]',
-        md: 'h-7 px-2.5 text-sm [--chip-remove:--spacing(5)]',
+        sm: ['h-6 px-2 [--chip-remove:--spacing(4)]', typeScale.caption],
+        md: ['h-7 px-2.5 [--chip-remove:--spacing(5)]', typeScale.label],
       },
     },
     defaultVariants: {

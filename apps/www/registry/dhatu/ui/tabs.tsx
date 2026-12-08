@@ -1,6 +1,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 
 type TabsProps = TabsPrimitive.Root.Props;
 
@@ -77,7 +78,8 @@ function TabsTab({ className, ...props }: TabsTabProps) {
       data-slot="tabs-tab"
       {...props}
       className={cn(
-        'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground select-none',
+        typeScale.label,
+        'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-3 font-medium whitespace-nowrap text-muted-foreground select-none',
         'transition-[color] duration-(--dhatu-duration) ease-out motion-reduce:transition-none',
         'hover:not-data-disabled:text-foreground data-active:text-foreground',
         'focus-visible:outline-2 focus-visible:outline-ring',
