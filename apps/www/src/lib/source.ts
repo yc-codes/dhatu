@@ -2,6 +2,7 @@ import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { inlineApiReference } from './api-reference';
 import { inlineExamples } from './examples';
 import { docsRoute } from './shared';
 
@@ -28,5 +29,5 @@ export const source = loader({
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
-${await inlineExamples(await page.data.getText('processed'))}`,
+${inlineApiReference(await inlineExamples(await page.data.getText('processed')))}`,
 });

@@ -21,12 +21,13 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 1. Source goes in `apps/www/registry/dhatu/ui/<name>.tsx`. Import `cn` from `@/lib/utils` and sibling components from `@/registry/dhatu/ui/<name>`.
 2. Add the item to `apps/www/registry.json` with `title`, `description`, `dependencies`, `registryDependencies` and a short `docs` note.
 3. Add examples in `registry/dhatu/examples/<name>-<case>.tsx` and register them in `examples/index.ts`.
-4. Add `content/docs/components/<name>.mdx` and list it in `components/meta.json`. Show examples with `<ComponentPreview name="..." />`. A component with more than one part gets an `## Anatomy` section after `## Usage`: a bare JSX tree of every exported part.
+4. Add `content/docs/components/<name>.mdx` and list it in `components/meta.json`. Show examples with `<ComponentPreview name="..." />`. A component with more than one part gets an `## Anatomy` section after `## Usage`: a bare JSX tree of every exported part. Under `## API`, add `### Props` with `<ApiReference name="<name>" />`; its tables are generated from the types by `scripts/build-api.ts`, so describe a prop with a JSDoc comment on its declaration, not in the page.
 5. Run `bun run build`.
 
 ## Component rules
 
 - **Tokens only.** No raw colours, no `dark:` colour overrides. Use semantic tokens (`bg-primary`, `text-muted-foreground`). New tokens go in `registry.json` (both the `theme` and `tokens` items), then run `bun run registry:build`.
+- **Text sizes come from the type scale.** Use `typeScale.caption`, `.label`, `.bodySmall` or `.body` from `@/registry/dhatu/lib/foundations`, not `text-xs`, `text-sm` or `text-base`, and list `@dhatu/foundations` in `registryDependencies`. `typeScale` sets size and line height only; an explicit `leading-*` on the same element must be merged after it with `cn()`.
 - **One prop, one job.** Keep axes independent (Button: `variant` for emphasis, `intent` for meaning). Avoid compound variants.
 - **No `'use client'` unless the file uses hooks.** Exports such as `buttonVariants` must be callable from server components.
 - **Base classes must not conflict with variant classes.** Variant helpers are also used without `cn()`, where nothing resolves the conflict.
@@ -37,4 +38,4 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 - **Overlays use `z-(--dhatu-layer-overlay)`.** One shared layer; portal order decides what is on top. A component that uses a motion or layer token lists `@dhatu/tokens` in `registryDependencies`.
 - **Accessibility comes from Base UI.** Do not reimplement focus management, keyboard handling or ARIA wiring.
 - **Colour pairs must meet WCAG AA** (4.5:1) in light and dark.
-- `src/styles/dhatu.css` and `public/r/` are generated. Never edit them by hand.
+- `src/styles/dhatu.css`, `src/generated/` and `public/r/` are generated. Never edit them by hand.

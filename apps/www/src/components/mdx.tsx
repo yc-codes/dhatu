@@ -2,6 +2,7 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { type ComponentProps, isValidElement, type ReactNode } from 'react';
+import { ApiReference } from '@/components/api-reference';
 import { ComponentPreview } from '@/components/component-preview';
 import { InstallCommand } from '@/components/install-command';
 
@@ -25,6 +26,7 @@ function DocsCodeBlock(props: ComponentProps<'pre'>) {
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    ApiReference,
     ComponentPreview,
     pre: DocsCodeBlock,
     Tab,

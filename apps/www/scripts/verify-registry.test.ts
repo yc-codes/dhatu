@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import meta from '../content/docs/components/meta.json';
 import registry from '../registry.json';
+import apiReference from '../src/generated/api-reference.json';
 
 const root = path.join(import.meta.dirname, '..');
 const ui = path.join(root, 'registry/dhatu/ui');
@@ -43,12 +44,18 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
     expect(meta.pages).toContain(name);
     expect(existsSync(path.join(root, 'content/docs/components', `${name}.mdx`))).toBe(true);
     expect(examples).toContain(`'./${name}-`);
+    expect(readFileSync(path.join(root, 'content/docs/components', `${name}.mdx`), 'utf8')).toContain(
+      `<ApiReference name="${name}" />`,
+    );
+    expect(Object.keys(apiReference)).toContain(name);
     expect(source).toContain('data-slot');
     expect(code).not.toContain('compoundVariants');
     if (composedBorders.has(name)) expect(strings.some((value) => borderColor.test(value))).toBe(true);
     for (const value of strings) {
       expect(value).not.toMatch(/(?:^|\s)(?:[\w-]+:)*outline-none(?:\s|$)/);
       expect(value).not.toMatch(/(?:^|\s)dark:[^\s]+/);
+      // Text sizes come from the type roles in lib/foundations, so a theme can retune them.
+      expect(value).not.toMatch(/(?:^|\s)text-(?:xs|sm|base)(?:\s|$)/);
       // Timing and the overlay layer come from tokens, so a theme can change them in one place.
       expect(value).not.toMatch(/(?:^|[\s:])duration-(?:[1-9]\d*|\[)/);
       expect(value).not.toMatch(/(?:^|[\s:])z-(?:[2-9]\d|\d{3,})(?:\s|$)/);
@@ -59,6 +66,10 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
       if (!(name === 'color-picker' && value === '#000000') && !(name === 'chart' && value.startsWith('rgba(${'))) {
         expect(value).not.toMatch(/#[\da-f]{3,8}\b|\b(?:oklch|rgb|rgba)\(/i);
       }
+    }
+    if (code.includes("lib/foundations'")) {
+      const item = registry.items.find((entry) => entry.name === name);
+      expect(item?.registryDependencies ?? []).toContain('@dhatu/foundations');
     }
     if (/--dhatu-(?:duration|ease|layer)/.test(code)) {
       const item = registry.items.find((entry) => entry.name === name);

@@ -8,7 +8,7 @@
     "build": "next build",
     "prebuild": "bun run registry:build",
     "start": "next start",
-    "registry:build": "bun scripts/build-tokens.ts && shadcn build",
+    "registry:build": "bun scripts/build-tokens.ts && bun scripts/build-api.ts && shadcn build",
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -43,6 +43,7 @@
     "postcss": "^8.5.32",
     "shadcn": "^4.24.0",
     "tailwindcss": "^4.3.5",
+    "ts-morph": "28.0.0",
     "typescript": "^7.0.2"
   }
 }
