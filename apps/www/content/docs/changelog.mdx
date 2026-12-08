@@ -1,0 +1,40 @@
+---
+title: Changelog
+description: What changed in the Dhatu registry and docs, newest first.
+---
+
+Dhatu components are copied into your project, so there are no package versions to upgrade. This page lists changes by date. To take a change, run the install command for that component again and review the diff the CLI shows before it overwrites your file.
+
+```bash
+bunx shadcn@latest add @dhatu/dialog
+```
+
+## 8 December 2026
+
+**Type roles in components.** Components read their text sizes from the type tokens (`--dhatu-caption`, `--dhatu-label`, `--dhatu-body-small`, `--dhatu-body`), so changing a token restyles the library. The defaults are unchanged. `@/lib/foundations` gains `typeScale`, the size and line height of each role without a weight. Components that use it now install `@dhatu/foundations`.
+
+**Motion and layer tokens.** Transition timing and the overlay `z-index` moved from literal classes to `--dhatu-duration`, `--dhatu-duration-enter`, `--dhatu-duration-exit`, `--dhatu-ease-enter` and `--dhatu-layer-overlay`. The defaults are unchanged. Components that use them now install `@dhatu/tokens`. See [Animation](/docs/handbook/animation).
+
+**Docs.** A Handbook with [Styling](/docs/handbook/styling), [Composition](/docs/handbook/composition), [Animation](/docs/handbook/animation), [Forms](/docs/handbook/forms) and [Accessibility](/docs/handbook/accessibility). An Anatomy section and a generated props reference on component pages. [Design system guidelines](/docs/design-system-guidelines).
+
+**Reference workspace.** A [daily agenda](/workspace/agenda) and a [service breakdown](/workspace/services) join the bookings workspace.
+
+## 6 December 2026
+
+**Application foundations.** Type roles, control heights (`h-control-sm`, `h-control-md`, `h-control-lg`) and layout spacing (`gap-field-gap`, `gap-form-gap`, `gap-section-gap`, `px-page-gutter`) in `@dhatu/foundations` and `@dhatu/tokens`. See [Application foundations](/docs/foundations).
+
+**Bookings workspace and Data Table.** An installable [reference workspace](/workspace/bookings) and a [Data Table](/docs/components/data-table) with sorting, filtering, loading, empty and error states.
+
+**Theme builder.** iOS-style continuous corners as a corner style in the [theme builder](/create).
+
+**Components.** Enter and exit transitions on popups, dialogs and toasts. Fixes to component behaviour, focus rings and visual details across the registry.
+
+**Tests.** Registry guardrails and interaction tests run with `bun test`.
+
+## 4 December 2026
+
+**First release.** The registry, the docs site and the first components, followed the same day by 35 more for forms, navigation, overlays and data display.
+
+**Themes.** Six palettes (indigo, graphite, blue, emerald, amber and rose), each checked for WCAG AA contrast in light and dark.
+
+**Theme builder.** A [live builder](/create) for palette, radius, font and density, with a shareable preset link.

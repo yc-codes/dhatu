@@ -1,0 +1,127 @@
+---
+title: Forms
+description: Build a form from Field, Fieldset and the Dhatu controls, with validation and server errors.
+---
+
+A Dhatu form is a native `<form>` holding Fields. Each [Field](/docs/components/field) links one control to its label, description and error. Validation uses the browser's constraint API, so a form works before any validation library is added.
+
+## Layout
+
+Use the spacing tokens so forms keep the same rhythm across an application. `gap-form-gap` separates fields and `gap-section-gap` separates groups. Field sets `gap-field-gap` between its own parts.
+
+```tsx
+<form className="grid gap-section-gap" onSubmit={save}>
+  <Fieldset>
+    <FieldsetLegend>Guest</FieldsetLegend>
+    <Field name="name">
+      <FieldLabel>Name</FieldLabel>
+      <Input required />
+      <FieldError />
+    </Field>
+    <Field name="email">
+      <FieldLabel>Email</FieldLabel>
+      <Input type="email" required />
+      <FieldDescription>We only use it for receipts.</FieldDescription>
+      <FieldError />
+    </Field>
+  </Fieldset>
+  <div className="flex gap-2">
+    <Button type="submit">Save guest</Button>
+    <Button variant="ghost" intent="neutral" onClick={cancel}>
+      Cancel
+    </Button>
+  </div>
+</form>
+```
+
+Button defaults to `type="button"`, so only the button marked `type="submit"` submits the form.
+
+## Choosing a control
+
+| The answer is | Use |
+| --- | --- |
+| A short line of text | [Input](/docs/components/input), with the matching `type` |
+| Several lines | [Textarea](/docs/components/textarea) |
+| A number with steps | [Number Field](/docs/components/number-field) |
+| One of a few fixed options, all worth seeing | [Radio Group](/docs/components/radio-group) |
+| One of a longer fixed list | [Select](/docs/components/select) |
+| One of many, found by typing | [Combobox](/docs/components/combobox) |
+| Any number of independent options | [Checkbox Group](/docs/components/checkbox-group) |
+| Agreement to one statement | [Checkbox](/docs/components/checkbox) |
+| A setting that applies at once, with no Save | [Switch](/docs/components/switch) |
+| A date | [Calendar](/docs/components/calendar) |
+
+## Validation
+
+Put the rule on the control with native attributes: `required`, `type`, `pattern`, `min`, `max`, `minLength`. A `FieldError` with no children shows the browser's message. Pass `match` to write your own text for one kind of failure.
+
+```tsx
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldError match="valueMissing">Enter the guest's email address.</FieldError>
+  <FieldError match="typeMismatch">Enter an address like name@company.com.</FieldError>
+</Field>
+```
+
+For a rule the browser cannot express, pass `validate` to `Field`. It receives the value and returns a message, or `null` when the value is valid.
+
+```tsx
+<Field name="slug" validate={(value) => (String(value).includes(' ') ? 'Use hyphens instead of spaces.' : null)}>
+```
+
+`validationMode` on `Field` sets when a field is checked: `'onSubmit'` (the default), `'onBlur'` or `'onChange'`. Validate on blur for a format the person can fix at once, and on submit for everything else. Checking on every keystroke shows an error before the person has finished typing.
+
+## Server errors
+
+To show errors returned by a request, use the [Base UI Form](https://base-ui.com/react/components/form) in place of `<form>`. It takes an `errors` object keyed by field `name` and shows each message in the matching `FieldError`.
+
+```tsx
+import { Form } from '@base-ui/react/form';
+
+const [errors, setErrors] = useState({});
+
+<Form
+  className="grid gap-form-gap"
+  errors={errors}
+  onFormSubmit={async (values) => {
+    const result = await createGuest(values);
+    setErrors(result.errors ?? {});
+  }}
+>
+  <Field name="email">
+    <FieldLabel>Email</FieldLabel>
+    <Input type="email" required />
+    <FieldError />
+  </Field>
+  <Button type="submit">Save guest</Button>
+</Form>
+```
+
+`onFormSubmit` receives the values as an object. Use the native `onSubmit` when you want the `FormData`. For one field outside a Form, pass `invalid` to `Field` and `match` to `FieldError`, as in the [Field server error example](/docs/components/field).
+
+## While saving
+
+Pass `loading` to the submit Button while the request runs. It keeps its label, width and focus, ignores further clicks and sets `aria-busy`. Do not disable the fields or clear them: if the request fails, the person's draft should still be there.
+
+```tsx
+<Button type="submit" loading={saving}>
+  Save guest
+</Button>
+```
+
+After a successful save, confirm near the action or with a [Toast](/docs/components/toast). After a failure, say what failed and keep the form as it was.
+
+## Forms in a dialog
+
+Put the `<form>` inside `DialogPopup` and the actions in `DialogFooter` inside the form, so Enter submits. Focus moves to the first field when the dialog opens. Pass `disablePointerDismissal` to `Dialog` when a click outside would lose typed input.
+
+<ComponentPreview name="dialog-form" />
+
+## Checklist
+
+- Every control has a visible label. Placeholders are examples, not labels.
+- Help needed before typing is in `FieldDescription`.
+- Each error says how to fix the value.
+- Related controls are grouped in a [Fieldset](/docs/components/fieldset) with a legend.
+- One solid primary button submits. Cancel is quieter and never deletes saved data.
