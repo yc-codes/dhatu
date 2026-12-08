@@ -1,4 +1,4 @@
-import { BookingDetail } from '@/components/workspace/studio';
+import { BookingDetail } from '@/components/workspace/booking-detail';
 
 export const metadata = { title: 'Booking details' };
 

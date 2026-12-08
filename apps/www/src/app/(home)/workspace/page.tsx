@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import Screen from '@/components/workspace/overview';
 
-export default function Page() {
-  redirect('/workspace/bookings');
-}
+export const metadata = { title: 'Studio overview' };
+
+export default Screen;

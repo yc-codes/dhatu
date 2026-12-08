@@ -1,10 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import { PageHeader } from '@/components/workspace/parts';
 import { type StudioPreferences, useStudio } from '@/components/workspace/studio';
 import { typography } from '@/registry/dhatu/lib/foundations';
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/registry/dhatu/ui/alert-dialog';
 import { Button } from '@/registry/dhatu/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/registry/dhatu/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/registry/dhatu/ui/card';
 import { Field, FieldDescription, FieldLabel } from '@/registry/dhatu/ui/field';
 import { Input } from '@/registry/dhatu/ui/input';
 import { Radio, RadioGroup } from '@/registry/dhatu/ui/radio-group';
@@ -20,6 +31,7 @@ import {
   SelectValue,
 } from '@/registry/dhatu/ui/select';
 import { Switch } from '@/registry/dhatu/ui/switch';
+import { useToastManager } from '@/registry/dhatu/ui/toast';
 
 const locales = [
   { value: 'en-GB', label: 'English (United Kingdom)' },
@@ -27,7 +39,9 @@ const locales = [
   { value: 'de-DE', label: 'Deutsch (Deutschland)' },
 ];
 export default function Settings() {
-  const { preferences, setPreferences } = useStudio();
+  const { preferences, setPreferences, record, reset } = useStudio();
+  const toasts = useToastManager();
+  const [typed, setTyped] = useState('');
   const [draft, setDraft] = useState(preferences);
   const [message, setMessage] = useState('');
   const dirty = (Object.keys(preferences) as (keyof StudioPreferences)[]).some(
@@ -40,10 +54,7 @@ export default function Settings() {
 
   return (
     <>
-      <header className="grid gap-field-gap">
-        <h1 className={typography.pageTitle}>Workspace settings</h1>
-        <p className="text-sm text-muted-foreground">Preferences apply for this workspace session.</p>
-      </header>
+      <PageHeader title="Workspace settings" description="Preferences apply to every studio screen for this session." />
       <form
         className="grid min-w-0 gap-form-gap"
         onSubmit={(event) => {
@@ -52,6 +63,7 @@ export default function Settings() {
           if (!saved.name) return;
           setPreferences(saved);
           setDraft(saved);
+          record('Settings', 'Updated the workspace settings');
           setMessage('Workspace settings saved.');
         }}
       >
@@ -163,6 +175,54 @@ export default function Settings() {
           </p>
         </div>
       </form>
+
+      <Card className="border-destructive/30">
+        <CardHeader>
+          <CardTitle>Danger zone</CardTitle>
+          <CardDescription>
+            Resetting puts bookings, conversations, the team, billing and these settings back to how the demo started.
+          </CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <AlertDialog onOpenChange={(open) => !open && setTyped('')}>
+            <AlertDialogTrigger render={<Button variant="outline" intent="destructive" />}>
+              Reset workspace
+            </AlertDialogTrigger>
+            <AlertDialogPopup size="sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle>Reset {preferences.name}?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Every change you made in the studio is discarded, including the activity log. This cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <Field>
+                <FieldLabel>
+                  Type <span className="font-semibold">{preferences.name}</span> to confirm
+                </FieldLabel>
+                <Input autoComplete="off" value={typed} onChange={(event) => setTyped(event.target.value)} />
+              </Field>
+              <AlertDialogFooter>
+                <AlertDialogClose render={<Button variant="outline" intent="neutral" />}>
+                  Keep my changes
+                </AlertDialogClose>
+                <AlertDialogClose
+                  render={
+                    <Button intent="destructive" disabled={typed.trim() !== preferences.name} focusableWhenDisabled />
+                  }
+                  onClick={() => {
+                    reset();
+                    setDraft({ name: 'Studio', locale: 'en-GB', compact: false, showCounts: true });
+                    setMessage('');
+                    toasts.add({ type: 'success', title: 'Workspace reset' });
+                  }}
+                >
+                  Reset workspace
+                </AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogPopup>
+          </AlertDialog>
+        </CardFooter>
+      </Card>
     </>
   );
 }
