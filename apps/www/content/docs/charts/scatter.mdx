@@ -9,16 +9,15 @@ A scatter chart plots one point per record on two value axes. Name both axes, si
 
 ## Bubble
 
-A `symbolSize` on each point adds a third value. Scale by the square root so the area of the bubble, and not its radius, is proportional.
+An `r` channel on each `dot` adds a third value. Scale by the square root so the area of the bubble, and not its radius, is proportional.
 
 <ComponentPreview name="chart-scatter-bubble" />
 
 ## Guidelines
 
-- Lower the `opacity` of the points so overlaps read as density.
-- Set `tooltip: { trigger: 'item' }`; an axis tooltip has no category to group by.
+- Lower the `fillOpacity` of the points so overlaps read as density.
 - Label the bubbles when there are fewer than ten, and rely on the tooltip otherwise.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

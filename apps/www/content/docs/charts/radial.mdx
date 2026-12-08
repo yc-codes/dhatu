@@ -3,21 +3,21 @@ title: Radial chart
 description: Bars bent around a centre, and gauges for one value against a limit.
 ---
 
-A radial chart shows progress towards a limit. Bars on a `polar` coordinate system compare a few values; a `gauge` series shows one.
+A radial chart shows progress towards a limit. Radial bars compare a few values; a gauge shows one.
 
 <ComponentPreview name="chart-radial" />
 
-A `bar` series with `coordinateSystem: 'polar'` draws rings. `showBackground` draws the track each ring fills.
+`radialBarAngle` inside `polar()` draws rings. A full-circle arc in `var(--muted)` under each ring draws the track it fills.
 
 ## Gauge
 
-A `gauge` with `progress` and no pointer is a progress ring with the figure in its centre.
+Two `radialArc` arcs, a `var(--muted)` track and the value, make a progress ring with the figure in its centre.
 
 <ComponentPreview name="chart-radial-gauge" />
 
 ## Meter
 
-Keep the axis labels and a pointer for a dial. A short triangle on the arc leaves the centre free for the figure.
+Keep the scale labels and a pointer for a dial. A short `radialRule` on the arc leaves the centre free for the figure.
 
 <ComponentPreview name="chart-radial-meter" />
 
@@ -29,4 +29,4 @@ Keep the axis labels and a pointer for a dial. A short triangle on the arc leave
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

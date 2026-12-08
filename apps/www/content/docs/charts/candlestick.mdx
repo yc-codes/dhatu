@@ -3,11 +3,11 @@ title: Candlestick chart
 description: The opening, closing, lowest and highest value of each period.
 ---
 
-A candlestick chart shows a range and a direction for each period. Each item is `[open, close, lowest, highest]`. A period that closes higher takes `success`, and one that closes lower takes `destructive`.
+A candlestick chart shows a range and a direction for each period. The wick is a `link` from the lowest to the highest value, and the body a `barY` from the first to the last. A period that closes higher takes `success`, and one that closes lower takes `destructive`.
 
 <ComponentPreview name="chart-candlestick" />
 
-`scale: true` lets the value axis start near the data and not at zero.
+The value axis starts at zero. For a narrow range, give the y scale a domain such as `scaleLinear().domain([20, 40])` so it starts near the data, and say so in the `description`.
 
 ## Guidelines
 
@@ -17,4 +17,4 @@ A candlestick chart shows a range and a direction for each period. Each item is 
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

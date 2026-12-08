@@ -7,7 +7,7 @@ A funnel chart shows how many records reach each stage of a sequence, such as th
 
 <ComponentPreview name="chart-funnel" />
 
-Labels sit beside the stages. Narrow the series with `width` to leave room for them.
+Each stage is an `areaX` trapezoid from its own value to the next one, centred on the plot. Labels are a `text` mark beside the stages.
 
 ## Guidelines
 
@@ -17,4 +17,4 @@ Labels sit beside the stages. Narrow the series with `width` to leave room for t
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

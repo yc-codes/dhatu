@@ -1,6 +1,6 @@
 ---
 title: Chart
-description: A responsive Apache ECharts container themed by your tokens, with a table of the values behind the chart.
+description: A responsive TanStack Charts container themed by your tokens, with a table of the values behind the chart.
 ---
 
 <ComponentPreview name="chart-demo" />
@@ -14,26 +14,35 @@ bunx shadcn@latest add @dhatu/chart
 ## Usage
 
 ```tsx
+'use client';
+
+import { barY, defineChart } from '@tanstack/charts';
+import { scaleBand } from '@tanstack/charts/scales/band';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/components/ui/chart';
 
-const days = ['Mon', 'Tue', 'Wed'];
-const visits = [18, 23, 16];
+const rows = [
+  { day: 'Mon', visits: 18 },
+  { day: 'Tue', visits: 23 },
+  { day: 'Wed', visits: 16 },
+];
 
-<Chart
-  title="Visits by weekday"
-  description="Completed appointments this week"
-  option={{
-    grid: { top: 16, right: 16, bottom: 28, left: 36 },
-    xAxis: { type: 'category', data: days },
-    yAxis: { type: 'value' },
-    series: [{ type: 'bar', name: 'Visits', data: visits }],
-  }}
->
-  <ChartTable columns={['Day', 'Visits']} rows={days.map((day, index) => [day, visits[index]])} />
+const definition = defineChart({
+  marks: [barY(rows, { x: 'day', y: 'visits', maxThickness: 32, radius: { end: 4 } })],
+  scales: {
+    x: { scale: () => scaleBand().padding(0.3) },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
+
+<Chart title="Visits by weekday" description="Completed appointments this week" definition={definition}>
+  <ChartTable columns={['Day', 'Visits']} rows={rows.map((row) => [row.day, row.visits])} />
 </Chart>
 ```
 
-`Chart` reads Dhatu's semantic tokens at runtime and updates when light or dark mode or a theme variable changes. See [Charts](/docs/charts) for the colour order and an example of every chart type.
+`Chart` themes [TanStack Charts](https://tanstack.com/charts/latest) with Dhatu's semantic tokens through CSS variables, so it follows light and dark mode and theme changes without JavaScript. A definition holds functions, so build it in a file that starts with `'use client'`; the chart still renders to SVG on the server. See [Charts](/docs/charts) for the colour order and an example of every chart type.
 
 ## Anatomy
 
@@ -45,7 +54,7 @@ const visits = [18, 23, 16];
 
 ## Chart types
 
-`option` is an [Apache ECharts option](https://echarts.apache.org/en/option.html). These series types are registered: `bar`, `line`, `pie`, `scatter`, `radar`, `gauge`, `funnel`, `heatmap`, `sankey` and `candlestick`, with the `grid`, `polar`, `radar`, `legend`, `tooltip`, `visualMap`, `markLine` and `dataset` components. To use another, import it from `echarts/charts` or `echarts/components` and add it to the `use([...])` call at the top of `chart.tsx`. Remove the ones you do not use to keep the bundle small.
+`definition` is a [TanStack Charts definition](https://tanstack.com/charts/latest/docs/reference/chart-definitions). TanStack Charts has no chart types: a chart is a list of marks such as `barY`, `lineY`, `areaY`, `dot`, `cell`, `text` and `ruleY` on Cartesian scales. Polar marks come from `@tanstack/charts/polar` and Sankey diagrams from `@tanstack/charts/network/sankey`. Each mark and scale is imported from its own entry, so a chart pays only for what it uses. Smooth, step and closed curves come from [`d3-shape`](https://d3js.org/d3-shape/curve) through `d3Curve`; install it when you use one.
 
 | Chart | Examples |
 | --- | --- |
@@ -66,8 +75,9 @@ const visits = [18, 23, 16];
 
 - Always provide `children` with the chart's underlying values so screen-reader and keyboard users can inspect exact figures.
 - Use `variant="ghost"` when embedding a chart inside a `Card` that already supplies a border and padding.
-- Keep `title` descriptive so the chart viewport (`role="img"`) has a clear accessible name.
-- Leave colours out of `option`. The theme supplies the palette, and `color: 'inherit'` gives a label the colour of its series.
+- Keep `title` descriptive so the chart (`role="img"`) has a clear accessible name.
+- Leave colours out of the definition. The theme supplies the palette; for a fixed paint use `var(--ts-chart-1)` to `var(--ts-chart-5)` or a token such as `var(--muted-foreground)`.
+- Add `tooltip` from `@tanstack/charts/tooltip` to the definition, and wrap marks that only decorate the chart in `decorative()`.
 
 ## API
 
@@ -84,8 +94,10 @@ const visits = [18, 23, 16];
 | `data-slot="chart"` | The `<figure>` wrapper |
 | `data-slot="chart-title"` | The caption title |
 | `data-slot="chart-description"` | The optional subtitle |
-| `data-slot="chart-viewport"` | The ECharts SVG container |
+| `data-slot="chart-viewport"` | The container of the TanStack Charts SVG |
 | `data-slot="chart-data"` | The `<details>` disclosure holding `children` |
 | `data-slot="chart-table"` | The `<table>` rendered by `ChartTable` |
 
 `--chart-height` is the height of the viewport, `16rem` by default. Override it in `className`: `className="[--chart-height:20rem]"`.
+
+The chart also reads TanStack's own variables, which `Chart` sets from tokens: `--ts-chart-1` to `--ts-chart-6` for the palette and `--ts-chart-tooltip-*` for the tooltip. Override one in `className` to change a single chart.

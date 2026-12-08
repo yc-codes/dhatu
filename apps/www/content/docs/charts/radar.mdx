@@ -3,7 +3,7 @@ title: Radar chart
 description: Several measures of one subject on axes that share a centre.
 ---
 
-A radar chart compares a subject across measures that share a scale. The `radar` option lists the axes as `indicator` entries, each with a `max`.
+A radar chart compares a subject across measures that share a scale. Plot it with `radialArea` and `radialLine` inside `polar()`, a point scale for the measures and a linear scale for the score, closed with `curveLinearClosed` from `d3-shape`. `radialGrid` and `angleGrid` draw the web.
 
 <ComponentPreview name="chart-radar" />
 
@@ -11,7 +11,7 @@ Radar charts need more height than a cartesian chart. Set `--chart-height` in `c
 
 ## Multiple series
 
-Add entries to the series `data` to overlay subjects. Keep the fills light so the shapes underneath stay visible.
+Set `z` to the subject to overlay several. Keep the fills light so the shapes underneath stay visible.
 
 <ComponentPreview name="chart-radar-multiple" />
 
@@ -23,4 +23,4 @@ Add entries to the series `data` to overlay subjects. Keep the fills light so th
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

@@ -3,19 +3,19 @@ title: Pie chart
 description: Slices of a whole, as a pie, a donut or a rose.
 ---
 
-A pie chart shows how one total divides into a few parts. Set `tooltip: { trigger: 'item' }` so the tooltip follows the slice under the pointer.
+A pie chart shows how one total divides into a few parts. Build it with `pie` and `radialArc` from `@tanstack/charts/polar`.
 
 <ComponentPreview name="chart-pie" />
 
 ## Donut
 
-Pass two values to `radius` for a ring. The hole can hold the total, with a `legend` naming the slices.
+Give `radialArc` an inner radius for a ring. The hole can hold the total, with a `colorLegend` naming the slices.
 
 <ComponentPreview name="chart-pie-donut" />
 
 ## Rose
 
-`roseType: 'radius'` scales the radius of each slice as well as its angle, which separates slices of similar size.
+`radialBarRadius` on a band angle scale gives each slice the same angle and scales its radius by the value, which separates slices of similar size.
 
 <ComponentPreview name="chart-pie-rose" />
 
@@ -27,4 +27,4 @@ Pass two values to `radius` for a ring. The hole can hold the total, with a `leg
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

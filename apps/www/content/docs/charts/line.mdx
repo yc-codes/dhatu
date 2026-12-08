@@ -9,28 +9,28 @@ A line chart shows how a value moves. The slope carries the message, so it works
 
 ## Multiple series
 
-Each `line` series takes the next colour of the palette. `smooth: true` and `showSymbol: false` suit dense data; the tooltip still reads every point.
+Set `z` to the series and each line takes the next colour of the palette. A smooth curve without points suits dense data; the tooltip still reads every point.
 
 <ComponentPreview name="chart-line-multiple" />
 
 ## Step
 
-`step: 'end'` draws a value that holds until it changes.
+`d3Curve(curveStepAfter)` draws a value that holds until it changes.
 
 <ComponentPreview name="chart-line-step" />
 
 ## Value labels
 
-With few points, label them and hide the value axis. `color: 'inherit'` gives the label the colour of its series.
+With few points, label them with a `text` mark and hide the value axis with `axis: false`. `fill: 'var(--ts-chart-1)'` gives the label the colour of its series.
 
 <ComponentPreview name="chart-line-labels" />
 
 ## Guidelines
 
 - Keep to four lines or fewer. The palette has five colours, and lines that cross often are hard to follow.
-- Use `smooth` for a trend and straight segments when readers need the exact value at each point.
+- Use `d3Curve(curveMonotoneX)` for a trend and straight segments when readers need the exact value at each point.
 - A value axis that does not start at zero is fine for a line; say so in the `description` when the range is narrow.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

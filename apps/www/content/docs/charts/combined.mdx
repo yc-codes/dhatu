@@ -7,14 +7,14 @@ Series of different types can share a grid. A common pairing is a count as bars 
 
 <ComponentPreview name="chart-combined" />
 
-Give `yAxis` two entries and point the second series at one with `yAxisIndex`. Hide the `splitLine` of the second axis so the gridlines belong to one scale.
+Add a named scale with `channel: 'y'` and point the line at it with `yScale`. Leave `grid` off the second scale so the gridlines belong to one.
 
 ## Guidelines
 
-- Combine at most two scales, and name each series in the `legend`.
+- Combine at most two scales, and name each series in `colorLegend`.
 - Format the labels of the second axis with its unit so readers can tell the scales apart.
 - If the two measures are not related, use two charts.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

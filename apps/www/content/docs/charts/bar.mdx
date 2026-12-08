@@ -7,35 +7,35 @@ A bar chart is the default for comparing amounts. Each bar starts at zero, so le
 
 <ComponentPreview name="chart-bar" />
 
-Cap the width with `barMaxWidth` so a chart with few categories does not turn into blocks.
+Cap the width with `maxThickness` so a chart with few categories does not turn into blocks.
 
 ## Grouped
 
-Two or more `bar` series on the same axis sit side by side. Add a `legend` to name them.
+Set `z` to the series and `layout: group()` to place bars side by side. Add `colorLegend()` to name them.
 
 <ComponentPreview name="chart-bar-grouped" />
 
 ## Stacked
 
-Give the series the same `stack` name to show how a total divides. Round only the top series.
+Bars that share a category stack on their own. `radius: { end: 4 }` rounds only the top of each stack.
 
 <ComponentPreview name="chart-bar-stacked" />
 
 ## Horizontal
 
-Put the categories on `yAxis` for long labels or a ranking. `inverse: true` places the first row at the top.
+`barX` puts the categories on the y axis, for long labels or a ranking. Set the band scale's domain to the order you want from the top.
 
 <ComponentPreview name="chart-bar-horizontal" />
 
 ## Target line
 
-`markLine` draws a reference value across the plot. Leave room for its label with `grid.right`.
+`ruleY` draws a reference value across the plot, and a `text` mark labels it.
 
 <ComponentPreview name="chart-bar-target" />
 
 ## Negative values
 
-Bars below zero hang from the axis. Round the end that points away from it.
+Bars below zero hang from the axis. `radius: { end: 4 }` rounds the end that points away from it.
 
 <ComponentPreview name="chart-bar-negative" />
 
@@ -48,4 +48,4 @@ Bars below zero hang from the axis. Round the end that points away from it.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

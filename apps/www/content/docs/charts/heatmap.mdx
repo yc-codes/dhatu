@@ -3,16 +3,16 @@ title: Heatmap
 description: A grid of cells shaded by value, for patterns across two categories.
 ---
 
-A heatmap shades each cell of a grid from `muted` to `primary`. It takes `[x, y, value]` triples and a `visualMap` with the `min` and `max` of the scale.
+A heatmap is a `cell` mark on two band scales, shaded from `muted` to `primary`. The colour scale returns `color-mix()` of the two tokens, so it follows the theme, and `colorGradientLegend` shows it.
 
 <ComponentPreview name="chart-heatmap" />
 
 ## Guidelines
 
-- Set `min` and `max` on `visualMap` to the range of the data, so the scale uses its full depth.
-- Keep the `visualMap` visible; it is the legend of the chart.
+- Set the colour scale's domain to the range of the data, so the scale uses its full depth.
+- Keep the gradient legend visible; it is the legend of the chart.
 - Shade alone does not give exact figures. The data table matters more here than on any other chart.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

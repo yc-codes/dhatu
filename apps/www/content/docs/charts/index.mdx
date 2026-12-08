@@ -3,7 +3,7 @@ title: Charts
 description: Area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey and candlestick charts, themed by your tokens.
 ---
 
-Charts are built on one component, [`Chart`](/docs/components/chart), which wraps [Apache ECharts](https://echarts.apache.org). It reads the colours, the font and the borders from your theme, follows light and dark mode, and pairs every chart with a table of its values. Each page in this section is a set of examples to copy.
+Charts are built on one component, [`Chart`](/docs/components/chart), which wraps [TanStack Charts](https://tanstack.com/charts/latest). It renders accessible SVG on the server, takes its colours, font and tooltip from your theme, follows light and dark mode, and pairs every chart with a table of its values. Each page in this section is a set of examples to copy.
 
 <ComponentPreview name="chart-combined" />
 
@@ -31,54 +31,72 @@ bunx shadcn@latest add @dhatu/chart
 ## How a chart is put together
 
 ```tsx
+'use client';
+
+import { defineChart, lineY } from '@tanstack/charts';
+import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { scalePoint } from '@tanstack/charts/scales/point';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart, ChartTable } from '@/components/ui/chart';
 
-<Chart
-  title="Completed visits"
-  description="January to June"
-  option={{
-    xAxis: { type: 'category', data: months },
-    yAxis: { type: 'value' },
-    series: [{ type: 'line', name: 'Visits', data: visits }],
-  }}
->
-  <ChartTable columns={['Month', 'Visits']} rows={months.map((month, index) => [month, visits[index]])} />
-</Chart>
+const rows = [
+  { month: 'Jan', visits: 186 },
+  { month: 'Feb', visits: 305 },
+  { month: 'Mar', visits: 237 },
+];
+
+const definition = defineChart({
+  marks: [lineY(rows, { x: 'month', y: 'visits', points: true })],
+  scales: {
+    x: { scale: scalePoint },
+    y: { scale: scaleLinear, nice: true, grid: true },
+  },
+  tooltip,
+});
+
+export function VisitsChart() {
+  return (
+    <Chart title="Completed visits" description="January to March" definition={definition}>
+      <ChartTable columns={['Month', 'Visits']} rows={rows.map((row) => [row.month, row.visits])} />
+    </Chart>
+  );
+}
 ```
 
-- `title` and `description` are the caption. The title is also the accessible name of the chart.
-- `option` is an ECharts option. Leave colours out of it: the theme supplies them.
+- `title` and `description` are the caption. The title is also the accessible name of the chart, and the description its accessible description.
+- `definition` is a [TanStack Charts definition](https://tanstack.com/charts/latest/docs/concepts/chart-definitions): marks that map fields of your rows to channels, and the scales they use. Leave colours out of it: the theme supplies them.
 - The children are the values behind the chart. They appear under "View chart data".
 
 ## Colour
 
 Series take their colours in this order: `primary`, `success`, `warning`, `destructive`, `foreground`. A sixth series starts again at `primary`, so keep a chart to five series or fewer.
 
-Axis labels and legends use `muted-foreground`, gridlines use `border`, and the tooltip uses `popover`. A heatmap runs from `muted` to `primary`. A candlestick is `success` when it rises and `destructive` when it falls. Change a token and every chart follows; nothing in an example names a colour.
+Axis labels, axis lines and gridlines are drawn in `foreground` at reduced opacity, so they follow light and dark mode, and the tooltip uses `popover`. The palette is set on the chart as `--ts-chart-1` to `--ts-chart-5`. A heatmap runs from `muted` to `primary`. A candlestick is `success` when it rises and `destructive` when it falls. Change a token and every chart follows; nothing in an example names a colour.
 
-Inside an option, `color: 'inherit'` gives a label the colour of its series.
+For a fixed paint, use a palette variable such as `fill: 'var(--ts-chart-1)'`, which gives a label the colour of the first series, or a token such as `stroke: 'var(--muted-foreground)'`.
 
 ## Height
 
 A chart fills the width of its container and is 16rem tall. Set `--chart-height` for a chart that needs more room, such as a radar or a sankey:
 
 ```tsx
-<Chart className="[--chart-height:20rem]" title="Patient feedback" option={option}>
+<Chart className="[--chart-height:20rem]" title="Patient feedback" definition={definition}>
   ...
 </Chart>
 ```
 
 ## Tooltips
 
-The tooltip groups the series at one position on the axis. Charts without a category axis (pie, radar, scatter, funnel, heatmap and sankey) set `tooltip: { trigger: 'item' }` to describe the mark under the pointer.
+Add `tooltip` from `@tanstack/charts/tooltip` to the definition. It describes the mark under the pointer or keyboard focus. Marks that only decorate a chart, such as a gauge track or a radar grid, go inside `decorative()` from `@tanstack/charts/mark/decorative` so they take no focus and no tooltip.
 
-## Formatters and server components
+## Server components
 
-An option that holds only data can be written in a server component. A formatter function, such as `valueFormatter` or a callback for `symbolSize`, cannot cross from a server component into `Chart`: put that chart in a file that starts with `'use client'`, or use a string template such as `formatter: '{value}%'`.
+A definition holds functions and scale instances, so it cannot cross from a server component into `Chart`. Put the chart in a file that starts with `'use client'`. The chart is still rendered to SVG on the server and hydrated in the browser. Pass data from a server component as props, and build a definition that depends on props or state in `useMemo`.
 
 ## Accessibility
 
 - A chart is exposed as one image named by `title`. Write a title that says what is measured.
+- The chart takes keyboard focus. Arrow keys move between marks and the tooltip reads each one.
 - The data table is the accessible form of the chart. Include every value the chart plots, with units.
 - Colour is never the only signal: name each series in a legend and keep the sign in figures such as "+12".
-- Animation is turned off for people who ask for reduced motion.
+- The examples do not animate. Motion you add with `svgAnimation` respects reduced motion.

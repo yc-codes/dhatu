@@ -3,30 +3,30 @@ title: Area chart
 description: A line with the space under it filled, for a total that changes over time.
 ---
 
-An area chart is a `line` series with an `areaStyle`. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
+An area chart is an `areaY` mark with a `lineY` on top to draw its edge. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
 
 <ComponentPreview name="chart-area" />
 
-Set `boundaryGap: false` on the category axis so the area starts and ends at the edges of the plot.
+Use a point scale on the x axis so the area starts and ends at the edges of the plot, and `d3Curve(curveMonotoneX)` from `d3-shape` for a smooth edge.
 
 ## Stacked
 
-Give each series the same `stack` name to show the parts of a total. The top edge is the total, so put the largest and steadiest series at the bottom.
+Rows that share an x value stack on their own; set `z` to the series name. The top edge is the total, so put the largest and steadiest series at the bottom.
 
 <ComponentPreview name="chart-area-stacked" />
 
 ## Step
 
-`step: 'end'` holds each value until the next one. Use it for a quantity that changes at a moment and then stays put, such as capacity or a price.
+`d3Curve(curveStepAfter)` holds each value until the next one. Use it for a quantity that changes at a moment and then stays put, such as capacity or a price.
 
 <ComponentPreview name="chart-area-step" />
 
 ## Guidelines
 
-- Keep the fill light (`opacity` around 0.16, or 0.24 when stacked) so gridlines and overlapping series stay visible.
+- Keep the fill light (`fillOpacity` around 0.16, or 0.24 when stacked) so gridlines and overlapping series stay visible.
 - Stack no more than four series. Beyond that, the upper bands are hard to compare.
 - Start the value axis at zero. A filled area with a cut-off axis overstates the change.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

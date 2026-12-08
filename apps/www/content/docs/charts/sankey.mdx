@@ -3,18 +3,17 @@ title: Sankey chart
 description: Bands that show how a quantity flows from one set of groups to the next.
 ---
 
-A sankey chart draws nodes joined by links whose width is the amount that moves between them. Pass the nodes as `data` and the flows as `links`.
+A sankey chart draws nodes joined by links whose width is the amount that moves between them. `sankeyDiagram` from `@tanstack/charts/network/sankey` takes `nodes` and `links`, and lays out `link`, `rect` and `text` marks you supply.
 
 <ComponentPreview name="chart-sankey" />
 
-`emphasis: { focus: 'adjacency' }` highlights a node with its links on hover. Leave room on the right for the labels of the last column.
+Leave room on the right for the labels of the last column with the diagram's `inset`.
 
 ## Guidelines
 
 - Keep to three or four columns and about a dozen nodes.
 - Every link needs a `source` and a `target` that match a node name.
-- Set `draggable: false` unless readers are meant to rearrange the nodes.
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `option` prop takes an [Apache ECharts option](https://echarts.apache.org/en/option.html); the page for each series type lists what it accepts.
+Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
