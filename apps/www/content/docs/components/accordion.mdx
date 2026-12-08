@@ -36,6 +36,19 @@ Nest each `AccordionTrigger` inside an `AccordionHeader`. The trigger draws a ch
 
 `value` and `defaultValue` on `Accordion` are arrays of item values. One panel is open at a time unless you pass `multiple`.
 
+## Anatomy
+
+```tsx
+<Accordion>
+  <AccordionItem>
+    <AccordionHeader>
+      <AccordionTrigger />
+    </AccordionHeader>
+    <AccordionPanel />
+  </AccordionItem>
+</Accordion>
+```
+
 ## Variants
 
 `variant` on `Accordion` sets where the borders go. `outline` is one box with dividers, `separated` gives each item its own box, and `ghost` keeps only the dividers.

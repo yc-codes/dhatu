@@ -31,6 +31,15 @@ import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from '@/components/
 
 The card opens after the pointer rests on the link for 600ms, or when the link is focused with the keyboard, and closes 300ms after the pointer leaves both the link and the card.
 
+## Anatomy
+
+```tsx
+<PreviewCard>
+  <PreviewCardTrigger />
+  <PreviewCardPopup />
+</PreviewCard>
+```
+
 ## Who can see it
 
 A preview card is a visual extra for sighted people using a mouse or a trackpad. It also opens when the link is focused with a keyboard, but its content cannot be reached with the Tab key. It is not shown on touch screens and is not announced by screen readers. For everyone else the link is all there is.

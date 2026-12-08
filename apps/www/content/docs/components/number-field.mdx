@@ -33,6 +33,18 @@ import {
 
 Set `min`, `max`, `step` and `format` on `NumberField`. The two buttons draw a minus and a plus icon when they have no children. Pass children to use your own icon or text.
 
+## Anatomy
+
+```tsx
+<NumberField>
+  <NumberFieldGroup>
+    <NumberFieldDecrement />
+    <NumberFieldInput />
+    <NumberFieldIncrement />
+  </NumberFieldGroup>
+</NumberField>
+```
+
 ## Sizes
 
 `size` goes on `NumberField` and reaches the input and both buttons. The heights are the same as Input and Button.

@@ -35,6 +35,33 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 
 The parts are the native table elements. Give every `TableHead` a `scope` (`col` in the header, `row` for a header cell at the start of a row) so screen readers can announce the right header with each cell.
 
+## Anatomy
+
+```tsx
+<TableContainer>
+  <Table>
+    <TableCaption />
+    <TableHeader>
+      <TableRow>
+        <TableHead />
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell />
+      </TableRow>
+    </TableBody>
+    <TableFooter>
+      <TableRow>
+        <TableCell />
+      </TableRow>
+    </TableFooter>
+  </Table>
+</TableContainer>
+```
+
+`TableContainer`, `TableCaption` and `TableFooter` are optional.
+
 ## Variants
 
 `variant` on `Table` sets how rows are told apart. `lines` draws a divider between rows, `striped` fills every second row, and `grid` draws a border around every cell.

@@ -24,6 +24,19 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 The fallback shows while the image loads, when it fails, and when there is no image.
 
+## Anatomy
+
+```tsx
+<AvatarGroup>
+  <Avatar>
+    <AvatarImage />
+    <AvatarFallback />
+  </Avatar>
+</AvatarGroup>
+```
+
+`AvatarGroup` is optional and is only needed to overlap several avatars in a row.
+
 ## Sizes
 
 `size` sets the width and height: 28px, 36px, 44px or 56px. The fallback's text scales with it.

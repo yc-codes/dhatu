@@ -36,6 +36,17 @@ import {
 
 Every part is optional except the title. `EmptyStateIcon` is a muted tile that sizes the svg inside it. `EmptyStateActions` lays out one or two buttons in a centred row that wraps.
 
+## Anatomy
+
+```tsx
+<EmptyState>
+  <EmptyStateIcon />
+  <EmptyStateTitle />
+  <EmptyStateDescription />
+  <EmptyStateActions />
+</EmptyState>
+```
+
 ## Variants
 
 `variant` sets how the box is painted. `outline` has a dashed border, `soft` has a muted fill, and `ghost` has neither. All three have the same outer dimensions.

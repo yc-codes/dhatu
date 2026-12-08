@@ -37,6 +37,22 @@ import {
 
 A click on the trigger opens the popover and moves focus into it. Escape or a click outside closes it, and focus returns to the trigger.
 
+## Anatomy
+
+```tsx
+<Popover>
+  <PopoverTrigger />
+  <PopoverPopup>
+    <PopoverArrow />
+    <PopoverTitle />
+    <PopoverDescription />
+    <PopoverClose />
+  </PopoverPopup>
+</Popover>
+```
+
+Every part inside `PopoverPopup` is optional.
+
 ## Sizes
 
 `size` on `PopoverPopup` caps the width: `sm` (14rem), `md` (18rem, the default) or `lg` (24rem). The popup shrinks to fit shorter content and never leaves the screen.

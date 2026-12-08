@@ -24,6 +24,15 @@ import { Disclosure, DisclosureContent, DisclosureSummary } from '@/components/u
 
 `Disclosure` is a native `details` element, so it works without JavaScript, and keyboard and touch support come from the browser. Pass `open` to render it expanded, and listen to `onToggle` to react to changes.
 
+## Anatomy
+
+```tsx
+<Disclosure>
+  <DisclosureSummary />
+  <DisclosureContent />
+</Disclosure>
+```
+
 ## Variants
 
 `variant` sets how the box is painted: `outline` has a border, `soft` has a muted fill, and `ghost` has neither. `ghost` also drops the side padding so its text lines up with the content around it.

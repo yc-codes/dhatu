@@ -44,6 +44,26 @@ import {
 
 While the dialog is open, focus stays inside it, the page behind does not scroll, and Escape or a click outside closes it. Focus returns to the trigger when it closes.
 
+## Anatomy
+
+```tsx
+<Dialog>
+  <DialogTrigger />
+  <DialogPopup>
+    <DialogHeader>
+      <DialogTitle />
+      <DialogDescription />
+    </DialogHeader>
+    <DialogBody />
+    <DialogFooter>
+      <DialogClose />
+    </DialogFooter>
+  </DialogPopup>
+</Dialog>
+```
+
+`DialogBody` is optional and is only needed when long content should scroll between a fixed header and footer.
+
 ## With a form
 
 Put the form inside the popup and the submit button in the footer. Focus moves to the first field when the dialog opens.

@@ -25,6 +25,18 @@ import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from '@/com
 </Meter>
 ```
 
+## Anatomy
+
+```tsx
+<Meter>
+  <MeterLabel />
+  <MeterValue />
+  <MeterTrack>
+    <MeterIndicator />
+  </MeterTrack>
+</Meter>
+```
+
 ## Guidelines
 
 - Use `Meter` for static gauges and capacity readings; use [Progress](/docs/components/progress) for an active task moving towards completion.

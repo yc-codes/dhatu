@@ -23,6 +23,16 @@ import { Kbd, KbdGroup } from '@/components/ui/kbd';
 </KbdGroup>
 ```
 
+## Anatomy
+
+```tsx
+<KbdGroup>
+  <Kbd />
+</KbdGroup>
+```
+
+`KbdGroup` is optional: a single key is a `Kbd` on its own.
+
 ## Guidelines
 
 - Wrap multiple keys in `KbdGroup` so connectors like `+` or `then` align cleanly.

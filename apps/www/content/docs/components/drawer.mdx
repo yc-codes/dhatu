@@ -45,6 +45,24 @@ import {
 
 While the drawer is open, focus stays inside it and the page behind does not scroll. Escape, a click outside, or a swipe back towards its edge closes it. Focus returns to the trigger when it closes.
 
+## Anatomy
+
+```tsx
+<Drawer>
+  <DrawerTrigger />
+  <DrawerPopup>
+    <DrawerHeader>
+      <DrawerTitle />
+      <DrawerDescription />
+    </DrawerHeader>
+    <DrawerBody />
+    <DrawerFooter>
+      <DrawerClose />
+    </DrawerFooter>
+  </DrawerPopup>
+</Drawer>
+```
+
 ## Sides
 
 `side` on `Drawer` sets the edge the drawer slides in from, and with it the direction of the swipe that dismisses it. `DrawerPopup` reads the side from the root, so it needs no prop of its own.

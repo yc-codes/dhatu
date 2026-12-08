@@ -40,6 +40,29 @@ import {
 
 The menu opens at the pointer on right click, and on a long press on touch screens. Inside the menu the keys are those of [Menu](/docs/components/menu).
 
+## Anatomy
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger />
+  <ContextMenuPopup>
+    <ContextMenuItem>
+      <ContextMenuShortcut />
+    </ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuGroup>
+      <ContextMenuGroupLabel />
+      <ContextMenuCheckboxItem />
+    </ContextMenuGroup>
+    <ContextMenuRadioGroup>
+      <ContextMenuRadioItem />
+    </ContextMenuRadioGroup>
+  </ContextMenuPopup>
+</ContextMenu>
+```
+
+Groups are optional, so any item can also sit directly in `ContextMenuPopup`, except `ContextMenuRadioItem`, which needs a `ContextMenuRadioGroup`.
+
 ## Intents
 
 `intent` on `ContextMenuItem` is the same as on `MenuItem`: `neutral` (the default) or `destructive`.

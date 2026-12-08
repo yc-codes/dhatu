@@ -37,6 +37,16 @@ function SaveButton() {
 }
 ```
 
+## Anatomy
+
+```tsx
+<ToastProvider>
+  <ToastViewport />
+</ToastProvider>
+```
+
+`ToastViewport` renders every toast, with its title, description, action and close button, so there are no toast parts to compose.
+
 ## Types
 
 Pass `type` to `add()` to say what the toast means: `'primary'`, `'success'`, `'warning'` or `'destructive'`. Leave it out for a neutral toast. The type is shown as a bar on the leading edge, so the title and description keep their neutral colours and their contrast.

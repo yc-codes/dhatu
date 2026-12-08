@@ -26,6 +26,17 @@ import { Metric, MetricDelta, MetricDescription, MetricLabel, MetricValue } from
 
 `Metric` is a description list: the label is its term, and the value, delta and description are its details. Keep them in that order so screen readers read the label first.
 
+## Anatomy
+
+```tsx
+<Metric>
+  <MetricLabel />
+  <MetricValue />
+  <MetricDelta />
+  <MetricDescription />
+</Metric>
+```
+
 ## Sizes
 
 `size` scales the value and the padding. The label and the delta stay the same size.

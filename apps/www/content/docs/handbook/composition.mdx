@@ -1,0 +1,68 @@
+---
+title: Composition
+description: Combine Dhatu parts with the render prop, and give links the appearance of a button.
+---
+
+## The render prop
+
+Parts that render an interactive element, such as `DialogTrigger`, `MenuTrigger`, `TooltipTrigger` and `DialogClose`, render a plain `<button>` by default. To use a Dhatu Button, or any other element, pass it to `render`. The part's behaviour, ARIA attributes and event handlers are merged onto the element you pass.
+
+```tsx
+<DialogTrigger render={<Button variant="outline" intent="neutral" />}>Share booking</DialogTrigger>
+```
+
+Do not nest a Button inside a trigger. That produces a button inside a button, which is invalid HTML and gives the keyboard two stops for one action.
+
+```tsx
+// Wrong: two nested buttons
+<DialogTrigger>
+  <Button>Share booking</Button>
+</DialogTrigger>
+```
+
+Put the label on the part, not on the element passed to `render`. The part supplies `children`, `disabled` and its other props to the rendered element.
+
+## Several behaviours on one element
+
+Nest `render` props to give one element more than one role, such as a button that opens a dialog and has a tooltip.
+
+```tsx
+<Tooltip>
+  <TooltipTrigger
+    render={<DialogTrigger render={<Button size="sm" variant="ghost" aria-label="Share booking" />} />}
+  >
+    <ShareIcon />
+  </TooltipTrigger>
+  <TooltipPopup>Share booking</TooltipPopup>
+</Tooltip>
+```
+
+## A custom component in render
+
+A component passed to `render` must forward the props it receives, including `ref`, to its DOM element. Otherwise the part cannot attach its handlers or measure the element.
+
+```tsx
+function RowAction(props: React.ComponentProps<'button'>) {
+  return <button type="button" {...props} className={cn('rounded-md px-2 py-1', props.className)} />;
+}
+
+<MenuTrigger render={<RowAction />}>Actions</MenuTrigger>
+```
+
+## Links that look like buttons
+
+A button performs an action and a link navigates. For a link with a button's appearance, apply `buttonVariants()` to the link. This keeps the link semantics, so it can be opened in a new tab and announced as a link.
+
+```tsx
+<Link href="/bookings" className={buttonVariants({ variant: 'ghost', intent: 'neutral' })}>
+  All bookings
+</Link>
+```
+
+## Parts that include other parts
+
+Some Dhatu parts bundle several Base UI parts so the common case is short. `DialogPopup` renders the portal, the backdrop and the popup. `PopoverPopup`, `TooltipPopup`, `MenuPopup` and `SelectPopup` render the portal and the positioner. Pass positioning props such as `side`, `align` and `sideOffset` to the popup part. The **Anatomy** section of each component page shows what to nest.
+
+## Before adding a component
+
+Compose existing parts first. A confirmation is an [Alert Dialog](/docs/components/alert-dialog) with two Buttons, and a filter panel is a [Popover](/docs/components/popover) holding Fields. Add a new component when the same composition appears in several screens with the same props.

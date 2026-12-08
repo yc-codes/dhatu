@@ -38,6 +38,23 @@ import {
 
 `Breadcrumb` is a `nav` named "Breadcrumb", and `BreadcrumbList` is an ordered list. Put a `BreadcrumbSeparator` between items, as a sibling of `BreadcrumbItem`, and finish with `BreadcrumbCurrent`, which sets `aria-current="page"`.
 
+## Anatomy
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink />
+      <BreadcrumbCurrent />
+      <BreadcrumbEllipsis />
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+Each `BreadcrumbItem` holds one of `BreadcrumbLink`, `BreadcrumbCurrent` or `BreadcrumbEllipsis`.
+
 ## Sizes
 
 `size` on `Breadcrumb` sets the text size and the gap between parts.

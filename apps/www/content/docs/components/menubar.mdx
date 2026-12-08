@@ -28,6 +28,19 @@ import { Menubar, MenubarTrigger } from '@/components/ui/menubar';
 </Menubar>
 ```
 
+## Anatomy
+
+```tsx
+<Menubar>
+  <Menu>
+    <MenubarTrigger />
+    <MenuPopup />
+  </Menu>
+</Menubar>
+```
+
+`Menu` and `MenuPopup` come from [Menu](/docs/components/menu), and `MenubarTrigger` takes the place of `MenuTrigger`.
+
 ## Guidelines
 
 - Compose each menu inside `Menubar` using `Menu` and `MenuPopup` from [Menu](/docs/components/menu), replacing `MenuTrigger` with `MenubarTrigger`.

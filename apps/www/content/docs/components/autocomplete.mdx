@@ -45,6 +45,33 @@ import {
 
 Unlike [Combobox](/docs/components/combobox), `Autocomplete` treats the typed text itself as the value and uses the popup only to suggest completions.
 
+## Anatomy
+
+```tsx
+<Autocomplete>
+  <AutocompleteInputGroup>
+    <AutocompleteInput />
+    <AutocompleteClear />
+  </AutocompleteInputGroup>
+  <AutocompletePopup>
+    <AutocompleteStatus />
+    <AutocompleteEmpty>
+      <AutocompleteValue />
+    </AutocompleteEmpty>
+    <AutocompleteList>
+      <AutocompleteGroup>
+        <AutocompleteGroupLabel />
+        <AutocompleteCollection>
+          <AutocompleteItem />
+        </AutocompleteCollection>
+      </AutocompleteGroup>
+    </AutocompleteList>
+  </AutocompletePopup>
+</Autocomplete>
+```
+
+Without groups, put `AutocompleteItem` directly in `AutocompleteList`, and use `AutocompleteValue`, which renders no element, anywhere inside `Autocomplete` that needs the typed text.
+
 ## Guidelines
 
 - Use `Autocomplete` for search boxes or free-text fields with helpful suggestions; use `Combobox` when the user must pick from a fixed set of options.

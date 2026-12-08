@@ -47,6 +47,27 @@ import {
 
 `Pagination` is a `nav` named "Pagination". Put the links in a `PaginationList` (`ul`) with one `PaginationItem` (`li`) each, so a screen reader can say how many there are. Mark the current page with `aria-current="page"` on its `PaginationLink`; that attribute is what styles it.
 
+## Anatomy
+
+```tsx
+<Pagination>
+  <PaginationList>
+    <PaginationItem>
+      <PaginationPrevious />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext />
+    </PaginationItem>
+  </PaginationList>
+</Pagination>
+```
+
 ## Previous and next
 
 `PaginationPrevious` and `PaginationNext` are links with a chevron, the text "Previous" or "Next", and `rel="prev"` or `rel="next"`. Pass children to change or translate the text.

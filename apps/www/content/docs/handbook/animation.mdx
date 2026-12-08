@@ -1,0 +1,67 @@
+---
+title: Animation
+description: How Dhatu components move, the tokens that set their timing, and how reduced motion is handled.
+---
+
+Dhatu animates with CSS transitions only. There is no animation library and no keyframe to keep in step with JavaScript, so a transition can be interrupted at any point and continue from where it is.
+
+## Timing tokens
+
+| Token | Default | Used for |
+| --- | --- | --- |
+| `--dhatu-duration` | `150ms` | State changes on a control: hover, press, checked, expanded |
+| `--dhatu-duration-enter` | `170ms` | A popup, dialog or toast appearing |
+| `--dhatu-duration-exit` | `100ms` | The same surface leaving |
+| `--dhatu-ease-enter` | `cubic-bezier(0.2, 0, 0, 1)` | The curve for surfaces appearing and leaving |
+
+Leaving is faster than appearing so the interface never makes someone wait for something they dismissed. State changes use Tailwind's `ease-out`.
+
+Override the tokens in your stylesheet to change the pace of every component, or on one element to change a region.
+
+```css title="app/globals.css"
+:root {
+  --dhatu-duration: 100ms;
+  --dhatu-duration-enter: 120ms;
+  --dhatu-duration-exit: 80ms;
+}
+```
+
+In your own components, read the same tokens so custom parts keep time with the library.
+
+```tsx
+<div className="transition-colors duration-(--dhatu-duration) ease-out motion-reduce:transition-none" />
+```
+
+## Enter and exit
+
+Base UI sets `data-starting-style` on a popup for its first frame and `data-ending-style` while it leaves, then removes the element when the transition ends. The component declares the resting style and the two edge styles, and the browser animates between them.
+
+```tsx
+<PopoverPrimitive.Popup
+  className={cn(
+    'origin-(--transform-origin) transition-[opacity,scale]',
+    'duration-(--dhatu-duration-enter) ease-(--dhatu-ease-enter) data-ending-style:duration-(--dhatu-duration-exit)',
+    'data-starting-style:opacity-0 data-ending-style:opacity-0',
+    'motion-safe:data-starting-style:scale-[0.97] motion-safe:data-ending-style:scale-[0.97]',
+    'motion-reduce:transition-none',
+  )}
+/>
+```
+
+`origin-(--transform-origin)` makes the popup grow from its trigger. Tooltips and popovers that open immediately after another one closes carry `data-instant` and skip the transition.
+
+## Reduced motion
+
+Every transition respects `prefers-reduced-motion`. Movement and scaling sit behind `motion-safe:` and the transition itself is removed with `motion-reduce:transition-none`, so the surface appears and disappears at once. Check that each outcome is still clear without the transition: a saved state needs its text or icon, not only a fade.
+
+## Layering
+
+Popups, dialogs, drawers and toasts share one layer, `--dhatu-layer-overlay` (`50` by default). They are rendered in portals at the end of the document, so a surface opened later sits above one opened earlier. This is what keeps a Select above the Dialog that contains it, and it is why the layers are not numbered separately.
+
+If your application has a fixed header or other element with a higher `z-index`, raise the token instead of editing each component.
+
+```css
+:root {
+  --dhatu-layer-overlay: 200;
+}
+```

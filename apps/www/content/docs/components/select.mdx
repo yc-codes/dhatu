@@ -53,6 +53,31 @@ Pass `items` to `Select` so `SelectValue` can show the label of the stored value
 
 The trigger is as wide as its content. Set a width with a class such as `w-48`, or put the select in a [Field](/docs/components/field), where it fills the row.
 
+## Anatomy
+
+```tsx
+<Select>
+  <SelectTrigger>
+    <SelectValue />
+    <SelectIcon />
+  </SelectTrigger>
+  <SelectPopup>
+    <SelectList>
+      <SelectGroup>
+        <SelectGroupLabel />
+        <SelectItem>
+          <SelectItemText />
+          <SelectItemIndicator />
+        </SelectItem>
+      </SelectGroup>
+      <SelectSeparator />
+    </SelectList>
+  </SelectPopup>
+</Select>
+```
+
+`SelectGroup`, `SelectGroupLabel` and `SelectSeparator` are optional: items can sit directly in `SelectList`.
+
 ## Sizes
 
 `size` goes on `SelectTrigger`. The heights are the same as Input and Button, so the three line up in a row.

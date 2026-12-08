@@ -32,6 +32,33 @@ import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/compone
 
 The arrow keys move between items, typing a letter jumps to the item that starts with it, Enter chooses, and Escape closes the menu and returns focus to the trigger.
 
+## Anatomy
+
+```tsx
+<Menu>
+  <MenuTrigger />
+  <MenuPopup>
+    <MenuGroup>
+      <MenuGroupLabel />
+      <MenuItem>
+        <MenuShortcut />
+      </MenuItem>
+    </MenuGroup>
+    <MenuSeparator />
+    <MenuCheckboxItem />
+    <MenuRadioGroup>
+      <MenuRadioItem />
+    </MenuRadioGroup>
+    <MenuSubmenu>
+      <MenuSubmenuTrigger />
+      <MenuPopup />
+    </MenuSubmenu>
+  </MenuPopup>
+</Menu>
+```
+
+Only `MenuTrigger`, `MenuPopup` and one item are needed; a submenu's `MenuPopup` takes the same parts as the outer one.
+
 ## Intents
 
 `intent` on `MenuItem` sets what the item means. `neutral` is the default. `destructive` colours the text, and tints the item when it is highlighted. An icon placed before the label is sized to 16px.

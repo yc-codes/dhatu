@@ -27,6 +27,18 @@ import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValu
 
 `ProgressLabel` names the task for screen readers. `ProgressValue` shows the value as a percentage. Both are optional, but a bar with no `ProgressLabel` needs an `aria-label` on `Progress`.
 
+## Anatomy
+
+```tsx
+<Progress>
+  <ProgressLabel />
+  <ProgressValue />
+  <ProgressTrack>
+    <ProgressIndicator />
+  </ProgressTrack>
+</Progress>
+```
+
 ## Intents
 
 `intent` sets the colour of the bar. Set it on `Progress`; the indicator reads it.

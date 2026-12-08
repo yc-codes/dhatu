@@ -46,6 +46,26 @@ import {
 
 `Sidebar` is a `nav`, so give it a name with `aria-label`. Mark the link for the current page with `aria-current="page"`; that attribute is what highlights it.
 
+## Anatomy
+
+```tsx
+<Sidebar>
+  <SidebarHeader />
+  <SidebarGroup>
+    <SidebarLabel />
+    <SidebarLink>
+      <SidebarBadge />
+    </SidebarLink>
+  </SidebarGroup>
+  <SidebarSeparator />
+  <SidebarFooter>
+    <SidebarLink />
+  </SidebarFooter>
+</Sidebar>
+```
+
+Only `Sidebar` and `SidebarLink` are needed; every other part is optional.
+
 ## Links, icons and badges
 
 `SidebarLink` lays its children out in a row. An svg placed first is sized to 16px and kept from shrinking. A `SidebarBadge` placed last is pushed to the end of the row; use it for a short count.

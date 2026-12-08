@@ -32,6 +32,19 @@ import { Stepper, StepperDescription, StepperItem, StepperTitle } from '@/compon
 
 `Stepper` is an ordered list and each `StepperItem` is a list item. The list numbers its own markers, so items take no index.
 
+## Anatomy
+
+```tsx
+<Stepper>
+  <StepperItem>
+    <StepperTitle />
+    <StepperDescription />
+  </StepperItem>
+</Stepper>
+```
+
+`StepperItem` renders the marker and the connector itself, and `StepperDescription` is optional.
+
 ## Status
 
 `status` on `StepperItem` says where the step sits relative to the user's progress.

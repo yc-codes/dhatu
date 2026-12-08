@@ -1,0 +1,62 @@
+---
+title: Design system guidelines
+description: Choose tokens, type roles, components, and interaction patterns for a Dhatu application screen.
+---
+
+## Structure a screen
+
+Give each page one descriptive heading. Group related tasks under section headings that make sense in the document outline. Use links for destinations people can bookmark and buttons for actions that change data. In the Studio agenda, the date names a section, the guest name opens a booking, and the status stays visible beside the appointment. [Explore the agenda](/workspace/agenda).
+
+## Typography and spacing
+
+Use the shared typography roles. `pageTitle` identifies the screen and `sectionTitle` introduces a group. Use `body` for instructions, `bodySmall` for dense rows, `label` for controls, and `caption` for supporting details. Let long names wrap and keep dates readable when the locale changes.
+
+Use `gap-field-gap` between a label, input and hint, `gap-form-gap` between fields, and `gap-section-gap` between sections. Use `px-page-gutter` for the outer inset. These tokens scale with density. On narrow screens, stack sections and let related actions wrap in reading order. [Type scale, dimensions and form example](/docs/foundations).
+
+## Colour, surfaces and shape
+
+| Role | Application |
+| --- | --- |
+| Background and foreground | Canvas and default text |
+| Card and card foreground | A contained group, such as one day's appointments |
+| Popover and popover foreground | Floating menus and pickers |
+| Muted and muted foreground | Secondary surfaces and supporting information |
+| Primary and primary foreground | The main action |
+| Success, warning and destructive | Outcomes, caution and destructive actions, paired with explicit text |
+| Border, input and ring | Group boundaries, field edges and keyboard focus |
+
+Use each fill with its corresponding foreground. Check text contrast at 4.5:1 or higher in both colour modes. Apply the palette, radius, corner style, font and density at the theme level so controls and floating surfaces feel related. [Preview theme settings](/create) or [inspect the token pairs](/docs/theming).
+
+## Actions and navigation
+
+Set a Button's `variant` for emphasis, `intent` for meaning and `size` for its control height. Give the main action a specific verb such as “Save changes”. Give nearby secondary actions quieter emphasis. Keep controls in one toolbar the same size. Name icon-only actions for assistive technology and use a tooltip when the icon needs explanation. Mark the current page in navigation.
+
+<ComponentPreview name="button-variants" />
+
+## Forms and decisions
+
+Give every input a visible label. Place format instructions alongside the field and describe how to correct an invalid value. Keep the user's draft after a validation failure. Use a Select for a short predefined list, a Combobox for searchable options and checkboxes for independent choices. Group related choices with a Fieldset. [Field examples](/docs/components/field).
+
+Use an Alert Dialog when a consequential action needs confirmation. Name the record and the consequence, label the confirmation with the actual verb, and provide Cancel. Use a regular Dialog for multi-field edits. [Alert Dialog example](/docs/components/alert-dialog).
+
+## Lists, feedback and recovery
+
+Use a table for comparing columns and a grouped list for scanning one dimension such as day or service. Format dates with the chosen locale and keep row identity stable through sorting and filtering. [Compare bookings by service](/workspace/services).
+
+| State | What the interface should communicate |
+| --- | --- |
+| Loading | Reserve the expected space. For a pending save, keep the action label and show progress. |
+| No records | Explain what belongs here and how to add the first item when possible. |
+| No matches | Keep the query visible and offer to clear filters. |
+| Failure | Describe the failed operation, preserve the user's work and offer a recovery action. |
+| Success | Confirm the result near the action. Use a status announcement for an in-place update. |
+
+## Keyboard, focus and motion
+
+Build menus, dialogs and selectors from Dhatu's Base UI parts so their keyboard handling and focus management travel with the component. Give custom links and buttons a visible focus ring using `focus-visible:outline-2 focus-visible:outline-ring`. Follow a complete task using the keyboard, including dismissing an overlay and finding the trigger again.
+
+Use CSS transitions for state changes and read their timing from the motion tokens: `duration-(--dhatu-duration)` for a control, `--dhatu-duration-enter` and `--dhatu-duration-exit` for a surface. Respect reduced-motion preferences and keep every outcome clear when transitions are disabled. [Timing tokens and enter and exit transitions](/docs/handbook/animation).
+
+## Extending the system
+
+Compose existing registry parts before adding a component. Give each public part a stable `data-slot`, keep variant axes independent, and use semantic tokens throughout. Document the API with a working example that exercises its important states. Before shipping, check the screen at narrow widths, with enlarged text, in both themes and with keyboard navigation. [Browse component examples](/docs/components/button).

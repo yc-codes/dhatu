@@ -46,6 +46,23 @@ import {
 
 `AlertDialogTrigger` and `AlertDialogClose` each render an unstyled `<button>`. To use a Dhatu Button, pass it to `render`; do not nest it inside.
 
+## Anatomy
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger />
+  <AlertDialogPopup>
+    <AlertDialogHeader>
+      <AlertDialogTitle />
+      <AlertDialogDescription />
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogClose />
+    </AlertDialogFooter>
+  </AlertDialogPopup>
+</AlertDialog>
+```
+
 ## Alert Dialog or Dialog
 
 The two look the same and share every part. They differ in how they can be closed and in how they are announced.

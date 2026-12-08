@@ -26,6 +26,16 @@ import { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group'
 
 Place `ButtonGroupSeparator` between two `solid` or `soft` buttons that lack borders so a 1px gap separates them cleanly.
 
+## Anatomy
+
+```tsx
+<ButtonGroup>
+  <ButtonGroupSeparator />
+</ButtonGroup>
+```
+
+The other children of `ButtonGroup` are the controls it joins, such as `Button`, and the optional `ButtonGroupSeparator` goes between two of them.
+
 ## Guidelines
 
 - Use `ButtonGroup` for closely related actions or an input attached to its submit button.

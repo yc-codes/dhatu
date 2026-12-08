@@ -27,6 +27,17 @@ import { VerificationCode, VerificationCodeInput } from '@/components/ui/verific
 
 Set `length` on `VerificationCode` and render one `VerificationCodeInput` per character. The `id` goes on the root and lands on the first input, so a `<label htmlFor>` names it. Give every other input an `aria-label` that says which position it is.
 
+## Anatomy
+
+```tsx
+<VerificationCode>
+  <VerificationCodeInput />
+  <VerificationCodeSeparator />
+</VerificationCode>
+```
+
+`VerificationCodeSeparator` is optional.
+
 ## Sizes
 
 `size` goes on `VerificationCode` and reaches every input. The heights are the same as Input and Button.

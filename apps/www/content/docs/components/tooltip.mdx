@@ -26,6 +26,19 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from '@/components/ui/tooltip';
 
 `TooltipTrigger` renders a `<button>`. To use a Dhatu Button or another element as the trigger, pass it to `render`; do not nest it inside.
 
+## Anatomy
+
+```tsx
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger />
+    <TooltipPopup />
+  </Tooltip>
+</TooltipProvider>
+```
+
+`TooltipProvider` is optional, and `TooltipPopup` already includes the portal and the positioner.
+
 ## Variants
 
 `variant` on `TooltipPopup` sets how the tooltip is painted. `solid` inverts the page colours, so it stands out on any surface. `outline` uses the popover surface with a border, which is quieter next to dense content.

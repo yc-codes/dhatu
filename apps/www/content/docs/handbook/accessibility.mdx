@@ -1,0 +1,43 @@
+---
+title: Accessibility
+description: What Dhatu components handle for you, and what each screen still has to provide.
+---
+
+## What the components handle
+
+Behaviour comes from [Base UI](https://base-ui.com/react/overview/accessibility), which follows the WAI-ARIA Authoring Practices. Dhatu adds styling on top and does not reimplement any of it.
+
+| Area | Provided |
+| --- | --- |
+| Keyboard | Arrow keys in menus, lists, tabs, radio groups and sliders. Escape closes a popup. Type-ahead in menus and selects. |
+| Focus | A dialog keeps focus inside while open and returns it to the trigger when it closes. Composite widgets use one tab stop. |
+| Names and roles | Roles, states and the links between a trigger and its popup, or a field and its label, description and error. |
+| Focus ring | Every interactive part shows a 2px outline in the `--ring` colour on keyboard focus. |
+| Contrast | Every `-foreground` token meets WCAG AA (4.5:1) against its fill in light and dark, for all six palettes. |
+| Motion | Transitions are removed under `prefers-reduced-motion`. See [Animation](/docs/handbook/animation). |
+
+## What each screen provides
+
+- **A label for every control.** Wrap inputs in a [Field](/docs/components/field) with a `FieldLabel`. Field links the label, description and error, so do not set `id`, `htmlFor` or `aria-describedby` by hand.
+- **A name for every icon-only button.** Add `aria-label`. A Tooltip does not name the button.
+- **A title for every dialog.** `DialogTitle` and `AlertDialogTitle` are what a screen reader announces when the dialog opens.
+- **Text for every status.** A Badge or Alert must say what the state is. Colour alone does not carry meaning.
+- **The right element.** Use a link for a destination and a button for an action. See [Composition](/docs/handbook/composition).
+- **A sensible outline.** One `h1` per page, with section headings in order. A type role sets appearance only, so choose the element by the document outline.
+- **Error messages that say how to recover.** Keep the draft the person typed after a failed validation or request.
+
+## Keeping the guarantees when you edit
+
+The components are source in your project, so these can be removed by an edit.
+
+- Keep `focus-visible:outline-2 focus-visible:outline-ring`. Do not add `outline-none`: in Tailwind v4 it sets the outline style to `none`, which also hides the focus ring.
+- When you change a colour token, check its `-foreground` pair still reaches 4.5:1 in both modes. The [theme builder](/create) previews both.
+- Keep each part on its Base UI primitive. Replacing a trigger or item with a plain `div` and a click handler drops its keyboard support and role.
+- Keep targets at least 24 by 24 CSS pixels. The default control height is 36 pixels and the small size is 32.
+
+## Checking a screen
+
+1. Complete the main task with the keyboard only, including opening and dismissing every overlay. Focus should always be visible and return to where it was.
+2. Zoom the browser to 200% and narrow the window to 320 pixels. Nothing should be cut off or require scrolling in two directions.
+3. Switch to dark mode and to reduced motion, and repeat the task.
+4. Read the screen with a screen reader, such as VoiceOver or NVDA. Each control should announce a name, a role and its state.

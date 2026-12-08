@@ -30,6 +30,20 @@ The toolbar is a single tab stop. Inside it, the arrow keys move between items a
 
 Use `ToolbarButton` for actions and `ToolbarLink` for destinations. A button is transparent until it is hovered or pressed. Icons inside either are sized to 16px unless they set their own `size-*` class; give an icon-only button an `aria-label`.
 
+## Anatomy
+
+```tsx
+<Toolbar>
+  <ToolbarGroup>
+    <ToolbarButton />
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarLink />
+</Toolbar>
+```
+
+`ToolbarGroup` is optional: buttons, links and separators can sit directly in `Toolbar`.
+
 ## Groups
 
 `ToolbarGroup` wraps related items so they can be named together with `aria-label` and disabled together with `disabled`. Put a `ToolbarSeparator` between groups.

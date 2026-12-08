@@ -38,6 +38,21 @@ import {
 
 Pass an array like `defaultValue={[20, 80]}` and render two `SliderThumb` components for a range slider.
 
+## Anatomy
+
+```tsx
+<Slider>
+  <SliderLabel />
+  <SliderValue />
+  <SliderControl>
+    <SliderTrack>
+      <SliderIndicator />
+      <SliderThumb />
+    </SliderTrack>
+  </SliderControl>
+</Slider>
+```
+
 ## Guidelines
 
 - Always include `SliderLabel` (or an `aria-label`) so screen readers announce what the slider controls.

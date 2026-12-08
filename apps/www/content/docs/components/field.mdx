@@ -27,6 +27,18 @@ import { Input } from '@/components/ui/input';
 
 Field sets the `id`, `for`, `aria-describedby` and `aria-invalid` attributes between its parts. Do not set them yourself.
 
+## Anatomy
+
+```tsx
+<Field>
+  <FieldLabel />
+  <FieldDescription />
+  <FieldError />
+</Field>
+```
+
+The control, such as an `Input`, goes between `FieldLabel` and `FieldDescription`.
+
 ## Validation
 
 Field uses the browser's constraint validation, so `required`, `type`, `pattern`, `minLength` and the like work as they do on a native input. A `FieldError` with no children shows the browser's message. Pass `match` to show your own text for one kind of error.

@@ -30,6 +30,17 @@ import { Lightbox, LightboxPopup, LightboxTrigger } from '@/components/ui/lightb
 
 Use the `ArrowLeft` and `ArrowRight` keys or click the thumbnails to switch images, and click an image (or press **Zoom**) to toggle 200% magnification.
 
+## Anatomy
+
+```tsx
+<Lightbox>
+  <LightboxTrigger />
+  <LightboxPopup />
+</Lightbox>
+```
+
+`LightboxPopup` takes no children: it draws the title, the gallery and the close button from its props.
+
 ## Guidelines
 
 - Provide meaningful `alt` text on every image; screen readers rely on it when navigating the gallery.

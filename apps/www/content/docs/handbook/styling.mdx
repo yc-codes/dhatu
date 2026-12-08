@@ -1,0 +1,90 @@
+---
+title: Styling
+description: The hooks every Dhatu component exposes for restyling, from a theme token down to one part.
+---
+
+Start at the widest scope that gives the result you want. A token changes every component, a variant prop changes one instance, and a class or selector changes one part.
+
+| To change | Use |
+| --- | --- |
+| Colour, radius, font, density or motion everywhere | A [theme token](/docs/theming) |
+| The emphasis, meaning or size of one instance | Its variant props, such as `variant`, `intent` and `size` |
+| One instance beyond what its props offer | `className` |
+| A part from outside, or a state | A `data-slot` or state attribute selector |
+
+## Classes
+
+Every part accepts `className`. It is merged after the component's own classes with `tailwind-merge`, so a class you pass replaces the one it conflicts with.
+
+```tsx
+<DialogPopup className="max-w-3xl">…</DialogPopup>
+```
+
+Use semantic tokens in the classes you add (`bg-muted`, `text-muted-foreground`, `border-border`), not palette colours such as `bg-blue-500`. The instance then follows the theme and stays readable in dark mode.
+
+## Variant helpers
+
+Components with variants also export the function that builds their classes, such as `buttonVariants`, `badgeVariants` and `dialogPopupVariants`. Call it to give another element the same appearance. These helpers contain no hooks, so they work in server components.
+
+```tsx
+import Link from 'next/link';
+import { buttonVariants } from '@/components/ui/button';
+
+<Link href="/bookings/new" className={buttonVariants({ variant: 'outline', intent: 'neutral' })}>
+  New booking
+</Link>
+```
+
+## Parts
+
+Every part renders a `data-slot` attribute with a stable name. Use it to style a part from a parent without passing a class through.
+
+```tsx
+<Card className="[&_[data-slot=card-title]]:text-base">…</Card>
+```
+
+The names are listed under **Styling hooks** on each component page.
+
+## States
+
+State comes from Base UI as data attributes, so it is styled with a Tailwind `data-*` variant and needs no JavaScript.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-disabled` | The control cannot be used |
+| `data-checked`, `data-unchecked`, `data-indeterminate` | Checkbox, Switch and Radio state |
+| `data-pressed` | A Toggle that is on |
+| `data-highlighted` | The menu or list item under the pointer or keyboard cursor |
+| `data-selected` | The chosen item in a Select or Combobox |
+| `data-popup-open` | A trigger whose popup is open |
+| `data-open`, `data-closed` | A popup, panel or backdrop |
+| `data-invalid`, `data-valid`, `data-touched`, `data-dirty` | A Field and its parts, after validation |
+| `data-side`, `data-align` | Where a popup sits relative to its anchor |
+
+```tsx
+<Toggle className="data-pressed:underline">Bold</Toggle>
+```
+
+## Local variables
+
+Some components read their colours from a local variable, which one class can override. Button uses `--btn` and `--btn-fg`, which `intent` normally sets.
+
+```tsx
+<Button className="[--btn:var(--warning)] [--btn-fg:var(--warning-foreground)]">Pause bookings</Button>
+```
+
+Popups also receive sizing variables from Base UI. Use them to keep a popup inside the screen or match its trigger.
+
+| Variable | Value |
+| --- | --- |
+| `--available-width`, `--available-height` | The space between the anchor and the edge of the screen |
+| `--anchor-width`, `--anchor-height` | The size of the trigger or anchor |
+| `--transform-origin` | The point the popup should scale from |
+
+```tsx
+<PopoverPopup className="w-(--anchor-width)">…</PopoverPopup>
+```
+
+## Changing the source
+
+The components are files in your project. When a change applies to every instance, edit the component instead of repeating a class at each call site. Keep the `data-slot` attributes and the focus ring (`focus-visible:outline-2 focus-visible:outline-ring`) when you do.

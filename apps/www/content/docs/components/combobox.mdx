@@ -51,6 +51,41 @@ Pass the collection to `items` and give `ComboboxList` a function that renders o
 
 `ComboboxInput` works on its own. Wrap it in a `ComboboxInputGroup` to add the two buttons: `ComboboxClear` appears while there is a value, and `ComboboxTrigger` opens the list without typing. Both sit inside the input's end edge and the input makes room for them. Each one draws its own icon and requires an `aria-label`.
 
+## Anatomy
+
+```tsx
+<Combobox>
+  <ComboboxInputGroup>
+    <ComboboxInput />
+    <ComboboxValue>
+      <ComboboxChips>
+        <ComboboxChip>
+          <ComboboxChipRemove />
+        </ComboboxChip>
+        <ComboboxChipsInput />
+      </ComboboxChips>
+    </ComboboxValue>
+    <ComboboxClear />
+    <ComboboxTrigger />
+  </ComboboxInputGroup>
+  <ComboboxPopup>
+    <ComboboxEmpty />
+    <ComboboxList>
+      <ComboboxGroup>
+        <ComboboxGroupLabel />
+        <ComboboxCollection>
+          <ComboboxItem>
+            <ComboboxItemIndicator />
+          </ComboboxItem>
+        </ComboboxCollection>
+      </ComboboxGroup>
+    </ComboboxList>
+  </ComboboxPopup>
+</Combobox>
+```
+
+Use `ComboboxInput` for single selection or the `ComboboxValue` and `ComboboxChips` branch for multiple selection, never both, and without groups put `ComboboxItem` directly in `ComboboxList`.
+
 ## Sizes
 
 `size` goes on `ComboboxInput`. The heights are the same as Input and Button.

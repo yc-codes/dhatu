@@ -37,6 +37,24 @@ import {
 </NavigationMenu>
 ```
 
+## Anatomy
+
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger />
+      <NavigationMenuContent>
+        <NavigationMenuLink />
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+  <NavigationMenuPopup />
+</NavigationMenu>
+```
+
+An item with no panel holds a `NavigationMenuLink` directly, and `NavigationMenuPopup` is placed once, after the list, for every item.
+
 ## Guidelines
 
 - Place one `<NavigationMenuPopup />` after `NavigationMenuList`; Base UI animates its size and position across all items.
