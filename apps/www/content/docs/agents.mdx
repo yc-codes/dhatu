@@ -3,7 +3,37 @@ title: For AI agents
 description: Connect your coding agent to Dhatu’s component registry and give it the same examples, APIs and design rules you use.
 ---
 
-Claude Code, Codex and Cursor can read Dhatu as plain Markdown. Give your agent the [docs index](/llms.txt) to find a component, or [this guide as Markdown](/docs/agents.md) to start with the whole workflow. Connect the shadcn MCP server when you want the agent to search, inspect and install components by name.
+Claude Code, Codex and Cursor can read Dhatu as plain Markdown. Give your agent the [docs index](/llms.txt) to find a component, or [this guide as Markdown](/docs/agents.md) to start with the whole workflow. Install the skill so the agent follows Dhatu's conventions without being told. Connect the shadcn MCP server when you want it to search, inspect and install components by name.
+
+## Set up with a prompt
+
+Paste this into your agent in the project that will use Dhatu. It does every step on this page.
+
+```text title="Prompt"
+Set up Dhatu in this project.
+
+1. If there is no components.json, run `bunx shadcn@latest init`.
+2. Register the registry:
+   bunx shadcn@latest registry add '@dhatu=https://dhatu-ten.vercel.app/r/{name}.json'
+3. Install the skill: bunx skills@latest add yc-codes/dhatu --skill dhatu
+4. Add a line to AGENTS.md (or CLAUDE.md) saying that this project uses
+   Dhatu, and to read the dhatu skill and
+   https://dhatu-ten.vercel.app/llms.txt before building UI.
+5. Install @dhatu/button and render one Button to confirm the setup works.
+   Do not replace an existing component file without asking me.
+```
+
+## Skill
+
+The Dhatu skill teaches an agent where to find a component, how to install it, and the composition and styling rules on this page. The agent loads it when a task involves Dhatu, so the rules do not have to live in your project instructions.
+
+```bash
+bunx skills@latest add yc-codes/dhatu --skill dhatu
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) copies [`SKILL.md`](https://github.com/yc-codes/dhatu/blob/main/skills/dhatu/SKILL.md) into the skills folder of the agents it finds in your project, such as `.claude/skills` for Claude Code. Run the command again to update it.
+
+When the agent suspects a fault in a component, the skill tells it to work around the fault, tell you, and offer to open an issue after searching the existing ones.
 
 ## MCP
 
@@ -178,7 +208,7 @@ For a single download containing every docs page, fetch [the full Markdown colle
 
 ## Rules for generated code
 
-Copy these rules into the project's `AGENTS.md` or `CLAUDE.md` so the next screen follows the same conventions.
+The [skill](#skill) carries these rules. Without it, copy them into the project's `AGENTS.md` or `CLAUDE.md` so the next screen follows the same conventions.
 
 ```md title="Project instructions"
 - Start with Dhatu components from `@/components/ui` before writing new
@@ -219,6 +249,10 @@ Copy these rules into the project's `AGENTS.md` or `CLAUDE.md` so the next scree
 <Button><a href="/appointments">Appointments</a></Button>
 <DialogTrigger><Button>New appointment</Button></DialogTrigger>
 ```
+
+## Agents that use your app
+
+Everything above helps an agent write the interface. To let an agent operate the finished interface, by label and value instead of screenshots and clicks, add the [agent bridge](/docs/agent-bridge).
 
 ## Continue reading
 

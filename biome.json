@@ -15,7 +15,8 @@
       "!**/build",
       "!**/.source",
       "!**/public/r",
-      "!apps/www/src/styles/dhatu.css"
+      "!apps/www/src/styles/dhatu.css",
+      "!skills/**/SKILL.md"
     ]
   },
   "formatter": {

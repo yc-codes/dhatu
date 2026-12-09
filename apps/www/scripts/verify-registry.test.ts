@@ -4,6 +4,7 @@ import path from 'node:path';
 import meta from '../content/docs/components/meta.json';
 import registry from '../registry.json';
 import apiReference from '../src/generated/api-reference.json';
+import { gitConfig, siteUrl } from '../src/lib/shared';
 
 const root = path.join(import.meta.dirname, '..');
 const ui = path.join(root, 'registry/dhatu/ui');
@@ -80,3 +81,20 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
     }
   });
 }
+
+test('skill: installable by name and consistent with the docs', () => {
+  const skill = readFileSync(path.join(root, '../../skills/dhatu/SKILL.md'), 'utf8');
+  const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+  expect(frontmatter).toMatch(/^name: dhatu$/m);
+  expect(frontmatter).toMatch(/^description: .{40,}$/m);
+
+  const install = `bunx skills@latest add ${gitConfig.user}/${gitConfig.repo} --skill dhatu`;
+  expect(readFileSync(path.join(root, 'content/docs/agents.mdx'), 'utf8')).toContain(install);
+  expect(skill).toContain(`https://github.com/${gitConfig.user}/${gitConfig.repo}/issues`);
+  expect(skill).toContain(siteUrl);
+
+  // Every component the skill names must be installable.
+  for (const [, name] of skill.matchAll(/@dhatu\/([a-z-]+)/g)) {
+    expect(registry.items.some((item) => item.name === name)).toBe(true);
+  }
+});

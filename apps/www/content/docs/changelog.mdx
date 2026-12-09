@@ -9,6 +9,16 @@ Dhatu components are copied into your project, so there are no package versions 
 bunx shadcn@latest add @dhatu/dialog
 ```
 
+## 9 December 2026
+
+**Agent skill.** A [Dhatu skill](/docs/agents#skill) for coding agents, installed with `bunx skills@latest add yc-codes/dhatu --skill dhatu`, and a [setup prompt](/docs/agents#set-up-with-a-prompt) that registers the registry and installs the skill in one step.
+
+**Agent bridge.** [`@dhatu/agent`](/docs/agent-bridge) lets an AI agent read every control on a page as a list of labels, values and actions, and set values or press buttons in one call. It registers as WebMCP tools, and `data-agent-confirm` marks the controls that need a person.
+
+**Try it.** Interactive examples across the component and chart pages now say what to do and what should happen, on the page and in the Markdown served to agents. `ComponentPreview` takes the text as `hint`.
+
+**Docs.** Styling hooks tables for [Data Table](/docs/components/data-table) and [Bookings Workspace](/docs/components/bookings-workspace).
+
 ## 8 December 2026
 
 **Charts.** A [Charts](/docs/charts) section with examples of twelve chart types: area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey, candlestick and combined. [Chart](/docs/components/chart) registers the scatter, radar, gauge, sankey and candlestick series, themes them from the tokens, gains `ChartTable` for the values behind a chart and reads its height from `--chart-height`.
