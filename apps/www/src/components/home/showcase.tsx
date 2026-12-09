@@ -15,28 +15,35 @@ import { WorkspaceShowcase } from './workspace-showcase';
 export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
   return (
     <main className="mx-auto w-full max-w-screen-2xl min-w-0 px-4 pb-10 sm:px-8 lg:px-12">
-      <div className="grid items-end gap-6 py-7 sm:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)] lg:gap-12 lg:py-12">
-        <header className="grid min-w-0 justify-items-start gap-4">
-          <p className={`${typeScale.caption} font-mono text-muted-foreground`}>
-            Base UI · Tailwind v4 · shadcn registry
-          </p>
-          <h1 className="max-w-[21ch] text-balance font-serif text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-            Foundational React components you own.
-          </h1>
-          <p className={`${typeScale.body} max-w-lg text-pretty text-muted-foreground`}>
-            Install accessible components directly into your project. Change their source, colours and motion to fit
-            your product.
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
+      <section aria-labelledby="hero-title" className="relative isolate">
+        <div className="mx-auto grid max-w-6xl items-center gap-9 px-2 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:py-24">
+          <header className="grid min-w-0 justify-items-start gap-5">
+            <span lang="sa" className="font-serif text-3xl text-primary">
+              धातु
+            </span>
+            <h1
+              id="hero-title"
+              className="max-w-[13ch] text-balance font-serif text-[clamp(3.25rem,6.2vw,6rem)] leading-[0.99] tracking-tight"
+            >
+              React components you own.
+            </h1>
+            <p className={`${typeScale.body} max-w-sm text-pretty text-muted-foreground`}>
+              Add accessible components to your project, then shape their colours, motion and code.
+            </p>
             <Link href="#components" className={buttonVariants()}>
-              Browse components <ArrowRight className="max-[22rem]:hidden" />
+              Browse components <ArrowRight aria-hidden="true" />
             </Link>
-            <Link href="/docs/installation" className={buttonVariants({ variant: 'outline', intent: 'neutral' })}>
-              Installation
-            </Link>
-          </div>
-        </header>
-        <PaletteSpecimen palettes={palettes} />
+          </header>
+          <PaletteSpecimen palettes={palettes} />
+        </div>
+      </section>
+      <div
+        className={`${typeScale.caption} flex flex-wrap items-center justify-between gap-3 px-2 py-4 font-mono text-muted-foreground sm:px-6`}
+      >
+        <span>Base UI · Tailwind v4 · shadcn registry</span>
+        <Link href="/docs/installation" className={textLink}>
+          Installation <ArrowRight size={14} aria-hidden="true" />
+        </Link>
       </div>
 
       <WorkspaceShowcase />
