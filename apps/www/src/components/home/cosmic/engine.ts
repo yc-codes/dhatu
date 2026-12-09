@@ -8,16 +8,9 @@ import { type Roles, rolesToRgb } from './palette';
 
 export type Scene = 'hopf' | 'attractor';
 
-export interface CosmosOptions {
-  /** A faint, slow, oversized rendering for use behind content. */
-  ambient?: boolean;
-}
-
 export interface Cosmos {
   setRoles(roles: Roles, dark: boolean, animate: boolean): void;
   setPointer(x: number, y: number): void;
-  /** Where the scene's centre sits, in clip space (-1..1). */
-  setCenter(x: number, y: number): void;
   setRunning(running: boolean): void;
   resize(): void;
   destroy(): void;
@@ -29,14 +22,13 @@ in vec3 vColor;
 in float vAlpha;
 in float vSoft;
 uniform float uDark;
-uniform float uAlpha;
 out vec4 fragColor;
 void main() {
   float d = length(gl_PointCoord * 2.0 - 1.0);
   if (d > 1.0) discard;
   float disc = 1.0 - smoothstep(1.0 - vSoft, 1.0, d);
   float core = exp(-d * d * 9.0) * uDark * 0.55;
-  float a = clamp((disc + core) * vAlpha, 0.0, 1.0) * uAlpha;
+  float a = clamp((disc + core) * vAlpha, 0.0, 1.0);
   fragColor = vec4(vColor * (1.0 + core * 0.6) * a, a);
 }`;
 
@@ -46,9 +38,6 @@ uniform float uTime;
 uniform vec2 uTilt;
 uniform float uPx;
 uniform float uDark;
-uniform float uScale;
-uniform float uAspect;
-uniform vec2 uCenter;
 uniform vec3 uCore, uPrimary, uAnalog, uDust;
 out vec3 vColor;
 out float vAlpha;
@@ -62,10 +51,7 @@ float place(vec3 q, float size, float blur) {
   q.yz = rot(-0.42 + uTilt.y) * q.yz;
   q.xz = rot(uTilt.x) * q.xz;
   float f = 3.4 / (4.0 - q.z);
-  vec2 s = q.xy * f * uScale;
-  // Keep the scene round on non-square canvases.
-  s = uAspect > 1.0 ? vec2(s.x / uAspect, s.y) : vec2(s.x, s.y * uAspect);
-  gl_Position = vec4(s + uCenter, -q.z * 0.2, 1.0);
+  gl_Position = vec4(q.xy * f, -q.z * 0.2, 1.0);
   float dof = clamp(abs(q.z + 0.05) / 1.1, 0.0, 1.0);
   dof *= dof;
   gl_PointSize = (size + blur * dof) * f * uPx;
@@ -235,11 +221,7 @@ class Flow {
   }
 }
 
-export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: CosmosOptions = {}): Cosmos | null {
-  const ambient = options.ambient ?? false;
-  const look = ambient
-    ? { scale: 0.62, alpha: 0.32, speed: 0.6, density: 0.7, px: 0.75 }
-    : { scale: 1, alpha: 1, speed: 1, density: 1, px: 1 };
+export function createCosmos(canvas: HTMLCanvasElement, scene: Scene): Cosmos | null {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   const program = compile(gl, scene === 'hopf' ? HOPF : ATTRACTOR);
@@ -259,11 +241,11 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
   let frames = 0;
   const SLOTS = 28;
   if (scene === 'hopf') {
-    count = Math.round((compact ? 6000 : 10000) * look.density);
+    count = compact ? 6000 : 10000;
     const { seed, meta } = hopfSeeds(count);
     buffers.push(attribute(gl, program, 'aSeed', seed, 4), attribute(gl, program, 'aMeta', meta, 2));
   } else {
-    heads = Math.round((compact ? 2200 : 3600) * look.density);
+    heads = compact ? 2200 : 3600;
     count = heads * SLOTS;
     flow = new Flow(heads);
     // Seed the trails with real history so the first frame already shows streaks.
@@ -292,10 +274,6 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
     time: u('uTime'),
     tilt: u('uTilt'),
     px: u('uPx'),
-    alpha: u('uAlpha'),
-    scale: u('uScale'),
-    aspect: u('uAspect'),
-    center: u('uCenter'),
     dark: u('uDark'),
     core: u('uCore'),
     primary: u('uPrimary'),
@@ -313,7 +291,6 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
   let frame = 0;
   let last = 0;
   let time = 9;
-  const center = [0, 0];
   const tilt = [0, 0];
   const pointer = [0, 0];
 
@@ -330,15 +307,7 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
     const rgb = rolesToRgb(roles);
     gl.uniform1f(uniforms.time, time);
     gl.uniform2f(uniforms.tilt, tilt[0], tilt[1]);
-    // The foreground fits its square; the backdrop is sized by the long side so it spans the hero.
-    const aspect = canvas.width / Math.max(1, canvas.height);
-    const span = ambient ? Math.max(aspect, 1 / aspect) : 1;
-    const side = ambient ? Math.max(canvas.width, canvas.height) : Math.min(canvas.width, canvas.height);
-    gl.uniform1f(uniforms.px, (side / 448) * look.px);
-    gl.uniform1f(uniforms.alpha, look.alpha);
-    gl.uniform1f(uniforms.scale, look.scale * span);
-    gl.uniform1f(uniforms.aspect, aspect);
-    gl.uniform2f(uniforms.center, center[0], center[1]);
+    gl.uniform1f(uniforms.px, canvas.height / 448);
     gl.uniform1f(uniforms.dark, dark);
     gl.uniform3fv(uniforms.core, rgb.core);
     gl.uniform3fv(uniforms.primary, rgb.primary);
@@ -354,13 +323,13 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
     frame = requestAnimationFrame(tick);
     const dt = Math.min((now - (last || now)) / 1000, 0.05);
     last = now;
-    time += dt * look.speed;
+    time += dt;
     const ease = 1 - Math.exp(-dt * 3);
     tilt[0] += (pointer[0] - tilt[0]) * ease;
     tilt[1] += (pointer[1] - tilt[1]) * ease;
     if (roles && target) roles = lerpRoles(roles, target, 1 - Math.exp(-dt * 7));
     if (flow && flowBuffer) {
-      flow.step(dt * 0.22 * look.speed);
+      flow.step(dt * 0.22);
       // Record a trail sample every other frame; only the newest slot is uploaded.
       if (++frames % 2 === 0) {
         head = (head + 1) % SLOTS;
@@ -378,15 +347,9 @@ export function createCosmos(canvas: HTMLCanvasElement, scene: Scene, options: C
       if (!roles || !animate || !running) roles = next;
       if (!running) draw();
     },
-    setCenter(x, y) {
-      center[0] = x;
-      center[1] = y;
-      if (!running) draw();
-    },
     setPointer(x, y) {
-      const reach = ambient ? 0.4 : 1;
-      pointer[0] = x * 0.35 * reach;
-      pointer[1] = y * 0.22 * reach;
+      pointer[0] = x * 0.35;
+      pointer[1] = y * 0.22;
     },
     setRunning(next) {
       if (next === running) return;

@@ -15,7 +15,7 @@ import { WorkspaceShowcase } from './workspace-showcase';
 export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
   return (
     <main className="mx-auto w-full max-w-screen-2xl min-w-0 px-4 pb-10 sm:px-8 lg:px-12">
-      <section aria-labelledby="hero-title" className="relative isolate">
+      <section aria-labelledby="hero-title">
         <div className="mx-auto grid max-w-6xl items-center gap-9 px-2 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:py-24">
           <header className="grid min-w-0 justify-items-start gap-5">
             <span lang="sa" className="font-serif text-3xl text-primary">

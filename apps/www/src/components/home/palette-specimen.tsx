@@ -8,7 +8,6 @@ import { DEFAULT_PRESET, type Palette, presetHref, swatchCss, swatchVars } from 
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/registry/dhatu/ui/button';
 
-import { AnimatedSpecimen } from './animated-specimen';
 import type { Scene } from './cosmic/engine';
 import { CosmicSpecimen } from './cosmic-specimen';
 
@@ -16,13 +15,12 @@ export function PaletteSpecimen({ palettes }: { palettes: Palette[] }) {
   const { palette, selectPalette } = useSitePalette();
   const theme = palette.id;
   const preset = { ...DEFAULT_PRESET, theme };
-  // Prototype switch: ?motion=hopf or ?motion=attractor puts that scene in front, with the other
-  // one faint behind the whole hero, instead of the 24-cell.
-  const [scene, setScene] = useState<Scene | null | undefined>(undefined);
-  const [paused, setPaused] = useState(false);
+  // Each visit shows one of the two scenes at random; ?motion=hopf or ?motion=attractor pins one.
+  // Picked after hydration so the server and client render the same markup.
+  const [scene, setScene] = useState<Scene>();
   useEffect(() => {
     const motion = new URLSearchParams(window.location.search).get('motion');
-    setScene(motion === 'hopf' || motion === 'attractor' ? motion : null);
+    setScene(motion === 'hopf' || motion === 'attractor' ? motion : Math.random() < 0.5 ? 'hopf' : 'attractor');
   }, []);
   return (
     <section
@@ -30,14 +28,7 @@ export function PaletteSpecimen({ palettes }: { palettes: Palette[] }) {
       className="mx-auto grid w-full min-w-0 max-w-md justify-items-center gap-3 lg:max-w-xl"
     >
       <style>{swatchCss(palettes)}</style>
-      {scene === undefined ? null : scene ? (
-        <>
-          <CosmicSpecimen ambient theme={theme} scene={scene === 'hopf' ? 'attractor' : 'hopf'} paused={paused} />
-          <CosmicSpecimen theme={theme} scene={scene} paused={paused} onPausedChange={setPaused} />
-        </>
-      ) : (
-        <AnimatedSpecimen theme={theme} />
-      )}
+      {scene ? <CosmicSpecimen key={scene} theme={theme} scene={scene} /> : <div className="aspect-square w-full" />}
       <div className="grid max-w-full justify-items-center gap-1">
         <fieldset className="flex min-w-0 flex-wrap justify-center">
           <legend className="sr-only">Choose a page palette</legend>

@@ -7,45 +7,30 @@ import { Button } from '@/registry/dhatu/ui/button';
 import { type Cosmos, createCosmos, type Scene } from './cosmic/engine';
 import { deriveRoles, resolveColor } from './cosmic/palette';
 
-interface CosmicSpecimenProps {
-  theme: string;
-  scene: Scene;
-  paused: boolean;
-  /** Renders the pause control; only the foreground specimen has one, and it pauses both. */
-  onPausedChange?: (paused: boolean) => void;
-  /** Fills its positioned parent as a faint, oversized backdrop. */
-  ambient?: boolean;
-}
-
 /** Hero specimen rendered as a live WebGL2 point cloud, tinted by the selected palette. */
-export function CosmicSpecimen({ theme, scene, paused, onPausedChange, ambient = false }: CosmicSpecimenProps) {
+export function CosmicSpecimen({ theme, scene }: { theme: string; scene: Scene }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [cosmos, setCosmos] = useState<Cosmos | null>(null);
+  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
-    const created = createCosmos(element, scene, { ambient });
+    const created = createCosmos(element, scene);
     if (!created) return;
-    function layout() {
-      if (!element) return;
-      created?.resize();
-      // On wide heroes, lean the backdrop towards the specimen side, away from the headline.
-      if (ambient) created?.setCenter(element.clientWidth > element.clientHeight * 1.3 ? 0.22 : 0, 0);
-    }
-    layout();
+    created.resize();
     setCosmos(created);
-    const resize = new ResizeObserver(layout);
+    const resize = new ResizeObserver(() => created.resize());
     resize.observe(element);
     return () => {
       resize.disconnect();
       created.destroy();
       setCosmos(null);
     };
-  }, [scene, ambient]);
+  }, [scene]);
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,15 +92,8 @@ export function CosmicSpecimen({ theme, scene, paused, onPausedChange, ambient =
   }, [cosmos, reduced]);
 
   return (
-    <div
-      ref={stage}
-      className={
-        ambient
-          ? 'pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_80%_75%_at_55%_50%,black_35%,transparent)]'
-          : 'relative aspect-square w-full'
-      }
-    >
-      {scene === 'hopf' && !ambient && <Reticle />}
+    <div ref={stage} className="relative aspect-square w-full">
+      {scene === 'hopf' && <Reticle />}
       <div aria-hidden="true" className="absolute inset-0">
         <canvas
           ref={canvas}
@@ -124,7 +102,7 @@ export function CosmicSpecimen({ theme, scene, paused, onPausedChange, ambient =
           style={{ opacity: cosmos ? 1 : 0 }}
         />
       </div>
-      {cosmos && !reduced && onPausedChange && (
+      {cosmos && !reduced && (
         <Button
           type="button"
           variant="ghost"
@@ -132,7 +110,7 @@ export function CosmicSpecimen({ theme, scene, paused, onPausedChange, ambient =
           size="sm"
           className="absolute right-0 bottom-0 size-9 p-0"
           aria-label={paused ? 'Resume hero motion' : 'Pause hero motion'}
-          onClick={() => onPausedChange(!paused)}
+          onClick={() => setPaused(!paused)}
         >
           {paused ? <Play /> : <Pause />}
         </Button>
