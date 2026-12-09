@@ -99,11 +99,7 @@ export function WorkspaceShowcase() {
                 {views.map(({ id }) => {
                   const Screen = screens[id];
                   return (
-                    <TabsPanel
-                      key={id}
-                      value={id}
-                      className="max-h-[40rem] min-h-[24rem] min-w-0 overflow-auto rounded-none p-3 sm:p-5 lg:p-6"
-                    >
+                    <TabsPanel key={id} value={id} className="min-w-0 rounded-none p-3 sm:p-5 lg:p-6">
                       <div className="grid min-w-0 content-start gap-section-gap">
                         <Screen />
                       </div>
