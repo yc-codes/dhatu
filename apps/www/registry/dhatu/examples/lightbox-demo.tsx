@@ -1,9 +1,10 @@
+import { Button } from '@/registry/dhatu/ui/button';
 import { Lightbox, LightboxPopup, LightboxTrigger } from '@/registry/dhatu/ui/lightbox';
 
 export default function Demo() {
   return (
     <Lightbox>
-      <LightboxTrigger>View previews</LightboxTrigger>
+      <LightboxTrigger render={<Button variant="outline" intent="neutral" />}>View previews</LightboxTrigger>
       <LightboxPopup
         title="Component previews"
         images={[

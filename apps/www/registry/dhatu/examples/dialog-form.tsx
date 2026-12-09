@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { Button } from '@/registry/dhatu/ui/button';
 import {
   Dialog,
@@ -14,15 +17,23 @@ import { Input } from '@/registry/dhatu/ui/input';
 import { Textarea } from '@/registry/dhatu/ui/textarea';
 
 export default function DialogForm() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button />}>Add guest</DialogTrigger>
       <DialogPopup>
         <DialogHeader>
           <DialogTitle>Add a guest</DialogTitle>
           <DialogDescription>They get an email with the booking details.</DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-4">
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setOpen(false);
+          }}
+        >
           <Field name="name">
             <FieldLabel>Name</FieldLabel>
             <Input placeholder="Asha Rao" required />

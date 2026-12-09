@@ -32,7 +32,7 @@ export default function ToolbarToggle() {
         ))}
       </ToolbarGroup>
       <ToolbarSeparator />
-      <ToolbarButton>Clear formatting</ToolbarButton>
+      <ToolbarButton onClick={() => setActive([])}>Clear formatting</ToolbarButton>
     </Toolbar>
   );
 }

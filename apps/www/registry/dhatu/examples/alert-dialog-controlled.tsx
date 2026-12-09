@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertDialog,
   AlertDialogClose,
@@ -17,16 +17,30 @@ export default function AlertDialogControlled() {
   const [open, setOpen] = useState(false);
   const [refunding, setRefunding] = useState(false);
 
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   function refund() {
     setRefunding(true);
-    setTimeout(() => {
+    timer.current = window.setTimeout(() => {
       setRefunding(false);
       setOpen(false);
     }, 1500);
   }
 
   return (
-    <AlertDialog open={open} onOpenChange={setOpen}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        // Closing while the refund is pending cancels it, so it cannot close a dialog opened later.
+        if (!next) {
+          window.clearTimeout(timer.current);
+          setRefunding(false);
+        }
+        setOpen(next);
+      }}
+    >
       <AlertDialogTrigger render={<Button variant="outline" intent="neutral" />}>Refund invoice</AlertDialogTrigger>
       <AlertDialogPopup size="sm">
         <AlertDialogHeader>
