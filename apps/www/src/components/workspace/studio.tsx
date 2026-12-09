@@ -83,7 +83,7 @@ const StudioContext = createContext<{
 
 export function useStudio() {
   const value = useContext(StudioContext);
-  if (!value) throw new Error('Studio screens require StudioShell');
+  if (!value) throw new Error('Studio screens require StudioProvider');
   return value;
 }
 
@@ -113,9 +113,7 @@ const navigation: { label: string; links: { href: string; label: string; icon: L
 const isCurrent = (path: string, href: string) =>
   href === '/workspace' ? path === href : path === href || path.startsWith(`${href}/`);
 
-export function StudioShell({ children }: { children: ReactNode }) {
-  const path = usePathname();
-  const router = useRouter();
+export function StudioProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState(studioSchedule);
   const [preferences, setPreferences] = useState(defaultPreferences);
   const [members, setMembers] = useState(initialMembers);
@@ -155,16 +153,6 @@ export function StudioShell({ children }: { children: ReactNode }) {
     setActivity(initialActivity);
   }
 
-  const counts: Record<string, number> = {
-    '/workspace/bookings': bookings.filter((row) => row.status === 'Pending').length,
-    '/workspace/inbox': threads.filter((thread) => thread.unread).length,
-  };
-  const countLabels: Record<string, string> = {
-    '/workspace/bookings': 'awaiting confirmation',
-    '/workspace/inbox': 'unread',
-  };
-  const current = navigation.flatMap((group) => group.links).find((link) => isCurrent(path, link.href));
-
   return (
     <StudioContext.Provider
       value={{
@@ -186,97 +174,122 @@ export function StudioShell({ children }: { children: ReactNode }) {
       }}
     >
       <ToastProvider>
-        <div className="mx-auto grid w-full max-w-7xl gap-section-gap px-4 py-6 sm:px-page-gutter lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <div className="lg:hidden">
-            <Menu>
-              <MenuTrigger
-                render={<Button variant="outline" intent="neutral" className="w-full justify-between" />}
-                aria-label={`${preferences.name} workspace navigation, ${current?.label ?? 'menu'}`}
-              >
-                <span className="flex min-w-0 items-center gap-2">
-                  <Sparkles />
-                  <span className="truncate">
-                    {preferences.name} / {current?.label ?? 'Menu'}
-                  </span>
-                </span>
-                <ChevronsUpDown />
-              </MenuTrigger>
-              <MenuPopup>
-                {navigation.map((group) => (
-                  <MenuGroup key={group.label}>
-                    <MenuGroupLabel>{group.label}</MenuGroupLabel>
-                    {group.links.map(({ href, label, icon: Icon }) => (
-                      <MenuItem
-                        key={href}
-                        render={<Link href={href} />}
-                        aria-current={isCurrent(path, href) ? 'page' : undefined}
-                        className="aria-[current]:bg-muted"
-                      >
-                        <Icon />
-                        {label}
-                        {counts[href] > 0 && (
-                          <span className="ms-auto text-muted-foreground tabular-nums">{counts[href]}</span>
-                        )}
-                      </MenuItem>
-                    ))}
-                  </MenuGroup>
-                ))}
-              </MenuPopup>
-            </Menu>
-          </div>
-          <Sidebar
-            aria-label={`${preferences.name} workspace`}
-            className="sticky top-20 hidden max-h-[calc(100dvh-6.5rem)] self-start overflow-y-auto lg:flex"
+        {children}
+        <ToastViewport />
+      </ToastProvider>
+    </StudioContext.Provider>
+  );
+}
+
+export function StudioShell({ children }: { children: ReactNode }) {
+  return (
+    <StudioProvider>
+      <StudioLayout>{children}</StudioLayout>
+    </StudioProvider>
+  );
+}
+
+function StudioLayout({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const router = useRouter();
+  const { bookings, threads, preferences, plan } = useStudio();
+  const counts: Record<string, number> = {
+    '/workspace/bookings': bookings.filter((row) => row.status === 'Pending').length,
+    '/workspace/inbox': threads.filter((thread) => thread.unread).length,
+  };
+  const countLabels: Record<string, string> = {
+    '/workspace/bookings': 'awaiting confirmation',
+    '/workspace/inbox': 'unread',
+  };
+  const current = navigation.flatMap((group) => group.links).find((link) => isCurrent(path, link.href));
+
+  return (
+    <div className="mx-auto grid w-full max-w-7xl gap-section-gap px-4 py-6 sm:px-page-gutter lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="lg:hidden">
+        <Menu>
+          <MenuTrigger
+            render={<Button variant="outline" intent="neutral" className="w-full justify-between" />}
+            aria-label={`${preferences.name} workspace navigation, ${current?.label ?? 'menu'}`}
           >
-            <SidebarHeader>
+            <span className="flex min-w-0 items-center gap-2">
               <Sparkles />
-              <span className="wrap-anywhere">{preferences.name}</span>
-            </SidebarHeader>
+              <span className="truncate">
+                {preferences.name} / {current?.label ?? 'Menu'}
+              </span>
+            </span>
+            <ChevronsUpDown />
+          </MenuTrigger>
+          <MenuPopup>
             {navigation.map((group) => (
-              <SidebarGroup key={group.label}>
-                <SidebarLabel>{group.label}</SidebarLabel>
+              <MenuGroup key={group.label}>
+                <MenuGroupLabel>{group.label}</MenuGroupLabel>
                 {group.links.map(({ href, label, icon: Icon }) => (
-                  <SidebarLink
+                  <MenuItem
                     key={href}
-                    href={href}
+                    render={<Link href={href} />}
                     aria-current={isCurrent(path, href) ? 'page' : undefined}
-                    onClick={(event) => {
-                      // SidebarLink renders a plain anchor. Routing it on the client keeps the
-                      // demo's state, which a full page load would throw away.
-                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                      event.preventDefault();
-                      router.push(href);
-                    }}
+                    className="aria-[current]:bg-muted"
                   >
                     <Icon />
                     {label}
                     {counts[href] > 0 && (
-                      <SidebarBadge>
-                        {counts[href]}
-                        <span className="sr-only"> {countLabels[href]}</span>
-                      </SidebarBadge>
+                      <span className="ms-auto text-muted-foreground tabular-nums">{counts[href]}</span>
                     )}
-                  </SidebarLink>
+                  </MenuItem>
                 ))}
-              </SidebarGroup>
+              </MenuGroup>
             ))}
-            <SidebarFooter>
-              <div className="flex items-center gap-2 px-(--sidebar-link-px)">
-                <Person name={CURRENT_USER} />
-                <div className="grid min-w-0">
-                  <span className={cn(typography.label, 'truncate')}>{CURRENT_USER}</span>
-                  <span className={cn(typography.caption, 'truncate text-muted-foreground')}>
-                    Owner · {plan.name} plan
-                  </span>
-                </div>
-              </div>
-            </SidebarFooter>
-          </Sidebar>
-          <main className="grid min-w-0 grid-cols-1 content-start gap-section-gap">{children}</main>
-        </div>
-        <ToastViewport />
-      </ToastProvider>
-    </StudioContext.Provider>
+          </MenuPopup>
+        </Menu>
+      </div>
+      <Sidebar
+        aria-label={`${preferences.name} workspace`}
+        className="sticky top-20 hidden max-h-[calc(100dvh-6.5rem)] self-start overflow-y-auto lg:flex"
+      >
+        <SidebarHeader>
+          <Sparkles />
+          <span className="wrap-anywhere">{preferences.name}</span>
+        </SidebarHeader>
+        {navigation.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarLabel>{group.label}</SidebarLabel>
+            {group.links.map(({ href, label, icon: Icon }) => (
+              <SidebarLink
+                key={href}
+                href={href}
+                aria-current={isCurrent(path, href) ? 'page' : undefined}
+                onClick={(event) => {
+                  // SidebarLink renders a plain anchor. Routing it on the client keeps the
+                  // demo's state, which a full page load would throw away.
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  router.push(href);
+                }}
+              >
+                <Icon />
+                {label}
+                {counts[href] > 0 && (
+                  <SidebarBadge>
+                    {counts[href]}
+                    <span className="sr-only"> {countLabels[href]}</span>
+                  </SidebarBadge>
+                )}
+              </SidebarLink>
+            ))}
+          </SidebarGroup>
+        ))}
+        <SidebarFooter>
+          <div className="flex items-center gap-2 px-(--sidebar-link-px)">
+            <Person name={CURRENT_USER} />
+            <div className="grid min-w-0">
+              <span className={cn(typography.label, 'truncate')}>{CURRENT_USER}</span>
+              <span className={cn(typography.caption, 'truncate text-muted-foreground')}>Owner · {plan.name} plan</span>
+            </div>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+      <main className="grid min-w-0 grid-cols-1 content-start gap-section-gap">{children}</main>
+    </div>
   );
 }
 

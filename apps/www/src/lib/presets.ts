@@ -26,7 +26,7 @@ export interface Palette {
 }
 
 /** The registry's base palette is the item named `theme`; it has no colour in its name or title. */
-const BASE_PALETTE = { name: 'theme', id: 'indigo', label: 'Indigo' };
+const BASE_PALETTE = { name: 'theme', id: 'verdigris', label: 'Verdigris' };
 
 export const RADIUS_OPTIONS = [
   // `0rem`, not `0`: the scale computes `calc(var(--radius) - 4px)`, which is invalid for a unitless zero.

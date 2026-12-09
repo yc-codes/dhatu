@@ -24,6 +24,15 @@ describe('presets', () => {
     expect(parsePreset({ theme: ['emerald', 'rose'] }, palettes).theme).toBe('emerald');
   });
 
+  test('Verdigris installs the base theme and saved Indigo links install the original palette', () => {
+    const base = parsePreset({}, palettes);
+    expect(base.theme).toBe('verdigris');
+    expect(findPalette(palettes, base.theme).name).toBe('theme');
+    const indigo = parsePreset(new URLSearchParams('theme=indigo'), palettes);
+    expect(presetHref(indigo)).toBe('/create?theme=indigo');
+    expect(findPalette(palettes, indigo.theme).name).toBe('theme-indigo');
+  });
+
   test('URLs strip defaults and round-trip choices', () => {
     expect(presetParams(DEFAULT_PRESET)).toEqual([]);
     expect(presetHref(DEFAULT_PRESET)).toBe('/create');

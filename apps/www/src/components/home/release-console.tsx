@@ -49,13 +49,22 @@ function ConsolePanels() {
     manager.add({ title: 'Deployment queued', description: 'Your preview build is in the queue.', type: 'success' });
   }
   return (
-    <Tabs defaultValue="schedule" className="gap-0">
-      <TabsList aria-label="Deployment console" className="flex-wrap px-2">
-        <TabsTab value="release">Release</TabsTab>
-        <TabsTab value="settings">Settings</TabsTab>
-        <TabsTab value="schedule">Schedule</TabsTab>
+    <Tabs defaultValue="schedule" className="min-w-0 gap-0">
+      <TabsList aria-label="Deployment console" className="flex-wrap @sm:px-2">
+        <TabsTab value="release" className="px-2 @sm:px-3">
+          Release
+        </TabsTab>
+        <TabsTab value="settings" className="px-2 @sm:px-3">
+          Settings
+        </TabsTab>
+        <TabsTab value="schedule" className="px-2 @sm:px-3">
+          Schedule
+        </TabsTab>
       </TabsList>
-      <TabsPanel value="release" className="grid gap-section-gap p-page-gutter">
+      <TabsPanel
+        value="release"
+        className="grid min-w-0 grid-cols-1 content-start gap-section-gap py-4 @sm:p-page-gutter"
+      >
         <Tabs defaultValue="overlays">
           <TabsList aria-label="Release tools" variant="pill" className="w-full">
             <TabsTab value="overlays" className="flex-1">
@@ -142,7 +151,11 @@ function ConsolePanels() {
           <AlertDescription>The registry can accept preview builds.</AlertDescription>
         </Alert>
       </TabsPanel>
-      <TabsPanel value="settings" keepMounted className="[&[hidden]]:hidden grid gap-form-gap p-page-gutter">
+      <TabsPanel
+        value="settings"
+        keepMounted
+        className="[&[hidden]]:hidden grid min-w-0 grid-cols-1 content-start gap-form-gap py-4 @sm:p-page-gutter"
+      >
         <Field>
           <FieldLabel>Team email</FieldLabel>
           <Input type="email" placeholder="alex@northclinic.org" />
@@ -200,27 +213,32 @@ function ConsolePanels() {
           <Switch defaultChecked />
         </label>
       </TabsPanel>
-      <TabsPanel value="schedule" className="grid gap-form-gap p-page-gutter">
-        <div className="grid grid-cols-2 gap-3">
-          <Metric size="sm">
-            <MetricLabel>Uptime</MetricLabel>
-            <MetricValue>99.98%</MetricValue>
-            <MetricDelta intent="success">+0.04%</MetricDelta>
-          </Metric>
-          <Metric size="sm">
-            <MetricLabel>Latency</MetricLabel>
-            <MetricValue>42 ms</MetricValue>
-            <MetricDelta intent="neutral">p95</MetricDelta>
-          </Metric>
+      <TabsPanel
+        value="schedule"
+        className="grid min-w-0 grid-cols-1 grid-rows-[auto_1fr] gap-section-gap py-4 @sm:p-page-gutter @2xl:grid-cols-[minmax(0,1fr)_auto] @2xl:grid-rows-1"
+      >
+        <div className="grid min-w-0 content-center gap-form-gap">
+          <div className="grid grid-cols-2 gap-3">
+            <Metric size="sm">
+              <MetricLabel>Uptime</MetricLabel>
+              <MetricValue>99.98%</MetricValue>
+              <MetricDelta intent="success">+0.04%</MetricDelta>
+            </Metric>
+            <Metric size="sm">
+              <MetricLabel>Latency</MetricLabel>
+              <MetricValue>42 ms</MetricValue>
+              <MetricDelta intent="neutral">p95</MetricDelta>
+            </Metric>
+          </div>
+          <Progress value={84} intent="primary">
+            <ProgressLabel>Build progress</ProgressLabel>
+            <ProgressValue />
+            <ProgressTrack>
+              <ProgressIndicator />
+            </ProgressTrack>
+          </Progress>
         </div>
-        <Progress value={84} intent="primary">
-          <ProgressLabel>Build progress</ProgressLabel>
-          <ProgressValue />
-          <ProgressTrack>
-            <ProgressIndicator />
-          </ProgressTrack>
-        </Progress>
-        <div className="flex justify-center">
+        <div className="grid min-w-0 place-items-center">
           <Calendar
             size="sm"
             mode="single"

@@ -2,13 +2,13 @@ import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 import type { CSSProperties } from 'react';
 import { PreviewStage } from '@/components/preview-stage';
 import { readExampleSource } from '@/lib/examples';
-import { findPalette, palettesFromRegistry } from '@/lib/presets';
+import { DEFAULT_PRESET, findPalette, palettesFromRegistry } from '@/lib/presets';
 import { cn } from '@/lib/utils';
 import { type ExampleName, examples } from '@/registry/dhatu/examples';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import registry from '../../registry.json';
 
-const palette = findPalette(palettesFromRegistry(registry.items), 'indigo');
+const palette = findPalette(palettesFromRegistry(registry.items), DEFAULT_PRESET.theme);
 function vars(values: Record<string, string>): CSSProperties {
   return Object.fromEntries(Object.entries(values).map(([key, value]) => [`--${key}`, value])) as CSSProperties;
 }

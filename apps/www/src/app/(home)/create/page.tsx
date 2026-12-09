@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     'Pick a palette, radius, font and density, watch Dhatu components restyle live, then copy the CSS or share the link.',
 };
 
-// registry.json stays on the server. The builder gets the palettes only: six sets of CSS variables.
+// registry.json stays on the server. The builder receives only the palette definitions.
 const palettes = palettesFromRegistry(registry.items);
 
 export default async function CreatePage({

@@ -1,11 +1,34 @@
 import { afterEach, expect, mock, test } from 'bun:test';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { CopyAction } from '@/components/copy-action';
+import { Gallery } from '@/components/home/gallery';
 import { InstallCommand } from '@/components/install-command';
 import { Calendar } from '@/registry/dhatu/ui/calendar';
 import { Lightbox, LightboxPopup, LightboxTrigger } from '@/registry/dhatu/ui/lightbox';
 
 afterEach(cleanup);
+
+test('gallery preserves the mosaic reading order and interactive previews', () => {
+  render(<Gallery />);
+  const tiles = screen.getAllByRole('article');
+  expect(tiles.map((tile) => within(tile).getByRole('heading', { level: 3 }).textContent)).toEqual([
+    'Deployment console',
+    'Session details',
+    'Studio capacity',
+    'Follow-up',
+    'Session invoice',
+    'Studio preferences',
+  ]);
+  expect(within(tiles[0]).getByRole('tab', { name: 'Schedule' }).getAttribute('aria-selected')).toBe('true');
+  fireEvent.click(within(tiles[0]).getByRole('tab', { name: 'Release' }));
+  expect(within(tiles[0]).getByRole('button', { name: 'Review deployment' })).toBeDefined();
+  fireEvent.click(within(tiles[2]).getByRole('button', { name: 'Month' }));
+  expect(within(tiles[2]).getByRole('button', { name: 'Month' }).getAttribute('aria-pressed')).toBe('true');
+  expect(within(tiles[3]).getByRole('link', { name: 'file-picker' }).getAttribute('href')).toBe(
+    '/docs/components/file-picker',
+  );
+  expect(within(tiles[4]).getByRole('region', { name: 'Session invoice items' })).toBeDefined();
+});
 
 const images = [
   { src: '/first.png', alt: 'First image' },

@@ -1,11 +1,15 @@
+'use client';
+
 import { CircleCheck, Clock } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { createContext, type ReactNode, useContext } from 'react';
 import { cn } from '@/lib/utils';
 import type { Booking } from '@/registry/dhatu/blocks/bookings-workspace';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Avatar, AvatarFallback } from '@/registry/dhatu/ui/avatar';
 import { Badge } from '@/registry/dhatu/ui/badge';
 import { initials } from './data';
+
+export const PageHeaderLevelContext = createContext<'h1' | 'h3'>('h1');
 
 export function PageHeader({
   title,
@@ -16,10 +20,11 @@ export function PageHeader({
   description?: ReactNode;
   children?: ReactNode;
 }) {
+  const Heading = useContext(PageHeaderLevelContext);
   return (
     <header className="flex flex-wrap items-end justify-between gap-form-gap">
       <div className="grid min-w-0 gap-field-gap">
-        <h1 className={cn(typography.pageTitle, 'wrap-anywhere')}>{title}</h1>
+        <Heading className={cn(typography.pageTitle, 'wrap-anywhere')}>{title}</Heading>
         {description && <p className={cn(typography.bodySmall, 'max-w-prose text-muted-foreground')}>{description}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
