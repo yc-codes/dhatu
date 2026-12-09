@@ -2,7 +2,12 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { SitePalette } from '@/components/site-palette';
+import { palettesFromRegistry } from '@/lib/presets';
 import { appDescription, appName, siteUrl } from '@/lib/shared';
+import registry from '../../registry.json';
+
+const palettes = palettesFromRegistry(registry.items);
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,7 +23,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-        <RootProvider>{children}</RootProvider>
+        <SitePalette palettes={palettes}>
+          <RootProvider>{children}</RootProvider>
+        </SitePalette>
       </body>
     </html>
   );

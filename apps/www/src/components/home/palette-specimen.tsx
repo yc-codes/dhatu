@@ -2,13 +2,11 @@
 
 import { ArrowUpRight, Check } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useSitePalette } from '@/components/site-palette';
 import {
   DEFAULT_PRESET,
-  findPalette,
   type Palette,
   presetHref,
-  previewCss,
   swatchCss,
   swatchVars,
 } from '@/lib/presets';
@@ -17,8 +15,8 @@ import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button, buttonVariants } from '@/registry/dhatu/ui/button';
 
 export function PaletteSpecimen({ palettes }: { palettes: Palette[] }) {
-  const [theme, setTheme] = useState(DEFAULT_PRESET.theme);
-  const palette = findPalette(palettes, theme);
+  const { palette, selectPalette } = useSitePalette();
+  const theme = palette.id;
   const preset = { ...DEFAULT_PRESET, theme };
   return (
     <section
@@ -26,7 +24,6 @@ export function PaletteSpecimen({ palettes }: { palettes: Palette[] }) {
       className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground sm:max-w-md lg:max-w-[27rem] lg:justify-self-end"
     >
       <style>{swatchCss(palettes)}</style>
-      {theme !== DEFAULT_PRESET.theme && <style>{previewCss(preset, palette, {}, false)}</style>}
       <div className="grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7rem]">
         <div className="grid content-center gap-2 p-4 sm:p-5">
           <span lang="sa" className="font-serif text-5xl leading-none sm:text-6xl">
@@ -54,7 +51,7 @@ export function PaletteSpecimen({ palettes }: { palettes: Palette[] }) {
                 aria-label={item.label}
                 title={item.label}
                 aria-pressed={theme === item.id}
-                onClick={() => setTheme(item.id)}
+                onClick={() => selectPalette(item.id)}
                 className="grid size-8 cursor-pointer place-items-center p-0 rounded-md focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <span

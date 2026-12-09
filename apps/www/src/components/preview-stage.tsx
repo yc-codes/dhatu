@@ -3,6 +3,7 @@
 import { Moon, RotateCcw, Sun } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useState, useSyncExternalStore } from 'react';
 import { CopyAction } from '@/components/copy-action';
+import { useSitePalette } from '@/components/site-palette';
 import { cn } from '@/lib/utils';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
@@ -19,16 +20,13 @@ export function PreviewStage({
   highlightedCode,
   className,
   children,
-  light,
-  dark,
 }: {
   code: string;
   highlightedCode: ReactNode;
   className?: string;
   children: ReactNode;
-  light: CSSProperties;
-  dark: CSSProperties;
 }) {
+  const { palette } = useSitePalette();
   const globalDark = useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.classList.contains('dark'),
@@ -37,6 +35,9 @@ export function PreviewStage({
   const [surface, setSurface] = useState<'light' | 'dark' | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const isDark = surface ? surface === 'dark' : globalDark;
+
+  const values = isDark ? { ...palette.light, ...palette.dark } : palette.light;
+  const vars = Object.fromEntries(Object.entries(values).map(([key, value]) => [`--${key}`, value])) as CSSProperties;
 
   return (
     <Tabs defaultValue="preview" className="not-prose my-6 min-w-0 gap-0 rounded-xl border border-border">
@@ -81,7 +82,7 @@ export function PreviewStage({
       <TabsPanel value="preview" keepMounted className="rounded-none">
         <div
           key={resetKey}
-          style={{ ...(isDark ? dark : light), colorScheme: isDark ? 'dark' : 'light' }}
+          style={{ ...vars, colorScheme: isDark ? 'dark' : 'light' }}
           className={cn(
             'flex shell-stage min-h-56 min-w-0 items-center justify-center rounded-b-xl bg-background p-4 text-foreground sm:p-6',
             isDark && 'dark',
