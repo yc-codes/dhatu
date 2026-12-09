@@ -5,25 +5,25 @@ description: Points joined by a line, for a trend over time.
 
 A line chart shows how a value moves. The slope carries the message, so it works for rates, scores and counts alike.
 
-<ComponentPreview name="chart-line" />
+<ComponentPreview name="chart-line" hint="Hover the point for May. A tooltip gives 540 visits." />
 
 ## Multiple series
 
 Set `z` to the series and each line takes the next colour of the palette. A smooth curve without points suits dense data; the tooltip still reads every point.
 
-<ComponentPreview name="chart-line-multiple" />
+<ComponentPreview name="chart-line-multiple" hint="Hover the lower line near Jun. The tooltip gives the Video value, 171." />
 
 ## Step
 
 `d3Curve(curveStepAfter)` draws a value that holds until it changes.
 
-<ComponentPreview name="chart-line-step" />
+<ComponentPreview name="chart-line-step" hint="Click the line near Mar to pin its tooltip. It stays while the pointer moves away, and Escape clears it." />
 
 ## Value labels
 
 With few points, label them with a `text` mark and hide the value axis with `axis: false`. `fill: 'var(--ts-chart-1)'` gives the label the colour of its series.
 
-<ComponentPreview name="chart-line-labels" />
+<ComponentPreview name="chart-line-labels" hint="Select View chart data. The table lists the same six values that are labelled on the points." />
 
 ## Guidelines
 

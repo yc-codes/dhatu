@@ -5,7 +5,7 @@ description: The opening, closing, lowest and highest value of each period.
 
 A candlestick chart shows a range and a direction for each period. The wick is a `link` from the lowest to the highest value, and the body a `barY` from the first to the last. A period that closes higher takes `success`, and one that closes lower takes `destructive`.
 
-<ComponentPreview name="chart-candlestick" />
+<ComponentPreview name="chart-candlestick" hint="Hover the Fri bar. The tooltip lists First 16, Last 25, Shortest 12 and Longest 38." />
 
 The value axis starts at zero. For a narrow range, give the y scale a domain such as `scaleLinear().domain([20, 40])` so it starts near the data, and say so in the `description`.
 

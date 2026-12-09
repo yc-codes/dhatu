@@ -3,7 +3,7 @@ title: Data Table
 description: Search, filter, sort and paginate a collection of records in the browser.
 ---
 
-<ComponentPreview name="data-table-demo" />
+<ComponentPreview name="data-table-demo" hint="Press the Seats column header. The rows sort by seats, lowest first, so Sound room moves to the top; press it again to reverse the order." />
 
 Search for a room, sort by seats, or switch the example to **Failed** and retry. A search with no matches offers to clear the filters. An empty collection shows its own message.
 
@@ -62,3 +62,16 @@ Use [Table](/docs/components/table) for static reports or to implement server-si
 ### Props
 
 <ApiReference name="data-table" />
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="data-table"` | The outer container |
+| `data-slot="data-table-filters"` | The row with the search field and the filter select |
+| `data-slot="data-table-status"` | The empty state shown for an error or for no matching rows |
+| `data-slot="data-table-pagination"` | The row with the page count and the previous and next buttons |
+| `aria-busy="true"` | The table while `loading` is set |
+| `aria-sort="ascending"`, `"descending"` | The header cell of the sorted column |
+
+The table inside is a [Table](/docs/components/table), and the search field, filter and buttons are Input, Select and Button, so their own hooks apply too.

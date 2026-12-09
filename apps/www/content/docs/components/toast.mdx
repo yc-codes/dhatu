@@ -3,7 +3,7 @@ title: Toast
 description: Transient notifications with a type accent, an optional action button and six viewport positions.
 ---
 
-<ComponentPreview name="toast-demo" />
+<ComponentPreview name="toast-demo" hint="Press Show notification, then press F6. Focus moves to the toast region, and the toast stays open while focus is there." />
 
 ## Installation
 
@@ -51,19 +51,19 @@ function SaveButton() {
 
 Pass `type` to `add()` to say what the toast means: `'primary'`, `'success'`, `'warning'` or `'destructive'`. Leave it out for a neutral toast. The type is shown as a bar on the leading edge, so the title and description keep their neutral colours and their contrast.
 
-<ComponentPreview name="toast-types" />
+<ComponentPreview name="toast-types" hint="Press all five buttons in turn. Only the three newest toasts show, because the provider limits the stack to three." />
 
 ## Action
 
 Pass `actionProps` to `add()` to show a button in the toast, for example to undo what was just done. The button is rendered only when the toast has `actionProps`.
 
-<ComponentPreview name="toast-action" />
+<ComponentPreview name="toast-action" hint="Press Cancel appointment, then Undo in the toast. The toast closes and Appointment restored takes its place." />
 
 ## Position
 
 `position` on `ToastViewport` sets the corner or edge the toasts appear at. A toast is swiped away towards the edge it sits against.
 
-<ComponentPreview name="toast-positions" />
+<ComponentPreview name="toast-positions" hint="Press top-center, then rest the pointer on the toast. It appears at the top centre and stays open until the pointer leaves." />
 
 ## Promises
 

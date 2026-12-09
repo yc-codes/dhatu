@@ -5,7 +5,7 @@ description: A line with the space under it filled, for a total that changes ove
 
 An area chart is an `areaY` mark with a `lineY` on top to draw its edge. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
 
-<ComponentPreview name="chart-area" />
+<ComponentPreview name="chart-area" hint="Move the pointer along the line. The tooltip jumps to the nearest month and gives its visits." />
 
 Use a point scale on the x axis so the area starts and ends at the edges of the plot, and `d3Curve(curveMonotoneX)` from `d3-shape` for a smooth edge.
 
@@ -13,13 +13,13 @@ Use a point scale on the x axis so the area starts and ends at the edges of the 
 
 Rows that share an x value stack on their own; set `z` to the series name. The top edge is the total, so put the largest and steadiest series at the bottom.
 
-<ComponentPreview name="chart-area-stacked" />
+<ComponentPreview name="chart-area-stacked" hint="Hover the upper line at Mar. The tooltip lists Month, Channel and Visits, with 121 for Video and not the stacked total." />
 
 ## Step
 
 `d3Curve(curveStepAfter)` holds each value until the next one. Use it for a quantity that changes at a moment and then stays put, such as capacity or a price.
 
-<ComponentPreview name="chart-area-step" />
+<ComponentPreview name="chart-area-step" hint="Tab to the chart and press End. Focus jumps to Jun, where the tooltip gives 11 rooms." />
 
 ## Guidelines
 

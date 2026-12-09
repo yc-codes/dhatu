@@ -3,7 +3,9 @@ import type { CSSProperties } from 'react';
 import { PreviewStage } from '@/components/preview-stage';
 import { readExampleSource } from '@/lib/examples';
 import { findPalette, palettesFromRegistry } from '@/lib/presets';
+import { cn } from '@/lib/utils';
 import { type ExampleName, examples } from '@/registry/dhatu/examples';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import registry from '../../registry.json';
 
 const palette = findPalette(palettesFromRegistry(registry.items), 'indigo');
@@ -11,11 +13,20 @@ function vars(values: Record<string, string>): CSSProperties {
   return Object.fromEntries(Object.entries(values).map(([key, value]) => [`--${key}`, value])) as CSSProperties;
 }
 
-export async function ComponentPreview({ name, className }: { name: ExampleName; className?: string }) {
+export async function ComponentPreview({
+  name,
+  className,
+  hint,
+}: {
+  name: ExampleName;
+  className?: string;
+  /** What to do in the example and what should happen. Shown under the preview and in the Markdown served to agents. */
+  hint?: string;
+}) {
   const Example = examples[name];
   const code = await readExampleSource(name);
 
-  return (
+  const stage = (
     <PreviewStage
       code={code}
       className={className}
@@ -31,5 +42,15 @@ export async function ComponentPreview({ name, className }: { name: ExampleName;
     >
       <Example />
     </PreviewStage>
+  );
+  if (!hint) return stage;
+
+  return (
+    <figure className="not-prose my-6 *:data-[slot=tabs]:my-0">
+      {stage}
+      <figcaption className={cn(typeScale.bodySmall, 'mt-2 text-muted-foreground')}>
+        <span className="font-medium text-foreground">Try it.</span> {hint}
+      </figcaption>
+    </figure>
   );
 }

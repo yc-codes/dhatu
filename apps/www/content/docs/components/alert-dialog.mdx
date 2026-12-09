@@ -3,7 +3,7 @@ title: Alert Dialog
 description: A modal dialog that must be answered before going on, used to confirm an action that cannot be undone.
 ---
 
-<ComponentPreview name="alert-dialog-demo" />
+<ComponentPreview name="alert-dialog-demo" hint="Press Cancel appointment, then click outside the dialog. It stays open: only Keep appointment, Cancel appointment or Escape closes it." />
 
 ## Installation
 
@@ -80,7 +80,7 @@ Use an alert dialog when dismissing the popup by accident would be a mistake, an
 
 Control the alert dialog with `open` and `onOpenChange` when it must stay open until the action finishes. Use a plain `Button` for the action, not `AlertDialogClose`, and close the dialog yourself.
 
-<ComponentPreview name="alert-dialog-controlled" />
+<ComponentPreview name="alert-dialog-controlled" hint="Press Refund invoice, then Refund ₹4,200. The button shows a spinner for a moment, then the dialog closes and focus returns to Refund invoice." />
 
 ## Sizes
 

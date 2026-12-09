@@ -5,7 +5,7 @@ description: Several measures of one subject on axes that share a centre.
 
 A radar chart compares a subject across measures that share a scale. Plot it with `radialArea` and `radialLine` inside `polar()`, a point scale for the measures and a linear scale for the score, closed with `curveLinearClosed` from `d3-shape`. `radialGrid` and `angleGrid` draw the web.
 
-<ComponentPreview name="chart-radar" />
+<ComponentPreview name="chart-radar" hint="Tab to the chart and press the arrow keys. Focus moves between the six points on the outline, never to the grid or the fill." />
 
 Radar charts need more height than a cartesian chart. Set `--chart-height` in `className`.
 
@@ -13,7 +13,7 @@ Radar charts need more height than a cartesian chart. Set `--chart-height` in `c
 
 Set `z` to the subject to overlay several. Keep the fills light so the shapes underneath stay visible.
 
-<ComponentPreview name="chart-radar-multiple" />
+<ComponentPreview name="chart-radar-multiple" hint="Hover near the Facilities axis. One tooltip lists both North clinic and South clinic for that measure." />
 
 ## Guidelines
 

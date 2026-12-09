@@ -84,7 +84,7 @@ The parts are the native table elements. Give every `TableHead` a `scope` (`col`
 
 Wrap a table that can be wider than its column in `TableContainer`. It scrolls horizontally, and it is focusable so that keyboard users can scroll it with the arrow keys.
 
-<ComponentPreview name="table-scroll" />
+<ComponentPreview name="table-scroll" hint="Tab to the table and press the Right arrow a few times. The region takes a focus ring and scrolls sideways towards the Balance column." />
 
 A focusable scroll area must have a name. `TableContainer` renders a `section` with `tabIndex={0}`, which is a `region` landmark once it is named, and its type requires `aria-label` or `aria-labelledby`. Describe the table's content ("Bookings arriving this week"), not the widget ("Table"). If the table has a caption, give the caption an `id` and point `aria-labelledby` at it.
 

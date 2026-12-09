@@ -3,7 +3,7 @@ title: Bookings Workspace
 description: An installable studio schedule with searchable bookings, a date filter and an edit drawer.
 ---
 
-<ComponentPreview name="bookings-workspace-demo" />
+<ComponentPreview name="bookings-workspace-demo" hint="Press Mira Shah, set Start time to 11:00 and press Save changes. Theo Park already has that slot, so the drawer stays open and says That time is already booked." />
 
 Select a guest to edit their booking. To try a failed save, open Mira Shah and move the start time to 11:00 on December 10. The demo keeps your draft when the slot is taken. Choose an available time and save again. Demo edits last until you reload.
 
@@ -30,3 +30,12 @@ Pass a BCP 47 `locale` such as `en-GB` to use the same date formatting on the se
 The date menu and edit drawer inherit the workspace's theme and text direction. Closing the drawer returns focus to the guest who opened it. If saving moves that guest out of the current results, focus returns to the Bookings heading and a status message announces the change.
 
 Pass `renderDetailsLink(booking)` to add an application-owned detail link. The [reference workspace](/workspace/bookings) keeps the list mounted during detail navigation, preserving the search, sort, and page.
+
+## Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="bookings-workspace"` | The outer section |
+| `data-slot="bookings-header"` | The header with the Bookings heading |
+
+The block is source in your project, so change its markup directly for anything else. The list is a [Data Table](/docs/components/data-table) and the editor is a [Drawer](/docs/components/drawer); their hooks apply inside the workspace.

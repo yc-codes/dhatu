@@ -3,7 +3,7 @@ title: Tooltip
 description: A short text label that appears when an element is hovered or focused.
 ---
 
-<ComponentPreview name="tooltip-demo" />
+<ComponentPreview name="tooltip-demo" hint="Tab to the button. The tooltip Copy booking link opens on keyboard focus, and Escape closes it." />
 
 ## Installation
 
@@ -43,19 +43,19 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from '@/components/ui/tooltip';
 
 `variant` on `TooltipPopup` sets how the tooltip is painted. `solid` inverts the page colours, so it stands out on any surface. `outline` uses the popover surface with a border, which is quieter next to dense content.
 
-<ComponentPreview name="tooltip-variants" />
+<ComponentPreview name="tooltip-variants" hint="Rest the pointer on Solid. The tooltip opens after a short delay, not at once." />
 
 ## Placement
 
 Set `side`, `align` and `sideOffset` on `TooltipPopup`. The tooltip moves to another side when there is no room.
 
-<ComponentPreview name="tooltip-sides" />
+<ComponentPreview name="tooltip-sides" hint="Tab to Right. Its tooltip opens to the right of the button." />
 
 ## Groups
 
 Wrap nearby tooltips in a `TooltipProvider`. After the first one opens, moving to the next shows it without the delay.
 
-<ComponentPreview name="tooltip-group" />
+<ComponentPreview name="tooltip-group" hint="Hover Bold until its tooltip opens, then move to Italic. The second tooltip opens at once, with no delay." />
 
 ## Guidelines
 

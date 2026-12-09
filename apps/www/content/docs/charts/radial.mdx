@@ -5,7 +5,7 @@ description: Bars bent around a centre, and gauges for one value against a limit
 
 A radial chart shows progress towards a limit. Radial bars compare a few values; a gauge shows one.
 
-<ComponentPreview name="chart-radial" />
+<ComponentPreview name="chart-radial" hint="Hover the Room 4 bar for its tooltip. The grey track behind it is decorative and shows nothing." />
 
 `radialBarAngle` inside `polar()` draws rings. A full-circle arc in `var(--muted)` under each ring draws the track it fills.
 
@@ -13,13 +13,13 @@ A radial chart shows progress towards a limit. Radial bars compare a few values;
 
 Two `radialArc` arcs, a `var(--muted)` track and the value, make a progress ring with the figure in its centre.
 
-<ComponentPreview name="chart-radial-gauge" />
+<ComponentPreview name="chart-radial-gauge" hint="Hover the gauge. No tooltip appears, since the reading is in the centre; select View chart data for the figures behind it." />
 
 ## Meter
 
 Keep the scale labels and a pointer for a dial. A short `radialRule` on the arc leaves the centre free for the figure.
 
-<ComponentPreview name="chart-radial-meter" />
+<ComponentPreview name="chart-radial-meter" hint="Focus View chart data and press Enter. The table opens with the score, 62, and the maximum, 100." />
 
 ## Guidelines
 

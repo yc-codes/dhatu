@@ -3,7 +3,7 @@ title: Popover
 description: A small panel anchored to a button, in three widths, with an optional arrow.
 ---
 
-<ComponentPreview name="popover-demo" />
+<ComponentPreview name="popover-demo" hint="Open Cancellation policy and press Escape. The popover closes and focus returns to the button." />
 
 ## Installation
 
@@ -57,13 +57,13 @@ Every part inside `PopoverPopup` is optional.
 
 `size` on `PopoverPopup` caps the width: `sm` (14rem), `md` (18rem, the default) or `lg` (24rem). The popup shrinks to fit shorter content and never leaves the screen.
 
-<ComponentPreview name="popover-sizes" />
+<ComponentPreview name="popover-sizes" hint="Open Medium, then click anywhere outside it. The popover closes." />
 
 ## Arrow
 
 Put a `PopoverArrow` inside `PopoverPopup` to point at the trigger. The arrow is 6px tall, so raise `sideOffset` to about 10 to keep a gap.
 
-<ComponentPreview name="popover-with-arrow" />
+<ComponentPreview name="popover-with-arrow" hint="Press Room 4 twice. The first press opens the popover above the button, the second closes it." />
 
 A popup with an arrow does not scroll, because the arrow sits outside its box. Keep its content short.
 

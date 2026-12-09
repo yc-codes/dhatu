@@ -3,7 +3,7 @@ title: Toolbar
 description: Groups related actions in one tab stop with arrow-key navigation, in two variants and three sizes.
 ---
 
-<ComponentPreview name="toolbar-demo" />
+<ComponentPreview name="toolbar-demo" hint="Tab to Send and press the Right arrow three times. Focus reaches the disabled Print invoice button, which can be focused but not pressed." />
 
 ## Installation
 
@@ -52,19 +52,19 @@ Use `ToolbarButton` for actions and `ToolbarLink` for destinations. A button is 
 
 `variant` on `Toolbar` sets the frame. `outline` is a bordered bar. `ghost` has no border and no padding, for a toolbar that sits inside a header or a card that already frames it.
 
-<ComponentPreview name="toolbar-variants" />
+<ComponentPreview name="toolbar-variants" hint="Focus Flag message and press the Right arrow. Focus wraps round to Reply." />
 
 ## Sizes
 
 `size` on `Toolbar` sets the height, padding and text size of every button and link. The heights match Button and Input.
 
-<ComponentPreview name="toolbar-sizes" />
+<ComponentPreview name="toolbar-sizes" hint="Tab to New appointment, then press Tab again. Focus leaves for the next toolbar, because a toolbar is one Tab stop and the arrow keys move inside it." />
 
 ## Toggles
 
 A button with `aria-pressed="true"` holds the accent fill. Set `aria-pressed` yourself, as below, or render a Base UI `Toggle` through the button with `render={<Toggle />}`, which sets it for you.
 
-<ComponentPreview name="toolbar-toggle" />
+<ComponentPreview name="toolbar-toggle" hint="Press Italic. It takes the pressed fill alongside Bold, and pressing it again releases it." />
 
 ## Menus and tooltips
 

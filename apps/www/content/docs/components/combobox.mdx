@@ -3,7 +3,7 @@ title: Combobox
 description: A text field that filters a list of choices as the user types, in three sizes that match Input, with single or multiple selection.
 ---
 
-<ComponentPreview name="combobox-demo" />
+<ComponentPreview name="combobox-demo" hint="Click the field and type vac. The list narrows to Vaccination; press the Down arrow and Enter to select it, then the cross to clear it." />
 
 ## Installation
 
@@ -90,19 +90,19 @@ Use `ComboboxInput` for single selection or the `ComboboxValue` and `ComboboxChi
 
 `size` goes on `ComboboxInput`. The heights are the same as Input and Button.
 
-<ComponentPreview name="combobox-sizes" />
+<ComponentPreview name="combobox-sizes" hint="Open a list with its arrow button and choose Room 2. The field fills in, and Room 2 carries a tick when you open the list again." />
 
 ## Groups
 
 For grouped items, pass an array of `{ value, items }` groups. Render a `ComboboxGroup` for each one, and render its items through `ComboboxCollection` so that filtering still applies.
 
-<ComponentPreview name="combobox-groups" />
+<ComponentPreview name="combobox-groups" hint="Type kim in the field. Only Daniel Kim is left under Clinicians, and the Front desk group disappears because nothing in it matches." />
 
 ## Multiple selection
 
 Add `multiple` to `Combobox`. `ComboboxValue` hands you the selected items; draw each as a `ComboboxChip` inside `ComboboxChips`, followed by a `ComboboxChipsInput`. Here `ComboboxChips` is the bordered box and takes the `size` prop, and `ComboboxChipsInput` replaces `ComboboxInput`.
 
-<ComponentPreview name="combobox-multiple" />
+<ComponentPreview name="combobox-multiple" hint="Click into the field and press Backspace. Meera Nair, the last chip, is removed; choose her name in the list to add her back." />
 
 Arrow keys move from the input into the chips, and Backspace or Delete removes the focused chip.
 

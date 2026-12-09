@@ -13,11 +13,17 @@ export async function readExampleSource(name: ExampleName | (string & {})) {
     .trim();
 }
 
-const previewTag = /<ComponentPreview\s+name="([^"]+)"[^>]*\/>/g;
+const previewTag = /<ComponentPreview\s+name="([^"]+)"(?:\s+hint="([^"]*)")?[^>]*\/>/g;
 
-/** Replaces `<ComponentPreview />` tags with the example's code, for the Markdown served to agents. */
+/**
+ * Replaces `<ComponentPreview />` tags with the example's code, for the Markdown served to agents.
+ * A `hint` follows the code, so an agent can check the behaviour it describes.
+ */
 export async function inlineExamples(markdown: string) {
   const names = [...new Set([...markdown.matchAll(previewTag)].map((match) => match[1]))];
   const sources = new Map(await Promise.all(names.map(async (name) => [name, await readExampleSource(name)] as const)));
-  return markdown.replace(previewTag, (_, name: string) => `\`\`\`tsx\n${sources.get(name)}\n\`\`\``);
+  return markdown.replace(previewTag, (_, name: string, hint?: string) => {
+    const code = `\`\`\`tsx\n${sources.get(name)}\n\`\`\``;
+    return hint ? `${code}\n\nTry it: ${hint}` : code;
+  });
 }

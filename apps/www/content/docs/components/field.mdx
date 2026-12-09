@@ -3,7 +3,7 @@ title: Field
 description: Gives a form control its label, description and error message, and links them for assistive technology.
 ---
 
-<ComponentPreview name="field-demo" />
+<ComponentPreview name="field-demo" hint="Press the Display name label. Focus moves to the input." />
 
 ## Installation
 
@@ -45,7 +45,7 @@ Field uses the browser's constraint validation, so `required`, `type`, `pattern`
 
 This example validates when focus leaves the field. Clear it and tab away, or enter something that is not an email address.
 
-<ComponentPreview name="field-validation" />
+<ComponentPreview name="field-validation" hint="Type abc and press Tab. The input turns invalid and the message Enter an address like name@company.com appears." />
 
 `validationMode` sets when validation runs:
 
@@ -61,13 +61,13 @@ For a rule the browser cannot check, pass a `validate` function that returns an 
 
 For an error that comes back from the server, pass `invalid` to `Field` and `match` to `FieldError` so the message always shows.
 
-<ComponentPreview name="field-invalid" />
+<ComponentPreview name="field-invalid" hint="Change the value and press Tab. The message stays, because the field is marked invalid from outside and does not clear that itself." />
 
 ## Checkboxes and switches
 
 For a Checkbox or a Switch, put the control inside `FieldLabel` so the text beside it is clickable.
 
-<ComponentPreview name="field-controls" />
+<ComponentPreview name="field-controls" hint="Press the words Send reminders. The switch turns off, because the label is tied to its control." />
 
 ## Guidelines
 

@@ -5,7 +5,7 @@ description: Bars for comparing amounts across categories or periods.
 
 A bar chart is the default for comparing amounts. Each bar starts at zero, so length is the value.
 
-<ComponentPreview name="chart-bar" />
+<ComponentPreview name="chart-bar" hint="Tab to the chart and press the Right arrow. Focus starts on the Jan bar and moves to Feb, and the tooltip follows." />
 
 Cap the width with `maxThickness` so a chart with few categories does not turn into blocks.
 
@@ -13,31 +13,31 @@ Cap the width with `maxThickness` so a chart with few categories does not turn i
 
 Set `z` to the series and `layout: group()` to place bars side by side. Add `colorLegend()` to name them.
 
-<ComponentPreview name="chart-bar-grouped" />
+<ComponentPreview name="chart-bar-grouped" hint="Hover the Video bar for Mar. The tooltip gives its value, 121." />
 
 ## Stacked
 
 Bars that share a category stack on their own. `radius: { end: 4 }` rounds only the top of each stack.
 
-<ComponentPreview name="chart-bar-stacked" />
+<ComponentPreview name="chart-bar-stacked" hint="Click a segment to pin its tooltip. It stays while the pointer moves away, and Escape clears it." />
 
 ## Horizontal
 
 `barX` puts the categories on the y axis, for long labels or a ranking. Set the band scale's domain to the order you want from the top.
 
-<ComponentPreview name="chart-bar-horizontal" />
+<ComponentPreview name="chart-bar-horizontal" hint="Select View chart data. A table lists each service with its bookings, most booked first." />
 
 ## Target line
 
 `ruleY` draws a reference value across the plot, and a `text` mark labels it.
 
-<ComponentPreview name="chart-bar-target" />
+<ComponentPreview name="chart-bar-target" hint="Hover the Mar bar. The tooltip gives 486 visits, just under the target line." />
 
 ## Negative values
 
 Bars below zero hang from the axis. `radius: { end: 4 }` rounds the end that points away from it.
 
-<ComponentPreview name="chart-bar-negative" />
+<ComponentPreview name="chart-bar-negative" hint="Hover the Apr bar, which hangs below the axis. The tooltip gives its negative value, 12 below zero." />
 
 ## Guidelines
 

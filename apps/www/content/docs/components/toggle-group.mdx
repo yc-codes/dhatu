@@ -3,7 +3,7 @@ title: Toggle Group
 description: A set of toggle buttons for single or multiple selection, in three sizes, with an outlined or a bare container.
 ---
 
-<ComponentPreview name="toggle-group-demo" />
+<ComponentPreview name="toggle-group-demo" hint="Press Tue. It becomes pressed alongside Mon, Wed and Fri, because this group allows several." />
 
 ## Installation
 
@@ -37,19 +37,19 @@ The value is always an array of the pressed items' values. One item can be press
 
 `variant` paints the container. `outline` draws a border around the items with a little padding. `ghost` draws no container, so the items sit directly in the row and are the same height as an Input or a Button of that size.
 
-<ComponentPreview name="toggle-group-variants" />
+<ComponentPreview name="toggle-group-variants" hint="Press Past in either group. Upcoming is released, because only one item can be pressed at a time." />
 
 ## Sizes
 
 `size` goes on `ToggleGroup` and reaches every item.
 
-<ComponentPreview name="toggle-group-sizes" />
+<ComponentPreview name="toggle-group-sizes" hint="Focus Week in any group and press the Right arrow. Focus moves to Month without pressing it." />
 
 ## Icons
 
 Icons inside a `ToggleItem` are sized to 16px unless they set their own `size-*` class. An item with only an icon needs an `aria-label`.
 
-<ComponentPreview name="toggle-group-icons" />
+<ComponentPreview name="toggle-group-icons" hint="Press the List item that is already pressed. It is released, and the group is left with nothing pressed." />
 
 ## Guidelines
 
