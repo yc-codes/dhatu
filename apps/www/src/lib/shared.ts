@@ -7,7 +7,7 @@ export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
 export const gitConfig = {
-  user: 'dhatu-ui',
+  user: 'yc-codes',
   repo: 'dhatu',
   branch: 'main',
 };
