@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentProps, useEffect, useState } from 'react';
+import { type ComponentProps, useCallback, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
@@ -30,6 +30,12 @@ function LightboxPopup({ title, images, initialIndex = 0, className, labels }: L
   return <Gallery title={title} images={images} initialIndex={initialIndex} className={className} labels={labels} />;
 }
 
+/** The popup's children unmount when it closes, so the next opening starts at `initialIndex` again. */
+function ResetOnClose({ reset }: { reset: () => void }) {
+  useEffect(() => reset, [reset]);
+  return null;
+}
+
 function Gallery({
   title,
   images,
@@ -40,10 +46,12 @@ function Gallery({
   const [index, setIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(false);
 
-  useEffect(() => {
+  const reset = useCallback(() => {
     setIndex(initialIndex);
     setZoom(false);
   }, [initialIndex]);
+
+  useEffect(reset, [reset]);
 
   const current = Math.max(0, Math.min(index, images.length - 1));
   const image = images[current];
@@ -69,6 +77,7 @@ function Gallery({
         }
       }}
     >
+      <ResetOnClose reset={reset} />
       <DialogTitle>{title}</DialogTitle>
       <div data-slot="lightbox-gallery" className="grid gap-3">
         {image ? (

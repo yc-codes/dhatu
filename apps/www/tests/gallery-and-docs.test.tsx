@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { CopyAction } from '@/components/copy-action';
 import { InstallCommand } from '@/components/install-command';
 import { Calendar } from '@/registry/dhatu/ui/calendar';
-import { Lightbox, LightboxPopup } from '@/registry/dhatu/ui/lightbox';
+import { Lightbox, LightboxPopup, LightboxTrigger } from '@/registry/dhatu/ui/lightbox';
 
 afterEach(cleanup);
 
@@ -27,6 +27,23 @@ test('Lightbox clamps the initial index, navigates with arrows and resets zoom',
   expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' }).disabled).toBe(true);
   fireEvent.keyDown(dialog, { key: 'ArrowRight' });
   expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Next' }).disabled).toBe(true);
+});
+
+test('Lightbox starts at the initial image again after it is closed and reopened', async () => {
+  render(
+    <Lightbox>
+      <LightboxTrigger>Open</LightboxTrigger>
+      <LightboxPopup title="Gallery" images={images} />
+    </Lightbox>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+  fireEvent.keyDown(await screen.findByRole('dialog'), { key: 'ArrowRight' });
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' }).disabled).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+  await screen.findByRole('dialog');
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' }).disabled).toBe(true);
 });
 
 test('Lightbox renders an empty state without navigation or zoom', async () => {
