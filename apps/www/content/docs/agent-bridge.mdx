@@ -1,0 +1,213 @@
+---
+title: Agent bridge
+description: Let an AI agent read and operate your interface by label and value, through the components instead of through screenshots and clicks.
+---
+
+An agent that drives a page with browser tools takes a screenshot or reads the DOM, finds a control, clicks it, and looks again. A form with five fields takes a dozen round trips. The agent bridge gives it two calls instead: `snapshot()` returns every control with its label, value and actions, and `act()` runs a list of steps and returns the result.
+
+The bridge reads the roles, labels and `data-slot` names that Dhatu components already render, so the components need no changes. It is one file with no dependencies.
+
+<ComponentPreview name="agent-bridge-demo" hint="Press Run agent steps. The name, the view and the switch change, and the last step is refused because Delete project is marked as needing a person." />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/agent
+```
+
+## Usage
+
+Create the bridge in the browser, in an effect or an event handler.
+
+```tsx
+import { createAgent } from '@/lib/agent';
+
+const agent = createAgent();
+
+agent.snapshot();
+```
+
+A snapshot is a list of controls in document order. This is the form in the example above.
+
+```json
+[
+  {
+    "ref": "Project name",
+    "kind": "textbox",
+    "component": "input",
+    "label": "Project name",
+    "section": "Project settings",
+    "value": "Apollo",
+    "actions": ["setValue", "clear"]
+  },
+  {
+    "ref": "Default view",
+    "kind": "select",
+    "component": "select-trigger",
+    "label": "Default view",
+    "section": "Project settings",
+    "value": "Week",
+    "expanded": false,
+    "actions": ["setValue", "press"]
+  },
+  {
+    "ref": "Email updates",
+    "kind": "switch",
+    "component": "switch",
+    "label": "Email updates",
+    "section": "Project settings",
+    "value": true,
+    "actions": ["setChecked"]
+  }
+]
+```
+
+`act()` takes steps. Each names a control by its `ref`, one of its actions, and the arguments.
+
+```tsx
+const result = await agent.act({
+  steps: [
+    { ref: 'Project name', action: 'setValue', args: ['Atlas'] },
+    { ref: 'Default view', action: 'setValue', args: ['Month'] },
+    { ref: 'Email updates', action: 'setChecked', args: [false] },
+  ],
+});
+```
+
+Steps run in order and stop at the first that fails. Earlier steps stay applied; there is no rollback. The result lists the steps that ran with each control's new state, the error if there was one, and a new snapshot, so the agent does not need another call to see what changed.
+
+```json
+{
+  "ok": false,
+  "steps": [{ "ref": "Project name", "action": "setValue", "after": { "value": "Atlas" } }],
+  "error": { "step": 1, "message": "\"Default view\" has no option \"Quarter\". Press it and take a snapshot to list its options." },
+  "snapshot": []
+}
+```
+
+Each change goes through the component, so `onChange`, `onValueChange` and `onCheckedChange` fire once, as they do for a person.
+
+## Connect an agent
+
+### An agent in the browser
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) lets a page offer tools to the browser's own agent. `registerTools` registers the bridge as two tools, `ui_snapshot` and `ui_act`, on `document.modelContext`, and returns a function that removes them.
+
+```tsx title="components/agent-tools.tsx"
+'use client';
+
+import { useEffect } from 'react';
+import { createAgent, registerTools } from '@/lib/agent';
+
+export function AgentTools() {
+  useEffect(() => registerTools(createAgent()), []);
+  return null;
+}
+```
+
+Render `<AgentTools />` once, in the root layout. WebMCP is a draft and browsers ship it behind a trial or a flag, so `registerTools` does nothing where `document.modelContext` is missing. `agentTools` exports the two tool definitions, with their descriptions and input schemas, for any other tool protocol.
+
+### An agent with a browser tool
+
+A coding agent that drives the page from outside, with Playwright or a browser extension, can run JavaScript in it. `exposeAgent` puts the bridge on `window`.
+
+```tsx
+useEffect(() => exposeAgent(createAgent()), []);
+```
+
+The agent then evaluates these in the page:
+
+```js
+window.dhatuAgent.snapshot()
+await window.dhatuAgent.act({ steps: [{ ref: 'Project name', action: 'setValue', args: ['Atlas'] }] })
+```
+
+Tell the agent the bridge is there, in the project's `AGENTS.md` or in the prompt. This is useful in development and in end-to-end checks, where an agent verifies a screen it has just built.
+
+## Controls
+
+| Kind | Components | Value | Actions |
+| --- | --- | --- | --- |
+| `textbox` | Input, Textarea, Number Field, Password Input | Text. Left out for a password | `setValue`, `clear` |
+| `combobox` | Combobox, Autocomplete | The text in the input | `setValue`, `clear` |
+| `select` | Select | The label of the selected item | `setValue`, `press` |
+| `checkbox`, `switch` | Checkbox, Switch | `true` or `false` | `setChecked` |
+| `radiogroup` | Radio Group, Rating | The label of the selected radio | `setValue` |
+| `slider` | Slider | A number, with `min`, `max` and `step` | `setValue` |
+| `toggle` | Toggle, Toggle Group | `true` when pressed | `setPressed`, `press` |
+| `tab` | Tabs | `true` when selected | `press` |
+| `button`, `link` | Button, triggers, Breadcrumb, Pagination | | `press` |
+| `menuitem`, `option` | Menu, Context Menu, Menubar, and the items of an open Select or Combobox | `true` when checked or selected | `press` |
+
+`setValue` on a Select or a Radio Group takes the label a person sees, or the underlying value. Typing into a Combobox with `setValue` opens its list, and the matching items appear in the next snapshot as `option` controls to press.
+
+A node also carries `expanded` for a control that opens something, `description` for the text a Field attaches, and `disabled`, `readOnly`, `required` and `invalid` when they apply.
+
+### Refs
+
+A `ref` is the control's label. When two controls share a label, each gets a number in document order: `Edit [1]`, `Edit [2]`. `section` tells them apart; it is the name of the nearest dialog, group, tab panel, form or navigation around the control. `act()` also accepts a label in any letter case when exactly one control has it.
+
+Refs are read from the page on each call, so they stay valid for as long as the labels do. A control without a label gets its kind and a number, such as `button [1]`. That is also a sign the control needs an `aria-label`.
+
+### What a snapshot leaves out
+
+A snapshot lists what a person can use now. It skips anything hidden, inert or inside `aria-hidden`, so a closed menu, an inactive tab panel and the page behind an open [Dialog](/docs/components/dialog) are not listed. After a step that opens something, read `snapshot` in the result for the new controls.
+
+On a large page, pass `text` to keep the controls whose label or section contains it: `agent.snapshot({ text: 'billing' })`. Pass `root` to `createAgent` to limit the bridge to one part of the page.
+
+## Permissions
+
+The page decides what an agent may do.
+
+```tsx
+const agent = createAgent({
+  allow: (request) => {
+    if (request.confirm) return window.confirm(`Allow the assistant to: ${request.confirm}?`);
+    return request.action !== 'press' || request.kind !== 'link';
+  },
+});
+```
+
+`allow` runs before every step with the resolved control (`ref`, `kind`, `label`, `action`, `args`) and may return a promise. Returning `false` fails the step.
+
+Mark a control whose effect a person should approve with `data-agent-confirm`. Its text says what approving means.
+
+```tsx
+<Button intent="destructive" data-agent-confirm="Delete this project for everyone">
+  Delete project
+</Button>
+```
+
+The snapshot shows the text as `confirm`, and `allow` receives it. Without an `allow`, a step on that control fails with `Needs a person: Delete this project for everyone`. An `allow` that returns `true` without reading `request.confirm` answers yes on the person's behalf, so show the text and ask. The attribute also works on a wrapper, and then covers every control inside.
+
+Put `data-agent-ignore` on an element to leave it and everything inside out of snapshots. The value of a password field is never included, though an agent can set it.
+
+The bridge does only what a script on the page already can. The reason to gate it is that an agent's instructions may come from content it has read, so treat a step as a request from an untrusted party: mark every destructive, costly or irreversible control, and have a person approve those.
+
+## How it acts
+
+- **Text.** The value is written with the native setter and followed by `input` and `change` events, which is how React sees typing.
+- **Select, Checkbox, Switch and Radio Group.** Base UI keeps the form value of each in a hidden input and listens to it for browser autofill. The bridge writes to that input, so the value changes without opening a popup. It then checks that the control shows the new value, and fails the step if it does not.
+- **Press.** The control receives the full sequence of pointer and mouse events of one click, because some popups open on `mousedown`.
+
+After each step the bridge waits for React to finish, then reads the control again for `after`.
+
+## Limits
+
+- The file of a File Picker, the drawing of a Signature Pad, the content of a Rich Text Editor and the marks of a chart cannot be read or set. A step cannot carry a file, a drawing or formatted text. The buttons of those components are still listed.
+- A Select with `multiple` cannot be set with `setValue`. Press it, then press each option.
+- Calendar days are listed as buttons to press, not as one date.
+- The bridge reads accessible names. A control it cannot name is one a screen reader cannot name either.
+
+## API
+
+| Export | Description |
+| --- | --- |
+| `createAgent(options?)` | Returns an `Agent`. `root` limits it to part of the page; `allow` approves each step. |
+| `agent.snapshot(filter?)` | Returns `AgentNode[]`. `filter.text` narrows it by label or section. |
+| `agent.act({ steps })` | Runs `AgentStep[]` and resolves to an `AgentResult`: `ok`, `steps`, `error` and `snapshot`. |
+| `registerTools(agent)` | Registers `ui_snapshot` and `ui_act` with WebMCP. Returns a function that removes them. |
+| `exposeAgent(agent, name?)` | Sets `window[name]`, `dhatuAgent` by default. Returns a function that removes it. |
+| `agentTools` | The two tool definitions: `name`, `description`, `inputSchema` and `annotations`. |
+
+The types `Agent`, `AgentNode`, `AgentStep`, `AgentRequest`, `AgentResult`, `AgentKind` and `AgentActionName` are exported from the same file.

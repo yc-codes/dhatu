@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import AccordionDemo from './accordion-demo';
 import AccordionSizes from './accordion-sizes';
 import AccordionVariants from './accordion-variants';
+import AgentBridgeDemo from './agent-bridge-demo';
 import AlertDemo from './alert-demo';
 import AlertDialogControlled from './alert-dialog-controlled';
 import AlertDialogDemo from './alert-dialog-demo';
@@ -219,6 +220,7 @@ export const examples = {
   'accordion-demo': AccordionDemo,
   'accordion-sizes': AccordionSizes,
   'accordion-variants': AccordionVariants,
+  'agent-bridge-demo': AgentBridgeDemo,
   'alert-demo': AlertDemo,
   'alert-dialog-controlled': AlertDialogControlled,
   'alert-dialog-demo': AlertDialogDemo,

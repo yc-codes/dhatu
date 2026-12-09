@@ -831,6 +831,21 @@
       "docs": "Import { typography } from @/lib/foundations. Use the role for appearance and the native HTML element for semantics. See https://dhatu-ten.vercel.app/docs/foundations.md"
     },
     {
+      "name": "agent",
+      "type": "registry:lib",
+      "title": "Agent bridge",
+      "description": "Lets an AI agent read and operate an interface by label and value: a snapshot of every control, and steps that set values and press buttons through the components.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/dhatu/lib/agent.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Import { createAgent, registerTools, exposeAgent } from @/lib/agent and call them in the browser. Mark controls that need a person with data-agent-confirm. See https://dhatu-ten.vercel.app/docs/agent-bridge.md"
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
