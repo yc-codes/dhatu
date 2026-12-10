@@ -25,7 +25,7 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
               id="hero-title"
               className="max-w-[13ch] text-balance font-serif text-[clamp(3.25rem,6.2vw,6rem)] leading-[0.99] tracking-tight"
             >
-              React components you own.
+              React components for you and your agents.
             </h1>
             <p className={`${typeScale.body} max-w-sm text-pretty text-muted-foreground`}>
               Add accessible components to your project, then shape their colours, motion and code.
