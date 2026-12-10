@@ -95,6 +95,24 @@ args = ["shadcn@latest", "mcp"]
 
 Ask **“Find button in the @dhatu registry and tell me which registry dependencies it declares.”** The Button item lists `@dhatu/tokens` and `@dhatu/foundations`. For client settings and troubleshooting, see the [shadcn MCP guide](https://ui.shadcn.com/docs/mcp).
 
+## Find a workflow by describing the task
+
+With the registry connected, try this prompt:
+
+```text title="Prompt"
+Find a Dhatu bookings table that filters by guest, sorts appointments by date,
+and opens a drawer to edit a booking. Inspect its dependencies, install the
+matching block and render it with sample bookings and a working save handler.
+```
+
+The matching block is [Bookings Workspace](/docs/components/bookings-workspace). To install it directly:
+
+```bash
+bunx shadcn@latest add @dhatu/bookings-workspace
+```
+
+<ComponentPreview name="bookings-workspace-demo" hint="Open Mira Shah’s booking, change the start time to 09:45 and save. The table shows the updated time." />
+
 ## Build a screen
 
 Paste this into your agent after connecting the registry. The same sequence works with the CLI if you install components yourself.
