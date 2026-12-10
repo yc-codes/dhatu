@@ -1,0 +1,22 @@
+---
+title: Incident Queue
+description: Triage incoming incidents and acknowledge selected rows in bulk.
+---
+
+<ComponentPreview name="incident-queue-demo" hint="Select INC-101, acknowledge it, and filter by Acknowledged. Enable simulated arrivals to add three more incidents." />
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/incident-queue
+```
+
+## Usage
+
+```tsx
+import { IncidentQueue } from '@/components/incident-queue';
+
+<IncidentQueue heading="h1" />
+```
+
+The block ships with six editable sample incidents. Three appear immediately and the live switch reveals the rest. Acknowledgements last until the component unmounts. To connect a service, replace the sample events and simulation timer with your feed and persist acknowledgements in the bulk action handler.

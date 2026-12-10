@@ -1205,6 +1205,29 @@
       "docs": "Import DataTable from @/components/ui/data-table. Pass rows, columns, rowKey, searchText, and a label. Only columns with a compare function sort. Full example: https://dhatu-ten.vercel.app/docs/components/data-table.md"
     },
     {
+      "name": "incident-queue",
+      "type": "registry:block",
+      "title": "Incident Queue",
+      "description": "Triage incidents by service, filter open alerts, sort by alert count and acknowledge selected incidents in bulk.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/badge",
+        "@dhatu/button",
+        "@dhatu/checkbox",
+        "@dhatu/data-table",
+        "@dhatu/switch"
+      ],
+      "categories": ["blocks"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/incident-queue.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import IncidentQueue from @/components/incident-queue. The editable sample events and acknowledgements are local to the block."
+    },
+    {
       "name": "bookings-workspace",
       "type": "registry:block",
       "title": "Bookings Workspace",

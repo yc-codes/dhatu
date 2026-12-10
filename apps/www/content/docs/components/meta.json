@@ -41,6 +41,7 @@
     "table",
     "data-table",
     "bookings-workspace",
+    "incident-queue",
     "---Feedback---",
     "alert",
     "empty-state",
