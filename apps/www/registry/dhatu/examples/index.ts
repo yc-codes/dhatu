@@ -110,6 +110,7 @@ import FieldsetDemo from './fieldset-demo';
 import FilePickerDemo from './file-picker-demo';
 import FilePickerDropzone from './file-picker-dropzone';
 import FilePickerSizes from './file-picker-sizes';
+import FilePickerUploadQueue from './file-picker-upload-queue';
 import IncidentQueueDemo from './incident-queue-demo';
 import InputButton from './input-button';
 import InputDemo from './input-demo';
@@ -239,6 +240,7 @@ export const examples = {
   'badge-intents': BadgeIntents,
   'badge-link': BadgeLink,
   'incident-queue-demo': IncidentQueueDemo,
+  'file-picker-upload-queue': FilePickerUploadQueue,
   'bookings-workspace-demo': BookingsWorkspaceDemo,
   'data-table-demo': DataTableDemo,
   'breadcrumb-collapsed': BreadcrumbCollapsed,

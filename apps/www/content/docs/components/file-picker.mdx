@@ -28,6 +28,12 @@ Use `variant="dropzone"` for a drag-and-drop surface with a selected-file list s
 
 <ComponentPreview name="file-picker-dropzone" hint="Drop a PNG and a text file on the dropzone together. Only the PNG is listed below, because the text file is not an accepted type." />
 
+## Upload queue
+
+Choose files to try progress, failure and retry. The first file in a new batch simulates a failed first attempt. The example runs locally. In an application, update the rows from your upload transport’s progress and completion events.
+
+<ComponentPreview name="file-picker-upload-queue" hint="Choose two files. The first pauses with a Retry button while the second completes. Retry the first to finish it." />
+
 ## Sizes
 
 The `input` variant heights match Input and Button.
