@@ -40,12 +40,12 @@ export function ShellHeader({ brand, links, githubUrl, drawerItem }: Props) {
         aria-label="Main navigation"
         className={cn(typeScale.bodySmall, 'mx-auto flex h-14 max-w-[1400px] items-center gap-6 px-4')}
       >
-        <Link href="/" aria-label="Dhatu home">
+        <Link href="/" aria-label="Dhatu home" className="flex shrink-0 items-center">
           {brand}
         </Link>
         <div className="hidden items-center gap-2 md:flex">{navLinks}</div>
         <div className="ms-auto flex items-center gap-1.5">
-          <FullSearchTrigger className="hidden h-8 w-44 rounded-md border-0 bg-muted px-2.5 lg:inline-flex" />
+          <FullSearchTrigger className="hidden h-8 w-44 rounded-md border-0 bg-muted px-2.5 lg:inline-flex [&_kbd]:rounded" />
           <SearchTrigger className="lg:hidden" />
           {pathname !== '/create' && <ThemeCustomizer />}
           <ThemeSwitch className="border-0" />
