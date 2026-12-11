@@ -123,7 +123,7 @@ function ConsolePanels() {
               </Tooltip>
 
               <Button size="sm" variant="soft" onClick={queueBuild}>
-                <Bell />
+                <Bell data-icon="inline-start" />
                 Queue preview
               </Button>
             </div>

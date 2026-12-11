@@ -15,6 +15,7 @@ const buttonVariants = cva(
     'active:not-data-disabled:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
     'data-disabled:not-aria-busy:cursor-not-allowed data-disabled:not-aria-busy:opacity-50',
     'aria-busy:cursor-progress aria-busy:text-transparent aria-busy:[&>*:not([data-slot=button-spinner])]:opacity-0',
+    '[&>[data-icon=inline-start]]:-ms-1 [&>[data-icon=inline-end]]:-me-1',
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
   {

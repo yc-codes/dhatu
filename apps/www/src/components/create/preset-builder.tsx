@@ -103,11 +103,11 @@ export function PresetBuilder({
         </div>
         <div className="flex items-center gap-2">
           <Button size="sm" intent="neutral" variant="outline" onClick={share}>
-            {shareStatus === 'Link copied' ? <Check /> : <Link2 />}
+            {shareStatus === 'Link copied' ? <Check data-icon="inline-start" /> : <Link2 data-icon="inline-start" />}
             {shareStatus === 'Link copied' ? shareStatus : 'Share link'}
           </Button>
           <Button nativeButton={false} size="sm" render={<a href="#theme-export" />}>
-            <Braces />
+            <Braces data-icon="inline-start" />
             Export theme
           </Button>
         </div>
@@ -137,7 +137,7 @@ export function PresetBuilder({
               }}
             >
               {expanded ? 'Close' : palette.label}
-              <ChevronDown />
+              <ChevronDown data-icon="inline-end" />
             </Button>
             <Button
               size="sm"
@@ -160,7 +160,7 @@ export function PresetBuilder({
           </div>
           <div className={`${expanded ? 'flex' : 'hidden'} items-center gap-2 border-t border-border p-3 lg:flex`}>
             <Button className="flex-1" size="sm" intent="neutral" variant="outline" onClick={randomise}>
-              <Shuffle />
+              <Shuffle data-icon="inline-start" />
               Randomise
             </Button>
             <Button
@@ -171,7 +171,7 @@ export function PresetBuilder({
               disabled={isDefaultPreset(preset)}
               onClick={() => update(DEFAULT_PRESET)}
             >
-              <RotateCcw />
+              <RotateCcw data-icon="inline-start" />
               Reset
             </Button>
           </div>

@@ -241,7 +241,7 @@ export default function Overview() {
                         onClick={() => confirm(row.id)}
                         aria-label={`Confirm ${row.guest}`}
                       >
-                        <Check />
+                        <Check data-icon="inline-start" />
                         Confirm
                       </Button>
                     ) : (

@@ -18,7 +18,7 @@ export default function EmptyStateDemo() {
       <EmptyStateDescription>Pick another date, or add the first appointment for Thursday.</EmptyStateDescription>
       <EmptyStateActions>
         <Button size="sm">
-          <Plus />
+          <Plus data-icon="inline-start" />
           New appointment
         </Button>
         <Button size="sm" variant="outline" intent="neutral">

@@ -275,7 +275,7 @@ export default function InboxScreen({ initial }: { initial?: string }) {
                     to send
                   </span>
                   <Button type="submit" size="sm" disabled={!draft.trim()} focusableWhenDisabled>
-                    <Send />
+                    <Send data-icon="inline-start" />
                     Send reply
                   </Button>
                 </div>

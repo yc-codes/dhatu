@@ -138,7 +138,7 @@ export function BookingDetail({ id }: { id: string }) {
           )}
           {!confirmed && (
             <Button loading={confirming} onClick={confirm}>
-              <Check />
+              <Check data-icon="inline-start" />
               Confirm booking
             </Button>
           )}

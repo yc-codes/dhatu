@@ -71,7 +71,7 @@ export function ThemeCustomizer() {
             onClick={reset}
             className={cn(typeScale.caption, '-my-1 -me-2 gap-1 px-2')}
           >
-            <RotateCcw />
+            <RotateCcw data-icon="inline-start" />
             Reset
           </Button>
         </div>
