@@ -2,8 +2,7 @@
 
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { Braces, Check, ChevronDown, Columns2, Link2, RotateCcw, Shuffle, SlidersHorizontal } from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useSitePalette } from '@/components/site-palette';
 import {
   DEFAULT_PRESET,
@@ -27,6 +26,31 @@ import { Controls } from './controls';
 import { ExportTheme } from './export-theme';
 import { Surface, type View, views } from './surfaces';
 
+const urlChange = 'dhatu-create-url-change';
+
+function subscribeToUrl(notify: () => void) {
+  window.addEventListener(urlChange, notify);
+  window.addEventListener('popstate', notify);
+  document.addEventListener('astro:page-load', notify);
+  return () => {
+    window.removeEventListener(urlChange, notify);
+    window.removeEventListener('popstate', notify);
+    document.removeEventListener('astro:page-load', notify);
+  };
+}
+
+/**
+ * The query string, or `null` while rendering on the server and hydrating. The page is static, so a shared link is
+ * read in the browser; `update` writes the URL and notifies, which re-renders the builder from it.
+ */
+function useSearch() {
+  return useSyncExternalStore(
+    subscribeToUrl,
+    () => window.location.search,
+    () => null,
+  );
+}
+
 function pick<T>(options: readonly T[]) {
   return options[Math.floor(Math.random() * options.length)];
 }
@@ -39,7 +63,8 @@ export function PresetBuilder({
   initial: Preset;
   fontStacks: FontStacks;
 }) {
-  const params = useSearchParams();
+  const search = useSearch();
+  const params = search === null ? null : new URLSearchParams(search);
   const { preset: sitePreset } = useSitePalette();
   const hasPreset = params && PRESET_KEYS.some((key) => params.has(key));
   const preset = hasPreset ? parsePreset(new URLSearchParams(params), palettes) : params ? sitePreset : initial;
@@ -49,7 +74,8 @@ export function PresetBuilder({
   const [expanded, setExpanded] = useState(false);
   const [shareStatus, setShareStatus] = useState('');
   function update(next: Partial<Preset>) {
-    window.history.replaceState(null, '', presetHref({ ...preset, ...next }));
+    window.history.replaceState(window.history.state, '', presetHref({ ...preset, ...next }));
+    window.dispatchEvent(new Event(urlChange));
     setShareStatus('');
   }
   function randomise() {

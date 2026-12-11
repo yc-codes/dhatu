@@ -1,9 +1,8 @@
+import Link from 'fumadocs-core/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import { InstallCommand } from '@/components/install-command';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { buttonVariants } from '@/registry/dhatu/ui/button';
-import separator from '../../../public/r/separator.json';
 import { HomeFaq } from './faq';
 import { Foundations } from './foundations';
 import { Gallery } from './gallery';
@@ -11,7 +10,7 @@ import { PaletteSpecimen } from './palette-specimen';
 import { body, panel, section, sectionTitle, textLink } from './styles';
 import { WorkspaceShowcase } from './workspace-showcase';
 
-export function HomeShowcase() {
+export function HomeShowcase({ separatorSource }: { separatorSource: string }) {
   return (
     <main className="mx-auto w-full max-w-7xl min-w-0 px-4 pb-16 sm:px-8">
       <section
@@ -65,7 +64,7 @@ export function HomeShowcase() {
           <pre
             className={`${typeScale.caption} overflow-x-auto rounded-(--shell-radius) p-6 leading-relaxed focus-visible:outline-2 focus-visible:outline-ring`}
           >
-            <code>{separator.files[0].content.trim()}</code>
+            <code>{separatorSource}</code>
           </pre>
         </figure>
       </section>

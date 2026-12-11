@@ -27,3 +27,7 @@ next-env.d.ts
 # generated registry output
 /apps/www/public/r
 .env*
+
+# astro
+.astro/
+dist/

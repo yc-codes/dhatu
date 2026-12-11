@@ -1,11 +1,11 @@
 'use client';
 
+import { usePathname } from 'fumadocs-core/framework';
+import Link from 'fumadocs-core/link';
 import { resolveLinkItems } from 'fumadocs-ui/layouts/shared';
 import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { Menu as MenuIcon } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { ThemeCustomizer } from '@/components/theme-customizer';
 import { cn } from '@/lib/utils';

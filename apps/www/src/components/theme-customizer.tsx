@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { ArrowUpRight, Palette, RotateCcw } from 'lucide-react';
-import Link from 'next/link';
 import { PaletteSwatches } from '@/components/palette-swatches';
 import { useSitePalette } from '@/components/site-palette';
 import { DENSITY_OPTIONS, isDefaultPreset, presetHref, RADIUS_OPTIONS } from '@/lib/presets';

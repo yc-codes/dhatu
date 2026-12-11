@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { PaletteSwatches } from '@/components/palette-swatches';
 import { useSitePalette } from '@/components/site-palette';

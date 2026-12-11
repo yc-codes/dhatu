@@ -68,7 +68,7 @@ export const FONT_OPTIONS = [
 export type RadiusId = (typeof RADIUS_OPTIONS)[number]['id'];
 export type DensityId = (typeof DENSITY_OPTIONS)[number]['id'];
 export type FontId = (typeof FONT_OPTIONS)[number]['id'];
-/** Font stacks by font id. The live preview passes the families `next/font` generated. */
+/** Font stacks by font id. The live preview passes the font families configured in Astro. */
 export type FontStacks = Partial<Record<FontId, string>>;
 
 export interface Preset {
@@ -197,7 +197,7 @@ const option = <T extends { id: string }>(options: readonly T[], id: string) =>
 /**
  * The radius, spacing and font values the preset sets, limited to those that differ from the
  * palette's own. `fontStacks` replaces the clean font stacks, which is how the live preview points
- * at the families `next/font` generated.
+ * at the font families configured in Astro.
  */
 export function presetOverrides(preset: Preset, palette: Palette, fontStacks: FontStacks = {}): Declarations {
   const font = option(FONT_OPTIONS, preset.font);

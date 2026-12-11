@@ -1,0 +1,4 @@
+{
+  "framework": "astro",
+  "headers": [{ "source": "/docs/:path*", "headers": [{ "key": "Vary", "value": "Accept" }] }]
+}

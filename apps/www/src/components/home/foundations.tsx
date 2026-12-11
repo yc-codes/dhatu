@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from 'fumadocs-core/link';
 import { type CSSProperties, useState } from 'react';
 import { DEFAULT_PRESET, DENSITY_OPTIONS, RADIUS_OPTIONS } from '@/lib/presets';
 import { typography } from '@/registry/dhatu/lib/foundations';

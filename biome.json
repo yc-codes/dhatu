@@ -11,6 +11,7 @@
       "**",
       "!**/node_modules",
       "!**/.next",
+      "!**/.astro",
       "!**/dist",
       "!**/build",
       "!**/.source",
@@ -59,5 +60,18 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }

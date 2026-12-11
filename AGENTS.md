@@ -14,7 +14,7 @@ Dhatu is an open-source React component library distributed as a shadcn-compatib
 
 - Base UI is imported from `@base-ui/react` (not `@base-ui-components/react`). Its docs ship in `node_modules/@base-ui/react/docs/`; read the component's page before wrapping it.
 - Tailwind is v4: CSS-first config, `bg-(--my-var)` for variables, no `tailwind.config.js`.
-- The docs site is Fumadocs; see `apps/www/AGENTS.md` for its doc links.
+- The docs site uses Fumadocs on Astro; see `apps/www/AGENTS.md` for its doc links.
 
 ## Adding or changing a component
 

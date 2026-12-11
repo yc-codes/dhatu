@@ -14,7 +14,7 @@ Components are copied into your project as source code with the shadcn CLI, so y
 - `class-variance-authority` and `tailwind-merge` for variants
 - CSS transitions only, no animation library
 - A [shadcn-compatible registry](https://ui.shadcn.com/docs/registry) for distribution
-- [Fumadocs](https://fumadocs.dev) on Next.js for the docs site
+- [Fumadocs](https://fumadocs.dev) on Astro for the docs site
 
 ## Develop
 

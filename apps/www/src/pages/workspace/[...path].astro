@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import type { WorkspaceScreen } from '@/components/workspace/workspace-page';
+import Workspace from '@/layouts/Workspace.astro';
+import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-demo';
+
+export const prerender = true;
+
+export const getStaticPaths = (() => {
+  const screens: { path?: string; screen: WorkspaceScreen; title: string }[] = [
+    { screen: 'overview', title: 'Studio overview' },
+    { path: 'bookings', screen: 'bookings', title: 'Studio schedule' },
+    { path: 'agenda', screen: 'agenda', title: 'Agenda' },
+    { path: 'services', screen: 'services', title: 'Services' },
+    { path: 'inbox', screen: 'inbox', title: 'Inbox' },
+    { path: 'incidents', screen: 'incidents', title: 'Incident queue' },
+    { path: 'activity', screen: 'activity', title: 'Activity' },
+    { path: 'billing', screen: 'billing', title: 'Billing' },
+    { path: 'settings', screen: 'settings', title: 'Workspace settings' },
+    { path: 'team', screen: 'team', title: 'Team' },
+  ];
+  return [
+    ...screens.map(({ path, screen, title }) => ({
+      params: { path },
+      props: { screen, title, bookingId: undefined as string | undefined },
+    })),
+    ...studioSchedule.map((booking) => ({
+      params: { path: `bookings/${booking.id}` },
+      props: { screen: 'booking' as WorkspaceScreen, title: 'Booking details', bookingId: booking.id },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<Workspace {...Astro.props as Props} />

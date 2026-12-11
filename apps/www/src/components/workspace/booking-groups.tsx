@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { CalendarX } from 'lucide-react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from '@/registry/dhatu/ui/empty-state';

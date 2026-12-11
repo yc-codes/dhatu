@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { ArrowUpRight, CalendarDays, CreditCard, LayoutDashboard, ListChecks, Settings, Users } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 import Billing from '@/components/workspace/billing';
 import BookingGroups from '@/components/workspace/booking-groups';

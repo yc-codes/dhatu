@@ -1,10 +1,7 @@
-# Fumadocs
+# Fumadocs on Astro
 
-This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs and conventions of Fumadocs may differ from your training data, so check its docs for the task at hand:
+The docs routes live in `src/pages/docs/`. Fumadocs loads the MDX collection through `src/content.config.ts` and `src/lib/source.ts`. Register MDX components in `src/components/mdx.tsx`.
 
-- Writing pages: https://fumadocs.dev/docs/next/markdown.md
-- Organizing pages and folders: https://fumadocs.dev/docs/next/page-conventions.md
-- Customizing the UI: https://fumadocs.dev/docs/next/guides/customize-ui.md
-- Changing the theme and colors: https://fumadocs.dev/docs/ui/theme.md
-- Upgrading Fumadocs: https://fumadocs.dev/docs/next/upgrade.md
-- Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
+Pass build-time data through the Astro page into the React island that needs it. The docs shell and the MDX content hydrate independently. Keep registry JSON, source highlighting and API table generation outside the client bundle.
+
+See the [Fumadocs documentation index](https://fumadocs.dev/llms.txt) for the Astro integration and shared UI guides.

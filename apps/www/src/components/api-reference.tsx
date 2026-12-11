@@ -1,4 +1,6 @@
-import { apiParts, plainParts } from '@/lib/api-reference';
+'use client';
+
+import { useDocsContent } from '@/components/docs-content';
 import {
   Table,
   TableBody,
@@ -20,10 +22,14 @@ function InlineCode({ text }: { text: string }) {
   );
 }
 
-/** Per-part props tables for a registry component, generated from its types by scripts/build-api.ts. */
+/**
+ * Per-part props tables for a registry component, generated from its types by scripts/build-api.ts. The data is
+ * looked up at build time by the docs page, so the reference JSON isn't shipped to the browser.
+ */
 export function ApiReference({ name }: { name: string }) {
-  const parts = apiParts(name);
-  const plain = plainParts(name);
+  const data = useDocsContent().api[name];
+  if (!data) throw new Error(`No API reference for "${name}" on this page.`);
+  const { parts, plain } = data;
   return (
     <>
       {parts

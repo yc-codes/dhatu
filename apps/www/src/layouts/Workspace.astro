@@ -1,0 +1,27 @@
+---
+import { WorkspacePage, type WorkspaceScreen } from '@/components/workspace/workspace-page';
+import Layout from '@/layouts/Layout.astro';
+import { palettesFromRegistry } from '@/lib/presets';
+import registry from '../../registry.json';
+
+interface Props {
+  screen: WorkspaceScreen;
+  title: string;
+  bookingId?: string;
+}
+
+const { screen, title, bookingId } = Astro.props;
+const palettes = palettesFromRegistry(registry.items);
+---
+
+<Layout title={title}>
+  <WorkspacePage
+    client:load
+    transition:persist="workspace"
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    palettes={palettes}
+    screen={screen}
+    bookingId={bookingId}
+  />
+</Layout>

@@ -1,7 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useContext, useSyncExternalStore } from 'react';
 import {
   DEFAULT_PRESET,
   deserializePreset,
@@ -28,33 +27,50 @@ interface SiteTheme {
 
 const PaletteContext = createContext<SiteTheme | null>(null);
 
-/**
- * The theme a visitor picks for the site itself: a palette, a radius and a density. It is kept in browser storage and applied to `:root`, so every page and every
- * component on it follows.
- */
-export function SitePalette({ palettes, children }: { palettes: Palette[]; children: ReactNode }) {
-  const [preset, setPreset] = useState(DEFAULT_PRESET);
-  const palette = findPalette(palettes, preset.theme);
-  // The theme builder styles its page from its own URL.
-  const builder = usePathname() === '/create';
+const changeEvent = 'dhatu-site-palette-change';
+let fallback: string | undefined;
 
-  useEffect(() => {
-    try {
-      setPreset(deserializePreset(localStorage.getItem(storageKey), palettes));
-    } catch {
-      // Keep the default when browser storage is unavailable.
-    }
-  }, [palettes]);
-
-  function store(next: Preset) {
-    setPreset(next);
-    try {
-      localStorage.setItem(storageKey, serializePreset(next));
-    } catch {
-      // The selection still applies for this visit.
-    }
+function readPreset() {
+  if (fallback !== undefined) return fallback;
+  try {
+    return localStorage.getItem(storageKey) ?? '';
+  } catch {
+    return '';
   }
+}
 
+function subscribe(notify: () => void) {
+  window.addEventListener(changeEvent, notify);
+  window.addEventListener('storage', notify);
+  return () => {
+    window.removeEventListener(changeEvent, notify);
+    window.removeEventListener('storage', notify);
+  };
+}
+
+function store(next: Preset) {
+  const value = serializePreset(next);
+  try {
+    localStorage.setItem(storageKey, value);
+    fallback = undefined;
+  } catch {
+    fallback = value;
+  }
+  window.dispatchEvent(new Event(changeEvent));
+}
+
+export function SitePalette({
+  palettes,
+  children,
+  applyStyles = true,
+}: {
+  palettes: Palette[];
+  children: ReactNode;
+  applyStyles?: boolean;
+}) {
+  const serialized = useSyncExternalStore(subscribe, readPreset, () => '');
+  const preset = deserializePreset(serialized, palettes);
+  const palette = findPalette(palettes, preset.theme);
   const value: SiteTheme = {
     palettes,
     palette,
@@ -67,7 +83,7 @@ export function SitePalette({ palettes, children }: { palettes: Palette[]; child
   return (
     <PaletteContext.Provider value={value}>
       <style>{swatchCss(palettes)}</style>
-      {!builder && !isDefaultPreset(preset) && <style>{previewCss(preset, palette, {}, false)}</style>}
+      {applyStyles && !isDefaultPreset(preset) && <style>{previewCss(preset, palette, {}, false)}</style>}
       {children}
     </PaletteContext.Provider>
   );

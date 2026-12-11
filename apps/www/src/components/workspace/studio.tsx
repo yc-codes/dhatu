@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname, useRouter } from 'fumadocs-core/framework';
+import Link from 'fumadocs-core/link';
 import {
   Activity as ActivityIcon,
   CalendarDays,
@@ -15,8 +17,6 @@ import {
   Tags,
   Users,
 } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { type Booking, BookingsWorkspace } from '@/registry/dhatu/blocks/bookings-workspace';
