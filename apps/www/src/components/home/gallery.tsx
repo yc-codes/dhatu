@@ -16,45 +16,33 @@ import { TableContainer } from '@/registry/dhatu/ui/table';
 import { Capacity } from './capacity';
 import { ReleaseConsole } from './release-console';
 import { StudioPreview } from './studio-preview';
-import { sectionTitle } from './styles';
+import { body, panel, section, sectionHeader, sectionTitle } from './styles';
 
 function Tile({
   title,
-  category,
   docs,
   children,
   className,
   bodyClassName,
 }: {
   title: string;
-  category: string;
   docs: string[];
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
 }) {
   return (
-    <article
-      className={cn(
-        '@container flex min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground',
-        className,
-      )}
-    >
-      <header className="grid gap-1 px-4 pt-4 sm:px-5">
-        <p className={cn(typeScale.caption, 'font-mono text-muted-foreground')}>{category}</p>
-        <h3 className="text-balance text-lg font-semibold">{title}</h3>
-      </header>
-      <div className={cn('grid min-w-0 flex-1 grid-cols-1 content-start gap-form-gap p-4 sm:p-5', bodyClassName)}>
-        {children}
-      </div>
-      <footer className="flex flex-wrap gap-x-3 gap-y-1 rounded-b-xl border-t border-border bg-muted/25 px-4 py-2 sm:px-5">
+    <article className={cn(panel, '@container flex flex-col gap-5 p-5 sm:p-6', className)}>
+      <h3 className={cn(typeScale.body, 'text-balance font-semibold')}>{title}</h3>
+      <div className={cn('grid min-w-0 flex-1 grid-cols-1 content-start gap-form-gap', bodyClassName)}>{children}</div>
+      <footer className="flex flex-wrap gap-x-3 gap-y-1">
         {docs.map((doc) => (
           <Link
             key={doc}
             href={`/docs/components/${doc}`}
             className={cn(
               typeScale.caption,
-              'inline-flex items-center gap-0.5 rounded-sm py-1 font-mono hover:underline focus-visible:outline-2 focus-visible:outline-ring',
+              'inline-flex items-center gap-0.5 rounded-sm font-mono text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring',
             )}
           >
             {doc}
@@ -68,23 +56,22 @@ function Tile({
 
 export function Gallery() {
   return (
-    <section id="components" className="scroll-mt-20 border-t border-border py-8">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+    <section id="components" className={cn(section, 'scroll-mt-20')}>
+      <header className={sectionHeader}>
         <h2 className={sectionTitle}>Component gallery</h2>
-      </div>
-      <div className="grid items-stretch gap-3 md:grid-cols-2 xl:grid-cols-12">
+        <p className={body}>Small screens made from a few components each. Every name links to its page.</p>
+      </header>
+      <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-12">
         <Tile
           title="Deployment console"
-          category="Navigation & overlays"
-          className="bg-muted/40 md:col-span-2 xl:col-span-5 xl:row-span-2"
-          bodyClassName="content-stretch pt-3"
+          className="md:col-span-2 xl:col-span-5 xl:row-span-2"
+          bodyClassName="content-stretch"
           docs={['tabs', 'dialog', 'stepper']}
         >
           <ReleaseConsole />
         </Tile>
         <Tile
           title="Session details"
-          category="Forms"
           className="xl:col-span-4"
           bodyClassName="content-between"
           docs={['combobox', 'number-field', 'toggle-group']}
@@ -99,12 +86,11 @@ export function Gallery() {
             <ToggleGroupDemo />
           </div>
         </Tile>
-        <Tile title="Studio capacity" category="Reporting" className="xl:col-span-3" docs={['meter', 'toggle-group']}>
+        <Tile title="Studio capacity" className="xl:col-span-3" docs={['meter', 'toggle-group']}>
           <Capacity />
         </Tile>
         <Tile
           title="Follow-up"
-          category="Feedback"
           className="md:col-span-2 xl:col-span-7"
           bodyClassName="@lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] @lg:items-stretch"
           docs={['rating', 'radio-group', 'file-picker', 'toast']}
@@ -123,7 +109,7 @@ export function Gallery() {
             <FilePickerDropzone />
           </div>
         </Tile>
-        <Tile title="Session invoice" category="Data display" className="xl:col-span-7" docs={['table', 'disclosure']}>
+        <Tile title="Session invoice" className="xl:col-span-7" docs={['table', 'disclosure']}>
           <Disclosure open variant="ghost">
             <DisclosureSummary>Itemised charges</DisclosureSummary>
             <DisclosureContent>
@@ -133,12 +119,7 @@ export function Gallery() {
             </DisclosureContent>
           </Disclosure>
         </Tile>
-        <Tile
-          title="Studio preferences"
-          category="Settings"
-          className="xl:col-span-5"
-          docs={['field', 'input', 'button']}
-        >
+        <Tile title="Studio preferences" className="xl:col-span-5" docs={['field', 'input', 'button']}>
           <StudioPreview />
         </Tile>
       </div>

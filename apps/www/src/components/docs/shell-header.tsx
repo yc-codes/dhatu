@@ -7,6 +7,7 @@ import { Menu as MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { ThemeCustomizer } from '@/components/theme-customizer';
 import { cn } from '@/lib/utils';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
@@ -46,6 +47,7 @@ export function ShellHeader({ brand, links, githubUrl, drawerItem }: Props) {
         <div className="ms-auto flex items-center gap-1.5">
           <FullSearchTrigger className="hidden h-8 w-44 rounded-md border-0 bg-muted px-2.5 lg:inline-flex" />
           <SearchTrigger className="lg:hidden" />
+          {pathname !== '/create' && <ThemeCustomizer />}
           <ThemeSwitch className="border-0" />
           <a
             href={githubUrl}

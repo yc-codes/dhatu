@@ -1,7 +1,6 @@
 'use client';
 import { type ReactNode, useState } from 'react';
 import {
-  CORNER_OPTIONS,
   DENSITY_OPTIONS,
   FONT_OPTIONS,
   type FontStacks,
@@ -112,38 +111,22 @@ export function Controls({
         />
       </div>
       <div className={panel('Shape')}>
-        <div className="grid gap-4 lg:border-y lg:border-border lg:py-5">
+        <div className="lg:border-y lg:border-border lg:py-5">
           <Choices
-            label="Radius (rem)"
+            label="Radius"
             value={preset.radius}
             options={RADIUS_OPTIONS}
             onChange={(radius) => update({ radius })}
-            layout="grid-cols-5"
+            layout="grid-cols-3"
             render={(id, label) => (
               <span className="grid justify-items-center gap-1 font-mono">
                 <span
                   aria-hidden="true"
                   className="h-5 w-6 border-s-2 border-t-2 border-current"
-                  style={{ borderStartStartRadius: `${id}rem` }}
+                  style={{ borderStartStartRadius: RADIUS_OPTIONS.find((option) => option.id === id)?.value }}
                 />
                 {label}
               </span>
-            )}
-          />
-          <Choices
-            label="Corner style"
-            value={preset.corners}
-            options={CORNER_OPTIONS}
-            onChange={(corners) => update({ corners })}
-            layout="grid-cols-2"
-            render={(id, label) => (
-              <>
-                <span
-                  aria-hidden="true"
-                  className={`size-4 rounded-[40%] border-2 border-current ${id === 'ios' ? '[corner-shape:squircle]' : ''}`}
-                />
-                {label}
-              </>
             )}
           />
         </div>

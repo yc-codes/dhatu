@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import registry from '../../registry.json';
 import {
   DEFAULT_PRESET,
+  deserializePreset,
   findPalette,
   palettesFromRegistry,
   parsePreset,
@@ -9,6 +10,7 @@ import {
   presetHref,
   presetParams,
   previewCss,
+  serializePreset,
   swatchCss,
 } from './presets';
 
@@ -71,6 +73,23 @@ describe('presets', () => {
       expect(css).not.toContain('</style>');
       expect(css).not.toContain('blue{}');
     }
+  });
+
+  test('the stored site theme round-trips and still reads a bare palette id', () => {
+    const preset = { ...DEFAULT_PRESET, theme: 'emerald', radius: '1', density: 'compact' } as const;
+    expect(serializePreset(DEFAULT_PRESET)).toBe('');
+    expect(deserializePreset(serializePreset(preset), palettes)).toEqual(preset);
+    expect(deserializePreset('emerald', palettes)).toEqual({ ...DEFAULT_PRESET, theme: 'emerald' });
+    expect(deserializePreset(null, palettes)).toEqual(DEFAULT_PRESET);
+    expect(deserializePreset('theme=unknown&radius=9', palettes)).toEqual(DEFAULT_PRESET);
+  });
+
+  test('the full radius is a preset value like the others, and corner styles are gone', () => {
+    const full = parsePreset({ radius: 'full', corners: 'ios' }, palettes);
+    expect(full).toEqual({ ...DEFAULT_PRESET, radius: 'full' });
+    expect(presetHref(full)).toBe('/create?radius=full');
+    expect(presetCss(full, palette)).toContain('--radius: 1.75rem;');
+    expect(presetCss(full, palette)).not.toContain('corner-shape');
   });
 
   test('homepage palette previews do not override fonts', () => {

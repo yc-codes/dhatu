@@ -5,7 +5,6 @@ import { Braces, Check, ChevronDown, Columns2, Link2, RotateCcw, Shuffle, Slider
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import {
-  CORNER_OPTIONS,
   DEFAULT_PRESET,
   DENSITY_OPTIONS,
   FONT_OPTIONS,
@@ -53,7 +52,6 @@ export function PresetBuilder({
     update({
       theme: pick(palettes.filter((p) => p.id !== palette.id)).id,
       font: pick(FONT_OPTIONS).id,
-      corners: pick(CORNER_OPTIONS).id,
       radius: pick(RADIUS_OPTIONS).id,
       density: pick(DENSITY_OPTIONS).id,
     });

@@ -5,6 +5,9 @@ import { CopyAction } from '@/components/copy-action';
 import { HashTabs } from '@/components/hash-tabs';
 import { Gallery } from '@/components/home/gallery';
 import { InstallCommand } from '@/components/install-command';
+import { SitePalette } from '@/components/site-palette';
+import { ThemeCustomizer } from '@/components/theme-customizer';
+import { palettesFromRegistry } from '@/lib/presets';
 import { Calendar } from '@/registry/dhatu/ui/calendar';
 import { Lightbox, LightboxPopup, LightboxTrigger } from '@/registry/dhatu/ui/lightbox';
 import { TabsList, TabsPanel, TabsTab } from '@/registry/dhatu/ui/tabs';
@@ -156,6 +159,28 @@ test('ApiSection is collapsed, keeps the heading anchor and opens for a link int
   expect(details.querySelector('summary')?.textContent).toContain('Show');
   fireEvent.click(screen.getByRole('link', { name: 'Props' }));
   expect(details.open).toBe(true);
+});
+
+test('ThemeCustomizer applies and stores the palette, radius and density, and resets them', async () => {
+  localStorage.clear();
+  const palettes = palettesFromRegistry((await import('../registry.json')).default.items);
+  const { container } = render(
+    <SitePalette palettes={palettes}>
+      <ThemeCustomizer />
+    </SitePalette>,
+  );
+  const css = () => [...container.querySelectorAll('style')].map((style) => style.textContent).join('\n');
+  fireEvent.click(screen.getByRole('button', { name: 'Customize theme' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Emerald' }));
+  fireEvent.click(screen.getByRole('button', { name: '1' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Compact' }));
+  expect(localStorage.getItem('dhatu-site-palette')).toBe('theme=emerald&radius=1&density=compact');
+  expect(css()).toContain('--radius: 1rem;');
+  expect(css()).toContain('--spacing: 0.225rem;');
+  expect(css()).toContain(`--primary: ${palettes.find((palette) => palette.id === 'emerald')?.light.primary};`);
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+  expect(localStorage.getItem('dhatu-site-palette')).toBe('');
+  expect(css()).not.toContain('--radius: 1rem;');
 });
 
 test('HashTabs opens the tab the address names, and follows a later change', async () => {

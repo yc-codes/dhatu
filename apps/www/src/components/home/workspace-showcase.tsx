@@ -12,9 +12,8 @@ import { StudioProvider, useStudio } from '@/components/workspace/studio';
 import Team from '@/components/workspace/team';
 import { BookingsWorkspace } from '@/registry/dhatu/blocks/bookings-workspace';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
-import { Badge } from '@/registry/dhatu/ui/badge';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/dhatu/ui/tabs';
-import { sectionTitle, textLink } from './styles';
+import { panel, section, sectionHeader, sectionTitle, textLink } from './styles';
 
 const views = [
   { id: 'overview', label: 'Overview', href: '/workspace', icon: LayoutDashboard },
@@ -44,8 +43,8 @@ export function WorkspaceShowcase() {
   const active = views.find((item) => item.id === view) ?? views[0];
 
   return (
-    <section aria-labelledby="workspace-showcase-title" className="border-t border-border py-10 sm:py-12">
-      <header className="mb-6 grid gap-3">
+    <section aria-labelledby="workspace-showcase-title" className={section}>
+      <header className={sectionHeader}>
         <h2 id="workspace-showcase-title" className={sectionTitle}>
           Components at work.
         </h2>
@@ -62,7 +61,7 @@ export function WorkspaceShowcase() {
               const next = views.find((item) => item.id === value);
               if (next) setView(next.id);
             }}
-            className="min-w-0 gap-3"
+            className="min-w-0 gap-4"
           >
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
               <div className="min-w-0 max-w-full overflow-x-auto p-0.5">
@@ -79,41 +78,16 @@ export function WorkspaceShowcase() {
                 Open {active.label.toLowerCase()} in Studio <ArrowUpRight aria-hidden="true" size={16} />
               </Link>
             </div>
-            <div className="min-w-0 rounded-xl border border-border bg-muted p-2 sm:p-4 lg:p-6">
-              <div className="min-w-0 rounded-lg border border-border bg-background">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-lg border-b border-border bg-card px-4 py-3 sm:px-5">
-                  <div className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className={`${typeScale.label} inline-grid size-7 place-items-center rounded-md bg-primary text-primary-foreground`}
-                    >
-                      ध
-                    </span>
-                    <span className={`${typeScale.label} font-semibold`}>Dhatu Studio</span>
-                    <span className={`${typeScale.caption} text-muted-foreground`}>/ {active.label}</span>
+            {views.map(({ id }) => {
+              const Screen = screens[id];
+              return (
+                <TabsPanel key={id} value={id} className={`${panel} p-3 sm:p-5 lg:p-8`}>
+                  <div className="grid min-w-0 content-start gap-section-gap">
+                    <Screen />
                   </div>
-                  <Badge variant="soft" intent="success">
-                    Live demo
-                  </Badge>
-                </div>
-                {views.map(({ id }) => {
-                  const Screen = screens[id];
-                  return (
-                    <TabsPanel key={id} value={id} className="min-w-0 rounded-none p-3 sm:p-5 lg:p-6">
-                      <div className="grid min-w-0 content-start gap-section-gap">
-                        <Screen />
-                      </div>
-                    </TabsPanel>
-                  );
-                })}
-                <div
-                  className={`${typeScale.caption} flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-muted-foreground sm:px-5`}
-                >
-                  <span>Sample data · Changes stay in this preview</span>
-                  <span>Switch views to explore the workspace.</span>
-                </div>
-              </div>
-            </div>
+                </TabsPanel>
+              );
+            })}
           </Tabs>
         </PageHeaderLevelContext.Provider>
       </StudioProvider>

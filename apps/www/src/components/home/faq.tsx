@@ -8,7 +8,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/registry/dhatu/ui/accordion';
-import { body, eyebrow, sectionTitle, textLink } from './styles';
+import { body, section, sectionTitle, textLink } from './styles';
 
 const linkClass =
   'underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -67,12 +67,8 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
 
 export function HomeFaq() {
   return (
-    <section
-      aria-labelledby="home-faq"
-      className="grid gap-x-10 gap-y-6 border-t border-border py-8 lg:grid-cols-[1fr_1.4fr]"
-    >
+    <section aria-labelledby="home-faq" className={`${section} grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.4fr]`}>
       <div className="grid content-start justify-items-start gap-4">
-        <p className={eyebrow}>FAQ</p>
         <h2 id="home-faq" className={sectionTitle}>
           Questions, answered.
         </h2>
@@ -81,7 +77,7 @@ export function HomeFaq() {
           Read the docs <ArrowUpRight size={14} />
         </Link>
       </div>
-      <Accordion variant="ghost" size="lg" defaultValue={[questions[0].id]} className="border-y border-border">
+      <Accordion variant="ghost" size="lg" defaultValue={[questions[0].id]}>
         {questions.map(({ id, question, answer }) => (
           <AccordionItem key={id} value={id}>
             <AccordionHeader>
