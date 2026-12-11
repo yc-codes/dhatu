@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { Archive, ArrowLeft, CalendarDays, Inbox as InboxIcon, MailOpen, Send } from 'lucide-react';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';

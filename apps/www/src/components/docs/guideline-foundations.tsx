@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from 'fumadocs-core/link';
 import { CopyAction } from '@/components/copy-action';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Badge } from '@/registry/dhatu/ui/badge';

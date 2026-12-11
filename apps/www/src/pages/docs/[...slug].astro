@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Docs } from '@/components/docs';
+import Layout from '@/layouts/Layout.astro';
+import { contentData } from '@/lib/docs-page';
+import { palettesFromRegistry } from '@/lib/presets';
+import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import { source } from '@/lib/source';
+import { cn } from '@/lib/utils';
+import registry from '../../../registry.json';
+
+export const prerender = true;
+
+export const getStaticPaths = (() => {
+  return source.getPages().map((page) => ({
+    params: { slug: decodeURI(page.slugs.join('/')) || undefined },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props as Props;
+const { body: Content, toc } = await page.data.load();
+const pageTree = source.getPageTree();
+// Filtered before serializing: on the client, names are deserialized into elements and can't be compared.
+const tree = await source.serializePageTree({
+  ...pageTree,
+  children: pageTree.children.filter((node) => node.type !== 'separator' || node.name !== 'Components'),
+});
+const palettes = palettesFromRegistry(registry.items);
+const { previews, api } = await contentData(await page.data.getText('raw'));
+
+// Every page of the Charts section documents the one `chart` item.
+const [section, name] = page.slugs;
+const itemName = section === 'components' ? name : section === 'charts' ? 'chart' : undefined;
+const entry = itemName ? registry.items.find((item) => item.name === itemName) : undefined;
+const repo = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/apps/www`;
+const sourceFile = entry?.files?.find((file) => file.type === 'registry:ui');
+const primitiveUrl = entry?.dependencies?.some((dependency) => dependency === '@base-ui/react')
+  ? (await page.data.getText('processed')).match(/https:\/\/base-ui\.com\/react\/components\/[a-z-]+/)?.[0]
+  : undefined;
+const item = entry && {
+  name: entry.name,
+  sourceUrl: sourceFile && `${repo}/${sourceFile.path}`,
+  primitiveUrl,
+};
+const introduction = page.slugs.length === 0;
+---
+
+<Layout title={page.data.title} description={page.data.description} image={getPageImageUrl(page).url}>
+  <Docs
+    client:load
+    transition:persist="docs"
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    tree={tree}
+    title={page.data.title}
+    description={page.data.description}
+    toc={toc}
+    full={page.data.full}
+    introduction={introduction}
+    markdownUrl={`${page.url}.md`}
+    githubUrl={`${repo}/content/docs/${encodeURI(page.path)}`}
+    item={item}
+  >
+    <Content
+      previews={previews}
+      api={api}
+      palettes={palettes}
+      className={cn('shell-prose', introduction && 'shell-intro')}
+    />
+  </Docs>
+</Layout>

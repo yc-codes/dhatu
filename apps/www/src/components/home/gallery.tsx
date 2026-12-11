@@ -1,5 +1,5 @@
+import Link from 'fumadocs-core/link';
 import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import ComboboxMultiple from '@/registry/dhatu/examples/combobox-multiple';

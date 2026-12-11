@@ -1,0 +1,33 @@
+---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import { appDescription, appName, siteUrl } from '@/lib/shared';
+import '@/styles/global.css';
+
+interface Props {
+  /** The page title, shown as `title · Dhatu`. Leave it out for the site name alone. */
+  title?: string;
+  description?: string;
+  /** Path or URL of the Open Graph image. */
+  image?: string;
+}
+
+const { title, description = appDescription, image } = Astro.props;
+const fullTitle = title ? `${title} · ${appName}` : appName;
+---
+
+<html lang="en" transition:animate="none" style="font-family: var(--font-inter)">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, siteUrl).href} />}
+    <Font cssVariable="--font-inter" preload />
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <slot />
+  </body>
+</html>

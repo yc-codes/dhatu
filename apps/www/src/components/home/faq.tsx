@@ -1,5 +1,5 @@
+import Link from 'fumadocs-core/link';
 import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
   Accordion,

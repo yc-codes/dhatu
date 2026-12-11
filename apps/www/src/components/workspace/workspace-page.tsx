@@ -1,0 +1,106 @@
+'use client';
+
+import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { useSyncExternalStore } from 'react';
+import { Provider, type ProviderProps } from '@/components/provider';
+import { SitePalette } from '@/components/site-palette';
+import { baseOptions } from '@/lib/layout.shared';
+import type { Palette } from '@/lib/presets';
+import ActivityScreen from './activity';
+import BillingScreen from './billing';
+import { BookingDetail } from './booking-detail';
+import BookingGroups from './booking-groups';
+import InboxScreen from './inbox';
+import IncidentsScreen from './incidents';
+import OverviewScreen from './overview';
+import SettingsScreen from './settings';
+import { BookingPages, StudioShell } from './studio';
+import TeamScreen from './team';
+
+export type WorkspaceScreen =
+  | 'overview'
+  | 'bookings'
+  | 'booking'
+  | 'agenda'
+  | 'services'
+  | 'inbox'
+  | 'incidents'
+  | 'activity'
+  | 'billing'
+  | 'settings'
+  | 'team';
+
+function subscribeToNavigation(notify: () => void) {
+  document.addEventListener('astro:page-load', notify);
+  window.addEventListener('popstate', notify);
+  return () => {
+    document.removeEventListener('astro:page-load', notify);
+    window.removeEventListener('popstate', notify);
+  };
+}
+
+/** `?thread=` on the inbox. Pages are static, so it is read in the browser after hydration. */
+function useThreadParam() {
+  return useSyncExternalStore(
+    subscribeToNavigation,
+    () => new URLSearchParams(window.location.search).get('thread') ?? undefined,
+    () => undefined,
+  );
+}
+
+function Screen({ screen }: { screen: WorkspaceScreen }) {
+  const thread = useThreadParam();
+  switch (screen) {
+    case 'overview':
+      return <OverviewScreen />;
+    case 'agenda':
+      return <BookingGroups groupBy="date" />;
+    case 'services':
+      return <BookingGroups groupBy="service" />;
+    case 'inbox':
+      return <InboxScreen key={thread} initial={thread} />;
+    case 'incidents':
+      return <IncidentsScreen />;
+    case 'activity':
+      return <ActivityScreen />;
+    case 'billing':
+      return <BillingScreen />;
+    case 'settings':
+      return <SettingsScreen />;
+    case 'team':
+      return <TeamScreen />;
+    default:
+      return null;
+  }
+}
+
+/**
+ * The React island of every `/workspace` page. Each page renders it with `transition:persist="workspace"`, so the
+ * studio's state (bookings, members, inbox, the bookings table's filters) survives client-side navigation, as the
+ * Next layout did; only `screen` and `pathname` change.
+ */
+export function WorkspacePage({
+  palettes,
+  screen,
+  bookingId,
+  ...props
+}: ProviderProps & { palettes: Palette[]; screen: WorkspaceScreen; bookingId?: string }) {
+  const bookings = screen === 'bookings' || screen === 'booking';
+  return (
+    <Provider {...props}>
+      <SitePalette palettes={palettes}>
+        <HomeLayout {...baseOptions()}>
+          <StudioShell>
+            {bookings ? (
+              <BookingPages>
+                {screen === 'booking' && bookingId && <BookingDetail key={bookingId} id={bookingId} />}
+              </BookingPages>
+            ) : (
+              <Screen screen={screen} />
+            )}
+          </StudioShell>
+        </HomeLayout>
+      </SitePalette>
+    </Provider>
+  );
+}

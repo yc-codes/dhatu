@@ -1,35 +1,63 @@
 'use client';
 
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useContext, useSyncExternalStore } from 'react';
 import { DEFAULT_PRESET, findPalette, type Palette, previewCss } from '@/lib/presets';
 
 const storageKey = 'dhatu-site-palette';
+const changeEvent = 'dhatu-site-palette-change';
 const PaletteContext = createContext<{ palette: Palette; selectPalette: (id: string) => void } | null>(null);
 
-export function SitePalette({ palettes, children }: { palettes: Palette[]; children: ReactNode }) {
-  const [theme, setTheme] = useState(DEFAULT_PRESET.theme);
-  const palette = findPalette(palettes, theme);
+// The selection lives outside React so separate React roots on one page (Astro islands) share it.
+let selected: string | undefined;
 
-  useEffect(() => {
+function readTheme() {
+  if (selected === undefined) {
     try {
-      setTheme(localStorage.getItem(storageKey) ?? DEFAULT_PRESET.theme);
+      selected = localStorage.getItem(storageKey) ?? DEFAULT_PRESET.theme;
     } catch {
       // Keep the default when browser storage is unavailable.
-    }
-  }, []);
-
-  function selectPalette(id: string) {
-    setTheme(id);
-    try {
-      localStorage.setItem(storageKey, id);
-    } catch {
-      // The selection still applies for this visit.
+      selected = DEFAULT_PRESET.theme;
     }
   }
+  return selected;
+}
+
+function subscribe(notify: () => void) {
+  window.addEventListener(changeEvent, notify);
+  return () => window.removeEventListener(changeEvent, notify);
+}
+
+function selectPalette(id: string) {
+  selected = id;
+  try {
+    localStorage.setItem(storageKey, id);
+  } catch {
+    // The selection still applies for this visit.
+  }
+  window.dispatchEvent(new Event(changeEvent));
+}
+
+/**
+ * Provides the site palette. Render it in every React root that needs the palette; set `applyStyles` on one of them
+ * per page, which writes the palette's CSS variables.
+ */
+export function SitePalette({
+  palettes,
+  children,
+  applyStyles = true,
+}: {
+  palettes: Palette[];
+  children: ReactNode;
+  applyStyles?: boolean;
+}) {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => DEFAULT_PRESET.theme);
+  const palette = findPalette(palettes, theme);
 
   return (
     <PaletteContext.Provider value={{ palette, selectPalette }}>
-      {palette.id !== DEFAULT_PRESET.theme && <style>{previewCss(DEFAULT_PRESET, palette, {}, false)}</style>}
+      {applyStyles && palette.id !== DEFAULT_PRESET.theme && (
+        <style>{previewCss(DEFAULT_PRESET, palette, {}, false)}</style>
+      )}
       {children}
     </PaletteContext.Provider>
   );

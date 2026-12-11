@@ -1,10 +1,9 @@
+import Link from 'fumadocs-core/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import { InstallCommand } from '@/components/install-command';
 import type { Palette } from '@/lib/presets';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { buttonVariants } from '@/registry/dhatu/ui/button';
-import separator from '../../../public/r/separator.json';
 import { HomeFaq } from './faq';
 import { Foundations } from './foundations';
 import { Gallery } from './gallery';
@@ -12,7 +11,8 @@ import { PaletteSpecimen } from './palette-specimen';
 import { body, sectionTitle, textLink } from './styles';
 import { WorkspaceShowcase } from './workspace-showcase';
 
-export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
+/** `separatorSource` is the separator's registry file, read at build time so the JSON stays out of the bundle. */
+export function HomeShowcase({ palettes, separatorSource }: { palettes: Palette[]; separatorSource: string }) {
   return (
     <main className="mx-auto w-full max-w-screen-2xl min-w-0 px-4 pb-10 sm:px-8 lg:px-12">
       <section aria-labelledby="hero-title">
@@ -77,7 +77,7 @@ export function HomeShowcase({ palettes }: { palettes: Palette[] }) {
             components/ui/separator.tsx
           </figcaption>
           <pre className="overflow-x-auto rounded-xl p-5 text-xs leading-relaxed focus-visible:outline-2 focus-visible:outline-ring">
-            <code>{separator.files[0].content.trim()}</code>
+            <code>{separatorSource}</code>
           </pre>
         </figure>
       </section>

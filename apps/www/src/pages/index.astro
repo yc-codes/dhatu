@@ -1,0 +1,22 @@
+---
+import { HomePage } from '@/components/home/home-page';
+import Layout from '@/layouts/Layout.astro';
+import { palettesFromRegistry } from '@/lib/presets';
+import separator from '../../public/r/separator.json';
+import registry from '../../registry.json';
+
+export const prerender = true;
+
+const palettes = palettesFromRegistry(registry.items);
+const separatorSource = separator.files[0].content.trim();
+---
+
+<Layout>
+  <HomePage
+    client:load
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    palettes={palettes}
+    separatorSource={separatorSource}
+  />
+</Layout>

@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { WorkspacePage, type WorkspaceScreen } from '@/components/workspace/workspace-page';
+import Layout from '@/layouts/Layout.astro';
+import { palettesFromRegistry } from '@/lib/presets';
+import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-demo';
+import registry from '../../../registry.json';
+
+export const prerender = true;
+
+// The demo's bookings are a fixed list, so every detail page is prerendered. An unknown id is a 404 here, where the
+// Next route rendered its "Booking unavailable" state.
+export const getStaticPaths = (() => {
+  const screens: { path?: string; screen: WorkspaceScreen; title: string }[] = [
+    { screen: 'overview', title: 'Studio overview' },
+    { path: 'bookings', screen: 'bookings', title: 'Studio schedule' },
+    { path: 'agenda', screen: 'agenda', title: 'Agenda' },
+    { path: 'services', screen: 'services', title: 'Services' },
+    { path: 'inbox', screen: 'inbox', title: 'Inbox' },
+    { path: 'incidents', screen: 'incidents', title: 'Incident queue' },
+    { path: 'activity', screen: 'activity', title: 'Activity' },
+    { path: 'billing', screen: 'billing', title: 'Billing' },
+    { path: 'settings', screen: 'settings', title: 'Workspace settings' },
+    { path: 'team', screen: 'team', title: 'Team' },
+  ];
+  return [
+    ...screens.map(({ path, screen, title }) => ({
+      params: { path },
+      props: { screen, title, bookingId: undefined as string | undefined },
+    })),
+    ...studioSchedule.map((booking) => ({
+      params: { path: `bookings/${booking.id}` },
+      props: { screen: 'booking' as WorkspaceScreen, title: 'Booking details', bookingId: booking.id },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { screen, title, bookingId } = Astro.props as Props;
+const palettes = palettesFromRegistry(registry.items);
+---
+
+<Layout title={title}>
+  <WorkspacePage
+    client:load
+    transition:persist="workspace"
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    palettes={palettes}
+    screen={screen}
+    bookingId={bookingId}
+  />
+</Layout>

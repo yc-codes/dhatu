@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'fumadocs-core/link';
 import { Check, Ellipsis, Minus, UserPlus } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';
