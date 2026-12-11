@@ -33,7 +33,9 @@ import ButtonLink from './button-link';
 import ButtonLoading from './button-loading';
 import ButtonSizes from './button-sizes';
 import ButtonVariants from './button-variants';
+import CalendarDatePicker from './calendar-date-picker';
 import CalendarDemo from './calendar-demo';
+import CalendarDropdown from './calendar-dropdown';
 import CalendarSizes from './calendar-sizes';
 import CalendarVariants from './calendar-variants';
 import CardDemo from './card-demo';
@@ -254,7 +256,9 @@ export const examples = {
   'button-loading': ButtonLoading,
   'button-sizes': ButtonSizes,
   'button-variants': ButtonVariants,
+  'calendar-date-picker': CalendarDatePicker,
   'calendar-demo': CalendarDemo,
+  'calendar-dropdown': CalendarDropdown,
   'calendar-sizes': CalendarSizes,
   'calendar-variants': CalendarVariants,
   'card-demo': CardDemo,

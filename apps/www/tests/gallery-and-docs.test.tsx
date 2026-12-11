@@ -102,6 +102,28 @@ test('Calendar retains the default day styles when custom classes are supplied',
   expect(middle?.querySelector('button')?.classList.contains('size-(--calendar-cell)')).toBe(true);
 });
 
+test('Calendar with dropdowns offers the months and the bounded years, and moves when one is chosen', () => {
+  render(
+    <Calendar
+      captionLayout="dropdown"
+      defaultMonth={new Date(1990, 5)}
+      startMonth={new Date(1988, 0)}
+      endMonth={new Date(1992, 11)}
+      classNames={{ dropdown_root: 'font-mono' }}
+    />,
+  );
+  const month = screen.getByRole('combobox', { name: 'Choose the Month' }) as HTMLSelectElement;
+  const year = screen.getByRole('combobox', { name: 'Choose the Year' }) as HTMLSelectElement;
+  expect([...month.options].map((option) => option.textContent).slice(0, 3)).toEqual(['Jan', 'Feb', 'Mar']);
+  expect([...year.options].map((option) => option.value)).toEqual(['1988', '1989', '1990', '1991', '1992']);
+  // The select is invisible over its label, so the ring is drawn on the wrapper.
+  expect(month.classList.contains('opacity-0')).toBe(true);
+  expect(month.parentElement?.classList.contains('has-[:focus-visible]:outline-ring')).toBe(true);
+  expect(month.parentElement?.classList.contains('font-mono')).toBe(true);
+  fireEvent.change(year, { target: { value: '1992' } });
+  expect(screen.getByRole('grid', { name: 'June 1992' })).toBeTruthy();
+});
+
 test('CopyAction announces success and failure', async () => {
   const original = navigator.clipboard.writeText;
   const writeText = mock(async (_value: string) => {});

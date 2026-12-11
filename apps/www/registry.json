@@ -1671,7 +1671,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A month grid for single dates, multiple dates and date ranges. Three sizes (sm, md, lg) and two variants (outline, ghost).",
+      "description": "A month grid for single dates, multiple dates and date ranges. Three sizes (sm, md, lg), two variants (outline, ghost) and optional month and year dropdowns.",
       "dependencies": ["react-day-picker@^9", "class-variance-authority"],
       "registryDependencies": ["@dhatu/foundations"],
       "categories": ["forms"],
@@ -1681,7 +1681,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Import: `import { Calendar } from '@/components/ui/calendar'`.\n\n- Use `mode` (`single`, `multiple`, `range`) to choose a selection model. Pass `selected` and `onSelect` together for controlled selection.\n- `size` (`sm`, `md` default, `lg`) scales every day cell and nav button; use `lg` on touch screens.\n- `variant=\"outline\"` (default) is a bordered card. Use `variant=\"ghost\"` inside a popover, card or dialog that already has a border and padding.\n- Give it an `aria-label` that says what the date is for. Set `locale`, `weekStartsOn`, `disabled`, `startMonth` and `endMonth` to match booking rules.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/calendar.md"
+      "docs": "Import: `import { Calendar } from '@/components/ui/calendar'`.\n\n- Use `mode` (`single`, `multiple`, `range`) to choose a selection model. Pass `selected` and `onSelect` together for controlled selection.\n- `size` (`sm`, `md` default, `lg`) scales every day cell and nav button; use `lg` on touch screens.\n- `variant=\"outline\"` (default) is a bordered card. Use `variant=\"ghost\"` inside a popover, card or dialog that already has a border and padding.\n- Give it an `aria-label` that says what the date is for. Set `locale`, `weekStartsOn`, `disabled`, `startMonth` and `endMonth` to match booking rules.\n- `captionLayout=\"dropdown\"` puts month and year dropdowns in the caption; set `startMonth` and `endMonth` to bound the years. Use it for dates far from today, such as a date of birth.\n- For a date field, put a `ghost` calendar in a Popover and close it in `onSelect`.\n\nFull reference: https://dhatu-ten.vercel.app/docs/components/calendar.md"
     },
     {
       "name": "signature-pad",
