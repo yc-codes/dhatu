@@ -24,7 +24,7 @@ export function HomeShowcase() {
           </span>
           <h1
             id="hero-title"
-            className="max-w-[13ch] text-balance font-serif text-[clamp(3rem,5.6vw,5.25rem)] leading-none tracking-tight"
+            className="max-w-[13ch] text-balance text-[clamp(3rem,5.6vw,5.25rem)] leading-none tracking-tight"
           >
             React components for you and your agents.
           </h1>

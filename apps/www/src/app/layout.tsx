@@ -1,7 +1,7 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import { SitePalette } from '@/components/site-palette';
 import { palettesFromRegistry } from '@/lib/presets';
 import { appDescription, appName, siteUrl } from '@/lib/shared';
@@ -13,6 +13,11 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--dhatu-heading-font',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: appName, template: `%s · ${appName}` },
@@ -22,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
+    <html lang="en" className={`${inter.className} ${manrope.variable}`} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <SitePalette palettes={palettes}>
           <RootProvider>{children}</RootProvider>

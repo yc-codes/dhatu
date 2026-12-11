@@ -7,6 +7,10 @@ html {
   scrollbar-gutter: stable;
 }
 
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  font-family: var(--dhatu-heading-font);
+}
+
 html > body[data-scroll-locked] {
   /* biome-ignore lint/complexity/noImportantStyles: overrides inline scroll-lock spacing when scrollbar-gutter is stable. */
   margin-right: 0px !important;
@@ -144,7 +148,6 @@ html > body[data-scroll-locked] {
 .shell-title,
 .shell-prose > h2,
 .shell-api h2 {
-  font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.045em;
   text-wrap: balance;
