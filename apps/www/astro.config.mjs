@@ -28,7 +28,15 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['sans-serif'],
     },
-    // Previewed by the theme builder only: src/pages/create.astro renders these, without preloads.
+    {
+      provider: fontProviders.google(),
+      name: 'Noto Serif Devanagari',
+      cssVariable: '--dhatu-stamp-font',
+      weights: [700],
+      subsets: ['devanagari'],
+      fallbacks: ['serif'],
+    },
+    // Extra typefaces for the theme builder. Home and docs also use Source Serif 4.
     {
       provider: fontProviders.google(),
       name: 'Geist',

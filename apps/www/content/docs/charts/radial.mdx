@@ -3,8 +3,6 @@ title: Radial chart
 description: Bars bent around a centre, and gauges for one value against a limit.
 ---
 
-A radial chart shows progress towards a limit. Radial bars compare a few values; a gauge shows one.
-
 <Examples>
 
 <ComponentPreview name="chart-radial" hint="Hover the Room 4 bar for its tooltip. The grey track behind it is decorative and shows nothing." />
@@ -23,7 +21,15 @@ Keep the scale labels and a pointer for a dial. A short `radialRule` on the arc 
 
 </Examples>
 
+A radial chart shows progress towards a limit. Radial bars compare a few values; a gauge shows one.
+
 `radialBarAngle` inside `polar()` draws rings. A full-circle arc in `var(--muted)` under each ring draws the track it fills.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
 
 ## Guidelines
 
@@ -33,4 +39,4 @@ Keep the scale labels and a pointer for a dial. A short `radialRule` on the arc 
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

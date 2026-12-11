@@ -3,8 +3,6 @@ title: Radar chart
 description: Several measures of one subject on axes that share a centre.
 ---
 
-A radar chart compares a subject across measures that share a scale. Plot it with `radialArea` and `radialLine` inside `polar()`, a point scale for the measures and a linear scale for the score, closed with `curveLinearClosed` from `d3-shape`. `radialGrid` and `angleGrid` draw the web.
-
 <Examples>
 
 <ComponentPreview name="chart-radar" hint="Tab to the chart and press the arrow keys. Focus moves between the six points on the outline, never to the grid or the fill." />
@@ -17,7 +15,17 @@ Set `z` to the subject to overlay several. Keep the fills light so the shapes un
 
 </Examples>
 
+A radar chart compares a subject across measures that share a scale. Plot it with `radialArea` and `radialLine` inside `polar()`, a point scale for the measures and a linear scale for the score, closed with `curveLinearClosed` from `d3-shape`. `radialGrid` and `angleGrid` draw the web.
+
 Radar charts need more height than a cartesian chart. Set `--chart-height` in `className`.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
+Install `d3-shape` for the closed outline.
 
 ## Guidelines
 
@@ -27,4 +35,4 @@ Radar charts need more height than a cartesian chart. Set `--chart-height` in `c
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

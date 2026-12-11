@@ -6,6 +6,7 @@ import { type PolarRadiusOptions, polar, radialBarRadius, radialText } from '@ta
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
 const days = [
@@ -56,7 +57,7 @@ const definition = defineChart({
             radiusOffset: 10,
             anchor: 'outside',
             baseline: 'middle',
-            text: 'name',
+            text: (day) => day.name.slice(0, 3),
             key: 'name',
             fill: 'currentColor',
           }),
@@ -70,7 +71,12 @@ const definition = defineChart({
 
 export default function Demo() {
   return (
-    <Chart title="Visits by weekday" description="June, the radius of a slice shows the count" definition={definition}>
+    <Chart
+      className={typeScale.caption}
+      title="Visits by weekday"
+      description="June, the radius of a slice shows the count"
+      definition={definition}
+    >
       <ChartTable columns={['Day', 'Visits']} rows={days.map(({ name, value }) => [name, value])} />
     </Chart>
   );

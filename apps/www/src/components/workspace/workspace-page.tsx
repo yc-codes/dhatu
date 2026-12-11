@@ -6,10 +6,12 @@ import { Provider, type ProviderProps } from '@/components/provider';
 import { SitePalette } from '@/components/site-palette';
 import { baseOptions } from '@/lib/layout.shared';
 import type { Palette } from '@/lib/presets';
+import { PresetBuilder } from '../create/preset-builder';
 import ActivityScreen from './activity';
 import BillingScreen from './billing';
 import { BookingDetail } from './booking-detail';
 import BookingGroups from './booking-groups';
+import { StudioCatalogue } from './catalogue';
 import InboxScreen from './inbox';
 import IncidentsScreen from './incidents';
 import OverviewScreen from './overview';
@@ -18,6 +20,7 @@ import { BookingPages, StudioShell } from './studio';
 import TeamScreen from './team';
 
 export type WorkspaceScreen =
+  | 'catalogue'
   | 'overview'
   | 'bookings'
   | 'booking'
@@ -51,6 +54,8 @@ function useThreadParam() {
 function Screen({ screen }: { screen: WorkspaceScreen }) {
   const thread = useThreadParam();
   switch (screen) {
+    case 'catalogue':
+      return <StudioCatalogue />;
     case 'overview':
       return <OverviewScreen />;
     case 'agenda':
@@ -94,15 +99,17 @@ export function WorkspacePage({
   const bookings = screen === 'bookings' || screen === 'booking';
   return (
     <Provider {...props} pathname={path}>
-      <SitePalette palettes={palettes}>
+      <SitePalette palettes={palettes} applyStyles={false}>
         <HomeLayout {...baseOptions()}>
-          <StudioShell>
-            {bookings ? (
-              <BookingPages>{screen === 'booking' && <BookingDetail key={detailId} id={detailId} />}</BookingPages>
-            ) : (
-              <Screen screen={screen} />
-            )}
-          </StudioShell>
+          <PresetBuilder>
+            <StudioShell catalogue={screen === 'catalogue'}>
+              {bookings ? (
+                <BookingPages>{screen === 'booking' && <BookingDetail key={detailId} id={detailId} />}</BookingPages>
+              ) : (
+                <Screen screen={screen} />
+              )}
+            </StudioShell>
+          </PresetBuilder>
         </HomeLayout>
       </SitePalette>
     </Provider>

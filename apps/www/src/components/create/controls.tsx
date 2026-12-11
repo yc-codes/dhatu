@@ -1,5 +1,6 @@
 'use client';
-import { type ReactNode, useState } from 'react';
+import { Check, Lock, LockOpen } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
   DENSITY_OPTIONS,
   FONT_OPTIONS,
@@ -7,8 +8,13 @@ import {
   type Palette,
   type Preset,
   RADIUS_OPTIONS,
+  SCALE_OPTIONS,
+  SHADOW_OPTIONS,
+  WEIGHT_OPTIONS,
 } from '@/lib/presets';
+import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';
+import { Button } from '@/registry/dhatu/ui/button';
 import { Radio, RadioGroup } from '@/registry/dhatu/ui/radio-group';
 import {
   Select,
@@ -21,7 +27,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/registry/dhatu/ui/select';
-import { ToggleGroup, ToggleItem } from '@/registry/dhatu/ui/toggle-group';
 
 function Choices<T extends string>({
   label,
@@ -38,15 +43,27 @@ function Choices<T extends string>({
   layout: string;
   render: (id: T, label: string) => ReactNode;
 }) {
+  const colours = label === 'Colour palette';
   return (
     <fieldset className="min-w-0">
-      <legend className={typography.label}>{label}</legend>
-      <RadioGroup value={value} onValueChange={onChange} aria-label={label} className={`mt-2 grid gap-1.5 ${layout}`}>
+      <RadioGroup
+        value={value}
+        onValueChange={onChange}
+        aria-label={label}
+        className={cn('grid gap-0.5', layout, !colours && 'rounded-lg bg-muted p-0.5')}
+      >
         {options.map((option) => (
           <label
             htmlFor={`studio-${option.id}`}
             key={option.id}
-            className="relative flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-card px-1.5 py-1.5 text-xs font-medium hover:bg-muted has-data-checked:border-primary has-data-checked:bg-accent has-data-checked:shadow-[inset_0_0_0_1px_var(--primary)] has-focus-visible:outline-2 has-focus-visible:outline-ring"
+            title={option.label}
+            className={cn(
+              typography.caption,
+              'relative flex min-w-0 cursor-pointer items-center justify-center rounded-md font-medium has-focus-visible:outline-2 has-focus-visible:outline-ring',
+              colours
+                ? 'size-8 rounded-full has-data-checked:outline-2 has-data-checked:outline-offset-1 has-data-checked:outline-foreground'
+                : 'min-h-7 text-muted-foreground hover:text-foreground has-data-checked:bg-background has-data-checked:text-foreground has-data-checked:shadow-xs',
+            )}
           >
             <Radio id={`studio-${option.id}`} value={option.id} aria-label={option.label} className="sr-only" />
             {render(option.id, option.label)}
@@ -62,121 +79,159 @@ export function Controls({
   palettes,
   fontStacks,
   update,
+  locks,
+  toggleLock,
 }: {
   preset: Preset;
+  locks: (keyof Preset)[];
+  toggleLock: (key: keyof Preset) => void;
   palettes: Palette[];
   fontStacks: FontStacks;
   update: (next: Partial<Preset>) => void;
 }) {
-  const [group, setGroup] = useState('Palette');
-  const panel = (name: string) => (group === name ? 'block' : 'hidden lg:block');
-  const palette = palettes.find((item) => item.id === preset.theme) ?? palettes[0];
+  function heading(key: keyof Preset, title: string) {
+    const locked = locks.includes(key);
+    const action = `${locked ? 'Unlock' : 'Lock'} ${title.toLowerCase()} for shuffle`;
+    return (
+      <div id={`control-${key}`} className="flex scroll-mt-3 items-center justify-between">
+        <h3
+          id={`studio-${key}-label`}
+          tabIndex={-1}
+          className={cn(typography.label, 'rounded-sm focus-visible:outline-2 focus-visible:outline-ring')}
+        >
+          {title}
+        </h3>
+        {key === 'theme' && (
+          <span className={cn(typography.caption, 'ms-auto me-1 text-muted-foreground')}>{palette.label}</span>
+        )}
+        <Button
+          size="sm"
+          variant="ghost"
+          intent="neutral"
+          className={cn('size-7 p-0 [&_svg]:size-3.5', !locked && 'text-muted-foreground')}
+          aria-label={action}
+          title={action}
+          onClick={() => toggleLock(key)}
+        >
+          {locked ? <Lock /> : <LockOpen />}
+        </Button>
+      </div>
+    );
+  }
+  const palette = palettes.find((p) => p.id === preset.theme) ?? palettes[0];
   return (
-    <div className="grid gap-3 p-3 lg:gap-5 lg:p-5">
-      <ToggleGroup
-        size="sm"
-        aria-label="Control group"
-        value={[group]}
-        onValueChange={(v) => v[0] && setGroup(v[0])}
-        className="grid grid-cols-4 lg:hidden"
-      >
-        {['Palette', 'Shape', 'Font', 'Density'].map((g) => (
-          <ToggleItem value={g} key={g}>
-            {g}
-          </ToggleItem>
-        ))}
-      </ToggleGroup>
-      <div className={panel('Palette')}>
+    <div className="grid min-w-0 grid-cols-1 gap-3 px-4 py-3">
+      <div className="grid gap-1">
+        {heading('theme', 'Colour palette')}
         <Choices
           label="Colour palette"
           value={preset.theme}
           options={palettes}
           onChange={(theme) => update({ theme })}
-          layout="grid-cols-3 lg:grid-cols-2"
+          layout="grid-cols-7 justify-items-center"
+          render={(id) => (
+            <span
+              aria-hidden="true"
+              className="grid size-7 place-items-center rounded-full"
+              style={{
+                backgroundColor: `var(--sample-${id}-primary)`,
+                color: `var(--sample-${id}-primary-foreground)`,
+              }}
+            >
+              {id === preset.theme && <Check className="size-4" />}
+            </span>
+          )}
+        />
+      </div>
+      <div className="grid gap-1">
+        {heading('radius', 'Radius')}
+        <Choices
+          label="Radius"
+          value={preset.radius}
+          options={RADIUS_OPTIONS}
+          onChange={(radius) => update({ radius })}
+          layout="grid-cols-5"
           render={(id, label) => (
-            <span className="grid w-full gap-1 text-start">
-              <span className="flex h-6 overflow-hidden rounded-sm border border-border">
-                {['primary', 'background', 'muted', 'border', 'success', 'warning', 'destructive'].map((key, i) => (
-                  <span
-                    aria-hidden="true"
-                    key={key}
-                    className={i === 0 ? 'flex-3' : 'flex-1'}
-                    style={{ backgroundColor: `var(--sample-${id}-${key})` }}
-                  />
-                ))}
-              </span>
+            <span className="flex items-center gap-1 tabular-nums">
+              <span
+                aria-hidden="true"
+                className="size-2.5 border-s-2 border-t-2 border-current"
+                style={{ borderStartStartRadius: RADIUS_OPTIONS.find((option) => option.id === id)?.value }}
+              />
               {label}
             </span>
           )}
         />
       </div>
-      <div className={panel('Shape')}>
-        <div className="lg:border-y lg:border-border lg:py-5">
-          <Choices
-            label="Radius"
-            value={preset.radius}
-            options={RADIUS_OPTIONS}
-            onChange={(radius) => update({ radius })}
-            layout="grid-cols-3"
-            render={(id, label) => (
-              <span className="grid justify-items-center gap-1 font-mono">
-                <span
-                  aria-hidden="true"
-                  className="h-5 w-6 border-s-2 border-t-2 border-current"
-                  style={{ borderStartStartRadius: RADIUS_OPTIONS.find((option) => option.id === id)?.value }}
-                />
-                {label}
-              </span>
-            )}
-          />
-        </div>
+      <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-1">
+        {heading('shadow', 'Shadows')}
+        <Choices
+          label="Shadows"
+          value={preset.shadow}
+          options={SHADOW_OPTIONS}
+          onChange={(shadow) => update({ shadow })}
+          layout="grid-cols-3"
+          render={(_, label) => label}
+        />
       </div>
-      <div className={panel('Font')}>
-        <div className="grid gap-2">
-          <span id="studio-font-label" className={typography.label}>
-            Typeface
-          </span>
-          <Select value={preset.font} onValueChange={(font) => font && update({ font })}>
-            <SelectTrigger aria-labelledby="studio-font-label" className="w-full">
-              <SelectValue>{FONT_OPTIONS.find((item) => item.id === preset.font)?.label}</SelectValue>
-              <SelectIcon />
-            </SelectTrigger>
-            <SelectPopup>
-              <SelectList>
-                {FONT_OPTIONS.map((item) => (
-                  <SelectItem
-                    key={item.id}
-                    value={item.id}
-                    style={{ fontFamily: fontStacks[item.id] ?? palette.light['font-sans'] }}
-                  >
-                    <SelectItemText>
-                      {item.label}{' '}
-                      <span aria-hidden="true" className="ms-2 text-lg">
-                        Ag 09
-                      </span>
-                    </SelectItemText>
-                    <SelectItemIndicator />
-                  </SelectItem>
-                ))}
-              </SelectList>
-            </SelectPopup>
-          </Select>
-          <p
-            className="flex items-baseline justify-between rounded-md bg-muted px-3 py-2"
-            style={{ fontFamily: fontStacks[preset.font] ?? palette.light['font-sans'] }}
-          >
-            <span className="text-3xl tracking-tight">Aa Bb</span>
-            <span className="text-sm tabular-nums text-muted-foreground">0123456789</span>
-          </p>
-        </div>
+      <div className="grid gap-1">
+        {heading('font', 'Typeface')}
+        <Select value={preset.font} onValueChange={(font) => font && update({ font })}>
+          <SelectTrigger size="sm" aria-labelledby="studio-font-label" className="w-full">
+            <SelectValue>{FONT_OPTIONS.find((item) => item.id === preset.font)?.label}</SelectValue>
+            <SelectIcon />
+          </SelectTrigger>
+          <SelectPopup>
+            <SelectList>
+              {FONT_OPTIONS.map((item) => (
+                <SelectItem
+                  key={item.id}
+                  value={item.id}
+                  style={{ fontFamily: fontStacks[item.id] ?? palette.light['font-sans'] }}
+                >
+                  <SelectItemText>
+                    {item.label}{' '}
+                    <span aria-hidden="true" className="ms-2 text-lg">
+                      Ag 09
+                    </span>
+                  </SelectItemText>
+                  <SelectItemIndicator />
+                </SelectItem>
+              ))}
+            </SelectList>
+          </SelectPopup>
+        </Select>
       </div>
-      <div className={panel('Density')}>
+      <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-1">
+        {heading('scale', 'Scale')}
+        <Choices
+          label="Type scale"
+          value={preset.scale}
+          options={SCALE_OPTIONS}
+          onChange={(scale) => update({ scale })}
+          layout="grid-cols-3"
+          render={(_, label) => label}
+        />
+      </div>
+      <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-1">
+        {heading('weight', 'Weight')}
+        <Choices
+          label="Weight"
+          value={preset.weight}
+          options={WEIGHT_OPTIONS}
+          onChange={(weight) => update({ weight })}
+          layout="grid-cols-2"
+          render={(_, label) => label}
+        />
+      </div>
+      <div className="grid gap-1">
+        {heading('density', 'Density')}
         <Choices
           label="Density"
           value={preset.density}
           options={DENSITY_OPTIONS}
           onChange={(density) => update({ density })}
-          layout="grid-cols-[1fr_1fr_auto]"
+          layout="grid-cols-[1fr_1fr_1.3fr]"
           render={(_, label) => label}
         />
       </div>

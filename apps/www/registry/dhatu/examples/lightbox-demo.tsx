@@ -8,7 +8,7 @@ export default function Demo() {
       <LightboxPopup
         title="Component previews"
         images={[
-          { src: '/og/docs/components/chart/image.png', alt: 'Dhatu Chart documentation cover' },
+          { src: '/og/docs/charts/image.png', alt: 'Dhatu Chart documentation cover' },
           { src: '/og/docs/components/calendar/image.png', alt: 'Dhatu Calendar documentation cover' },
         ]}
       />

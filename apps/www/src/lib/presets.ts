@@ -71,7 +71,26 @@ export type FontId = (typeof FONT_OPTIONS)[number]['id'];
 /** Font stacks by font id. The live preview passes the font families configured in Astro. */
 export type FontStacks = Partial<Record<FontId, string>>;
 
+export const SHADOW_OPTIONS = [
+  { id: 'flat', label: 'Flat' },
+  { id: 'subtle', label: 'Default' },
+  { id: 'raised', label: 'Raised' },
+] as const;
+
+export const SCALE_OPTIONS = [
+  { id: 'small', label: 'Small', value: 0.9375 },
+  { id: 'normal', label: 'Normal', value: 1 },
+  { id: 'large', label: 'Large', value: 1.125 },
+] as const;
+export const WEIGHT_OPTIONS = [
+  { id: 'regular', label: 'Regular', value: 0 },
+  { id: 'strong', label: 'Strong', value: 100 },
+] as const;
+
 export interface Preset {
+  shadow: (typeof SHADOW_OPTIONS)[number]['id'];
+  scale: (typeof SCALE_OPTIONS)[number]['id'];
+  weight: (typeof WEIGHT_OPTIONS)[number]['id'];
   /** A palette id. */
   theme: string;
   radius: RadiusId;
@@ -80,6 +99,9 @@ export interface Preset {
 }
 
 export const DEFAULT_PRESET: Preset = {
+  shadow: 'subtle',
+  scale: 'normal',
+  weight: 'regular',
   theme: BASE_PALETTE.id,
   radius: '1',
   font: 'system',
@@ -87,7 +109,7 @@ export const DEFAULT_PRESET: Preset = {
 };
 
 /** The query parameters, in the order they are written. */
-export const PRESET_KEYS = ['theme', 'radius', 'font', 'density'] as const;
+export const PRESET_KEYS = ['theme', 'radius', 'font', 'density', 'scale', 'weight', 'shadow'] as const;
 
 // ── Palettes ────────────────────────────────────────────────────────────────────────────────────
 
@@ -153,6 +175,9 @@ function pick<Id extends string>(options: readonly { id: Id }[], value: string |
 /** Reads a preset from query parameters. A missing or unknown value falls back to its default. */
 export function parsePreset(source: ParamSource, palettes: readonly Pick<Palette, 'id'>[]): Preset {
   return {
+    shadow: pick(SHADOW_OPTIONS, readParam(source, 'shadow'), DEFAULT_PRESET.shadow),
+    scale: pick(SCALE_OPTIONS, readParam(source, 'scale'), DEFAULT_PRESET.scale),
+    weight: pick(WEIGHT_OPTIONS, readParam(source, 'weight'), DEFAULT_PRESET.weight),
     theme: pick(palettes, readParam(source, 'theme'), DEFAULT_PRESET.theme),
     radius: pick(RADIUS_OPTIONS, readParam(source, 'radius'), DEFAULT_PRESET.radius),
     font: pick(FONT_OPTIONS, readParam(source, 'font'), DEFAULT_PRESET.font),
@@ -194,6 +219,21 @@ type Declarations = [name: string, value: string][];
 const option = <T extends { id: string }>(options: readonly T[], id: string) =>
   options.find((item) => item.id === id) as T;
 
+function shadowOverrides(preset: Preset, vars: CssVars): Declarations {
+  if (preset.shadow === 'subtle') return [];
+  const steps = ['shadow-xs', 'shadow-sm', 'shadow-md', 'shadow-lg', 'shadow-xl'];
+  return steps
+    .filter((name) => vars[name])
+    .map((name, index) => [
+      name,
+      preset.shadow === 'flat' ? '0 0 transparent' : (vars[steps[index + 1]] ?? vars[name]),
+    ]);
+}
+
+function darkDeclarations(preset: Preset, palette: Palette): Declarations {
+  return Object.entries({ ...palette.dark, ...Object.fromEntries(shadowOverrides(preset, palette.dark)) });
+}
+
 /**
  * The radius, spacing and font values the preset sets, limited to those that differ from the
  * palette's own. `fontStacks` replaces the clean font stacks, which is how the live preview points
@@ -202,10 +242,26 @@ const option = <T extends { id: string }>(options: readonly T[], id: string) =>
 export function presetOverrides(preset: Preset, palette: Palette, fontStacks: FontStacks = {}): Declarations {
   const font = option(FONT_OPTIONS, preset.font);
   const values: [string, string | null][] = [
+    ...shadowOverrides(preset, palette.light),
     ['radius', option(RADIUS_OPTIONS, preset.radius).value],
     ['spacing', option(DENSITY_OPTIONS, preset.density).value],
     ['font-sans', fontStacks[font.id] ?? font.stack],
   ];
+  const factor = option(SCALE_OPTIONS, preset.scale).value;
+  if (factor !== 1) {
+    for (const [name, value] of Object.entries(palette.light)) {
+      if (
+        /^dhatu-(caption|label|body-small|body|section-title|page-title)(-leading)?$/.test(name) &&
+        value.endsWith('rem')
+      )
+        values.push([name, `${Number.parseFloat(value) * factor}rem`]);
+    }
+  }
+  const extra = option(WEIGHT_OPTIONS, preset.weight).value;
+  if (extra) {
+    for (const [name, weight] of Object.entries({ normal: 400, medium: 500, semibold: 600, bold: 700 }))
+      values.push([`font-weight-${name}`, String(weight + extra)]);
+  }
   return values.filter((entry): entry is [string, string] => entry[1] !== null && entry[1] !== palette.light[entry[0]]);
 }
 
@@ -243,6 +299,9 @@ export function describePreset(preset: Preset, palette: Palette): string {
     palette.label,
     `radius ${option(RADIUS_OPTIONS, preset.radius).value}`,
     option(FONT_OPTIONS, preset.font).label,
+    ...(preset.shadow !== 'subtle' ? [`${preset.shadow} shadows`] : []),
+    ...(preset.scale !== 'normal' ? [`${preset.scale} type`] : []),
+    ...(preset.weight !== 'regular' ? ['strong weight'] : []),
     `${option(DENSITY_OPTIONS, preset.density).label.toLowerCase()} density`,
   ].join(', ');
 }
@@ -260,7 +319,7 @@ export function presetCss(preset: Preset, palette: Palette): string {
       ...(family ? [`/* This only names "${family}". Load the font yourself, or the fallbacks are used. */`] : []),
     ].join('\n'),
     block(':root', light),
-    block('.dark', Object.entries(palette.dark)),
+    block('.dark', darkDeclarations(preset, palette)),
     block('@theme inline', [
       ...light
         .filter(([, value]) => isColor(value))
@@ -278,7 +337,11 @@ export function presetInstallCommand(palette: Palette): string {
 /** Only the CSS to add after installing the selected palette. */
 export function presetOverridesCss(preset: Preset, palette: Palette): string | null {
   const overrides = presetOverrides(preset, palette);
-  return overrides.length ? block(':root', overrides) : null;
+  const dark = shadowOverrides(preset, palette.dark);
+  return (
+    [overrides.length && block(':root', overrides), dark.length && block('.dark', dark)].filter(Boolean).join('\n\n') ||
+    null
+  );
 }
 
 /**
@@ -286,16 +349,23 @@ export function presetOverridesCss(preset: Preset, palette: Palette): string | n
  * body font, so popups in portals and the dark-mode class both follow it.
  * Palette-only previews can opt out of font changes.
  */
-export function previewCss(preset: Preset, palette: Palette, fontStacks: FontStacks, applyFont = true): string {
+export function previewCss(
+  preset: Preset,
+  palette: Palette,
+  fontStacks: FontStacks,
+  applyFont = true,
+  mode?: 'light' | 'dark',
+): string {
+  const light = lightDeclarations(preset, palette, fontStacks).filter(
+    ([name]) => applyFont || !name.startsWith('font-'),
+  );
+  const dark = darkDeclarations(preset, palette).filter(([name]) => applyFont || !name.startsWith('font-'));
+  // In compare mode both frames inherit the browser's appearance. Override the
+  // complete token set, including elevation, independently of that class.
   return [
-    block(
-      ':root',
-      lightDeclarations(preset, palette, fontStacks).filter(([name]) => applyFont || !name.startsWith('font-')),
-    ),
-    block(
-      '.dark',
-      Object.entries(palette.dark).filter(([name]) => applyFont || !name.startsWith('font-')),
-    ),
+    block(mode ? ':root, :root.dark' : ':root', light),
+    ...(mode === 'light' ? [] : [block(mode === 'dark' ? ':root, :root.dark' : '.dark', dark)]),
+    ...(mode ? [`:root, :root.dark { color-scheme: ${mode}; }`] : []),
     ...(applyFont ? ['body {\n  font-family: var(--font-sans);\n}'] : []),
   ].join('\n');
 }

@@ -3,8 +3,6 @@ title: Area chart
 description: A line with the space under it filled, for a total that changes over time.
 ---
 
-An area chart is an `areaY` mark with a `lineY` on top to draw its edge. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
-
 <Examples>
 
 <ComponentPreview name="chart-area" hint="Move the pointer along the line. The tooltip jumps to the nearest month and gives its visits." />
@@ -23,7 +21,17 @@ Rows that share an x value stack on their own; set `z` to the series name. The t
 
 </Examples>
 
+An area chart is an `areaY` mark with a `lineY` on top to draw its edge. The fill gives the series weight, so use it for a volume (visits, revenue, capacity) and a plain [line](/docs/charts/line) for a rate or a score.
+
 Use a point scale on the x axis so the area starts and ends at the edges of the plot, and `d3Curve(curveMonotoneX)` from `d3-shape` for a smooth edge.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
+The smooth and stepped examples also need `d3-shape`.
 
 ## Guidelines
 
@@ -33,4 +41,4 @@ Use a point scale on the x axis so the area starts and ends at the edges of the 
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

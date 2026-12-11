@@ -23,7 +23,7 @@ function rgbToOklab([r, g, b]: [number, number, number]): Lab {
   ];
 }
 
-function oklabToRgb([L, a, b]: Lab): [number, number, number] {
+export function oklabToRgb([L, a, b]: Lab): [number, number, number] {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
@@ -34,7 +34,7 @@ function oklabToRgb([L, a, b]: Lab): [number, number, number] {
   ].map((c) => Math.min(1, Math.max(0, toGamma(Math.max(0, c))))) as [number, number, number];
 }
 
-function lch(L: number, C: number, H: number): Lab {
+export function lch(L: number, C: number, H: number): Lab {
   const h = (H * Math.PI) / 180;
   return [L, C * Math.cos(h), C * Math.sin(h)];
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname, useRouter } from 'fumadocs-core/framework';
+import { usePathname } from 'fumadocs-core/framework';
 import Link from 'fumadocs-core/link';
 import {
   Activity as ActivityIcon,
@@ -24,15 +24,6 @@ import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-dem
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 import { Menu, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuTrigger } from '@/registry/dhatu/ui/menu';
-import {
-  Sidebar,
-  SidebarBadge,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarLabel,
-  SidebarLink,
-} from '@/registry/dhatu/ui/sidebar';
 import { ToastProvider, ToastViewport } from '@/registry/dhatu/ui/toast';
 import {
   type Activity,
@@ -91,7 +82,7 @@ const navigation: { label: string; links: { href: string; label: string; icon: L
   {
     label: 'Schedule',
     links: [
-      { href: '/workspace', label: 'Overview', icon: LayoutDashboard },
+      { href: '/workspace/overview', label: 'Overview', icon: LayoutDashboard },
       { href: '/workspace/bookings', label: 'Bookings', icon: CalendarDays },
       { href: '/workspace/agenda', label: 'Agenda', icon: ListChecks },
       { href: '/workspace/services', label: 'Services', icon: Tags },
@@ -110,8 +101,7 @@ const navigation: { label: string; links: { href: string; label: string; icon: L
   { label: 'Operations', links: [{ href: '/workspace/incidents', label: 'Incident queue', icon: Siren }] },
 ];
 
-const isCurrent = (path: string, href: string) =>
-  href === '/workspace' ? path === href : path === href || path.startsWith(`${href}/`);
+const isCurrent = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
 export function StudioProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState(studioSchedule);
@@ -181,34 +171,29 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function StudioShell({ children }: { children: ReactNode }) {
-  return (
-    <StudioProvider>
-      <StudioLayout>{children}</StudioLayout>
-    </StudioProvider>
-  );
+export function StudioShell({ children, catalogue }: { children: ReactNode; catalogue: boolean }) {
+  return <StudioProvider>{catalogue ? children : <StudioLayout>{children}</StudioLayout>}</StudioProvider>;
 }
 
 function StudioLayout({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const router = useRouter();
+
   const { bookings, threads, preferences, plan } = useStudio();
   const counts: Record<string, number> = {
     '/workspace/bookings': bookings.filter((row) => row.status === 'Pending').length,
     '/workspace/inbox': threads.filter((thread) => thread.unread).length,
   };
-  const countLabels: Record<string, string> = {
-    '/workspace/bookings': 'awaiting confirmation',
-    '/workspace/inbox': 'unread',
-  };
   const current = navigation.flatMap((group) => group.links).find((link) => isCurrent(path, link.href));
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-section-gap px-4 py-6 sm:px-page-gutter lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <div className="lg:hidden">
+    <div className="mx-auto grid w-full max-w-6xl gap-section-gap px-4 py-6 sm:px-page-gutter">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/workspace" className={cn(typography.label, 'text-muted-foreground hover:text-foreground')}>
+          ← Studio catalogue
+        </Link>
         <Menu>
           <MenuTrigger
-            render={<Button variant="outline" intent="neutral" className="w-full justify-between" />}
+            render={<Button variant="outline" intent="neutral" className="max-w-full justify-between" />}
             aria-label={`${preferences.name} workspace navigation, ${current?.label ?? 'menu'}`}
           >
             <span className="flex min-w-0 items-center gap-2">
@@ -241,53 +226,14 @@ function StudioLayout({ children }: { children: ReactNode }) {
             ))}
           </MenuPopup>
         </Menu>
-      </div>
-      <Sidebar
-        aria-label={`${preferences.name} workspace`}
-        className="sticky top-20 hidden max-h-[calc(100dvh-6.5rem)] self-start overflow-y-auto lg:flex"
-      >
-        <SidebarHeader>
-          <Sparkles />
-          <span className="wrap-anywhere">{preferences.name}</span>
-        </SidebarHeader>
-        {navigation.map((group) => (
-          <SidebarGroup key={group.label}>
-            <SidebarLabel>{group.label}</SidebarLabel>
-            {group.links.map(({ href, label, icon: Icon }) => (
-              <SidebarLink
-                key={href}
-                href={href}
-                aria-current={isCurrent(path, href) ? 'page' : undefined}
-                onClick={(event) => {
-                  // SidebarLink renders a plain anchor. Routing it on the client keeps the
-                  // demo's state, which a full page load would throw away.
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  event.preventDefault();
-                  router.push(href);
-                }}
-              >
-                <Icon />
-                {label}
-                {counts[href] > 0 && (
-                  <SidebarBadge>
-                    {counts[href]}
-                    <span className="sr-only"> {countLabels[href]}</span>
-                  </SidebarBadge>
-                )}
-              </SidebarLink>
-            ))}
-          </SidebarGroup>
-        ))}
-        <SidebarFooter>
-          <div className="flex items-center gap-2 px-(--sidebar-link-px)">
-            <Person name={CURRENT_USER} />
-            <div className="grid min-w-0">
-              <span className={cn(typography.label, 'truncate')}>{CURRENT_USER}</span>
-              <span className={cn(typography.caption, 'truncate text-muted-foreground')}>Owner · {plan.name} plan</span>
-            </div>
+        <div className="hidden items-center gap-2 sm:flex">
+          <Person name={CURRENT_USER} />
+          <div className="grid">
+            <span className={typography.label}>{CURRENT_USER}</span>
+            <span className={cn(typography.caption, 'text-muted-foreground')}>Owner · {plan.name}</span>
           </div>
-        </SidebarFooter>
-      </Sidebar>
+        </div>
+      </div>
       <main className="grid min-w-0 grid-cols-1 content-start gap-section-gap">{children}</main>
     </div>
   );

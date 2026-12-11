@@ -7,7 +7,8 @@ export const prerender = true;
 
 export const getStaticPaths = (() => {
   const screens: { path?: string; screen: WorkspaceScreen; title: string }[] = [
-    { screen: 'overview', title: 'Studio overview' },
+    { screen: 'catalogue', title: 'Studio' },
+    { path: 'overview', screen: 'overview', title: 'Studio overview' },
     { path: 'bookings', screen: 'bookings', title: 'Studio schedule' },
     { path: 'agenda', screen: 'agenda', title: 'Agenda' },
     { path: 'services', screen: 'services', title: 'Services' },

@@ -95,12 +95,12 @@ export function InstallCommand({
           title={value}
           className={cn(
             typeScale.caption,
-            'min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-sm font-mono  text-foreground focus-visible:outline-2 focus-visible:outline-ring',
+            'min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-sm font-mono text-foreground max-sm:whitespace-pre-wrap max-sm:wrap-anywhere focus-visible:outline-2 focus-visible:outline-ring',
           )}
         >
           {value}
         </code>
-        <CopyAction key={value} value={value} label="Copy install command" />
+        <CopyAction key={value} value={value} label="Copy install command" compact />
       </div>
     </div>
   );

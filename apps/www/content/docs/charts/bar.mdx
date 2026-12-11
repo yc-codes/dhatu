@@ -3,8 +3,6 @@ title: Bar chart
 description: Bars for comparing amounts across categories or periods.
 ---
 
-A bar chart is the default for comparing amounts. Each bar starts at zero, so length is the value.
-
 <Examples>
 
 <ComponentPreview name="chart-bar" hint="Tab to the chart and press the Right arrow. Focus starts on the Jan bar and moves to Feb, and the tooltip follows." />
@@ -41,7 +39,15 @@ Bars below zero hang from the axis. `radius: { end: 4 }` rounds the end that poi
 
 </Examples>
 
+A bar chart is the default for comparing amounts. Each bar starts at zero, so length is the value.
+
 Cap the width with `maxThickness` so a chart with few categories does not turn into blocks.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
 
 ## Guidelines
 
@@ -52,4 +58,4 @@ Cap the width with `maxThickness` so a chart with few categories does not turn i
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

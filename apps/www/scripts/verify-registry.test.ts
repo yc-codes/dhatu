@@ -42,12 +42,13 @@ for (const file of readdirSync(ui).filter((name) => name.endsWith('.tsx'))) {
         (item) => item.name === name && item.files?.some((entry) => entry.path === `registry/dhatu/ui/${file}`),
       ),
     ).toBe(true);
-    expect(meta.pages).toContain(name);
-    expect(existsSync(path.join(root, 'content/docs/components', `${name}.mdx`))).toBe(true);
+    // The Chart component and the gallery share one reference in the Charts section.
+    if (name === 'chart') expect(meta.pages).not.toContain(name);
+    else expect(meta.pages).toContain(name);
+    const reference = path.join(root, 'content/docs', name === 'chart' ? 'charts/index.mdx' : `components/${name}.mdx`);
+    expect(existsSync(reference)).toBe(true);
     expect(examples).toContain(`'./${name}-`);
-    expect(readFileSync(path.join(root, 'content/docs/components', `${name}.mdx`), 'utf8')).toContain(
-      `<ApiReference name="${name}" />`,
-    );
+    expect(readFileSync(reference, 'utf8')).toContain(`<ApiReference name="${name}" />`);
     expect(Object.keys(apiReference)).toContain(name);
     expect(source).toContain('data-slot');
     expect(code).not.toContain('compoundVariants');

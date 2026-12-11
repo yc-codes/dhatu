@@ -57,6 +57,24 @@ describe('presets', () => {
     }
   });
 
+  test('each palette exports five distinct chart colours in light and dark mode', () => {
+    const tokens = registry.items.find((item) => item.name === 'tokens')?.cssVars;
+    const series = ['chart-series-2', 'chart-series-3', 'chart-series-4', 'chart-series-5'] as const;
+    for (const mode of ['light', 'dark'] as const) {
+      for (const name of series) expect(tokens?.[mode]?.[name]).toBeDefined();
+      for (const palette of palettes) {
+        const css = presetCss(DEFAULT_PRESET, palette);
+        const values = [palette[mode].primary];
+        for (const name of series) {
+          const colour = palette[mode][name];
+          expect(css).toContain(`--${name}: ${colour};`);
+          values.push(colour);
+        }
+        expect(new Set(values).size).toBe(5);
+      }
+    }
+  });
+
   test('CSS drops invalid custom property values and names', () => {
     const unsafe = {
       ...palette,
@@ -98,4 +116,25 @@ describe('presets', () => {
     expect(previewCss(DEFAULT_PRESET, palette, {}, false)).not.toContain('font-family:');
     expect(previewCss(DEFAULT_PRESET, palette, {})).toContain('font-family: var(--font-sans)');
   });
+});
+
+test('studio typography and shadows survive sharing and CSS export', () => {
+  const preset = parsePreset({ shadow: 'flat', scale: 'large', weight: 'strong' }, palettes);
+  expect(parsePreset(new URL(presetHref(preset), 'https://example.test').searchParams, palettes)).toEqual(preset);
+  for (const css of [previewCss(preset, palette, {}), presetCss(preset, palette)]) {
+    expect(css).toContain('--dhatu-body: 1.125rem;');
+    expect(css).toContain('--font-weight-medium: 600;');
+    expect(css.match(/--shadow-xs: 0 0 transparent;/g)).toHaveLength(2);
+  }
+  expect(parsePreset({ scale: 'huge', weight: '700', shadow: 'unsafe' }, palettes)).toEqual(DEFAULT_PRESET);
+});
+
+test('comparison frames force both shadow and colour tokens independently of the browser theme', () => {
+  const preset = { ...DEFAULT_PRESET, shadow: 'raised' } as const;
+  const light = previewCss(preset, palette, {}, true, 'light');
+  const dark = previewCss(preset, palette, {}, true, 'dark');
+  expect(light).toContain(`--shadow-xs: ${palette.light['shadow-sm']};`);
+  expect(light).not.toContain(`--shadow-xs: ${palette.dark['shadow-sm']};`);
+  expect(dark).toContain(`--shadow-xs: ${palette.dark['shadow-sm']};`);
+  expect(dark).toContain(`--background: ${palette.dark.background};`);
 });

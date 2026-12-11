@@ -1,12 +1,15 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { Docs } from '@/components/docs';
+import { ChartCatalog } from '@/components/docs/chart-catalog';
+import { ComponentCatalog } from '@/components/docs/component-catalog';
 import Layout from '@/layouts/Layout.astro';
 import { contentData } from '@/lib/docs-page';
 import { palettesFromRegistry } from '@/lib/presets';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
-import { source } from '@/lib/source';
+import { getChartTypes, getComponentGroups, source } from '@/lib/source';
 import { cn } from '@/lib/utils';
+import '@/styles/catalog.css';
 import registry from '../../../registry.json';
 
 export const prerender = true;
@@ -23,16 +26,21 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props as Props;
 const { body: Content, toc } = await page.data.load();
 const pageTree = source.getPageTree();
-// Filtered before serializing: on the client, names are deserialized into elements and can't be compared.
+// Keep introductory pages at their public URLs, grouped with the other sections in the sidebar.
 const tree = await source.serializePageTree({
   ...pageTree,
-  children: pageTree.children.filter((node) => node.type !== 'separator' || node.name !== 'Components'),
+  children: [
+    { type: 'folder', name: 'Get started', children: pageTree.children.filter((node) => node.type === 'page') },
+    ...pageTree.children.filter((node) => node.type === 'folder'),
+  ],
 });
 const palettes = palettesFromRegistry(registry.items);
 const { previews, api } = await contentData(await page.data.getText('raw'));
 
 // Every page of the Charts section documents the one `chart` item.
 const [section, name] = page.slugs;
+const components = section === 'components' && !name ? getComponentGroups() : undefined;
+const chartTypes = section === 'charts' && !name ? await getChartTypes() : undefined;
 const itemName = section === 'components' ? name : section === 'charts' ? 'chart' : undefined;
 const entry = itemName ? registry.items.find((item) => item.name === itemName) : undefined;
 const repo = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/apps/www`;
@@ -63,9 +71,12 @@ const introduction = page.slugs.length === 0;
     toc={toc.filter((item) => !tabs.has(item.url))}
     full={page.data.full}
     introduction={introduction}
+    catalogCount={chartTypes?.length ?? components?.reduce((sum, group) => sum + group.items.length, 0)}
     palettes={palettes}
     item={item}
   >
+    {components && <ComponentCatalog client:load groups={components} />}
+    {chartTypes && <ChartCatalog items={chartTypes} />}
     <Content
       previews={previews}
       api={api}

@@ -3,11 +3,17 @@ title: Combined chart
 description: Bars and a line on one plot, each with its own axis.
 ---
 
-Series of different types can share a grid. A common pairing is a count as bars and a rate as a line.
-
 <ComponentPreview name="chart-combined" hint="Select View chart data. A table opens with the visits and the no-show rate for each month." />
 
+Series of different types can share a grid. A common pairing is a count as bars and a rate as a line.
+
 Add a named scale with `channel: 'y'` and point the line at it with `yScale`. Leave `grid` off the second scale so the gridlines belong to one.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
 
 ## Guidelines
 
@@ -17,4 +23,4 @@ Add a named scale with `channel: 'y'` and point the line at it with `yScale`. Le
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

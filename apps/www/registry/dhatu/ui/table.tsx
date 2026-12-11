@@ -44,7 +44,7 @@ function TableContainer({ className, ...props }: TableContainerProps) {
       tabIndex={0}
       {...props}
       className={cn(
-        'w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'relative w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         className,
       )}
     />

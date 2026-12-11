@@ -8,7 +8,9 @@ test('homepage studio previews share demo state and link to the selected workspa
   render(<WorkspaceShowcase />);
   const overview = screen.getByRole('tabpanel', { name: 'Overview' });
   expect(within(overview).getByRole('heading', { name: 'Studio overview', level: 3 })).toBeDefined();
-  expect(screen.getByRole('link', { name: 'Open overview in Studio' }).getAttribute('href')).toBe('/workspace');
+  expect(screen.getByRole('link', { name: 'Open overview in Studio' }).getAttribute('href')).toBe(
+    '/workspace/overview',
+  );
   fireEvent.click(within(overview).getByRole('button', { name: 'Confirm Theo Park' }));
   await waitFor(() => expect(within(overview).queryByRole('button', { name: 'Confirm Theo Park' })).toBeNull());
 

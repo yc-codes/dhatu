@@ -15,13 +15,10 @@ export interface ProviderProps {
 
 /** The Fumadocs root provider for an Astro island: framework adapter, theme and search. */
 export function Provider({ pathname, params, children }: ProviderProps) {
+  // Astro's file build includes .html. Fumadocs matches the public URL against the page tree.
+  const route = pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '') || '/';
   return (
-    <RootProvider
-      pathname={pathname.replace(/\/$/, '') || '/'}
-      params={params}
-      navigate={navigate}
-      search={{ SearchDialog }}
-    >
+    <RootProvider pathname={route} params={params} navigate={navigate} search={{ SearchDialog }}>
       {children}
     </RootProvider>
   );

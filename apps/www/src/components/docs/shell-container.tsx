@@ -19,7 +19,8 @@ export function ShellContainer(props: ComponentProps<'div'>) {
 }
 
 export function ShellDrawerItem() {
-  const { setOpen } = useSidebar();
+  const { mode, setOpen } = useSidebar();
+  if (mode !== 'drawer') return null;
   return (
     <>
       <MenuSeparator />

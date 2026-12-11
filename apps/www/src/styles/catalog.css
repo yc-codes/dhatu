@@ -1,0 +1,220 @@
+.shell-catalog {
+  --print-sun: color-mix(in oklab, var(--destructive) 75%, var(--warning));
+  --print-paper: color-mix(in oklab, var(--muted) 66%, var(--background));
+  container-type: inline-size;
+  padding-bottom: 5rem;
+}
+@media (min-width: 64rem) {
+  .shell-catalog {
+    padding-inline: clamp(2rem, 4vw, 4rem);
+  }
+}
+.shell-catalog .shell-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 0.75rem 1.75rem;
+}
+.shell-catalog .shell-title {
+  font-size: clamp(2.75rem, 7.6cqi, 4.75rem);
+  line-height: 1;
+}
+.shell-catalog .shell-deck {
+  max-width: 46ch;
+}
+.catalog-print {
+  width: 34%;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+@container (width < 38rem) {
+  .shell-catalog .shell-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.5rem;
+    padding-bottom: 1rem;
+  }
+  .shell-catalog .shell-hero > div {
+    display: contents;
+  }
+  .shell-catalog .shell-title {
+    font-size: clamp(2rem, 10.5cqi, 2.75rem);
+  }
+  .shell-catalog .shell-deck {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .catalog-print {
+    width: min(100%, 38cqi);
+    justify-self: end;
+  }
+  /* Keep separate ink lines when the drawing is only a few dozen pixels wide. */
+  .catalog-print path {
+    stroke-width: 2.75;
+  }
+  .catalog-print path:not(:nth-child(3n + 1), :last-child) {
+    display: none;
+  }
+}
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  scroll-margin-block-start: 5rem;
+}
+.catalog-controls a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.shell-charts .catalog-controls a {
+  padding-block: 0.5rem;
+}
+.catalog-palette {
+  flex-wrap: wrap;
+}
+@container (width < 19rem) {
+  .catalog-palette button {
+    width: 1.875rem;
+  }
+}
+.shell-catalog .shell-prose {
+  max-width: 48rem;
+  width: 100%;
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem clamp(0.75rem, 2cqi, 1.5rem);
+  margin-top: 0.5rem;
+}
+@container (width >= 42rem) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (width >= 58rem) {
+  .catalog-grid:not(.chart-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.catalog-entry {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: var(--shell-radius-control);
+}
+.catalog-paper {
+  container-type: inline-size;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.6;
+  background: var(--print-paper);
+  border-radius: var(--shell-radius-control);
+}
+.chart-grid .catalog-paper {
+  aspect-ratio: 1.8;
+}
+.catalog-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 550;
+}
+.catalog-caption svg {
+  color: var(--muted-foreground);
+  opacity: 0;
+}
+.catalog-entry:is(:hover, :focus-visible) .catalog-caption svg {
+  opacity: 1;
+}
+.catalog-entry:is(:hover, :focus-visible) .catalog-paper {
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+@container (width < 33rem) {
+  .catalog-grid {
+    row-gap: 1.25rem;
+  }
+  .catalog-caption {
+    font-size: var(--dhatu-body-small);
+    line-height: var(--dhatu-body-small-leading);
+  }
+  .catalog-caption svg {
+    display: none;
+  }
+}
+.catalog-grid:not(.chart-grid) {
+  margin-top: 1.5rem;
+}
+.catalog-list li {
+  border-bottom: 1px solid var(--border);
+}
+.catalog-list .catalog-caption {
+  padding-block: 1rem;
+  gap: 1rem;
+}
+.catalog-view {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--border);
+}
+.catalog-view [data-slot="toggle-item"] {
+  border-radius: 0.375rem;
+  padding-inline: 0.5rem;
+  color: var(--muted-foreground);
+}
+.catalog-view [data-pressed] {
+  background: var(--muted);
+  color: var(--foreground);
+}
+@container (width < 33rem) {
+  .catalog-search {
+    flex-basis: 100%;
+  }
+  .catalog-search + div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .catalog-controls [data-slot="menu-trigger"] {
+    margin-inline-start: -0.75rem;
+  }
+  .catalog-view {
+    border: 0;
+    padding: 0;
+  }
+}
+
+.specimen {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+@container (width < 12rem) {
+  .specimen {
+    scale: 0.8;
+  }
+}
+@container (width < 9.5rem) {
+  .specimen {
+    scale: 0.68;
+  }
+}
+@container (width < 22rem) {
+  .chart-grid .catalog-caption {
+    display: grid;
+    gap: 0;
+  }
+  .chart-grid .catalog-caption > span {
+    margin-inline-start: 0;
+  }
+}

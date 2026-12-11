@@ -127,7 +127,7 @@ export default function Overview() {
     <>
       <PageHeader
         title={`${name} overview`}
-        description={`${isoDate(locale, TODAY, 'full')}. ${today.length} ${today.length === 1 ? 'session' : 'sessions'} today, ${pending.length} awaiting confirmation this week.`}
+        description={`${isoDate(locale, TODAY, 'full')}. ${today.length} ${today.length === 1 ? 'session' : 'sessions'} today, ${pending.length} pending this week.`}
       >
         <Link href="/workspace/bookings" className={buttonVariants({ variant: 'outline', intent: 'neutral' })}>
           <CalendarCheck />

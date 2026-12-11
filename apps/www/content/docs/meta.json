@@ -1,7 +1,6 @@
 {
   "title": "Dhatu",
   "pages": [
-    "---Get started---",
     "index",
     "installation",
     "theming",
@@ -10,11 +9,8 @@
     "agents",
     "agent-bridge",
     "changelog",
-    "---Handbook---",
-    "...handbook",
-    "---Components---",
-    "...components",
-    "---Charts---",
-    "...charts"
+    "handbook",
+    "components",
+    "charts"
   ]
 }

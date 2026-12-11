@@ -39,7 +39,7 @@ import {
   TableRow,
 } from '@/registry/dhatu/ui/table';
 import { useToastManager } from '@/registry/dhatu/ui/toast';
-import { bookingsEarlierThisMonth, earlierThisWeek, isoDate, money, plans, storageUsedGb } from './data';
+import { bookingsEarlierThisMonth, CURRENT_USER, earlierThisWeek, isoDate, money, plans, storageUsedGb } from './data';
 import { PageHeader } from './parts';
 import { useStudio } from './studio';
 
@@ -166,7 +166,7 @@ export default function Billing() {
             </span>
             <div className="grid">
               <span className={typography.label}>Visa ending 4242</span>
-              <span className={cn(typography.caption, 'text-muted-foreground')}>Expires 08/2027 · Priya Nair</span>
+              <span className={cn(typography.caption, 'text-muted-foreground')}>Expires 08/2027 · {CURRENT_USER}</span>
             </div>
           </CardContent>
           <CardFooter className={cn(typography.bodySmall, 'text-muted-foreground')}>

@@ -3,8 +3,6 @@ title: Scatter chart
 description: Points placed by two values, to show how they relate.
 ---
 
-A scatter chart plots one point per record on two value axes. Name both axes, since neither is a category.
-
 <Examples>
 
 <ComponentPreview name="chart-scatter" hint="Hover a point. The tooltip gives that visit under the axis labels, Visit length (min) and Wait (min)." />
@@ -17,6 +15,14 @@ An `r` channel on each `dot` adds a third value. Scale by the square root so the
 
 </Examples>
 
+A scatter chart plots one point per record on two value axes. Name both axes, since neither is a category.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
 ## Guidelines
 
 - Lower the `fillOpacity` of the points so overlaps read as density.
@@ -24,4 +30,4 @@ An `r` channel on each `dot` adds a third value. Scale by the square root so the
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

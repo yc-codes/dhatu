@@ -23,7 +23,7 @@ export function PageHeader({
   const Heading = useContext(PageHeaderLevelContext);
   return (
     <header className="flex flex-wrap items-end justify-between gap-form-gap">
-      <div className="grid min-w-0 gap-field-gap">
+      <div className="grid min-w-0 flex-[1_1_22rem] gap-field-gap">
         <Heading className={cn(typography.pageTitle, 'wrap-anywhere')}>{title}</Heading>
         {description && <p className={cn(typography.bodySmall, 'max-w-prose text-muted-foreground')}>{description}</p>}
       </div>

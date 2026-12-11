@@ -25,6 +25,8 @@ const fullTitle = title ? `${title} · ${appName}` : appName;
     {image && <meta property="og:image" content={new URL(image, siteUrl).href} />}
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--dhatu-heading-font" preload />
+    <Font cssVariable="--font-create-source-serif-4" preload />
+    <Font cssVariable="--dhatu-stamp-font" />
     <link rel="icon" href="/dhatu-icon.svg" type="image/svg+xml" />
     <ClientRouter />
     <slot name="head" />

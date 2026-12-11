@@ -3,8 +3,6 @@ title: Pie chart
 description: Slices of a whole, as a pie, a donut or a rose.
 ---
 
-A pie chart shows how one total divides into a few parts. Build it with `pie` and `radialArc` from `@tanstack/charts/polar`.
-
 <Examples>
 
 <ComponentPreview name="chart-pie" hint="Tab to the chart and press the arrow keys. Focus moves from slice to slice and the tooltip follows; the labels beside the slices are skipped." />
@@ -23,6 +21,14 @@ Give `radialArc` an inner radius for a ring. The hole can hold the total, with a
 
 </Examples>
 
+A pie chart shows how one total divides into a few parts. Build it with `pie` and `radialArc` from `@tanstack/charts/polar`.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
 ## Guidelines
 
 - Use five slices or fewer, and combine the rest into "Other".
@@ -31,4 +37,4 @@ Give `radialArc` an inner radius for a ring. The hole can hold the total, with a
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

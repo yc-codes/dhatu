@@ -3,8 +3,6 @@ title: Line chart
 description: Points joined by a line, for a trend over time.
 ---
 
-A line chart shows how a value moves. The slope carries the message, so it works for rates, scores and counts alike.
-
 <Examples>
 
 <ComponentPreview name="chart-line" hint="Hover the point for May. A tooltip gives 540 visits." />
@@ -29,6 +27,16 @@ With few points, label them with a `text` mark and hide the value axis with `axi
 
 </Examples>
 
+A line chart shows how a value moves. The slope carries the message, so it works for rates, scores and counts alike.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
+The multiple series and step examples also need `d3-shape`.
+
 ## Guidelines
 
 - Keep to four lines or fewer. The palette has five colours, and lines that cross often are hard to follow.
@@ -37,4 +45,4 @@ With few points, label them with a `text` mark and hide the value axis with `axi
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

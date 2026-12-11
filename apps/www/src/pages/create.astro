@@ -15,9 +15,8 @@ const palettes = palettesFromRegistry(registry.items);
   title="Create a theme"
   description="Pick a palette, radius, font and density, watch Dhatu components restyle live, then copy the CSS or share the link."
 >
-  {/* The fonts the builder previews. Only this page has their @font-face rules, and none is preloaded. */}
+  {/* The fonts the builder previews. Load their @font-face rules without preloading each face. */}
   <Font slot="head" cssVariable="--font-create-geist" />
   <Font slot="head" cssVariable="--font-create-ibm-plex-sans" />
-  <Font slot="head" cssVariable="--font-create-source-serif-4" />
   <CreatePage client:load pathname={Astro.url.pathname} params={Astro.params} palettes={palettes} />
 </Layout>

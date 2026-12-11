@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
-import { docsMarkdownPath, search } from '../cloudflare/worker';
+import { chartRedirect, docsMarkdownPath, search } from '../cloudflare/worker';
 
 /** Build the Pages advanced-mode worker alongside the static site. */
 export function cloudflarePages(): AstroIntegration {
@@ -19,6 +19,12 @@ export function cloudflarePages(): AstroIntegration {
       'astro:server:setup': ({ server }) => {
         server.middlewares.use(async (req, res, next) => {
           const url = new URL(req.url ?? '/', `http://localhost:${req.socket.localPort}`);
+          const destination = chartRedirect(url);
+          if (destination) {
+            res.writeHead(301, { Location: destination });
+            res.end();
+            return;
+          }
           if (url.pathname === '/api/search') {
             try {
               const response = await search(url);

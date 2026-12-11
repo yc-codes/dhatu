@@ -62,7 +62,9 @@ export function BookingDetail({ id }: { id: string }) {
         <EmptyStateIcon>
           <CalendarX />
         </EmptyStateIcon>
-        <EmptyStateTitle>Booking unavailable</EmptyStateTitle>
+        <EmptyStateTitle>
+          <h1>Booking unavailable</h1>
+        </EmptyStateTitle>
         <EmptyStateDescription>
           {id && `No booking has the reference “${id}”. `}It may have been removed, or the link may be mistyped.
         </EmptyStateDescription>

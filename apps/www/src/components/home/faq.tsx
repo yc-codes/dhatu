@@ -1,5 +1,4 @@
 import Link from 'fumadocs-core/link';
-import { ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import {
   Accordion,
@@ -8,7 +7,6 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/registry/dhatu/ui/accordion';
-import { body, section, sectionTitle, textLink } from './styles';
 
 const linkClass =
   'underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -67,26 +65,15 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
 
 export function HomeFaq() {
   return (
-    <section aria-labelledby="home-faq" className={`${section} grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.4fr]`}>
-      <div className="grid content-start justify-items-start gap-4">
-        <h2 id="home-faq" className={sectionTitle}>
-          Questions, answered.
-        </h2>
-        <p className={body}>What Dhatu is, where it fits, and what it leaves to you.</p>
-        <Link href="/docs" className={textLink}>
-          Read the docs <ArrowUpRight size={14} />
-        </Link>
-      </div>
-      <Accordion variant="ghost" size="lg" defaultValue={[questions[0].id]}>
-        {questions.map(({ id, question, answer }) => (
-          <AccordionItem key={id} value={id}>
-            <AccordionHeader>
-              <AccordionTrigger className="hover:text-primary">{question}</AccordionTrigger>
-            </AccordionHeader>
-            <AccordionPanel className="max-w-prose text-pretty pe-8">{answer}</AccordionPanel>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </section>
+    <Accordion variant="ghost" size="lg" defaultValue={[questions[0].id]}>
+      {questions.map(({ id, question, answer }) => (
+        <AccordionItem key={id} value={id}>
+          <AccordionHeader>
+            <AccordionTrigger className="hover:text-primary">{question}</AccordionTrigger>
+          </AccordionHeader>
+          <AccordionPanel className="max-w-prose text-pretty pe-8">{answer}</AccordionPanel>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }

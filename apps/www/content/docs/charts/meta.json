@@ -1,7 +1,6 @@
 {
   "title": "Charts",
   "pages": [
-    "index",
     "area",
     "bar",
     "line",

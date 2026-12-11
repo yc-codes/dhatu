@@ -16,7 +16,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/dhatu/ui/tabs';
 import { panel, section, sectionHeader, sectionTitle, textLink } from './styles';
 
 const views = [
-  { id: 'overview', label: 'Overview', href: '/workspace', icon: LayoutDashboard },
+  { id: 'overview', label: 'Overview', href: '/workspace/overview', icon: LayoutDashboard },
   { id: 'bookings', label: 'Bookings', href: '/workspace/bookings', icon: CalendarDays },
   { id: 'agenda', label: 'Agenda', href: '/workspace/agenda', icon: ListChecks },
   { id: 'billing', label: 'Billing', href: '/workspace/billing', icon: CreditCard },
@@ -46,11 +46,10 @@ export function WorkspaceShowcase() {
     <section aria-labelledby="workspace-showcase-title" className={section}>
       <header className={sectionHeader}>
         <h2 id="workspace-showcase-title" className={sectionTitle}>
-          Components at work.
+          Booking studio
         </h2>
         <p className={`${typeScale.body} max-w-xl text-pretty text-muted-foreground`}>
-          Explore a studio built with Dhatu. Confirm a booking, manage the team, or adjust settings — changes carry
-          across the live preview.
+          Confirm a booking in Overview, then find it in the agenda.
         </p>
       </header>
       <StudioProvider>
@@ -74,7 +73,7 @@ export function WorkspaceShowcase() {
                   ))}
                 </TabsList>
               </div>
-              <Link href={active.href} className={textLink}>
+              <Link href={active.href} className={`${typeScale.bodySmall} ${textLink}`}>
                 Open {active.label.toLowerCase()} in Studio <ArrowUpRight aria-hidden="true" size={16} />
               </Link>
             </div>

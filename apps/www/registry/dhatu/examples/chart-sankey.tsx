@@ -5,6 +5,7 @@ import { d3Curve } from '@tanstack/charts/d3/shape';
 import { sankeyDiagram } from '@tanstack/charts/network/sankey';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { curveBumpX } from 'd3-shape';
+import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { Chart, ChartTable } from '@/registry/dhatu/ui/chart';
 
 const flows: [string, string, number][] = [
@@ -23,6 +24,13 @@ const flows: [string, string, number][] = [
 ];
 const names = [...new Set(flows.flatMap((flow) => [flow[0], flow[1]]))];
 
+// Use shorter labels on narrow plots. The tooltip and data table keep the full names.
+const shortNames: Record<string, string> = {
+  Consultation: 'Consult',
+  Physiotherapy: 'Physio',
+  'Dental check': 'Dental',
+};
+
 const nodes = names.map((name) => ({ name }));
 const links = flows.map(([source, target, value]) => ({ source, target, value }));
 
@@ -35,10 +43,10 @@ const definition = defineChart({
       source: 'source',
       target: 'target',
       value: 'value',
-      nodeWidth: 12,
+      nodeWidth: 10,
       nodePadding: 14,
-      inset: { top: 8, right: 96, bottom: 8, left: 8 },
-      marks: ({ nodes: layoutNodes, links: layoutLinks }) => [
+      inset: { top: 8, right: 66, bottom: 8, left: 8 },
+      marks: ({ chart, nodes: layoutNodes, links: layoutLinks }) => [
         link(layoutLinks, {
           x1: 'x1',
           y1: 'y1',
@@ -64,7 +72,7 @@ const definition = defineChart({
           x: (node) => node.x1 + 6,
           y: 'y',
           anchor: 'start',
-          text: (node) => node.data.name,
+          text: (node) => (chart.width < 340 ? (shortNames[node.data.name] ?? node.data.name) : node.data.name),
           key: 'key',
           fill: 'var(--muted-foreground)',
         }),
@@ -91,7 +99,7 @@ const definition = defineChart({
 export default function Demo() {
   return (
     <Chart
-      className="[--chart-height:22rem]"
+      className={`${typeScale.caption} [--chart-height:22rem]`}
       title="From booking source to outcome"
       description="June, bookings by source, service and attendance"
       definition={definition}

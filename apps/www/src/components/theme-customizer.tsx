@@ -54,9 +54,15 @@ export function ThemeCustomizer() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button size="sm" variant="soft" intent="neutral" aria-label="Customize theme">
+          <Button
+            size="sm"
+            variant="ghost"
+            intent="neutral"
+            className="size-8 p-0 text-muted-foreground hover:text-foreground"
+            aria-label="Customize theme"
+            title="Customize theme"
+          >
             <Palette />
-            <span className="max-sm:hidden">Customize</span>
           </Button>
         }
       />

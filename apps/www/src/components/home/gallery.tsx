@@ -16,7 +16,7 @@ import { TableContainer } from '@/registry/dhatu/ui/table';
 import { Capacity } from './capacity';
 import { ReleaseConsole } from './release-console';
 import { StudioPreview } from './studio-preview';
-import { body, panel, section, sectionHeader, sectionTitle } from './styles';
+import { panel, section } from './styles';
 
 function Tile({
   title,
@@ -56,11 +56,8 @@ function Tile({
 
 export function Gallery() {
   return (
-    <section id="components" className={cn(section, 'scroll-mt-20')}>
-      <header className={sectionHeader}>
-        <h2 className={sectionTitle}>Component gallery</h2>
-        <p className={body}>Small screens made from a few components each. Every name links to its page.</p>
-      </header>
+    <section className={section}>
+      <h2 className="sr-only">Component gallery</h2>
       <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-12">
         <Tile
           title="Deployment console"

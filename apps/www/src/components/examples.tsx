@@ -40,11 +40,10 @@ export function Examples({ children }: { children: ReactNode }) {
   if (examples.length === 1) return panel(examples[0]);
 
   return (
-    <HashTabs ids={examples.map((example) => example.id)} className="my-6 min-w-0 gap-2">
+    <HashTabs ids={examples.map((example) => example.id)} className="my-6 min-w-0 gap-4">
       <TabsList
-        variant="pill"
         aria-label="Examples"
-        className="not-prose max-w-full overflow-x-auto rounded-(--shell-radius-inner) *:data-[slot=tabs-indicator]:rounded-(--shell-radius-control)"
+        className="not-prose max-w-full gap-6 overflow-x-auto *:data-[slot=tabs-indicator]:bg-foreground"
       >
         {examples.map((example, index) => (
           <TabsTab
@@ -52,7 +51,7 @@ export function Examples({ children }: { children: ReactNode }) {
             value={example.id}
             // The section's anchor, so that a link to it has somewhere to land.
             id={index > 0 ? example.id : undefined}
-            className="scroll-mt-24 rounded-(--shell-radius-control)"
+            className="scroll-mt-24 rounded-none px-0 focus-visible:-outline-offset-2"
           >
             {example.label}
           </TabsTab>

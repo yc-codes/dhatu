@@ -17,55 +17,60 @@ const rows = [
   ...measures.map((measure, index) => ({ measure, score: south[index] ?? 0, location: 'South clinic' })),
 ];
 
-const radiusRatio = 0.66;
 const scales = {
   angle: { scale: scalePoint<string>().domain(measures) },
   radius: { scale: scaleLinear().domain([0, 5]) },
 };
 
 const definition = defineChart({
-  marks: [
-    // The grid and the filled area are background; the outline and its points take focus.
-    decorative(
-      polar({
-        radiusRatio,
-        scales,
-        guides: [
-          radialGrid({ values: [1, 2, 3, 4, 5], shape: 'polygon', stroke: 'var(--border)' }),
-          angleGrid({ labels: true, labelOffset: 12, stroke: 'var(--border)' }),
-        ],
-        marks: [
-          radialArea(rows, {
-            angle: 'measure',
-            radius: 'score',
-            z: 'location',
-            color: 'location',
-            curve: curveLinearClosed,
-            fillOpacity: 0.12,
-          }),
-        ],
-      }),
-    ),
-    polar({
-      radiusRatio,
-      scales,
+  chart: ({ width }) => {
+    // Reserve space for labels outside the plot on small screens.
+    const radiusRatio = width < 330 ? 0.5 : 0.66;
+    return {
       marks: [
-        radialLine(rows, {
-          angle: 'measure',
-          radius: 'score',
-          z: 'location',
-          color: 'location',
-          curve: curveLinearClosed,
-          strokeWidth: 2,
-          points: true,
+        // The grid and the filled area are background; the outline and its points take focus.
+        decorative(
+          polar({
+            radiusRatio,
+            scales,
+            guides: [
+              radialGrid({ values: [1, 2, 3, 4, 5], shape: 'polygon', stroke: 'var(--border)' }),
+              angleGrid({ labels: true, labelOffset: 12, stroke: 'var(--border)' }),
+            ],
+            marks: [
+              radialArea(rows, {
+                angle: 'measure',
+                radius: 'score',
+                z: 'location',
+                color: 'location',
+                curve: curveLinearClosed,
+                fillOpacity: 0.12,
+              }),
+            ],
+          }),
+        ),
+        polar({
+          radiusRatio,
+          scales,
+          marks: [
+            radialLine(rows, {
+              angle: 'measure',
+              radius: 'score',
+              z: 'location',
+              color: 'location',
+              curve: curveLinearClosed,
+              strokeWidth: 2,
+              points: true,
+            }),
+          ],
         }),
       ],
-    }),
-  ],
-  scales: { x: null, y: null },
-  color: { legend: colorLegend({ placement: 'bottom' }) },
-  focus: focusGroupAngle,
-  tooltip,
+      scales: { x: null, y: null },
+      color: { legend: colorLegend({ placement: 'bottom' }) },
+      focus: focusGroupAngle,
+      tooltip,
+    };
+  },
 });
 
 export default function Demo() {

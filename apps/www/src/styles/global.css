@@ -26,11 +26,12 @@ html > body[data-scroll-locked] {
   display: none;
 }
 .shell-sidebar :where([data-id$="-viewport"]) {
-  padding-block-start: 2.5rem;
+  padding-block-start: 2rem;
+  padding-inline-start: 0.5rem;
 }
 
 #nd-nav {
-  font-family: Inter, "Inter Fallback", sans-serif;
+  font-family: var(--font-inter);
 }
 
 /* Fumadocs header controls use the same keyboard focus treatment as Dhatu parts. */
@@ -79,8 +80,24 @@ html > body[data-scroll-locked] {
 }
 
 .shell-layout {
-  --fd-layout-width: 100rem;
+  --fd-layout-width: 87.5rem;
   --fd-banner-height: 3.5rem;
+}
+@media (min-width: 48rem) {
+  .shell-layout {
+    --fd-sidebar-width: clamp(14rem, 20vw, 16rem);
+  }
+}
+@media (min-width: 80rem) {
+  .shell-layout:has(#nd-toc) {
+    --fd-toc-width: 14rem;
+  }
+  .shell-page {
+    padding-top: 2.5rem;
+  }
+  .shell-toc {
+    padding-top: 2.75rem;
+  }
 }
 .shell-layout :is(a, button):focus-visible {
   outline: 2px solid var(--ring);
@@ -91,37 +108,84 @@ html > body[data-scroll-locked] {
   background: var(--background);
   border: 0;
 }
-:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] p {
-  padding-inline: 0.625rem;
-  margin-block: 1.75rem 0.35rem;
-  font-size: var(--dhatu-caption);
-  line-height: var(--dhatu-caption-leading);
-  font-weight: 500;
+.shell-folder-heading {
+  display: flex;
+  align-items: center;
+  font-weight: 550;
+}
+.shell-folder-heading :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem;
+  border-radius: var(--shell-radius-control);
+  cursor: pointer;
+}
+.shell-folder-heading > :first-child {
+  flex: 1;
+}
+.shell-folder-heading [data-icon] {
+  width: 0.875rem;
+  height: 0.875rem;
   color: var(--muted-foreground);
 }
-:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] p:where(:first-child) {
-  margin-top: 0;
+.shell-folder-heading:has(a[aria-current]) {
+  border-radius: var(--shell-radius-control);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
-:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a {
-  padding-block: 0.4rem;
-  padding-inline-end: 0.625rem;
-  border-radius: var(--radius-md);
+.shell-folder-heading :is(a, button):hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.shell-folder-list {
+  display: flex;
+  flex-direction: column;
+  margin-block: 0.375rem 1rem;
+  transition: none;
+}
+.shell-folder-list p {
+  margin-block: 1.25rem 0.25rem;
+  font-size: var(--dhatu-caption);
+  line-height: var(--dhatu-caption-leading);
+  font-weight: 550;
+  color: var(--foreground);
+}
+.shell-folder-list p:where(:first-child) {
+  margin-top: 0.5rem;
+}
+.shell-folder-list a {
+  padding-block: 0.375rem;
+  border-radius: var(--shell-radius-control);
   font-size: var(--dhatu-body-small);
   line-height: var(--dhatu-body-small-leading);
   color: var(--muted-foreground);
 }
-:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a:where(:hover) {
-  background: transparent;
-  color: var(--foreground);
+.shell-folder-list a::before {
+  display: none;
 }
-:where(#nd-sidebar, #nd-sidebar-mobile) [data-id$="-viewport"] a:where([aria-current="page"]) {
+.shell-folder-list a:where(:hover) {
   background: var(--muted);
   color: var(--foreground);
+}
+.shell-folder-list a:where([aria-current]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
   font-weight: 500;
 }
+.shell-folder-list a:where([aria-current])::before {
+  display: block;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--primary);
+  inset-block-start: calc(50% - 0.125rem);
+}
 .shell-sidebar {
-  padding-inline: 0.5rem;
-  align-items: stretch;
+  align-items: end;
+}
+#nd-sidebar.shell-sidebar[data-collapsed="false"] {
+  border-inline-end: 1px solid var(--border);
 }
 .shell-sidebar > * {
   max-width: 100%;
@@ -131,6 +195,13 @@ html > body[data-scroll-locked] {
 }
 .shell-toc {
   font-size: var(--dhatu-body-small);
+}
+.shell-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
 }
 .shell-crumb :last-child {
   color: var(--muted-foreground);
@@ -148,12 +219,14 @@ html > body[data-scroll-locked] {
 .shell-title,
 .shell-prose > h2,
 .shell-api h2 {
-  font-weight: 400;
-  letter-spacing: -0.045em;
+  font-family: var(--font-create-source-serif-4);
+  font-weight: 450;
+  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 .shell-title {
-  font-size: clamp(calc(var(--dhatu-page-title) * 1.45), 5vw, calc(var(--dhatu-page-title) * 2.3));
+  font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+  overflow-wrap: anywhere;
   line-height: 1.04;
 }
 .shell-deck {
@@ -173,26 +246,34 @@ html > body[data-scroll-locked] {
   gap: 0.25rem;
   color: var(--muted-foreground);
 }
-.shell-intro-hero {
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 4vw, 3.25rem);
-  background: var(--primary);
-  color: var(--primary-foreground);
+.shell-tools a:where(:hover) {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-.shell-intro-hero .shell-deck {
-  max-width: 37ch;
-  color: inherit;
+.dhatu-stamp {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1em;
+  aspect-ratio: 1;
+  margin-inline-start: 0.85em;
+  vertical-align: top;
+  rotate: 6deg;
+  font-family: var(--dhatu-stamp-font);
+  font-weight: 700;
+  font-size: max(1rem, 0.26em);
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--destructive-foreground);
+  background: color-mix(in oklab, var(--destructive) 90%, var(--warning));
+  border-radius: 0.15em;
 }
-.shell-letter {
-  position: absolute;
-  z-index: -1;
-  inset: auto -0.05em -0.17em auto;
-  font: 500 clamp(10rem, 21vw, 21rem) / 1 serif;
-  opacity: 0.13;
-  user-select: none;
+
+.shell-brand .dhatu-stamp {
+  margin: 0;
+  font-size: inherit;
 }
+
 /*
  * Panels on the docs pages are a soft fill with no border: previews, commands, code and tables.
  * Their corners are fixed, so a panel and the panel inside it stay concentric whatever radius
@@ -217,7 +298,7 @@ html > body[data-scroll-locked] {
 .shell-prose > h2,
 .shell-api h2 {
   margin-block: 3.5rem 1rem;
-  font-size: calc(var(--dhatu-section-title) * 1.7);
+  font-size: calc(var(--dhatu-section-title) * 1.6);
   line-height: 1.15;
 }
 :is(.shell-prose, .shell-api-body) > h3 {
@@ -453,6 +534,19 @@ html > body[data-scroll-locked] {
   background-image: none;
   background-color: var(--card);
 }
+.shell-charts .shell-stage:has([data-slot="chart"]) {
+  padding: 0;
+  overflow: visible;
+}
+.shell-charts .shell-stage > [data-slot="chart"] {
+  border: 0;
+  box-shadow: none;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--shell-radius-inner);
+}
+.shell-charts [data-slot="chart-table"] {
+  font-variant-numeric: tabular-nums;
+}
 .shell-layout {
   --color-fd-info: var(--primary);
   --color-fd-warning: var(--warning);
@@ -499,5 +593,20 @@ html > body[data-scroll-locked] {
 }
 
 .shell-layout [data-sidebar-panel] [data-search] {
+  display: none;
+}
+
+/* Show one icon for the active scheme in the header's single theme toggle. */
+#nd-nav [data-theme-toggle] svg {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  fill: none;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+html:not(.dark) #nd-nav [data-theme-toggle] svg:last-child,
+html.dark #nd-nav [data-theme-toggle] svg:first-child {
   display: none;
 }

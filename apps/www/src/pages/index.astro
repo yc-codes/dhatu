@@ -2,21 +2,22 @@
 import { HomePage } from '@/components/home/home-page';
 import Layout from '@/layouts/Layout.astro';
 import { palettesFromRegistry } from '@/lib/presets';
-import separator from '../../public/r/separator.json';
+import { getComponentGroups } from '@/lib/source';
+import '@/styles/home.css';
 import registry from '../../registry.json';
 
 export const prerender = true;
 
 const palettes = palettesFromRegistry(registry.items);
-const separatorSource = separator.files[0].content.trim();
+const groups = getComponentGroups();
 ---
 
-<Layout>
+<Layout description="Open-source React components built on Base UI and Tailwind CSS. Explore live examples and install editable source with the shadcn CLI.">
   <HomePage
     client:load
     pathname={Astro.url.pathname}
     params={Astro.params}
     palettes={palettes}
-    separatorSource={separatorSource}
+    groups={groups}
   />
 </Layout>

@@ -2,7 +2,7 @@ import type { FontStacks } from '@/lib/presets';
 
 /**
  * `--font-sans` values for the live preview, by font id. The variables come from Astro's fonts API
- * (`astro.config.mjs`); `src/pages/create.astro` renders their `@font-face` rules without preloads, so no other page
+ * (`astro.config.mjs`); the builder and Studio render their `@font-face` rules without preloads. No other page
  * ships them. Inter reuses the site's own `--font-inter`. Each variable already ends in a metric-matched fallback.
  */
 export const previewFontStacks: FontStacks = {

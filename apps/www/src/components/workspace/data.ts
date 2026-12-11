@@ -5,7 +5,7 @@ import type { Booking } from '@/registry/dhatu/blocks/bookings-workspace';
 
 /** The studio's "today". Fixed so the server and the browser render the same screen. */
 export const TODAY = '2026-12-10';
-export const CURRENT_USER = 'Priya Nair';
+export const CURRENT_USER = 'Yash Chauhan';
 
 export const services: Record<string, { price: number; minutes: number }> = {
   'Design review': { price: 120, minutes: 60 },
@@ -49,8 +49,8 @@ export interface Member {
 export const initialMembers: Member[] = [
   {
     id: 'm-1',
-    name: 'Priya Nair',
-    email: 'priya.nair@example.com',
+    name: CURRENT_USER,
+    email: 'yash.chauhan@example.com',
     role: 'Owner',
     status: 'Active',
     lastActive: 'Now',
@@ -207,7 +207,7 @@ export const initialActivity: Activity[] = [
   {
     id: 'a-6',
     type: 'Booking',
-    actor: 'Priya Nair',
+    actor: CURRENT_USER,
     text: 'Confirmed Ada Brooks for a consultation',
     at: '2026-12-09T16:40:00Z',
   },
@@ -229,7 +229,7 @@ export const initialActivity: Activity[] = [
   {
     id: 'a-2',
     type: 'Settings',
-    actor: 'Priya Nair',
+    actor: CURRENT_USER,
     text: 'Changed the date format to English (United Kingdom)',
     at: '2026-11-28T13:20:00Z',
   },

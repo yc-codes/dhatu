@@ -10,7 +10,7 @@ import { typeScale } from '@/registry/dhatu/lib/foundations';
 const chartVariants = cva(
   [
     'grid w-full min-w-0 gap-3 [--chart-height:16rem]',
-    '[--ts-chart-1:var(--primary)] [--ts-chart-2:var(--success)] [--ts-chart-3:var(--warning)] [--ts-chart-4:var(--destructive)] [--ts-chart-5:var(--foreground)] [--ts-chart-6:var(--primary)]',
+    '[--ts-chart-1:var(--primary)] [--ts-chart-2:var(--chart-series-2)] [--ts-chart-3:var(--chart-series-3)] [--ts-chart-4:var(--chart-series-4)] [--ts-chart-5:var(--chart-series-5)] [--ts-chart-6:var(--primary)]',
     '[--ts-chart-focus-fill:var(--card)] [--ts-chart-crosshair-label-halo:var(--card)] [--ts-chart-crosshair-marker-fill:var(--card)]',
     '[--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-border-radius:var(--radius-md)] [--ts-chart-tooltip-shadow:var(--shadow-md)]',
     '[--ts-chart-tooltip-font:500_var(--dhatu-caption)/var(--dhatu-caption-leading)_var(--font-sans)]',
@@ -86,6 +86,13 @@ function Chart<TDatum, TXValue extends ChartValue = ChartValue, TYValue extends 
       <details data-slot="chart-data" className={cn(typeScale.bodySmall, 'group border-t border-border pt-3')}>
         <summary className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm font-medium text-muted-foreground transition-[color] duration-(--dhatu-duration) ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
           {dataLabel}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-4 transition-transform duration-(--dhatu-duration) group-open:rotate-180 motion-reduce:transition-none"
+          >
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
         </summary>
         <div className="mt-3 overflow-x-auto">{children}</div>
       </details>

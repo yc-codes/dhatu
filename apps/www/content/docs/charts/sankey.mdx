@@ -3,11 +3,19 @@ title: Sankey chart
 description: Bands that show how a quantity flows from one set of groups to the next.
 ---
 
-A sankey chart draws nodes joined by links whose width is the amount that moves between them. `sankeyDiagram` from `@tanstack/charts/network/sankey` takes `nodes` and `links`, and lays out `link`, `rect` and `text` marks you supply.
-
 <ComponentPreview name="chart-sankey" hint="Hover the band from Website to Consultation. The tooltip reads Website to Consultation: 210." />
 
+A sankey chart draws nodes joined by links whose width is the amount that moves between them. `sankeyDiagram` from `@tanstack/charts/network/sankey` takes `nodes` and `links`, and lays out `link`, `rect` and `text` marks you supply.
+
 Leave room on the right for the labels of the last column with the diagram's `inset`.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/chart
+```
+
+Install `d3-shape` for the curved links.
 
 ## Guidelines
 
@@ -16,4 +24,4 @@ Leave room on the right for the labels of the last column with the diagram's `in
 
 ## Reference
 
-Every example uses [`Chart`](/docs/components/chart) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.
+Every example uses [`Chart`](/docs/charts#usage) and `ChartTable` from `@dhatu/chart`. The `definition` prop takes a [TanStack Charts](https://tanstack.com/charts/latest) definition; the [mark reference](https://tanstack.com/charts/latest/docs/reference) lists what each mark accepts.

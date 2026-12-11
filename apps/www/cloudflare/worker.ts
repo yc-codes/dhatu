@@ -5,6 +5,13 @@ interface Assets {
   fetch(request: Request): Promise<Response>;
 }
 
+/** Preserve links from earlier registry releases, including their Markdown references. */
+export function chartRedirect(url: URL) {
+  const path = url.pathname.replace(/\/$/, '');
+  if (path !== '/docs/components/chart' && path !== '/docs/components/chart.md') return;
+  return (path.endsWith('.md') ? '/docs/charts.md' : '/docs/charts') + url.search;
+}
+
 export function docsMarkdownPath(path: string) {
   return /^\/docs(?:\/[^/.]+)*\/?$/.test(path) ? `${path.replace(/\/$/, '')}.md` : undefined;
 }
@@ -25,6 +32,8 @@ export async function search(url: URL) {
 export default {
   async fetch(request: Request, { ASSETS }: { ASSETS: Assets }) {
     const url = new URL(request.url);
+    const destination = chartRedirect(url);
+    if (destination) return Response.redirect(new URL(destination, url), 301);
     if (url.pathname.replace(/\/$/, '') === '/api/search') return search(url);
 
     const markdown = docsMarkdownPath(url.pathname);

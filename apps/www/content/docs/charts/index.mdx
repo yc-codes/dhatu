@@ -1,11 +1,8 @@
 ---
 title: Charts
-description: Area, bar, line, pie, radar, radial, scatter, funnel, heatmap, sankey and candlestick charts, themed by your tokens.
+description: Twelve ways to plot your data with TanStack Charts. Each example includes source code and an accessible data table.
+full: true
 ---
-
-Charts are built on one component, [`Chart`](/docs/components/chart), which wraps [TanStack Charts](https://tanstack.com/charts/latest). It renders accessible SVG on the server, takes its colours, font and tooltip from your theme, follows light and dark mode, and pairs every chart with a table of its values. Each page in this section is a set of examples to copy.
-
-<ComponentPreview name="chart-combined" hint="Hover a bar, then a point on the line. Each gets its own tooltip, one for visits and one for the no-show rate." />
 
 ## Installation
 
@@ -13,22 +10,13 @@ Charts are built on one component, [`Chart`](/docs/components/chart), which wrap
 bunx shadcn@latest add @dhatu/chart
 ```
 
-## Chart types
+## Usage
 
-- [Area](/docs/charts/area): a total over time, plain, stacked or stepped.
-- [Bar](/docs/charts/bar): amounts across categories: grouped, stacked, horizontal, with a target or below zero.
-- [Line](/docs/charts/line): a trend over time, for one series or several.
-- [Pie](/docs/charts/pie): parts of a whole as a pie, a donut or a rose.
-- [Radar](/docs/charts/radar): several measures of one subject.
-- [Radial](/docs/charts/radial): rings, progress gauges and dials.
-- [Scatter](/docs/charts/scatter): the relation between two values, with bubbles for a third.
-- [Funnel](/docs/charts/funnel): the stages of a process.
-- [Heatmap](/docs/charts/heatmap): patterns across two categories.
-- [Sankey](/docs/charts/sankey): flows between groups.
-- [Candlestick](/docs/charts/candlestick): a range and a direction for each period.
-- [Combined](/docs/charts/combined): bars and a line on two axes.
+`Chart` renders an accessible SVG on the server and takes its colours, font and tooltip from your theme. Open the table under the chart to inspect the values.
 
-## How a chart is put together
+<ComponentPreview name="chart-demo" hint="Open View chart data. A table lists the visits for each weekday, the same values the bars show." />
+
+<span id="how-a-chart-is-put-together" />
 
 ```tsx
 'use client';
@@ -67,9 +55,25 @@ export function VisitsChart() {
 - `definition` is a [TanStack Charts definition](https://tanstack.com/charts/latest/docs/concepts/chart-definitions): marks that map fields of your rows to channels, and the scales they use. Leave colours out of it: the theme supplies them.
 - The children are the values behind the chart. They appear under "View chart data".
 
+## Anatomy
+
+```tsx
+<Chart>
+  <ChartTable />
+</Chart>
+```
+
+TanStack Charts builds each plot from marks such as `barY`, `lineY`, `areaY`, `dot`, `cell`, `text` and `ruleY`. Import polar marks from `@tanstack/charts/polar` and Sankey diagrams from `@tanstack/charts/network/sankey`. For smooth, stepped or closed curves, install [`d3-shape`](https://d3js.org/d3-shape/curve) and use `d3Curve`.
+
+## Data table
+
+`ChartTable` renders the values behind the chart from `columns` and `rows`. The first cell of each row is its heading, so make it unique. Any other content works as children too, such as a definition list for a single figure.
+
+Use `variant="ghost"` when embedding a chart inside a `Card` that already supplies a border and padding.
+
 ## Colour
 
-Series take their colours in this order: `primary`, `success`, `warning`, `destructive`, `foreground`. A sixth series starts again at `primary`, so keep a chart to five series or fewer.
+The first series uses `primary`. Each theme pairs it with four distinct colours, `--chart-series-2` through `--chart-series-5`. A sixth series starts again at `primary`, so keep a chart to five series or fewer.
 
 Axis labels, axis lines and gridlines are drawn in `foreground` at reduced opacity, so they follow light and dark mode, and the tooltip uses `popover`. The palette is set on the chart as `--ts-chart-1` to `--ts-chart-5`. A heatmap runs from `muted` to `primary`. A candlestick is `success` when it rises and `destructive` when it falls. Change a token and every chart follows; nothing in an example names a colour.
 
@@ -93,6 +97,8 @@ Add `tooltip` from `@tanstack/charts/tooltip` to the definition. It describes th
 
 A definition holds functions and scale instances, so it cannot cross from a server component into `Chart`. Put the chart in a file that starts with `'use client'`. The chart is still rendered to SVG on the server and hydrated in the browser. Pass data from a server component as props, and build a definition that depends on props or state in `useMemo`.
 
+<span id="guidelines" />
+
 ## Accessibility
 
 - A chart is exposed as one image named by `title`. Write a title that says what is measured.
@@ -100,3 +106,30 @@ A definition holds functions and scale instances, so it cannot cross from a serv
 - The data table is the accessible form of the chart. Include every value the chart plots, with units.
 - Colour is never the only signal: name each series in a legend and keep the sign in figures such as "+12".
 - The examples do not animate. Motion you add with `svgAnimation` respects reduced motion.
+
+<ApiSection>
+
+## API
+
+`chartVariants({ variant })` returns the class names of the outer `<figure>`. `ChartTable` renders a `<table>` and accepts every prop of one except `children`.
+
+### Props
+
+<ApiReference name="chart" />
+
+### Styling hooks
+
+| Attribute | Present on |
+| --- | --- |
+| `data-slot="chart"` | The `<figure>` wrapper |
+| `data-slot="chart-title"` | The caption title |
+| `data-slot="chart-description"` | The optional subtitle |
+| `data-slot="chart-viewport"` | The container of the TanStack Charts SVG |
+| `data-slot="chart-data"` | The `<details>` disclosure holding `children` |
+| `data-slot="chart-table"` | The `<table>` rendered by `ChartTable` |
+
+`--chart-height` is the height of the viewport, `16rem` by default. Override it in `className`: `className="[--chart-height:20rem]"`.
+
+The chart also reads TanStack's own variables, which `Chart` sets from tokens: `--ts-chart-1` to `--ts-chart-6` for the palette and `--ts-chart-tooltip-*` for the tooltip. Override one in `className` to change a single chart.
+
+</ApiSection>

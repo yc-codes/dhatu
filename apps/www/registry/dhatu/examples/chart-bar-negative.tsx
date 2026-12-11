@@ -23,7 +23,7 @@ const definition = defineChart({
       y: 'change',
       maxThickness: 32,
       radius: { end: 4 },
-      fill: (row) => (row.change < 0 ? 'var(--ts-chart-4)' : 'var(--ts-chart-1)'),
+      fill: (row) => (row.change < 0 ? 'var(--destructive)' : 'var(--ts-chart-1)'),
     }),
     ruleY([0], { strokeOpacity: 1, stroke: 'var(--border)' }),
   ],
