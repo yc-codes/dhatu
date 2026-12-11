@@ -82,9 +82,12 @@ Not yet verified:
 9. Interactions on the new pages in a browser: client-side navigation between workspace pages keeping shell state, the theme builder's palette, radius and font switching and shared preset links, home page interactive sections.
 10. Search and "Copy Markdown" in a browser on the final build.
 11. Anything on Vercel: the function for `/api/search`, and the negotiation routes.
+12. The two agents that ported the server routes and the home, workspace and theme builder pages were interrupted before they reported. Their output was checked from outside (build, text, height, console errors), but whatever they had left half-done or untested is unknown, so read their files before relying on them: `integrations/markdown-negotiation.ts`, `scripts/serve-vercel.ts`, `src/lib/llms-files.ts`, `src/pages/og/**`, `src/components/home/home-page.tsx`, `src/components/workspace/workspace-page.tsx`, `src/components/create/create-page.tsx` and `src/components/create/fonts.ts`.
+13. `/api/search?query=popover` returns JSON of a slightly different size from Next (7692 bytes against 7738). The difference has not been looked at.
+14. Whether docs pages still download the static search index and the `orama-static` chunk now that search is back on the server.
 
 Cleanup still to do:
 
-12. Remove `src/app/**`, `src/proxy.ts` and the `next` dependency, then drop the `src/app` exclusion from `tsconfig.json`.
-13. Update `README.md`, `AGENTS.md` and `apps/www/AGENTS.md`, which still describe Next.js and link the Fumadocs Next guides.
-14. `main` had 83 uncommitted files when this branch was cut (the `<ApiSection>` and `<Examples>` docs work, the theme customizer). None of that is on this branch; it needs porting after it lands on `main`.
+15. Remove `src/app/**`, `src/proxy.ts` and the `next` dependency, then drop the `src/app` exclusion from `tsconfig.json`.
+16. Update `README.md`, `AGENTS.md` and `apps/www/AGENTS.md`, which still describe Next.js and link the Fumadocs Next guides.
+17. `main` had 83 uncommitted files when this branch was cut (the `<ApiSection>` and `<Examples>` docs work, the theme customizer). None of that is on this branch; it needs porting after it lands on `main`.
