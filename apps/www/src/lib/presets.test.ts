@@ -37,7 +37,7 @@ describe('presets', () => {
 
   test('URLs strip defaults and round-trip choices', () => {
     expect(presetParams(DEFAULT_PRESET)).toEqual([]);
-    expect(presetHref(DEFAULT_PRESET)).toBe('/create');
+    expect(presetHref(DEFAULT_PRESET)).toBe('/create?theme=verdigris');
     const preset = parsePreset(new URLSearchParams('theme=rose&radius=0.75&font=geist&density=compact'), palettes);
     expect(parsePreset(new URL(presetHref(preset), 'https://example.test').searchParams, palettes)).toEqual(preset);
   });

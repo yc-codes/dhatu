@@ -165,10 +165,11 @@ export function presetParams(preset: Preset): [key: string, value: string][] {
   return PRESET_KEYS.filter((key) => preset[key] !== DEFAULT_PRESET[key]).map((key) => [key, preset[key]]);
 }
 
-/** `/create?theme=emerald&radius=0.75`, or `/create` for the default preset. */
+/** Bare /create opens the site preset. A link to a specific preset always includes a parameter. */
 export function presetHref(preset: Preset, pathname = '/create'): string {
-  const query = new URLSearchParams(presetParams(preset)).toString();
-  return query ? `${pathname}?${query}` : pathname;
+  const query = new URLSearchParams(presetParams(preset));
+  if (!query.size) query.set('theme', preset.theme);
+  return `${pathname}?${query}`;
 }
 
 export function isDefaultPreset(preset: Preset): boolean {

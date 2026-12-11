@@ -4,6 +4,7 @@ import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { Braces, Check, ChevronDown, Columns2, Link2, RotateCcw, Shuffle, SlidersHorizontal } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { useSitePalette } from '@/components/site-palette';
 import {
   DEFAULT_PRESET,
   DENSITY_OPTIONS,
@@ -12,6 +13,7 @@ import {
   findPalette,
   isDefaultPreset,
   type Palette,
+  PRESET_KEYS,
   type Preset,
   parsePreset,
   presetHref,
@@ -38,7 +40,9 @@ export function PresetBuilder({
   fontStacks: FontStacks;
 }) {
   const params = useSearchParams();
-  const preset = params ? parsePreset(new URLSearchParams(params), palettes) : initial;
+  const { preset: sitePreset } = useSitePalette();
+  const hasPreset = params && PRESET_KEYS.some((key) => params.has(key));
+  const preset = hasPreset ? parsePreset(new URLSearchParams(params), palettes) : params ? sitePreset : initial;
   const palette = findPalette(palettes, preset.theme);
   const [view, setView] = useState<View>('Overview');
   const [split, setSplit] = useState(false);
@@ -58,7 +62,9 @@ export function PresetBuilder({
   }
   async function share() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      const href = new URL(presetHref(preset), window.location.href).href;
+      window.history.replaceState(null, '', href);
+      await navigator.clipboard.writeText(href);
       setShareStatus('Link copied');
     } catch {
       setShareStatus('Copy the link from the address bar.');
@@ -223,7 +229,7 @@ export function PresetBuilder({
                           <iframe
                             title={`${mode} ${v} preview`}
                             className="block h-[min(70dvh,55rem)] w-full"
-                            src={`${presetHref(preset)}${presetHref(preset).includes('?') ? '&' : '?'}pane=${mode}&view=${v}`}
+                            src={`${presetHref(preset)}&pane=${mode}&view=${v}`}
                           />
                         </section>
                       ))}
