@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-436 -436 872 872" fill="#758391" role="img" aria-label="Dhatu">
+  <defs>
+    <g id="corner">
+      <path d="M-380-380h200l60 60v10h-190v190h-10l-60-60z"/>
+      <path d="M-187-295h67v175h-175v-67h108z"/>
+    </g>
+    <g id="arrow">
+      <path fill="#b47955" d="m-120-340 83-83h74l83 83-15 15v45H87L0-367l-87 87h-18v-45z"/>
+      <path d="M-105-266h210v66h-210z"/>
+    </g>
+    <g id="center">
+      <path d="M-120-120H20L-45-55h-10v10l-65 65z"/>
+      <path d="m-22-55 64-65h78v78L55 23v-78z"/>
+    </g>
+  </defs>
+  <use href="#corner"/>
+  <use href="#corner" transform="rotate(90)"/>
+  <use href="#corner" transform="rotate(180)"/>
+  <use href="#corner" transform="rotate(270)"/>
+  <use href="#arrow"/>
+  <use href="#arrow" transform="rotate(90)"/>
+  <use href="#arrow" transform="rotate(180)"/>
+  <use href="#arrow" transform="rotate(270)"/>
+  <use href="#center"/>
+  <use href="#center" transform="rotate(180)"/>
+</svg>

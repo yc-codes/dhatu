@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: appName, template: `%s · ${appName}` },
   description: appDescription,
+  icons: { icon: { url: '/dhatu-icon.svg', sizes: 'any', type: 'image/svg+xml' } },
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

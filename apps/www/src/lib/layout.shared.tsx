@@ -1,7 +1,6 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import type { ReactNode } from 'react';
 import { ShellHeader } from '@/components/docs/shell-header';
-import { typeScale } from '@/registry/dhatu/lib/foundations';
 import { appName, gitConfig } from './shared';
 
 const links = [
@@ -19,10 +18,8 @@ export function baseOptions(drawerItem?: ReactNode) {
     <span className="inline-flex items-center gap-2 font-semibold tracking-tight">
       <span
         aria-hidden="true"
-        className={`inline-grid size-7 place-items-center rounded-md bg-primary font-bold text-primary-foreground ${typeScale.body}`}
-      >
-        ध
-      </span>
+        className="size-6 shrink-0 bg-primary mask-[url('/dhatu-icon.svg')] mask-contain mask-no-repeat"
+      />
       <span>{appName}</span>
     </span>
   );
