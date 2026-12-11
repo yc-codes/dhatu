@@ -7,7 +7,7 @@ description: Build React interfaces with Dhatu, a shadcn-compatible component re
 
 Dhatu components are copied into the project as source with the shadcn CLI. The installed file is the source of truth for a component's props. The docs are the source of truth for how to compose it.
 
-Docs origin: `https://dhatu-ten.vercel.app`
+Docs origin: `https://dhatu-9y2.pages.dev`
 
 ## 1. Find the component
 
@@ -25,7 +25,7 @@ Each component page has the same sections: Installation, Usage, Anatomy (every p
 Check `components.json` for the `@dhatu` registry. If it is missing, add it:
 
 ```bash
-bunx shadcn@latest registry add '@dhatu=https://dhatu-ten.vercel.app/r/{name}.json'
+bunx shadcn@latest registry add '@dhatu=https://dhatu-9y2.pages.dev/r/{name}.json'
 ```
 
 Then install by name. Use the project's package runner (`bunx`, `pnpm dlx`, `npx`).

@@ -2,7 +2,7 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Dhatu';
 export const appDescription = 'Root components for React apps, built for people and coding agents.';
-export const siteUrl = 'https://dhatu-ten.vercel.app';
+export const siteUrl = 'https://dhatu-9y2.pages.dev';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 

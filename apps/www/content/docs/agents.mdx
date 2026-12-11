@@ -14,11 +14,11 @@ Set up Dhatu in this project.
 
 1. If there is no components.json, run `bunx shadcn@latest init`.
 2. Register the registry:
-   bunx shadcn@latest registry add '@dhatu=https://dhatu-ten.vercel.app/r/{name}.json'
+   bunx shadcn@latest registry add '@dhatu=https://dhatu-9y2.pages.dev/r/{name}.json'
 3. Install the skill: bunx skills@latest add yc-codes/dhatu --skill dhatu
 4. Add a line to AGENTS.md (or CLAUDE.md) saying that this project uses
    Dhatu, and to read the dhatu skill and
-   https://dhatu-ten.vercel.app/llms.txt before building UI.
+   https://dhatu-9y2.pages.dev/llms.txt before building UI.
 5. Install @dhatu/button and render one Button to confirm the setup works.
    Do not replace an existing component file without asking me.
 ```
@@ -42,7 +42,7 @@ When the agent suspects a fault in a component, the skill tells it to work aroun
 Run this in the app that owns `components.json`. For a new project, follow [Installation](/docs/installation) to initialize shadcn first.
 
 ```bash
-bunx shadcn@latest registry add '@dhatu=https://dhatu-ten.vercel.app/r/{name}.json'
+bunx shadcn@latest registry add '@dhatu=https://dhatu-9y2.pages.dev/r/{name}.json'
 ```
 
 ### 2. Connect your client
@@ -120,11 +120,11 @@ Paste this into your agent after connecting the registry. The same sequence work
 ```text title="Prompt"
 Build an appointment form with a guest name, a notes field and a Save action.
 
-1. Read https://dhatu-ten.vercel.app/llms.txt and find the Field, Input,
+1. Read https://dhatu-9y2.pages.dev/llms.txt and find the Field, Input,
    Textarea and Button pages. Read each .md page for its imports and examples.
 2. Find the matching items in @dhatu. Inspect their dependencies and install
    the four components into this project using its existing shadcn aliases.
-3. Read https://dhatu-ten.vercel.app/docs/foundations.md. Compose the form
+3. Read https://dhatu-9y2.pages.dev/docs/foundations.md. Compose the form
    with its type roles and spacing tokens. Give each control a visible label.
 4. Show the pending state on Save. Check keyboard navigation and verify
    that clicking each field label focuses its control.
@@ -142,7 +142,7 @@ Follow one component from the docs index to its source. Each request below links
 The index lists every docs page with a relative Markdown URL. Resolve links against the site origin. [Open resource](/llms.txt).
 
 ```bash title="Request"
-curl -fsS https://dhatu-ten.vercel.app/llms.txt
+curl -fsS https://dhatu-9y2.pages.dev/llms.txt
 ```
 
 ```text title="Response excerpt"
@@ -157,7 +157,7 @@ curl -fsS https://dhatu-ten.vercel.app/llms.txt
 Append `.md` to a docs URL for its text and inlined example code. [Open resource](/docs/components/button.md).
 
 ```bash title="Request"
-curl -fsS https://dhatu-ten.vercel.app/docs/components/button.md
+curl -fsS https://dhatu-9y2.pages.dev/docs/components/button.md
 ```
 
 ```text title="Response excerpt"
@@ -176,7 +176,7 @@ export default function ButtonDemo() {
 Send `Accept: text/markdown` to the ordinary page URL for the same Markdown body. [Open resource](/docs/components/button).
 
 ```bash title="Request"
-curl -fsS -H 'Accept: text/markdown' https://dhatu-ten.vercel.app/docs/components/button
+curl -fsS -H 'Accept: text/markdown' https://dhatu-9y2.pages.dev/docs/components/button
 ```
 
 ```text title="Response excerpt"
@@ -191,12 +191,12 @@ curl -fsS -H 'Accept: text/markdown' https://dhatu-ten.vercel.app/docs/component
 Read the registry index and search its `items` array by name, type or description. [Open resource](/r/registry.json).
 
 ```bash title="Request"
-curl -fsS https://dhatu-ten.vercel.app/r/registry.json
+curl -fsS https://dhatu-9y2.pages.dev/r/registry.json
 ```
 
 ```text title="Response excerpt"
   "name": "dhatu",
-  "homepage": "https://dhatu-ten.vercel.app",
+  "homepage": "https://dhatu-9y2.pages.dev",
   "items": [
 ```
 
@@ -208,7 +208,7 @@ curl -fsS https://dhatu-ten.vercel.app/r/registry.json
 Use `/r/<name>.json` for source in `files[].content`, package dependencies, registry dependencies and usage notes in `docs`. [Open resource](/r/button.json).
 
 ```bash title="Request"
-curl -fsS https://dhatu-ten.vercel.app/r/button.json
+curl -fsS https://dhatu-9y2.pages.dev/r/button.json
 ```
 
 ```text title="Response excerpt"

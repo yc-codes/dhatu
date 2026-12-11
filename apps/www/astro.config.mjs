@@ -5,7 +5,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { cloudflarePages } from './integrations/pages';
 
 export default defineConfig({
-  site: 'https://dhatu-ten.vercel.app',
+  site: 'https://dhatu-9y2.pages.dev',
   build: { format: 'file' },
   trailingSlash: 'never',
   server: { port: 3000 },
