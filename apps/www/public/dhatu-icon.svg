@@ -1,26 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-436 -436 872 872" fill="#758391" role="img" aria-label="Dhatu">
-  <defs>
-    <g id="corner">
-      <path d="M-380-380h200l60 60v10h-190v190h-10l-60-60z"/>
-      <path d="M-187-295h67v175h-175v-67h108z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Dhatu">
+  <title>धातु · Dhatu</title>
+  <g transform="rotate(6 200 200)">
+    <rect x="17" y="17" width="366" height="366" rx="27" fill="#c42e18"/>
+    <g transform="translate(41 117)" fill="white">
+      <path d="M0 0h51l5 21c-16 9-12 25 5 25h14v22H62c-21 0-20 23-1 23 12 0 24-6 32-15V22H80V0h238v22h-19v104c14 4 21 16 19 30-3 23-21 38-48 38-23 0-44-12-62-32l19-20c15 19 30 29 44 29 11 0 18-6 18-14 0-7-4-11-10-11-7 0-12 5-16 12l-16-14c6-9 13-15 22-18V62h-18c-14 0-21 6-21 17 0 10 6 20 17 31l-21 19c-17-16-24-33-24-50 0-26 17-40 46-40h21V22h-89v112h-29V22h-29v112H93v-32c-9 8-22 12-35 12-25 0-41-13-41-32 0-12 6-21 19-26C15 51 11 34 19 22H0Z"/>
     </g>
-    <g id="arrow">
-      <path fill="#b47955" d="m-120-340 83-83h74l83 83-15 15v45H87L0-367l-87 87h-18v-45z"/>
-      <path d="M-105-266h210v66h-210z"/>
-    </g>
-    <g id="center">
-      <path d="M-120-120H20L-45-55h-10v10l-65 65z"/>
-      <path d="m-22-55 64-65h78v78L55 23v-78z"/>
-    </g>
-  </defs>
-  <use href="#corner"/>
-  <use href="#corner" transform="rotate(90)"/>
-  <use href="#corner" transform="rotate(180)"/>
-  <use href="#corner" transform="rotate(270)"/>
-  <use href="#arrow"/>
-  <use href="#arrow" transform="rotate(90)"/>
-  <use href="#arrow" transform="rotate(180)"/>
-  <use href="#arrow" transform="rotate(270)"/>
-  <use href="#center"/>
-  <use href="#center" transform="rotate(180)"/>
+  </g>
 </svg>

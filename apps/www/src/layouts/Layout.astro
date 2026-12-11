@@ -27,7 +27,9 @@ const fullTitle = title ? `${title} · ${appName}` : appName;
     <Font cssVariable="--dhatu-heading-font" preload />
     <Font cssVariable="--font-create-source-serif-4" preload />
     <Font cssVariable="--dhatu-stamp-font" />
-    <link rel="icon" href="/dhatu-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/dhatu-icon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/dhatu-icon.png?v=2" />
     <ClientRouter />
     <slot name="head" />
   </head>
