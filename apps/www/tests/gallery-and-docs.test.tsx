@@ -194,15 +194,17 @@ test('ThemeCustomizer applies and stores the palette, radius and density, and re
   const css = () => [...container.querySelectorAll('style')].map((style) => style.textContent).join('\n');
   fireEvent.click(screen.getByRole('button', { name: 'Customize theme' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Emerald' }));
-  fireEvent.click(screen.getByRole('button', { name: '1' }));
+  expect(screen.getByRole('button', { name: '1' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.queryByRole('button', { name: '0.25' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: '0.5' }));
   fireEvent.click(screen.getByRole('button', { name: 'Compact' }));
-  expect(localStorage.getItem('dhatu-site-palette')).toBe('theme=emerald&radius=1&density=compact');
-  expect(css()).toContain('--radius: 1rem;');
+  expect(localStorage.getItem('dhatu-site-palette')).toBe('theme=emerald&radius=0.5&density=compact');
+  expect(css()).toContain('--radius: 0.5rem;');
   expect(css()).toContain('--spacing: 0.225rem;');
   expect(css()).toContain(`--primary: ${palettes.find((palette) => palette.id === 'emerald')?.light.primary};`);
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
   expect(localStorage.getItem('dhatu-site-palette')).toBe('');
-  expect(css()).not.toContain('--radius: 1rem;');
+  expect(css()).not.toContain('--radius: 0.5rem;');
 });
 
 test('HashTabs opens the tab the address names, and follows a later change', async () => {

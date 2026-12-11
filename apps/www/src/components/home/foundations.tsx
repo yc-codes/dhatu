@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { type CSSProperties, useState } from 'react';
-import { DENSITY_OPTIONS, RADIUS_OPTIONS } from '@/lib/presets';
+import { DEFAULT_PRESET, DENSITY_OPTIONS, RADIUS_OPTIONS } from '@/lib/presets';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 import {
@@ -24,7 +24,7 @@ const sub = 'mb-4 font-mono text-xs text-muted-foreground';
 const roles = ['pageTitle', 'sectionTitle', 'body', 'bodySmall', 'label', 'caption'] as const;
 export function Foundations() {
   const [density, setDensity] = useState('default');
-  const [radius, setRadius] = useState('0.5');
+  const [radius, setRadius] = useState(DEFAULT_PRESET.radius);
   const [show, setShow] = useState(true);
   const spacing = DENSITY_OPTIONS.find((item) => item.id === density)?.value;
   return (

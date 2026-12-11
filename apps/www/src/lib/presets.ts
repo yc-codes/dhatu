@@ -31,7 +31,6 @@ const BASE_PALETTE = { name: 'theme', id: 'verdigris', label: 'Verdigris' };
 export const RADIUS_OPTIONS = [
   // `0rem`, not `0`: the scale computes `calc(var(--radius) - 4px)`, which is invalid for a unitless zero.
   { id: '0', label: '0', value: '0rem' },
-  { id: '0.25', label: '0.25', value: '0.25rem' },
   { id: '0.5', label: '0.5', value: '0.5rem' },
   { id: '0.75', label: '0.75', value: '0.75rem' },
   { id: '1', label: '1', value: '1rem' },
@@ -82,7 +81,7 @@ export interface Preset {
 
 export const DEFAULT_PRESET: Preset = {
   theme: BASE_PALETTE.id,
-  radius: '0.5',
+  radius: '1',
   font: 'system',
   density: 'default',
 };

@@ -30,7 +30,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -157,7 +157,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -284,7 +284,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -411,7 +411,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -538,7 +538,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -665,7 +665,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
@@ -792,7 +792,7 @@
           "spacing-page-gutter": "calc(var(--spacing, 0.25rem) * 6)"
         },
         "light": {
-          "radius": "0.5rem",
+          "radius": "1rem",
           "spacing": "0.25rem",
           "font-sans": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",

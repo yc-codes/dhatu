@@ -76,10 +76,11 @@ describe('presets', () => {
   });
 
   test('the stored site theme round-trips and still reads a bare palette id', () => {
-    const preset = { ...DEFAULT_PRESET, theme: 'emerald', radius: '1', density: 'compact' } as const;
+    const preset = { ...DEFAULT_PRESET, theme: 'emerald', radius: '0.5', density: 'compact' } as const;
     expect(serializePreset(DEFAULT_PRESET)).toBe('');
     expect(deserializePreset(serializePreset(preset), palettes)).toEqual(preset);
     expect(deserializePreset('emerald', palettes)).toEqual({ ...DEFAULT_PRESET, theme: 'emerald' });
+    expect(deserializePreset('theme=emerald&radius=0.25', palettes)).toEqual({ ...DEFAULT_PRESET, theme: 'emerald' });
     expect(deserializePreset(null, palettes)).toEqual(DEFAULT_PRESET);
     expect(deserializePreset('theme=unknown&radius=9', palettes)).toEqual(DEFAULT_PRESET);
   });
