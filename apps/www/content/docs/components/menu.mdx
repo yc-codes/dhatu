@@ -3,7 +3,41 @@ title: Menu
 description: A list of actions that opens from a button, with groups, checkbox and radio items, submenus and a destructive intent.
 ---
 
+<Examples>
+
 <ComponentPreview name="menu-demo" hint="Focus Booking actions and press the Down arrow. The menu opens with View details highlighted; press Escape and focus returns to the button." />
+
+## Intents
+
+`intent` on `MenuItem` sets what the item means. `neutral` is the default. `destructive` colours the text, and tints the item when it is highlighted. An icon placed before the label is sized to 16px.
+
+<ComponentPreview name="menu-intents" hint="Open the menu and press A. Archive is highlighted." />
+
+## Groups and shortcuts
+
+Wrap related items in a `MenuGroup` and name it with a `MenuGroupLabel`. `MenuShortcut` shows a key hint at the end of an item. It is text only: bind the key yourself.
+
+<ComponentPreview name="menu-groups" hint="Open the menu and press the Up arrow. The highlight goes to Refund, the last item, and the group labels are skipped." />
+
+## Checkbox items
+
+`MenuCheckboxItem` toggles a setting and shows a check mark while it is on. Use `defaultChecked`, or `checked` with `onCheckedChange`. The menu stays open after a click, so several settings can be changed in one go.
+
+<ComponentPreview name="menu-checkbox-items" hint="Open the menu and choose Invoice status. It is ticked and the menu stays open; choosing Internal notes does nothing, because it is disabled." />
+
+## Radio items
+
+Put `MenuRadioItem`s in a `MenuRadioGroup` to pick one value from a set. Use `defaultValue`, or `value` with `onValueChange`, on the group. The chosen item shows a dot.
+
+<ComponentPreview name="menu-radio-items" hint="Open the menu and choose Patient name. The dot moves there from Date, and the menu stays open until you press Escape." />
+
+## Submenus
+
+Wrap a `MenuSubmenuTrigger` and a second `MenuPopup` in a `MenuSubmenu`. The trigger adds its own chevron, and the submenu opens to the side on hover, on click and with the right arrow key. `alignOffset={-5}` lines its first item up with the trigger.
+
+<ComponentPreview name="menu-nested" hint="Open the menu, highlight Assign to and press the Right arrow. The submenu opens with Dr. Meera Iyer highlighted, and the Left arrow closes it." />
+
+</Examples>
 
 ## Installation
 
@@ -59,42 +93,14 @@ The arrow keys move between items, typing a letter jumps to the item that starts
 
 Only `MenuTrigger`, `MenuPopup` and one item are needed; a submenu's `MenuPopup` takes the same parts as the outer one.
 
-## Intents
-
-`intent` on `MenuItem` sets what the item means. `neutral` is the default. `destructive` colours the text, and tints the item when it is highlighted. An icon placed before the label is sized to 16px.
-
-<ComponentPreview name="menu-intents" hint="Open the menu and press A. Archive is highlighted." />
-
-## Groups and shortcuts
-
-Wrap related items in a `MenuGroup` and name it with a `MenuGroupLabel`. `MenuShortcut` shows a key hint at the end of an item. It is text only: bind the key yourself.
-
-<ComponentPreview name="menu-groups" hint="Open the menu and press the Up arrow. The highlight goes to Refund, the last item, and the group labels are skipped." />
-
-## Checkbox items
-
-`MenuCheckboxItem` toggles a setting and shows a check mark while it is on. Use `defaultChecked`, or `checked` with `onCheckedChange`. The menu stays open after a click, so several settings can be changed in one go.
-
-<ComponentPreview name="menu-checkbox-items" hint="Open the menu and choose Invoice status. It is ticked and the menu stays open; choosing Internal notes does nothing, because it is disabled." />
-
-## Radio items
-
-Put `MenuRadioItem`s in a `MenuRadioGroup` to pick one value from a set. Use `defaultValue`, or `value` with `onValueChange`, on the group. The chosen item shows a dot.
-
-<ComponentPreview name="menu-radio-items" hint="Open the menu and choose Patient name. The dot moves there from Date, and the menu stays open until you press Escape." />
-
-## Submenus
-
-Wrap a `MenuSubmenuTrigger` and a second `MenuPopup` in a `MenuSubmenu`. The trigger adds its own chevron, and the submenu opens to the side on hover, on click and with the right arrow key. `alignOffset={-5}` lines its first item up with the trigger.
-
-<ComponentPreview name="menu-nested" hint="Open the menu, highlight Assign to and press the Right arrow. The submenu opens with Dr. Meera Iyer highlighted, and the Left arrow closes it." />
-
 ## Guidelines
 
 - A menu holds actions and settings. To pick a value for a form field, use a [Select](/docs/components/select).
 - Put the destructive action last, after a `MenuSeparator`, and give it `intent="destructive"`.
 - Keep submenus one level deep. A second level is hard to reach with a pointer and easy to lose.
 - Label items with a verb: "Send reminder", not "Reminder".
+
+<ApiSection>
 
 ## API
 
@@ -172,3 +178,5 @@ Each part accepts every prop of its [Base UI Menu](https://base-ui.com/react/com
 | `data-disabled` | A disabled item or trigger |
 
 An item's colours come from three local variables, which `intent` sets: `--menu-item` (the highlight), `--menu-item-fg` (the text on the highlight) and `--menu-item-ink` (the text at rest). Override them in `className` for a one-off colour.
+
+</ApiSection>

@@ -1,10 +1,13 @@
 import { afterEach, expect, mock, test } from 'bun:test';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { ApiSection } from '@/components/api-section';
 import { CopyAction } from '@/components/copy-action';
+import { HashTabs } from '@/components/hash-tabs';
 import { Gallery } from '@/components/home/gallery';
 import { InstallCommand } from '@/components/install-command';
 import { Calendar } from '@/registry/dhatu/ui/calendar';
 import { Lightbox, LightboxPopup, LightboxTrigger } from '@/registry/dhatu/ui/lightbox';
+import { TabsList, TabsPanel, TabsTab } from '@/registry/dhatu/ui/tabs';
 
 afterEach(cleanup);
 
@@ -134,4 +137,52 @@ test('InstallCommand synchronizes and persists the manager across instances', ()
     localStorage.setItem('dhatu-package-manager', 'bun');
     window.dispatchEvent(new Event('storage'));
   });
+});
+
+test('ApiSection is collapsed, keeps the heading anchor and opens for a link into it', () => {
+  const { container } = render(
+    <>
+      <a href="#props">Props</a>
+      <ApiSection>
+        <h2 id="api">API</h2>
+        <h3 id="props">Props</h3>
+      </ApiSection>
+    </>,
+  );
+  const details = container.querySelector('details') as HTMLDetailsElement;
+  expect(details.open).toBe(false);
+  expect(details.querySelector('summary h2')?.id).toBe('api');
+  expect(details.querySelectorAll('#api')).toHaveLength(1);
+  expect(details.querySelector('summary')?.textContent).toContain('Show');
+  fireEvent.click(screen.getByRole('link', { name: 'Props' }));
+  expect(details.open).toBe(true);
+});
+
+test('HashTabs opens the tab the address names, and follows a later change', async () => {
+  window.location.hash = '#sizes';
+  render(
+    <HashTabs ids={['default', 'variants', 'sizes']}>
+      <TabsList>
+        <TabsTab value="default">Default</TabsTab>
+        <TabsTab value="variants" id="variants">
+          Variants
+        </TabsTab>
+        <TabsTab value="sizes" id="sizes">
+          Sizes
+        </TabsTab>
+      </TabsList>
+      <TabsPanel value="default">Default panel</TabsPanel>
+      <TabsPanel value="variants">Variants panel</TabsPanel>
+      <TabsPanel value="sizes">Sizes panel</TabsPanel>
+    </HashTabs>,
+  );
+  await waitFor(() => expect(screen.getByRole('tab', { name: 'Sizes' }).getAttribute('aria-selected')).toBe('true'));
+  window.location.hash = '#variants';
+  act(() => {
+    window.dispatchEvent(new Event('hashchange'));
+  });
+  await waitFor(() => expect(screen.getByRole('tab', { name: 'Variants' }).getAttribute('aria-selected')).toBe('true'));
+  fireEvent.click(screen.getByRole('tab', { name: 'Default' }));
+  expect(screen.getByRole('tab', { name: 'Default' }).getAttribute('aria-selected')).toBe('true');
+  window.location.hash = '';
 });

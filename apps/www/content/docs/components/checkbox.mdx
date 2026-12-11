@@ -3,7 +3,27 @@ title: Checkbox
 description: Turns one option on or off, or picks several from a list, in three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="checkbox-demo" hint="Click the words Email me the receipt. The label toggles the checkbox, so the tick clears." />
+
+## Sizes
+
+`size` sets the box, and the tick scales with it. Match the label's text size to the box: `text-sm` beside `sm` and `md`, `text-base` beside `lg`.
+
+<ComponentPreview name="checkbox-sizes" hint="Tab to a checkbox and press Space. Its tick clears; press Space again to bring it back." />
+
+## Indeterminate
+
+Pass `indeterminate` when a parent checkbox stands for a group in which only some options are selected. It shows a dash instead of a tick.
+
+<ComponentPreview name="checkbox-indeterminate" hint="Tick SMS and Push. All channels changes from a dash to a tick; untick it and all three clear." />
+
+## Disabled
+
+<ComponentPreview name="checkbox-disabled" hint="Click either checkbox or its label. Nothing changes." />
+
+</Examples>
 
 ## Installation
 
@@ -24,27 +44,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 
 A checkbox needs a label. Wrap the checkbox and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
 
-## Sizes
-
-`size` sets the box, and the tick scales with it. Match the label's text size to the box: `text-sm` beside `sm` and `md`, `text-base` beside `lg`.
-
-<ComponentPreview name="checkbox-sizes" hint="Tab to a checkbox and press Space. Its tick clears; press Space again to bring it back." />
-
-## Indeterminate
-
-Pass `indeterminate` when a parent checkbox stands for a group in which only some options are selected. It shows a dash instead of a tick.
-
-<ComponentPreview name="checkbox-indeterminate" hint="Tick SMS and Push. All channels changes from a dash to a tick; untick it and all three clear." />
-
-## Disabled
-
-<ComponentPreview name="checkbox-disabled" hint="Click either checkbox or its label. Nothing changes." />
-
 ## Guidelines
 
 - Use a checkbox for a choice that is saved when a form is submitted. For a setting that takes effect at once, use a [Switch](/docs/components/switch).
 - Write the label as a positive statement: "Email me the receipt", not "Don't email me".
 - The state is read with `checked` and `onCheckedChange`, not `onChange`.
+
+<ApiSection>
 
 ## API
 
@@ -79,3 +85,5 @@ Pass `indeterminate` when a parent checkbox stands for a group in which only som
 | `data-invalid`, `data-valid` | The checkbox inside a Field, after validation |
 
 `size` sets `--checkbox-icon`, the size of the tick and the dash.
+
+</ApiSection>

@@ -3,7 +3,23 @@ title: Calendar
 description: A month grid for single dates, multiple dates and date ranges, in three sizes and two variants.
 ---
 
+<Examples>
+
 <ComponentPreview name="calendar-demo" hint="Click a day, then click it again. The first click selects it and the second clears the selection." />
+
+## Sizes
+
+`size` sets the width and height of every day cell and of the two month buttons: `sm` (32px), `md` (36px, the default) or `lg` (44px). Use `lg` on touch screens.
+
+<ComponentPreview name="calendar-sizes" hint="Click a day, then use the arrow keys. Focus moves a day or a week at a time; Home and End jump to the start and end of the week." />
+
+## Variants
+
+`variant` paints the surface around the grid. `outline` is a bordered card, for a calendar that stands on its own. `ghost` has no border, background or padding, for a calendar placed inside a popover, a card or a dialog that already has them.
+
+<ComponentPreview name="calendar-variants" hint="Focus a day and press Page Down. The calendar moves to the next month and focus follows; Page Up goes back." />
+
+</Examples>
 
 ## Installation
 
@@ -25,24 +41,14 @@ const [date, setDate] = useState<Date>();
 
 The arrow keys move between days, Page Up and Page Down change the month, and Enter or Space selects the focused day.
 
-## Sizes
-
-`size` sets the width and height of every day cell and of the two month buttons: `sm` (32px), `md` (36px, the default) or `lg` (44px). Use `lg` on touch screens.
-
-<ComponentPreview name="calendar-sizes" hint="Click a day, then use the arrow keys. Focus moves a day or a week at a time; Home and End jump to the start and end of the week." />
-
-## Variants
-
-`variant` paints the surface around the grid. `outline` is a bordered card, for a calendar that stands on its own. `ghost` has no border, background or padding, for a calendar placed inside a popover, a card or a dialog that already has them.
-
-<ComponentPreview name="calendar-variants" hint="Focus a day and press Page Down. The calendar moves to the next month and focus follows; Page Up goes back." />
-
 ## Guidelines
 
 - Give the calendar an `aria-label` that says what the date is for: "Check-in date", not "Calendar".
 - Rule out dates that cannot be chosen with `disabled`, for example `disabled={{ before: new Date() }}`, and limit the months with `startMonth` and `endMonth`.
 - Set `locale` and `weekStartsOn` to match the reader, not the developer.
 - For a date the user already knows, such as a date of birth, a text field is faster than paging through months.
+
+<ApiSection>
 
 ## API
 
@@ -73,3 +79,5 @@ The arrow keys move between days, Page Up and Page Down change the month, and En
 | `data-selected`, `data-today`, `data-outside`, `data-disabled` | The matching day cell |
 
 The cell size is the local variable `--calendar-cell`, which `size` sets. Override it in `className` for a one-off size: `className="[--calendar-cell:2.5rem]"`. To restyle one part of the grid, pass its key in `classNames`; the keys are those of React DayPicker, such as `day_button`, `weekday` and `month_caption`.
+
+</ApiSection>

@@ -3,7 +3,17 @@ title: Preview Card
 description: A card that previews where a link goes when the link is hovered, in three widths.
 ---
 
+<Examples>
+
 <ComponentPreview name="preview-card-demo" hint="Rest the pointer on the theming guide link. The card opens after a short delay and stays open while the pointer moves onto it." />
+
+## Sizes
+
+`size` on `PreviewCardPopup` caps the width on the same scale as [Popover](/docs/components/popover): `sm` (14rem), `md` (18rem, the default) or `lg` (24rem).
+
+<ComponentPreview name="preview-card-sizes" hint="Press Tab until focus is on Large. The card opens on keyboard focus too, and closes when focus moves on." />
+
+</Examples>
 
 ## Installation
 
@@ -46,12 +56,6 @@ A preview card is a visual extra for sighted people using a mouse or a trackpad.
 
 So everything in the card must also be on the page the link goes to. Never put something in a preview card that the user needs and cannot get by following the link, and never put buttons or form fields in it.
 
-## Sizes
-
-`size` on `PreviewCardPopup` caps the width on the same scale as [Popover](/docs/components/popover): `sm` (14rem), `md` (18rem, the default) or `lg` (24rem).
-
-<ComponentPreview name="preview-card-sizes" hint="Press Tab until focus is on Large. The card opens on keyboard focus too, and closes when focus moves on." />
-
 ## Placement
 
 Set `side`, `align` and `sideOffset` on `PreviewCardPopup`. The card moves to another side when there is no room.
@@ -62,6 +66,8 @@ Set `side`, `align` and `sideOffset` on `PreviewCardPopup`. The card moves to an
 - Keep the card to a title, a line or two of text and perhaps an image. It is a preview, not a second page.
 - For help text or anything the user must be able to read, use a [Popover](/docs/components/popover), which works on touch and with a keyboard.
 - Do not add a preview card to every link in a paragraph. Cards that open as the pointer crosses the text get in the way of reading.
+
+<ApiSection>
 
 ## API
 
@@ -109,3 +115,5 @@ Each part accepts every prop of its [Base UI Preview Card](https://base-ui.com/r
 | `data-open`, `data-closed` | The popup |
 
 The popup's classes come from `popoverPopupVariants` in `popover.tsx`, so a change there changes both.
+
+</ApiSection>

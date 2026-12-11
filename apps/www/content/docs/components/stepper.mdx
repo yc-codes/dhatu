@@ -3,7 +3,29 @@ title: Stepper
 description: Shows progress through an ordered workflow, horizontal or vertical, with numbered markers and a status for each step.
 ---
 
+<Examples>
+
 <ComponentPreview name="stepper-demo" />
+
+## Vertical
+
+Set `orientation="vertical"` on `Stepper` to stack the steps, with each title and description beside its marker. Use it for more than four or five steps, for long descriptions, and on narrow screens.
+
+<ComponentPreview name="stepper-vertical" />
+
+## Sizes
+
+`size` on `Stepper` sets the marker size and the text size.
+
+<ComponentPreview name="stepper-sizes" />
+
+## Links
+
+A stepper shows progress; it does not navigate by itself. To let the user go back, put a link in the title of each step they can return to.
+
+<ComponentPreview name="stepper-links" />
+
+</Examples>
 
 ## Installation
 
@@ -65,30 +87,14 @@ The check is not the only sign that a step is done. A complete item starts with 
 
 The connector after a complete step takes the primary colour.
 
-## Vertical
-
-Set `orientation="vertical"` on `Stepper` to stack the steps, with each title and description beside its marker. Use it for more than four or five steps, for long descriptions, and on narrow screens.
-
-<ComponentPreview name="stepper-vertical" />
-
-## Sizes
-
-`size` on `Stepper` sets the marker size and the text size.
-
-<ComponentPreview name="stepper-sizes" />
-
-## Links
-
-A stepper shows progress; it does not navigate by itself. To let the user go back, put a link in the title of each step they can return to.
-
-<ComponentPreview name="stepper-links" />
-
 ## Guidelines
 
 - Give the list a name with `aria-label`, such as "Booking steps".
 - Mark exactly one step as `current`.
 - Keep titles to one or two words in a horizontal stepper. Every step gets the same width, and long titles wrap.
 - Link only to steps that can be revisited. Do not link to upcoming steps the user has not unlocked.
+
+<ApiSection>
 
 ## API
 
@@ -128,3 +134,5 @@ A stepper shows progress; it does not navigate by itself. To let the user go bac
 | `data-slot="stepper-title"`, `data-slot="stepper-description"` | The title and the description |
 
 The marker size comes from a local variable, `--stepper-marker`, which `size` sets on the list. The connector is the `::after` of each step except the last.
+
+</ApiSection>

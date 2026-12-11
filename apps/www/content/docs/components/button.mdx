@@ -3,23 +3,9 @@ title: Button
 description: Triggers an action, with independent variant and intent props and a built-in loading state.
 ---
 
+<Examples>
+
 <ComponentPreview name="button-demo" />
-
-## Installation
-
-```bash
-bunx shadcn@latest add @dhatu/button
-```
-
-## Usage
-
-```tsx
-import { Button } from '@/components/ui/button';
-
-<Button variant="solid" intent="primary" size="md">
-  Save changes
-</Button>
-```
 
 ## Variants
 
@@ -55,12 +41,32 @@ A button performs an action; a link navigates. For a link that looks like a butt
 
 <ComponentPreview name="button-link" />
 
+</Examples>
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/button
+```
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button';
+
+<Button variant="solid" intent="primary" size="md">
+  Save changes
+</Button>
+```
+
 ## Guidelines
 
 - Use one solid primary button per view; give secondary actions `outline`, `soft` or `ghost`.
 - Use `intent="destructive"` for actions that delete or cannot be undone.
 - A form submit button needs `type="submit"`. The default is `type="button"`.
 - Write labels as a verb and an object: "Save changes", not "OK".
+
+<ApiSection>
 
 ## API
 
@@ -90,3 +96,5 @@ A button performs an action; a link navigates. For a link that looks like a butt
 | `aria-busy="true"` | The button while loading |
 
 The button's colours come from two local variables, `--btn` and `--btn-fg`, which `intent` sets. Override them in `className` for a one-off colour: `className="[--btn:var(--warning)] [--btn-fg:var(--warning-foreground)]"`.
+
+</ApiSection>

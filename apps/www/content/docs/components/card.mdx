@@ -3,7 +3,29 @@ title: Card
 description: A surface that groups related content, with four variants, three sizes and parts for the title, description, header action and footer.
 ---
 
+<Examples>
+
 <ComponentPreview name="card-demo" />
+
+## Variants
+
+`variant` sets how the surface is painted.
+
+<ComponentPreview name="card-variants" />
+
+## Sizes
+
+`size` sets the padding of the header, content and footer together: 16px, 20px or 24px.
+
+<ComponentPreview name="card-sizes" />
+
+## Header action
+
+Put a button, a menu trigger or a badge in `CardAction`, inside `CardHeader`. It sits at the end of the header row, level with the title, wherever it is in the markup.
+
+<ComponentPreview name="card-with-action" />
+
+</Examples>
 
 ## Installation
 
@@ -42,30 +64,14 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 </Card>
 ```
 
-## Variants
-
-`variant` sets how the surface is painted.
-
-<ComponentPreview name="card-variants" />
-
-## Sizes
-
-`size` sets the padding of the header, content and footer together: 16px, 20px or 24px.
-
-<ComponentPreview name="card-sizes" />
-
-## Header action
-
-Put a button, a menu trigger or a badge in `CardAction`, inside `CardHeader`. It sits at the end of the header row, level with the title, wherever it is in the markup.
-
-<ComponentPreview name="card-with-action" />
-
 ## Guidelines
 
 - Use `outline` by default. Use `elevated` for a card that sits above the page, `soft` for a quieter group inside a busy layout, and `ghost` when a parent already draws the surface.
 - Do not nest an `outline` card inside another one. Use `soft` or `ghost` for the inner card.
 - `CardTitle` renders an `<h3>`. When the card needs another heading level, write the heading yourself with `className="font-medium"`.
 - Keep one primary action per card, in the footer or in `CardAction`, not both.
+
+<ApiSection>
 
 ## API
 
@@ -106,3 +112,5 @@ The other parts take no props of their own:
 | `data-slot="card-footer"` | The footer |
 
 `size` sets one local variable, `--card-pad`, which the header, content and footer read. Override it in `className` for a one-off padding: `className="[--card-pad:--spacing(8)]"`. To let content such as a table or an image reach the edges, set `className="p-0"` on `CardContent`.
+
+</ApiSection>

@@ -3,7 +3,29 @@ title: Toast
 description: Transient notifications with a type accent, an optional action button and six viewport positions.
 ---
 
+<Examples>
+
 <ComponentPreview name="toast-demo" hint="Press Show notification, then press F6. Focus moves to the toast region, and the toast stays open while focus is there." />
+
+## Types
+
+Pass `type` to `add()` to say what the toast means: `'primary'`, `'success'`, `'warning'` or `'destructive'`. Leave it out for a neutral toast. The type is shown as a bar on the leading edge, so the title and description keep their neutral colours and their contrast.
+
+<ComponentPreview name="toast-types" hint="Press all five buttons in turn. Only the three newest toasts show, because the provider limits the stack to three." />
+
+## Action
+
+Pass `actionProps` to `add()` to show a button in the toast, for example to undo what was just done. The button is rendered only when the toast has `actionProps`.
+
+<ComponentPreview name="toast-action" hint="Press Cancel appointment, then Undo in the toast. The toast closes and Appointment restored takes its place." />
+
+## Position
+
+`position` on `ToastViewport` sets the corner or edge the toasts appear at. A toast is swiped away towards the edge it sits against.
+
+<ComponentPreview name="toast-positions" hint="Press top-center, then rest the pointer on the toast. It appears at the top centre and stays open until the pointer leaves." />
+
+</Examples>
 
 ## Installation
 
@@ -47,24 +69,6 @@ function SaveButton() {
 
 `ToastViewport` renders every toast, with its title, description, action and close button, so there are no toast parts to compose.
 
-## Types
-
-Pass `type` to `add()` to say what the toast means: `'primary'`, `'success'`, `'warning'` or `'destructive'`. Leave it out for a neutral toast. The type is shown as a bar on the leading edge, so the title and description keep their neutral colours and their contrast.
-
-<ComponentPreview name="toast-types" hint="Press all five buttons in turn. Only the three newest toasts show, because the provider limits the stack to three." />
-
-## Action
-
-Pass `actionProps` to `add()` to show a button in the toast, for example to undo what was just done. The button is rendered only when the toast has `actionProps`.
-
-<ComponentPreview name="toast-action" hint="Press Cancel appointment, then Undo in the toast. The toast closes and Appointment restored takes its place." />
-
-## Position
-
-`position` on `ToastViewport` sets the corner or edge the toasts appear at. A toast is swiped away towards the edge it sits against.
-
-<ComponentPreview name="toast-positions" hint="Press top-center, then rest the pointer on the toast. It appears at the top centre and stays open until the pointer leaves." />
-
 ## Promises
 
 `promise()` shows one toast that follows an async action. It sets the type to `'loading'`, then `'success'` or `'error'`. An `'error'` toast is styled like a `'destructive'` one.
@@ -83,6 +87,8 @@ toast.promise(sendInvoice(id), {
 - Keep the title to a few words. A toast leaves after five seconds unless `timeout` says otherwise.
 - Pass `priority: 'high'` for a failure, so screen readers announce it at once.
 - Give an undo toast a longer `timeout`, and never make a toast the only way to reach an action.
+
+<ApiSection>
 
 ## API
 
@@ -129,3 +135,5 @@ toast.promise(sendInvoice(id), {
 | `data-limited` | A toast that is hidden because the provider's `limit` was reached |
 
 The accent bar reads one local variable, `--toast`, which the type sets. To style a type of your own, set it in CSS: `[data-slot="toast"][data-type="info"] { --toast: var(--primary); }`.
+
+</ApiSection>

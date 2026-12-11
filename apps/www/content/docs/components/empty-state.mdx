@@ -3,7 +3,23 @@ title: Empty State
 description: Explains an empty collection and its next action, in three variants and three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="empty-state-demo" />
+
+## Variants
+
+`variant` sets how the box is painted. `outline` has a dashed border, `soft` has a muted fill, and `ghost` has neither. All three have the same outer dimensions.
+
+<ComponentPreview name="empty-state-variants" />
+
+## Sizes
+
+`size` sets the padding, the title size and the icon tile. Use `sm` inside a card or a table, and `lg` when the empty state is the whole page.
+
+<ComponentPreview name="empty-state-sizes" />
+
+</Examples>
 
 ## Installation
 
@@ -47,24 +63,14 @@ Every part is optional except the title. `EmptyStateIcon` is a muted tile that s
 </EmptyState>
 ```
 
-## Variants
-
-`variant` sets how the box is painted. `outline` has a dashed border, `soft` has a muted fill, and `ghost` has neither. All three have the same outer dimensions.
-
-<ComponentPreview name="empty-state-variants" />
-
-## Sizes
-
-`size` sets the padding, the title size and the icon tile. Use `sm` inside a card or a table, and `lg` when the empty state is the whole page.
-
-<ComponentPreview name="empty-state-sizes" />
-
 ## Guidelines
 
 - Say why the collection is empty. "No appointments on this day" and "No results for this filter" need different titles and different actions.
 - Offer an action only when it resolves the empty state, such as creating the first item or clearing a filter.
 - Use `ghost` inside a container that already has a border, such as a card, so there are not two frames.
 - The title is a `div`. When the page outline needs a heading there, put the heading inside it: `<EmptyStateTitle><h2>No team members</h2></EmptyStateTitle>`.
+
+<ApiSection>
 
 ## API
 
@@ -94,3 +100,5 @@ Every part is optional except the title. `EmptyStateIcon` is a muted tile that s
 | `data-slot="empty-state-actions"` | The row of actions |
 
 The root sets three local variables that the parts read: `--empty-state-title` (title font size), `--empty-state-icon` (tile size) and `--empty-state-tile` (tile fill). Override one in `className`, for example `className="[--empty-state-icon:--spacing(14)]"`. An svg inside the tile is half the tile's size unless it sets its own `size-*` class.
+
+</ApiSection>

@@ -3,7 +3,29 @@ title: Toggle Group
 description: A set of toggle buttons for single or multiple selection, in three sizes, with an outlined or a bare container.
 ---
 
+<Examples>
+
 <ComponentPreview name="toggle-group-demo" hint="Press Tue. It becomes pressed alongside Mon, Wed and Fri, because this group allows several." />
+
+## Variants
+
+`variant` paints the container. `outline` draws a border around the items with a little padding. `ghost` draws no container, so the items sit directly in the row and are the same height as an Input or a Button of that size.
+
+<ComponentPreview name="toggle-group-variants" hint="Press Past in either group. Upcoming is released, because only one item can be pressed at a time." />
+
+## Sizes
+
+`size` goes on `ToggleGroup` and reaches every item.
+
+<ComponentPreview name="toggle-group-sizes" hint="Focus Week in any group and press the Right arrow. Focus moves to Month without pressing it." />
+
+## Icons
+
+Icons inside a `ToggleItem` are sized to 16px unless they set their own `size-*` class. An item with only an icon needs an `aria-label`.
+
+<ComponentPreview name="toggle-group-icons" hint="Press the List item that is already pressed. It is released, and the group is left with nothing pressed." />
+
+</Examples>
 
 ## Installation
 
@@ -33,30 +55,14 @@ The value is always an array of the pressed items' values. One item can be press
 </ToggleGroup>
 ```
 
-## Variants
-
-`variant` paints the container. `outline` draws a border around the items with a little padding. `ghost` draws no container, so the items sit directly in the row and are the same height as an Input or a Button of that size.
-
-<ComponentPreview name="toggle-group-variants" hint="Press Past in either group. Upcoming is released, because only one item can be pressed at a time." />
-
-## Sizes
-
-`size` goes on `ToggleGroup` and reaches every item.
-
-<ComponentPreview name="toggle-group-sizes" hint="Focus Week in any group and press the Right arrow. Focus moves to Month without pressing it." />
-
-## Icons
-
-Icons inside a `ToggleItem` are sized to 16px unless they set their own `size-*` class. An item with only an icon needs an `aria-label`.
-
-<ComponentPreview name="toggle-group-icons" hint="Press the List item that is already pressed. It is released, and the group is left with nothing pressed." />
-
 ## Guidelines
 
 - Use a toggle group for a few compact options that change a view or a filter at once. For a choice that is saved with a form, use a [Radio Group](/docs/components/radio-group) or [Checkboxes](/docs/components/checkbox).
 - Name the group with `aria-label`. Give abbreviated items a full name: `aria-label="Monday"` on "Mon".
 - A single-selection group can be emptied by pressing the pressed item again. If one option must always be pressed, control `value` and ignore an empty array in `onValueChange`.
 - Pass `orientation="vertical"` to stack the items. It also switches the arrow keys to up and down.
+
+<ApiSection>
 
 ## API
 
@@ -102,3 +108,5 @@ Accepts every prop of the [Base UI Toggle](https://base-ui.com/react/components/
 | `data-disabled` | The container and its items while disabled |
 
 `size` sets three variables on the container: `--toggle-h`, `--toggle-px` and `--toggle-text`. An item used outside a group falls back to the `md` values.
+
+</ApiSection>

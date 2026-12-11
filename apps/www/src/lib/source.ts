@@ -26,8 +26,12 @@ export const source = loader({
   plugins: [lucideIconsPlugin()],
 });
 
+// `<Examples>` and `<ApiSection>` only arrange their sections on the site; agents read the sections
+// as written.
+const withoutLayoutTags = (markdown: string) => markdown.replace(/^<\/?(Examples|ApiSection)>\n*/gm, '').trimEnd();
+
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
-${inlineApiReference(await inlineExamples(await page.data.getText('processed')))}`,
+${inlineApiReference(await inlineExamples(withoutLayoutTags(await page.data.getText('processed'))))}`,
 });

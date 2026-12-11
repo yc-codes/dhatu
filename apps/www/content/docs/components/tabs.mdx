@@ -3,7 +3,23 @@ title: Tabs
 description: Switches between panels of related content, with an indicator that slides to the active tab.
 ---
 
+<Examples>
+
 <ComponentPreview name="tabs-demo" hint="Tab to Details, press the Right arrow, then Enter. The arrow key only moves focus to Payments, and the panel changes on Enter." />
+
+## Pill
+
+Set `variant="pill"` on `TabsList` for a compact switcher, such as a date range or a view mode.
+
+<ComponentPreview name="tabs-pill" hint="Tab to Week and press the Right arrow twice. Focus moves to Month, then wraps round to Day." />
+
+## Vertical
+
+Set `orientation="vertical"` on `Tabs` to put the list beside the panels. The arrow keys follow the orientation.
+
+<ComponentPreview name="tabs-vertical" hint="Tab to Profile, press the Down arrow twice, then Enter. Focus reaches the disabled Notifications tab, but its panel does not open." />
+
+</Examples>
 
 ## Installation
 
@@ -41,18 +57,6 @@ Give each `TabsTab` and its `TabsPanel` the same `value`.
 
 `TabsList` renders the indicator that marks the active tab, so there is no indicator part to add.
 
-## Pill
-
-Set `variant="pill"` on `TabsList` for a compact switcher, such as a date range or a view mode.
-
-<ComponentPreview name="tabs-pill" hint="Tab to Week and press the Right arrow twice. Focus moves to Month, then wraps round to Day." />
-
-## Vertical
-
-Set `orientation="vertical"` on `Tabs` to put the list beside the panels. The arrow keys follow the orientation.
-
-<ComponentPreview name="tabs-vertical" hint="Tab to Profile, press the Down arrow twice, then Enter. Focus reaches the disabled Notifications tab, but its panel does not open." />
-
 ## Links
 
 Tabs switch content on one page. When each tab is its own URL, render the tab as a link.
@@ -68,6 +72,8 @@ Tabs switch content on one page. When each tab is its own URL, render the tab as
 - Use tabs for views of the same thing, such as one booking's details and payments. Use separate pages for unrelated content.
 - Keep labels to one or two words, and keep the list to one row. If the tabs do not fit, use fewer.
 - Do not put steps of a process in tabs: nothing tells the user to visit each one.
+
+<ApiSection>
 
 ## API
 
@@ -98,3 +104,5 @@ Each part accepts every prop of its [Base UI Tabs](https://base-ui.com/react/com
 | `data-active` | The active tab |
 | `data-disabled` | A disabled tab |
 | `data-orientation` | Every part, set to `horizontal` or `vertical` |
+
+</ApiSection>

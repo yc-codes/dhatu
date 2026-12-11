@@ -3,7 +3,17 @@ title: Number Field
 description: A numeric input with step buttons and locale-aware parsing, in three sizes that match Input.
 ---
 
+<Examples>
+
 <ComponentPreview name="number-field-demo" hint="Focus the field, hold Shift and press the Up arrow. The value jumps from 30 to 40; Home takes it to the minimum, 5." />
+
+## Sizes
+
+`size` goes on `NumberField` and reaches the input and both buttons. The heights are the same as Input and Button.
+
+<ComponentPreview name="number-field-sizes" hint="Press Fewer guests once. The value drops to 1, the minimum, and the button becomes disabled." />
+
+</Examples>
 
 ## Installation
 
@@ -45,18 +55,14 @@ Set `min`, `max`, `step` and `format` on `NumberField`. The two buttons draw a m
 </NumberField>
 ```
 
-## Sizes
-
-`size` goes on `NumberField` and reaches the input and both buttons. The heights are the same as Input and Button.
-
-<ComponentPreview name="number-field-sizes" hint="Press Fewer guests once. The value drops to 1, the minimum, and the button becomes disabled." />
-
 ## Guidelines
 
 - Use a number field for a quantity people adjust in steps: guests, minutes, seats. For a number that is only typed, such as a phone number or a postcode, use an [Input](/docs/components/input).
 - Give the input and both buttons an accessible name. The buttons contain only an icon.
 - Pass `format` to show a currency, a percentage or a unit. It takes the options of `Intl.NumberFormat`.
 - The input is 96px wide. Change it with a width class on `NumberFieldInput`.
+
+<ApiSection>
 
 ## API
 
@@ -100,3 +106,5 @@ Every part accepts the props of the [Base UI Number Field](https://base-ui.com/r
 | `data-invalid`, `data-valid` | Every part inside a Field, after validation |
 
 `size` sets three variables on the root: `--number-field-h`, `--number-field-px` and `--number-field-text`. Override them in `className` for a one-off size.
+
+</ApiSection>

@@ -79,6 +79,8 @@ const definition = defineChart({
 - Leave colours out of the definition. The theme supplies the palette; for a fixed paint use `var(--ts-chart-1)` to `var(--ts-chart-5)` or a token such as `var(--muted-foreground)`.
 - Add `tooltip` from `@tanstack/charts/tooltip` to the definition, and wrap marks that only decorate the chart in `decorative()`.
 
+<ApiSection>
+
 ## API
 
 `chartVariants({ variant })` returns the class names of the outer `<figure>`. `ChartTable` renders a `<table>` and accepts every prop of one except `children`.
@@ -101,3 +103,5 @@ const definition = defineChart({
 `--chart-height` is the height of the viewport, `16rem` by default. Override it in `className`: `className="[--chart-height:20rem]"`.
 
 The chart also reads TanStack's own variables, which `Chart` sets from tokens: `--ts-chart-1` to `--ts-chart-6` for the palette and `--ts-chart-tooltip-*` for the tooltip. Override one in `className` to change a single chart.
+
+</ApiSection>

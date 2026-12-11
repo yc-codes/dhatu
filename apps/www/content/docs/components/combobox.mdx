@@ -3,7 +3,31 @@ title: Combobox
 description: A text field that filters a list of choices as the user types, in three sizes that match Input, with single or multiple selection.
 ---
 
+<Examples>
+
 <ComponentPreview name="combobox-demo" hint="Click the field and type vac. The list narrows to Vaccination; press the Down arrow and Enter to select it, then the cross to clear it." />
+
+## Sizes
+
+`size` goes on `ComboboxInput`. The heights are the same as Input and Button.
+
+<ComponentPreview name="combobox-sizes" hint="Open a list with its arrow button and choose Room 2. The field fills in, and Room 2 carries a tick when you open the list again." />
+
+## Groups
+
+For grouped items, pass an array of `{ value, items }` groups. Render a `ComboboxGroup` for each one, and render its items through `ComboboxCollection` so that filtering still applies.
+
+<ComponentPreview name="combobox-groups" hint="Type kim in the field. Only Daniel Kim is left under Clinicians, and the Front desk group disappears because nothing in it matches." />
+
+## Multiple selection
+
+Add `multiple` to `Combobox`. `ComboboxValue` hands you the selected items; draw each as a `ComboboxChip` inside `ComboboxChips`, followed by a `ComboboxChipsInput`. Here `ComboboxChips` is the bordered box and takes the `size` prop, and `ComboboxChipsInput` replaces `ComboboxInput`.
+
+<ComponentPreview name="combobox-multiple" hint="Click into the field and press Backspace. Meera Nair, the last chip, is removed; choose her name in the list to add her back." />
+
+Arrow keys move from the input into the chips, and Backspace or Delete removes the focused chip.
+
+</Examples>
 
 ## Installation
 
@@ -86,32 +110,14 @@ Pass the collection to `items` and give `ComboboxList` a function that renders o
 
 Use `ComboboxInput` for single selection or the `ComboboxValue` and `ComboboxChips` branch for multiple selection, never both, and without groups put `ComboboxItem` directly in `ComboboxList`.
 
-## Sizes
-
-`size` goes on `ComboboxInput`. The heights are the same as Input and Button.
-
-<ComponentPreview name="combobox-sizes" hint="Open a list with its arrow button and choose Room 2. The field fills in, and Room 2 carries a tick when you open the list again." />
-
-## Groups
-
-For grouped items, pass an array of `{ value, items }` groups. Render a `ComboboxGroup` for each one, and render its items through `ComboboxCollection` so that filtering still applies.
-
-<ComponentPreview name="combobox-groups" hint="Type kim in the field. Only Daniel Kim is left under Clinicians, and the Front desk group disappears because nothing in it matches." />
-
-## Multiple selection
-
-Add `multiple` to `Combobox`. `ComboboxValue` hands you the selected items; draw each as a `ComboboxChip` inside `ComboboxChips`, followed by a `ComboboxChipsInput`. Here `ComboboxChips` is the bordered box and takes the `size` prop, and `ComboboxChipsInput` replaces `ComboboxInput`.
-
-<ComponentPreview name="combobox-multiple" hint="Click into the field and press Backspace. Meera Nair, the last chip, is removed; choose her name in the list to add her back." />
-
-Arrow keys move from the input into the chips, and Backspace or Delete removes the focused chip.
-
 ## Guidelines
 
 - Use a combobox when the list is long enough to need filtering. For a short list, a [Select](/docs/components/select) is simpler. The value must be one of the items, so it is not a free-text search field.
 - A combobox needs a label. Use a `<label>` or a `FieldLabel` pointing at the input, or pass `aria-label` to `ComboboxInput`.
 - Always render a `ComboboxEmpty`, so a query with no matches does not open an empty popup.
 - Name the buttons after what they act on ("Clear service", "Show services"), not after the icon.
+
+<ApiSection>
 
 ## API
 
@@ -192,3 +198,5 @@ Both must be inside a `ComboboxInputGroup`.
 | `data-highlighted`, `data-selected` | An item, by state |
 
 `ComboboxInputGroup` sets `--combobox-clear` and `--combobox-trigger` to the width of each button while it is mounted. The input adds them to its end padding.
+
+</ApiSection>

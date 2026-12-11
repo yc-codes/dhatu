@@ -3,7 +3,21 @@ title: Skeleton
 description: A pulsing placeholder that reserves space while content loads, in block, text and circle shapes.
 ---
 
+<Examples>
+
 <ComponentPreview name="skeleton-demo" />
+
+## Shapes
+
+`shape` sets the outline of the placeholder. Set the size with a class.
+
+- `block` is a rounded rectangle for images, cards and controls. Give it a height and a width.
+- `text` stands in for one line of text. It is as tall as the line height of the text around it and paints a bar as tall as the letters, so it follows the font size it inherits. It is full width unless you set one.
+- `circle` is round with equal sides, for avatars and icons. Give it one dimension, such as `size-10` or `w-10`.
+
+<ComponentPreview name="skeleton-shapes" />
+
+</Examples>
 
 ## Installation
 
@@ -26,22 +40,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 A skeleton is hidden from assistive technology. Put the placeholders in a `role="status"` region with a visually hidden message, or set `aria-busy` on the region that is being updated.
 
-## Shapes
-
-`shape` sets the outline of the placeholder. Set the size with a class.
-
-- `block` is a rounded rectangle for images, cards and controls. Give it a height and a width.
-- `text` stands in for one line of text. It is as tall as the line height of the text around it and paints a bar as tall as the letters, so it follows the font size it inherits. It is full width unless you set one.
-- `circle` is round with equal sides, for avatars and icons. Give it one dimension, such as `size-10` or `w-10`.
-
-<ComponentPreview name="skeleton-shapes" />
-
 ## Guidelines
 
 - Match each placeholder to the size of the content that replaces it, so the page does not shift when it arrives.
 - Make the last line of a paragraph shorter than the rest (`w-2/3`). It reads as text.
 - Show a skeleton only for a wait that is long enough to notice. For a short one, show nothing.
 - The pulse stops for users who ask for reduced motion. Do not add a second animation on top.
+
+<ApiSection>
 
 ## API
 
@@ -64,3 +70,5 @@ A skeleton is hidden from assistive technology. Put the placeholders in a `role=
 | `data-slot="skeleton"` | The skeleton element |
 
 The `block` and `circle` shapes are filled with `bg-muted`. The `text` shape paints its bar with a `::before` pseudo-element, so recolour it with `before:bg-*`.
+
+</ApiSection>

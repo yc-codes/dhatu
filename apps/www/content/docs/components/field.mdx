@@ -3,7 +3,41 @@ title: Field
 description: Gives a form control its label, description and error message, and links them for assistive technology.
 ---
 
+<Examples>
+
 <ComponentPreview name="field-demo" hint="Press the Display name label. Focus moves to the input." />
+
+## Validation
+
+Field uses the browser's constraint validation, so `required`, `type`, `pattern`, `minLength` and the like work as they do on a native input. A `FieldError` with no children shows the browser's message. Pass `match` to show your own text for one kind of error.
+
+This example validates when focus leaves the field. Clear it and tab away, or enter something that is not an email address.
+
+<ComponentPreview name="field-validation" hint="Type abc and press Tab. The input turns invalid and the message Enter an address like name@company.com appears." />
+
+`validationMode` sets when validation runs:
+
+| Value | Validates |
+| --- | --- |
+| `'onSubmit'` (default) | When the surrounding [Base UI Form](https://base-ui.com/react/components/form) is submitted, then on every change |
+| `'onBlur'` | When focus leaves the control |
+| `'onChange'` | On every change |
+
+For a rule the browser cannot check, pass a `validate` function that returns an error message or `null`.
+
+## Server errors
+
+For an error that comes back from the server, pass `invalid` to `Field` and `match` to `FieldError` so the message always shows.
+
+<ComponentPreview name="field-invalid" hint="Change the value and press Tab. The message stays, because the field is marked invalid from outside and does not clear that itself." />
+
+## Checkboxes and switches
+
+For a Checkbox or a Switch, put the control inside `FieldLabel` so the text beside it is clickable.
+
+<ComponentPreview name="field-controls" hint="Press the words Send reminders. The switch turns off, because the label is tied to its control." />
+
+</Examples>
 
 ## Installation
 
@@ -39,41 +73,13 @@ Field sets the `id`, `for`, `aria-describedby` and `aria-invalid` attributes bet
 
 The control, such as an `Input`, goes between `FieldLabel` and `FieldDescription`.
 
-## Validation
-
-Field uses the browser's constraint validation, so `required`, `type`, `pattern`, `minLength` and the like work as they do on a native input. A `FieldError` with no children shows the browser's message. Pass `match` to show your own text for one kind of error.
-
-This example validates when focus leaves the field. Clear it and tab away, or enter something that is not an email address.
-
-<ComponentPreview name="field-validation" hint="Type abc and press Tab. The input turns invalid and the message Enter an address like name@company.com appears." />
-
-`validationMode` sets when validation runs:
-
-| Value | Validates |
-| --- | --- |
-| `'onSubmit'` (default) | When the surrounding [Base UI Form](https://base-ui.com/react/components/form) is submitted, then on every change |
-| `'onBlur'` | When focus leaves the control |
-| `'onChange'` | On every change |
-
-For a rule the browser cannot check, pass a `validate` function that returns an error message or `null`.
-
-## Server errors
-
-For an error that comes back from the server, pass `invalid` to `Field` and `match` to `FieldError` so the message always shows.
-
-<ComponentPreview name="field-invalid" hint="Change the value and press Tab. The message stays, because the field is marked invalid from outside and does not clear that itself." />
-
-## Checkboxes and switches
-
-For a Checkbox or a Switch, put the control inside `FieldLabel` so the text beside it is clickable.
-
-<ComponentPreview name="field-controls" hint="Press the words Send reminders. The switch turns off, because the label is tied to its control." />
-
 ## Guidelines
 
 - Every control needs a label. Keep it short and do not end it with a colon.
 - Put help that the user needs before typing in `FieldDescription`, not in the placeholder.
 - Write an error message that says how to fix the problem: "Enter an address like name@company.com", not "Invalid input".
+
+<ApiSection>
 
 ## API
 
@@ -100,3 +106,5 @@ Each part accepts every prop of its [Base UI Field](https://base-ui.com/react/co
 | `data-slot="field-error"` | The error message |
 | `data-invalid`, `data-valid` | Every part, after validation |
 | `data-disabled`, `data-dirty`, `data-touched`, `data-filled`, `data-focused` | Every part |
+
+</ApiSection>

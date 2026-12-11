@@ -142,7 +142,8 @@ html > body[data-scroll-locked] {
   padding-block: 0.5rem 0.75rem;
 }
 .shell-title,
-.shell-prose > h2 {
+.shell-prose > h2,
+.shell-api h2 {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -161,10 +162,7 @@ html > body[data-scroll-locked] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 0.65rem;
-  border-block: 1px solid var(--border);
 }
 .shell-tools a {
   display: inline-flex;
@@ -192,26 +190,38 @@ html > body[data-scroll-locked] {
   opacity: 0.13;
   user-select: none;
 }
+/*
+ * Panels on the docs pages are a soft fill with no border: previews, commands, code and tables.
+ * Their corners are fixed, so a panel and the panel inside it stay concentric whatever radius
+ * the visitor picks for the components.
+ */
+:root {
+  --shell-radius: 1rem;
+  --shell-radius-inner: 0.75rem;
+  --shell-radius-control: 0.5rem;
+}
+.shell-surface {
+  background: color-mix(in oklab, var(--muted) 75%, var(--background));
+}
 .shell-prose {
   min-width: 0;
   font-size: var(--dhatu-body);
 }
-.shell-prose > p {
+:is(.shell-prose, .shell-api-body, .shell-example-notes) > p {
   max-width: 72ch;
   text-wrap: pretty;
 }
-.shell-prose > h2 {
-  margin-block: 2.75rem 1rem;
-  border-top: 1px solid var(--border);
-  padding-top: 1.75rem;
+.shell-prose > h2,
+.shell-api h2 {
+  margin-block: 3.5rem 1rem;
   font-size: calc(var(--dhatu-section-title) * 1.7);
   line-height: 1.15;
 }
-.shell-prose > h3 {
+:is(.shell-prose, .shell-api-body) > h3 {
   margin-top: 2rem;
   font-size: var(--dhatu-section-title);
 }
-.shell-prose > :is(ul, ol) > li {
+:is(.shell-prose, .shell-api-body) > :is(ul, ol) > li {
   margin-block: 0.5em;
 }
 .shell-prose :where(p, li, td) > a {
@@ -223,10 +233,149 @@ html > body[data-scroll-locked] {
   background: var(--muted);
   overflow-wrap: anywhere;
 }
-.shell-prose > figure.shiki {
-  background: var(--card);
-  border-color: var(--border);
-  border-radius: var(--radius-md);
+:is(.shell-prose, .shell-api-body) > figure.shiki {
+  background: color-mix(in oklab, var(--muted) 75%, var(--background));
+  border: 0;
+  border-radius: var(--shell-radius-inner);
+  box-shadow: none;
+}
+
+/* Reference tables: a filled header row and no rules. */
+.shell-table {
+  overflow-x: auto;
+  margin-block: 1.5rem;
+  border-radius: var(--shell-radius-inner);
+}
+.shell-table:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.shell-table table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--dhatu-body-small);
+  line-height: var(--dhatu-body-small-leading);
+}
+.shell-table :is(th, td) {
+  border: 0;
+  padding: 0.625rem 0.875rem;
+  text-align: start;
+  vertical-align: top;
+  background: transparent;
+}
+.shell-table thead th {
+  background: color-mix(in oklab, var(--muted) 75%, var(--background));
+  color: var(--muted-foreground);
+  font-size: var(--dhatu-caption);
+  line-height: var(--dhatu-caption-leading);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.shell-table tbody th {
+  font-weight: 500;
+}
+.shell-table thead th:first-child {
+  border-start-start-radius: var(--shell-radius-control);
+  border-end-start-radius: var(--shell-radius-control);
+}
+.shell-table thead th:last-child {
+  border-start-end-radius: var(--shell-radius-control);
+  border-end-end-radius: var(--shell-radius-control);
+}
+.shell-table code {
+  padding: 0;
+  background: none;
+}
+
+/* The API section is collapsed until asked for. Its summary is one full-width row: the heading and
+   what is inside on the left, what a click does on the right. */
+.shell-api {
+  margin-block: 3.5rem 0;
+}
+.shell-api > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--shell-radius);
+  background: color-mix(in oklab, var(--muted) 75%, var(--background));
+  transition: background-color var(--dhatu-duration);
+}
+.shell-api > summary::-webkit-details-marker {
+  display: none;
+}
+.shell-api > summary:hover {
+  background: var(--muted);
+}
+.shell-api > summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.shell-api-heading {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.shell-api h2 {
+  margin: 0;
+  font-size: calc(var(--dhatu-section-title) * 1.35);
+}
+.shell-api-hint {
+  color: var(--muted-foreground);
+  font-size: var(--dhatu-body-small);
+  line-height: var(--dhatu-body-small-leading);
+}
+.shell-api-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.875rem;
+  border-radius: var(--shell-radius-control);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--dhatu-label);
+  line-height: var(--dhatu-label-leading);
+  font-weight: 500;
+}
+.shell-api-toggle svg {
+  transition: rotate var(--dhatu-duration);
+}
+.shell-api[open] .shell-api-toggle svg {
+  rotate: 180deg;
+}
+.shell-api[open] .shell-api-show,
+.shell-api:not([open]) .shell-api-hide {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-api > summary,
+  .shell-api-toggle svg {
+    transition: none;
+  }
+}
+.shell-api-body {
+  padding-top: 1.5rem;
+}
+.shell-example-notes {
+  margin-top: 1rem;
+}
+.shell-example-notes > :first-child {
+  margin-top: 0;
+}
+.shell-example-notes > :last-child {
+  margin-bottom: 0;
+}
+.shell-api-body > :first-child {
+  margin-top: 0;
 }
 .shell-prose > blockquote {
   border-inline-start-color: var(--primary);
@@ -234,15 +383,15 @@ html > body[data-scroll-locked] {
   padding: 1rem;
 }
 .shell-pagination {
-  border-top: 1px solid var(--border);
   padding-top: 1.5rem;
 }
 .shell-pagination a {
-  border-radius: var(--radius-md);
-  background: var(--card);
+  border: 0;
+  border-radius: var(--shell-radius-inner);
+  background: color-mix(in oklab, var(--muted) 75%, var(--background));
 }
 .shell-pagination a:hover {
-  border-color: var(--primary);
+  background: var(--muted);
 }
 .shell-stage {
   background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
@@ -291,12 +440,9 @@ html > body[data-scroll-locked] {
   .shell-intro #start-building + ul {
     grid-template-columns: 1fr;
   }
-  .shell-tools {
-    align-items: flex-start;
-  }
-  .shell-prose > h2 {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
+  .shell-prose > h2,
+  .shell-api {
+    margin-top: 2.5rem;
   }
 }
 

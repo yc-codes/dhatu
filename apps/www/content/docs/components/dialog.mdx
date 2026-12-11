@@ -3,7 +3,35 @@ title: Dialog
 description: A modal window that asks for a decision or a small amount of input.
 ---
 
+<Examples>
+
 <ComponentPreview name="dialog-demo" hint="Open the dialog and press Escape. It closes and focus returns to the Share booking button." />
+
+## With a form
+
+Put the form inside the popup and the submit button in the footer. Focus moves to the first field when the dialog opens.
+
+<ComponentPreview name="dialog-form" hint="Press Add guest. The dialog opens with focus in the Name input, and Tab loops through the dialog without leaving it." />
+
+## Controlled
+
+Control the dialog with `open` and `onOpenChange` when it must stay open until an action finishes.
+
+<ComponentPreview name="dialog-controlled" hint="Open the dialog and press the Delete booking button inside it. The button shows a spinner and is disabled for a moment, then the dialog closes." />
+
+## Sizes
+
+`size` on `DialogPopup` sets the width: `sm` (24rem), `md` (28rem, the default), `lg` (32rem), `xl` (42rem) or `full`, which fills the screen up to a 1rem margin. Every size is narrower on a small screen. For a width in between, pass a `max-w-*` class instead.
+
+<ComponentPreview name="dialog-sizes" hint="Open Extra large, then press the dimmed area outside it. The dialog closes without a button press." />
+
+## Scrolling content
+
+The popup is never taller than the screen. By default the whole popup scrolls. Wrap the long part in `DialogBody` to make only that part scroll, so the title and the actions stay in view.
+
+<ComponentPreview name="dialog-scrolling" hint="Open the dialog in a short window and scroll the rules. The title and the Decline and Accept rules buttons stay in place while the list scrolls." />
+
+</Examples>
 
 ## Installation
 
@@ -64,30 +92,6 @@ While the dialog is open, focus stays inside it, the page behind does not scroll
 
 `DialogBody` is optional and is only needed when long content should scroll between a fixed header and footer.
 
-## With a form
-
-Put the form inside the popup and the submit button in the footer. Focus moves to the first field when the dialog opens.
-
-<ComponentPreview name="dialog-form" hint="Press Add guest. The dialog opens with focus in the Name input, and Tab loops through the dialog without leaving it." />
-
-## Controlled
-
-Control the dialog with `open` and `onOpenChange` when it must stay open until an action finishes.
-
-<ComponentPreview name="dialog-controlled" hint="Open the dialog and press the Delete booking button inside it. The button shows a spinner and is disabled for a moment, then the dialog closes." />
-
-## Sizes
-
-`size` on `DialogPopup` sets the width: `sm` (24rem), `md` (28rem, the default), `lg` (32rem), `xl` (42rem) or `full`, which fills the screen up to a 1rem margin. Every size is narrower on a small screen. For a width in between, pass a `max-w-*` class instead.
-
-<ComponentPreview name="dialog-sizes" hint="Open Extra large, then press the dimmed area outside it. The dialog closes without a button press." />
-
-## Scrolling content
-
-The popup is never taller than the screen. By default the whole popup scrolls. Wrap the long part in `DialogBody` to make only that part scroll, so the title and the actions stay in view.
-
-<ComponentPreview name="dialog-scrolling" hint="Open the dialog in a short window and scroll the rules. The title and the Decline and Accept rules buttons stay in place while the list scrolls." />
-
 ## Guidelines
 
 - Use a dialog for a decision or a short task that must be finished or dismissed before going on. For anything longer, use a page.
@@ -95,6 +99,8 @@ The popup is never taller than the screen. By default the whole popup scrolls. W
 - Put the main action last in the footer, and label it with what it does: "Delete booking", not "OK".
 - To stop a click outside from closing a dialog that holds unsaved input, pass `disablePointerDismissal` to `Dialog`.
 - To confirm an action that cannot be undone, use an [Alert Dialog](/docs/components/alert-dialog), which a click outside never closes.
+
+<ApiSection>
 
 ## API
 
@@ -136,3 +142,5 @@ Each part accepts every prop of its [Base UI Dialog](https://base-ui.com/react/c
 | `data-open`, `data-closed` | The backdrop and the popup |
 
 The backdrop colour is the `--overlay` token.
+
+</ApiSection>

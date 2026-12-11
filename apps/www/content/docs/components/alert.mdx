@@ -3,7 +3,35 @@ title: Alert
 description: A titled notice with independent intent and variant props, an optional leading icon and a row for actions.
 ---
 
+<Examples>
+
 <ComponentPreview name="alert-demo" />
+
+## Intents
+
+`intent` sets what the alert means. The default is `neutral`.
+
+<ComponentPreview name="alert-intents" />
+
+## Variants
+
+`variant` sets how much emphasis the alert has. It is independent of `intent`, so every combination works.
+
+<ComponentPreview name="alert-variants" />
+
+## Icon
+
+Pass an icon as the first child. It takes its own column and the title's colour, and the title, description and actions line up beside it. No wrapper is needed. Icons are sized to 16px unless they set their own `size-*` class.
+
+<ComponentPreview name="alert-icon" />
+
+## Actions
+
+Put buttons in `AlertActions`, after the description. On a `solid` alert, give a button the alert's own colour pair so it stays legible: `className="[--btn:var(--alert-fg)] [--btn-fg:var(--alert)]"`.
+
+<ComponentPreview name="alert-with-actions" />
+
+</Examples>
 
 ## Installation
 
@@ -34,30 +62,6 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 `AlertDescription` and `AlertActions` are optional.
 
-## Intents
-
-`intent` sets what the alert means. The default is `neutral`.
-
-<ComponentPreview name="alert-intents" />
-
-## Variants
-
-`variant` sets how much emphasis the alert has. It is independent of `intent`, so every combination works.
-
-<ComponentPreview name="alert-variants" />
-
-## Icon
-
-Pass an icon as the first child. It takes its own column and the title's colour, and the title, description and actions line up beside it. No wrapper is needed. Icons are sized to 16px unless they set their own `size-*` class.
-
-<ComponentPreview name="alert-icon" />
-
-## Actions
-
-Put buttons in `AlertActions`, after the description. On a `solid` alert, give a button the alert's own colour pair so it stays legible: `className="[--btn:var(--alert-fg)] [--btn-fg:var(--alert)]"`.
-
-<ComponentPreview name="alert-with-actions" />
-
 ## Announcing an alert
 
 An alert that is on the page when it loads needs no role. Add `role="alert"` to an urgent message that is inserted after an action, so screen readers announce it at once. Use `role="status"` for a message that can wait until the user is idle.
@@ -77,6 +81,8 @@ An alert that is on the page when it loads needs no role. Add `role="alert"` to 
 - Keep `solid` for the one alert on a page that must not be missed. Use `soft` everywhere else.
 - Do not rely on colour alone. The title must make sense without the tint or the icon.
 - Place a `soft` or `outline` alert on the page, a card or a popover. On a `muted` surface the description falls just below AA contrast.
+
+<ApiSection>
 
 ## API
 
@@ -105,3 +111,5 @@ An alert that is on the page when it loads needs no role. Add `role="alert"` to 
 | `data-slot="alert-actions"` | The row of actions |
 
 The alert's colours come from three local variables that `intent` sets: `--alert` (the fill), `--alert-fg` (text on the fill) and `--alert-ink` (text on a tint or on the page). `variant` then sets `--alert-title` and `--alert-desc`, which the title, the icon and the description read. Override any of them in `className` for a one-off colour.
+
+</ApiSection>

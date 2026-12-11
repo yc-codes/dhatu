@@ -3,7 +3,27 @@ title: Switch
 description: Turns a setting on or off with immediate effect, in three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="switch-demo" hint="Focus the switch and press Space. It turns off." />
+
+## Sizes
+
+`size` sets the track and the thumb together, and the thumb's travel follows.
+
+<ComponentPreview name="switch-sizes" hint="Click the word Large. The label toggles its switch, the same as pressing the switch itself." />
+
+## Settings list
+
+Put the switch at the end of the row and the text in a single `<label>`, so the whole row toggles it.
+
+<ComponentPreview name="switch-settings" hint="Click the Product news text. Its switch turns on and the other two stay as they were." />
+
+## Disabled
+
+<ComponentPreview name="switch-disabled" hint="Click either switch or its label. Nothing changes." />
+
+</Examples>
 
 ## Installation
 
@@ -24,27 +44,13 @@ import { Switch } from '@/components/ui/switch';
 
 A switch needs a label. Wrap the switch and its text in a `<label>`, or in a `FieldLabel` inside a [Field](/docs/components/field).
 
-## Sizes
-
-`size` sets the track and the thumb together, and the thumb's travel follows.
-
-<ComponentPreview name="switch-sizes" hint="Click the word Large. The label toggles its switch, the same as pressing the switch itself." />
-
-## Settings list
-
-Put the switch at the end of the row and the text in a single `<label>`, so the whole row toggles it.
-
-<ComponentPreview name="switch-settings" hint="Click the Product news text. Its switch turns on and the other two stay as they were." />
-
-## Disabled
-
-<ComponentPreview name="switch-disabled" hint="Click either switch or its label. Nothing changes." />
-
 ## Guidelines
 
 - Use a switch for a setting that applies as soon as it is flipped. For a choice that is saved with a form, use a [Checkbox](/docs/components/checkbox).
 - The label names the setting and does not change with the state: "Accept online bookings", not "Bookings are on".
 - If saving can fail, set `checked` only after the save succeeds, or revert it and say why.
+
+<ApiSection>
 
 ## API
 
@@ -76,3 +82,5 @@ Put the switch at the end of the row and the text in a single `<label>`, so the 
 | `data-disabled` | The track and the thumb while disabled |
 
 `size` sets `--switch-thumb`, which is both the thumb's size and the distance it moves. A custom track must be two thumbs wide plus its padding.
+
+</ApiSection>

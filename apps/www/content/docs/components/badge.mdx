@@ -3,23 +3,9 @@ title: Badge
 description: A small label for a status, count or category, with the same variant and intent props as Button.
 ---
 
+<Examples>
+
 <ComponentPreview name="badge-demo" />
-
-## Installation
-
-```bash
-bunx shadcn@latest add @dhatu/badge
-```
-
-## Usage
-
-```tsx
-import { Badge } from '@/components/ui/badge';
-
-<Badge variant="soft" intent="success">
-  Confirmed
-</Badge>
-```
 
 ## Variants and intents
 
@@ -39,12 +25,32 @@ A badge is not interactive. For a link that looks like a badge, apply `badgeVari
 
 <ComponentPreview name="badge-link" />
 
+</Examples>
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/badge
+```
+
+## Usage
+
+```tsx
+import { Badge } from '@/components/ui/badge';
+
+<Badge variant="soft" intent="success">
+  Confirmed
+</Badge>
+```
+
 ## Guidelines
 
 - Keep the label to one or two words: "Paid", "Awaiting payment".
 - Do not rely on colour alone. The text must say what the status is.
 - Use `soft` in tables and lists, where many badges sit close together. Keep `solid` for the one badge that must stand out.
 - Use the same intent for the same status everywhere in the product.
+
+<ApiSection>
 
 ## API
 
@@ -68,3 +74,5 @@ A badge is not interactive. For a link that looks like a badge, apply `badgeVari
 | `data-slot="badge"` | The badge element |
 
 The badge's colours come from three local variables that `intent` sets: `--badge` (the fill), `--badge-fg` (text on the fill) and `--badge-ink` (text on a tint or on the page). Override them in `className` for a one-off colour.
+
+</ApiSection>

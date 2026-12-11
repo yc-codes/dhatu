@@ -33,16 +33,16 @@ export function ApiReference({ name }: { name: string }) {
             <h4>
               <code>{part.name}</code>
             </h4>
-            <TableContainer aria-label={`${part.name} props table`} className="not-prose border border-border">
+            <TableContainer aria-label={`${part.name} props table`} className="shell-table not-prose">
               <Table>
-                <TableHeader>
+                <TableHeader className="border-0 bg-transparent">
                   <TableRow>
                     <TableHead scope="col">Prop</TableHead>
                     <TableHead scope="col">Type and behaviour</TableHead>
                     <TableHead scope="col">Default</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody className="divide-y-0">
                   {part.props.map((prop) => (
                     <TableRow key={prop.name} className="align-top">
                       <TableHead scope="row">
@@ -57,7 +57,7 @@ export function ApiReference({ name }: { name: string }) {
                           </p>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <code>{prop.default ?? '—'}</code>
                       </TableCell>
                     </TableRow>

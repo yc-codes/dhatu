@@ -3,7 +3,29 @@ title: Chip
 description: A compact label for a filter or a selected value, with variant, intent and size props and an optional remove button.
 ---
 
+<Examples>
+
 <ComponentPreview name="chip-demo" hint="Press the cross on each chip. The filter goes, and after the last one a Restore filters button appears that brings all three back." />
+
+## Variants
+
+`variant` sets how much emphasis the chip has.
+
+<ComponentPreview name="chip-variants" />
+
+## Intents
+
+`intent` sets what the chip means. It is independent of `variant`, so every combination works. The remove button is drawn in the chip's own text colour, so it stays legible on every fill.
+
+<ComponentPreview name="chip-intents" />
+
+## Sizes
+
+`md` is 28px tall and `sm` is 24px. The remove button scales with the chip, and its hit area is never smaller than 24px.
+
+<ComponentPreview name="chip-sizes" />
+
+</Examples>
 
 ## Installation
 
@@ -37,30 +59,14 @@ import { Chip, ChipRemove } from '@/components/ui/chip';
 
 `ChipRemove` is optional.
 
-## Variants
-
-`variant` sets how much emphasis the chip has.
-
-<ComponentPreview name="chip-variants" />
-
-## Intents
-
-`intent` sets what the chip means. It is independent of `variant`, so every combination works. The remove button is drawn in the chip's own text colour, so it stays legible on every fill.
-
-<ComponentPreview name="chip-intents" />
-
-## Sizes
-
-`md` is 28px tall and `sm` is 24px. The remove button scales with the chip, and its hit area is never smaller than 24px.
-
-<ComponentPreview name="chip-sizes" />
-
 ## Guidelines
 
 - Use a chip for something the user chose and can take away, such as a filter or a recipient. For a read-only status, use a [Badge](/docs/components/badge).
 - Keep `outline` and `neutral` for filters. Reserve an intent for chips whose value carries a meaning, such as "Overdue".
 - Name the remove button after the chip: "Remove Confirmed filter", not "Remove".
 - After a chip is removed, move focus to the next chip or back to the control that adds them.
+
+<ApiSection>
 
 ## API
 
@@ -94,3 +100,5 @@ import { Chip, ChipRemove } from '@/components/ui/chip';
 | `data-disabled` | The remove button while disabled |
 
 The chip's colours come from three local variables that `intent` sets: `--chip` (the fill), `--chip-fg` (text on the fill) and `--chip-ink` (text on a tint or on the page). `size` sets `--chip-remove`, the diameter of the remove button. Override them in `className` for a one-off chip.
+
+</ApiSection>

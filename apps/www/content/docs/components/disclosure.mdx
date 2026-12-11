@@ -3,7 +3,23 @@ title: Disclosure
 description: Expands supplementary details inline, built on the native details element, in three variants and three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="disclosure-demo" hint="Focus Import requirements and press Enter or Space. The content opens, and the same key closes it." />
+
+## Variants
+
+`variant` sets how the box is painted: `outline` has a border, `soft` has a muted fill, and `ghost` has neither. `ghost` also drops the side padding so its text lines up with the content around it.
+
+<ComponentPreview name="disclosure-variants" hint="Press Soft. Its content collapses: each disclosure here starts open and still toggles." />
+
+## Sizes
+
+`size` sets the padding and the text size of the summary and the content.
+
+<ComponentPreview name="disclosure-sizes" />
+
+</Examples>
 
 ## Installation
 
@@ -33,24 +49,14 @@ import { Disclosure, DisclosureContent, DisclosureSummary } from '@/components/u
 </Disclosure>
 ```
 
-## Variants
-
-`variant` sets how the box is painted: `outline` has a border, `soft` has a muted fill, and `ghost` has neither. `ghost` also drops the side padding so its text lines up with the content around it.
-
-<ComponentPreview name="disclosure-variants" hint="Press Soft. Its content collapses: each disclosure here starts open and still toggles." />
-
-## Sizes
-
-`size` sets the padding and the text size of the summary and the content.
-
-<ComponentPreview name="disclosure-sizes" />
-
 ## Guidelines
 
 - Keep the summary short and specific. It is the only part that is always visible.
 - Use a disclosure for one optional detail. For several related sections, use an [Accordion](/docs/components/accordion).
 - Give several `Disclosure` elements the same `name` to let the browser close the others when one opens.
 - Do not put a required form field inside a closed disclosure: the user cannot see why the form will not submit.
+
+<ApiSection>
 
 ## API
 
@@ -80,3 +86,5 @@ import { Disclosure, DisclosureContent, DisclosureSummary } from '@/components/u
 | `open` | The `details` element while expanded (style it with `open:`) |
 
 The padding comes from one local variable, `--disclosure-pad`, which `size` sets on the root and the content reads for the gap under the summary.
+
+</ApiSection>

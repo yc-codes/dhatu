@@ -3,7 +3,23 @@ title: Sidebar
 description: Groups persistent links to application sections, with icons, count badges, a header and a footer, in two variants and two sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="sidebar-demo" />
+
+## Variants
+
+`variant` on `Sidebar` sets the panel. `outline` is a bordered panel on the sidebar surface. `ghost` has no border, background or padding, for a sidebar that sits directly in a page column that already provides them.
+
+<ComponentPreview name="sidebar-variants" />
+
+## Sizes
+
+`size` on `Sidebar` sets the padding and text size of the links.
+
+<ComponentPreview name="sidebar-sizes" />
+
+</Examples>
 
 ## Installation
 
@@ -76,24 +92,14 @@ A badge is read as part of the link's text ("Appointments 12"). When the number 
 
 `SidebarHeader` holds the product or workspace name, with an optional icon. `SidebarFooter` is separated by a rule and sits at the bottom of the sidebar when the sidebar is taller than its content, for example with `className="h-dvh"`.
 
-## Variants
-
-`variant` on `Sidebar` sets the panel. `outline` is a bordered panel on the sidebar surface. `ghost` has no border, background or padding, for a sidebar that sits directly in a page column that already provides them.
-
-<ComponentPreview name="sidebar-variants" />
-
-## Sizes
-
-`size` on `Sidebar` sets the padding and text size of the links.
-
-<ComponentPreview name="sidebar-sizes" />
-
 ## Guidelines
 
 - Group related destinations under a `SidebarLabel`, and keep each group to about seven links.
 - Mark one link as current, and only when its page (or a page under it) is showing.
 - Give the sidebar a width where you place it, such as `className="w-64"`. It takes the width of its container otherwise.
 - With a client-side router, render the router's link with the same classes or wrap it: `SidebarLink` is a plain `a`.
+
+<ApiSection>
 
 ## API
 
@@ -133,3 +139,5 @@ A badge is read as part of the link's text ("Appointments 12"). When the number 
 | `aria-current="page"` | The current link |
 
 The sidebar is painted with its own tokens (`sidebar`, `sidebar-foreground`, `sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border`), so a theme can give it a different surface from the page. The link padding comes from two local variables that `size` sets on the `nav`, `--sidebar-link-px` and `--sidebar-link-py`.
+
+</ApiSection>

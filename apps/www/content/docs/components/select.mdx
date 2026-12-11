@@ -3,7 +3,23 @@ title: Select
 description: A compact picker for a predefined set of choices, with a trigger in three sizes that match Input.
 ---
 
+<Examples>
+
 <ComponentPreview name="select-demo" hint="Open the select and press A. Agenda is highlighted; press Enter and the trigger shows Agenda." />
+
+## Sizes
+
+`size` goes on `SelectTrigger`. The heights are the same as Input and Button, so the three line up in a row.
+
+<ComponentPreview name="select-sizes" hint="Focus a select without opening it and type 15. The value changes to 15 minutes while the list stays closed." />
+
+## Groups
+
+Wrap related items in a `SelectGroup` with a `SelectGroupLabel`, and put a `SelectSeparator` between groups. Give `SelectValue` a `placeholder` when nothing is selected at first.
+
+<ComponentPreview name="select-groups" hint="Open the select and choose Phone call. It replaces the Appointment type placeholder and focus returns to the trigger." />
+
+</Examples>
 
 ## Installation
 
@@ -78,24 +94,14 @@ The trigger is as wide as its content. Set a width with a class such as `w-48`, 
 
 `SelectGroup`, `SelectGroupLabel` and `SelectSeparator` are optional: items can sit directly in `SelectList`.
 
-## Sizes
-
-`size` goes on `SelectTrigger`. The heights are the same as Input and Button, so the three line up in a row.
-
-<ComponentPreview name="select-sizes" hint="Focus a select without opening it and type 15. The value changes to 15 minutes while the list stays closed." />
-
-## Groups
-
-Wrap related items in a `SelectGroup` with a `SelectGroupLabel`, and put a `SelectSeparator` between groups. Give `SelectValue` a `placeholder` when nothing is selected at first.
-
-<ComponentPreview name="select-groups" hint="Open the select and choose Phone call. It replaces the Appointment type placeholder and focus returns to the trigger." />
-
 ## Guidelines
 
 - Use a select for up to about ten known choices. For a longer list that needs filtering, use a [Combobox](/docs/components/combobox). For two or three choices, a [Radio Group](/docs/components/radio-group) shows them all at once.
 - A select needs a label. Wrap it in a Field with a `FieldLabel`, or pass `aria-label` to `SelectTrigger`.
 - Keep `SelectItemText` around the text of each item. It is what the trigger shows and what type-ahead matches.
 - The popup opens over the trigger so the selected item lines up with the value. This is Base UI's default and is turned off on touch devices.
+
+<ApiSection>
 
 ## API
 
@@ -161,3 +167,5 @@ Wrap related items in a `SelectGroup` with a `SelectGroupLabel`, and put a `Sele
 | `data-disabled` | The trigger and disabled items |
 | `data-invalid`, `data-valid` | The trigger inside a Field, after validation |
 | `data-highlighted`, `data-selected` | An item, by state |
+
+</ApiSection>

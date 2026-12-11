@@ -3,7 +3,23 @@ title: Pagination
 description: Links between pages of a collection, with previous and next links, an ellipsis, three variants and three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="pagination-demo" />
+
+## Variants
+
+`variant` on `Pagination` sets how the current page is painted: a `solid` fill, a `soft` tint or an `outline`.
+
+<ComponentPreview name="pagination-variants" />
+
+## Sizes
+
+`size` on `Pagination` sets the size of every link. The sizes match Button, so a pagination lines up with other controls in a table footer.
+
+<ComponentPreview name="pagination-sizes" hint="Press Tab through a row. Focus skips Previous, which has no destination on the first page, and lands on page 1." />
+
+</Examples>
 
 ## Installation
 
@@ -78,24 +94,14 @@ On the first and last page there is nowhere to go. Leave out `href` and set `ari
 <PaginationPrevious aria-disabled="true" />
 ```
 
-## Variants
-
-`variant` on `Pagination` sets how the current page is painted: a `solid` fill, a `soft` tint or an `outline`.
-
-<ComponentPreview name="pagination-variants" />
-
-## Sizes
-
-`size` on `Pagination` sets the size of every link. The sizes match Button, so a pagination lines up with other controls in a table footer.
-
-<ComponentPreview name="pagination-sizes" hint="Press Tab through a row. Focus skips Previous, which has no destination on the first page, and lands on page 1." />
-
 ## Guidelines
 
 - Use real URLs so a page can be bookmarked, shared and opened in a new tab.
 - Give each numbered link an `aria-label` such as "Page 3". A bare number is hard to understand out of context.
 - Show the first page, the last page and one or two pages around the current one, and replace each gap with a `PaginationEllipsis`.
 - When there are two pagination bars on a page, name them differently with `aria-label`.
+
+<ApiSection>
 
 ## API
 
@@ -144,3 +150,5 @@ On the first and last page there is nowhere to go. Leave out `href` and set `ari
 | `aria-disabled="true"` | A link with no destination |
 
 `size` sets `--pagination-size` (the minimum width and height of a link) and `--pagination-px` on the `nav`. `variant` sets the current page's colours: `--pagination-current-bg`, `--pagination-current-fg` and `--pagination-current-border`. Override them in `className` for a one-off colour.
+
+</ApiSection>

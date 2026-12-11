@@ -3,24 +3,9 @@ title: File Picker
 description: An accessible file chooser with an inline input mode or drag-and-drop dropzone and removable file list.
 ---
 
+<Examples>
+
 <ComponentPreview name="file-picker-demo" hint="Press Choose file and pick two PDFs. The field reads 2 files selected, and a list below gives each name and size with a button to remove it." />
-
-## Installation
-
-```bash
-bunx shadcn@latest add @dhatu/file-picker
-```
-
-## Usage
-
-```tsx
-import { FilePicker } from '@/components/ui/file-picker';
-
-<label htmlFor="documents">Attach documents</label>
-<FilePicker id="documents" name="documents" multiple accept=".pdf,.txt" />
-```
-
-`FilePicker` renders an accessible native `<input type="file">` paired with a consistent trigger, selected-file summary, clear button, and removable file list that stays synced for form submission.
 
 ## Dropzone
 
@@ -40,12 +25,33 @@ The `input` variant heights match Input and Button.
 
 <ComponentPreview name="file-picker-sizes" hint="Choose a file in any picker. Its name replaces No file selected and a clear button appears at the end of the field." />
 
+</Examples>
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/file-picker
+```
+
+## Usage
+
+```tsx
+import { FilePicker } from '@/components/ui/file-picker';
+
+<label htmlFor="documents">Attach documents</label>
+<FilePicker id="documents" name="documents" multiple accept=".pdf,.txt" />
+```
+
+`FilePicker` renders an accessible native `<input type="file">` paired with a consistent trigger, selected-file summary, clear button, and removable file list that stays synced for form submission.
+
 ## Guidelines
 
 - Label the picker and explain accepted formats and size limits in the label or description.
 - `accept` filters the file dialog and dropped files but does not enforce validation. Always validate file type and size on the server.
 - Use `multiple` to let people select or drop several files at once.
 - Read files from `onFilesChange(files)` or `event.target.files` in `onChange`.
+
+<ApiSection>
 
 ## API
 
@@ -81,3 +87,5 @@ The `input` variant heights match Input and Button.
 | `data-slot="file-picker-list"` | The selected files list |
 | `data-slot="file-picker-item"` | Each selected file row |
 | `aria-invalid="true"` | Set on the picker to show the error border |
+
+</ApiSection>

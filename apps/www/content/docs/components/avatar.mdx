@@ -3,7 +3,37 @@ title: Avatar
 description: A picture of a person or an organisation with an initials fallback, in four sizes and two shapes, alone or in an overlapping group.
 ---
 
+<Examples>
+
 <ComponentPreview name="avatar-demo" />
+
+## Sizes
+
+`size` sets the width and height: 28px, 36px, 44px or 56px. The fallback's text scales with it.
+
+<ComponentPreview name="avatar-sizes" />
+
+## Icon fallbacks
+
+Use an icon when a person, team or organisation has no photo or initials.
+
+<ComponentPreview name="avatar-icons" />
+
+## Shapes
+
+Use `circle` for people and `square` for organisations, teams and workspaces.
+
+<ComponentPreview name="avatar-shapes" />
+
+## Group
+
+`AvatarGroup` overlaps its avatars and gives each a ring in the page colour, so they read as separate shapes. Show the people who do not fit as a last avatar with a count.
+
+<ComponentPreview name="avatar-grouped" />
+
+The ring defaults to the card surface. On the page, use `className="*:data-[slot=avatar]:ring-background"`.
+
+</Examples>
 
 ## Installation
 
@@ -37,38 +67,14 @@ The fallback shows while the image loads, when it fails, and when there is no im
 
 `AvatarGroup` is optional and is only needed to overlap several avatars in a row.
 
-## Sizes
-
-`size` sets the width and height: 28px, 36px, 44px or 56px. The fallback's text scales with it.
-
-<ComponentPreview name="avatar-sizes" />
-
-## Icon fallbacks
-
-Use an icon when a person, team or organisation has no photo or initials.
-
-<ComponentPreview name="avatar-icons" />
-
-## Shapes
-
-Use `circle` for people and `square` for organisations, teams and workspaces.
-
-<ComponentPreview name="avatar-shapes" />
-
-## Group
-
-`AvatarGroup` overlaps its avatars and gives each a ring in the page colour, so they read as separate shapes. Show the people who do not fit as a last avatar with a count.
-
-<ComponentPreview name="avatar-grouped" />
-
-The ring defaults to the card surface. On the page, use `className="*:data-[slot=avatar]:ring-background"`.
-
 ## Guidelines
 
 - Give a standalone portrait descriptive `alt` text. When the name is written beside the avatar, hide the avatar with `aria-hidden="true"` so the name is not read twice.
 - An avatar that shows only a fallback has no accessible name. Add `role="img"` and `aria-label` when it stands alone.
 - Use one or two initials. Longer text does not fit the smaller sizes.
 - Keep every avatar in a group the same size and shape.
+
+<ApiSection>
 
 ## API
 
@@ -110,3 +116,5 @@ The ring defaults to the card surface. On the page, use `className="*:data-[slot
 | `data-slot="avatar-fallback"` | The fallback |
 | `data-slot="avatar-group"` | The group |
 | `data-loading`, `data-error` | The image, by loading state |
+
+</ApiSection>

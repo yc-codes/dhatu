@@ -3,7 +3,23 @@ title: Verification Code
 description: A one-time code input with one box per character, in three sizes that match Input.
 ---
 
+<Examples>
+
 <ComponentPreview name="verification-code-demo" hint="Type 1234 in the first box. Focus moves to the next box after each digit." />
+
+## Sizes
+
+`size` goes on `VerificationCode` and reaches every input. The heights are the same as Input and Button.
+
+<ComponentPreview name="verification-code-sizes" hint="Type a letter in any box. Nothing is entered, because the code takes digits only." />
+
+## Grouped
+
+Put a `VerificationCodeSeparator` between inputs to show a long code in shorter runs, such as 123-456. The dash is decorative and hidden from screen readers.
+
+<ComponentPreview name="verification-code-grouped" hint="Paste 123456 into the first box. The digits fill all six boxes, on both sides of the separator." />
+
+</Examples>
 
 ## Installation
 
@@ -38,24 +54,14 @@ Set `length` on `VerificationCode` and render one `VerificationCodeInput` per ch
 
 `VerificationCodeSeparator` is optional.
 
-## Sizes
-
-`size` goes on `VerificationCode` and reaches every input. The heights are the same as Input and Button.
-
-<ComponentPreview name="verification-code-sizes" hint="Type a letter in any box. Nothing is entered, because the code takes digits only." />
-
-## Grouped
-
-Put a `VerificationCodeSeparator` between inputs to show a long code in shorter runs, such as 123-456. The dash is decorative and hidden from screen readers.
-
-<ComponentPreview name="verification-code-grouped" hint="Paste 123456 into the first box. The digits fill all six boxes, on both sides of the separator." />
-
 ## Guidelines
 
 - Say where the code was sent and how many characters it has, in the label or in a description.
 - Codes are digits by default. Pass `validationType="alphanumeric"` for codes with letters.
 - Pasting a whole code fills every box. Use `onValueComplete` to verify as soon as the last box is filled, or `autoSubmit` to submit the form.
 - An `aria-label` on the first input is ignored. Label the field with a `<label>` or a `FieldLabel`.
+
+<ApiSection>
 
 ## API
 
@@ -102,3 +108,5 @@ Every part accepts the props of the [Base UI OTP Field](https://base-ui.com/reac
 | `data-invalid`, `data-valid` | The root and every box inside a Field, after validation |
 
 `size` sets two variables on the root: `--verification-code-h` and `--verification-code-text`. Each box is 4px wider than it is tall.
+
+</ApiSection>

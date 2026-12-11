@@ -3,7 +3,23 @@ title: Drawer
 description: A panel that slides in from an edge of the screen, in three sizes, and closes with a swipe.
 ---
 
+<Examples>
+
 <ComponentPreview name="drawer-demo" hint="Open the drawer and press Tab several times. Focus moves through the fields and buttons and loops back without leaving the drawer." />
+
+## Sides
+
+`side` on `Drawer` sets the edge the drawer slides in from, and with it the direction of the swipe that dismisses it. `DrawerPopup` reads the side from the root, so it needs no prop of its own.
+
+<ComponentPreview name="drawer-sides" hint="Open Bottom and drag the drawer down. It follows the pointer, and closes if you let go once it has moved far enough." />
+
+## Sizes
+
+`size` on `DrawerPopup` sets the width of a left or right drawer: `sm` (20rem), `md` (24rem, the default) or `lg` (32rem). A top or bottom drawer is as tall as its content, and `size` is the tallest it can get. Neither is ever larger than the screen.
+
+<ComponentPreview name="drawer-sizes" hint="Open Large, then press the dimmed area beside it. The drawer closes and focus returns to the Large button." />
+
+</Examples>
 
 ## Installation
 
@@ -63,18 +79,6 @@ While the drawer is open, focus stays inside it and the page behind does not scr
 </Drawer>
 ```
 
-## Sides
-
-`side` on `Drawer` sets the edge the drawer slides in from, and with it the direction of the swipe that dismisses it. `DrawerPopup` reads the side from the root, so it needs no prop of its own.
-
-<ComponentPreview name="drawer-sides" hint="Open Bottom and drag the drawer down. It follows the pointer, and closes if you let go once it has moved far enough." />
-
-## Sizes
-
-`size` on `DrawerPopup` sets the width of a left or right drawer: `sm` (20rem), `md` (24rem, the default) or `lg` (32rem). A top or bottom drawer is as tall as its content, and `size` is the tallest it can get. Neither is ever larger than the screen.
-
-<ComponentPreview name="drawer-sizes" hint="Open Large, then press the dimmed area beside it. The drawer closes and focus returns to the Large button." />
-
 ## Header, body and footer
 
 `DrawerHeader` stacks the title and the description. `DrawerBody` is the part that scrolls when the content is taller than the drawer. `DrawerFooter` holds the actions and stays at the bottom edge. Text inside `DrawerBody` can be selected with a mouse; a drag anywhere else in the drawer is read as a swipe.
@@ -85,6 +89,8 @@ While the drawer is open, focus stays inside it and the page behind does not scr
 - Every drawer needs a `DrawerTitle`, and a visible `DrawerClose`: a swipe is not discoverable with a mouse or a keyboard.
 - Use `side="bottom"` on phones for short sets of actions, and `left` or `right` for navigation and filters.
 - To stop a click outside from closing a drawer that holds unsaved input, pass `disablePointerDismissal` to `Drawer`.
+
+<ApiSection>
 
 ## API
 
@@ -143,3 +149,5 @@ Each part accepts every prop of its [Base UI Drawer](https://base-ui.com/react/c
 | `data-open`, `data-closed` | The backdrop, the viewport and the popup |
 
 The popup's width (or greatest height) is the local variable `--drawer-size`, which `size` sets. Override it in `className` for a one-off size: `className="[--drawer-size:40rem]"`. The backdrop colour is the `--overlay` token.
+
+</ApiSection>

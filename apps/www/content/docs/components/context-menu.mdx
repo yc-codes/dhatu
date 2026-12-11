@@ -3,7 +3,17 @@ title: Context Menu
 description: A menu that opens at the pointer on right click or long press, with the same parts and intents as Menu.
 ---
 
+<Examples>
+
 <ComponentPreview name="context-menu-demo" hint="Right-click the appointment, or long-press it on a touch screen. The menu opens at the pointer; press Escape to close it without choosing." />
+
+## Checkbox and radio items
+
+`ContextMenuCheckboxItem` toggles a setting. `ContextMenuRadioItem`s in a `ContextMenuRadioGroup` pick one value from a set. Name each set with a `ContextMenuGroupLabel`.
+
+<ComponentPreview name="context-menu-options" hint="Right-click the schedule and choose Weekends. It gains a tick and the menu stays open, so you can switch Group by to Room as well." />
+
+</Examples>
 
 ## Installation
 
@@ -67,12 +77,6 @@ Groups are optional, so any item can also sit directly in `ContextMenuPopup`, ex
 
 `intent` on `ContextMenuItem` is the same as on `MenuItem`: `neutral` (the default) or `destructive`.
 
-## Checkbox and radio items
-
-`ContextMenuCheckboxItem` toggles a setting. `ContextMenuRadioItem`s in a `ContextMenuRadioGroup` pick one value from a set. Name each set with a `ContextMenuGroupLabel`.
-
-<ComponentPreview name="context-menu-options" hint="Right-click the schedule and choose Weekends. It gains a tick and the menu stays open, so you can switch Group by to Room as well." />
-
 ## Submenus
 
 Context Menu has no submenu parts of its own. Use `MenuSubmenu`, `MenuSubmenuTrigger` and `MenuPopup` from [Menu](/docs/components/menu) inside a `ContextMenuPopup`.
@@ -83,6 +87,8 @@ Context Menu has no submenu parts of its own. Use `MenuSubmenu`, `MenuSubmenuTri
 - Keep the trigger to one object: a row, a card, a file. Do not wrap a whole page.
 - Do not put a context menu on text the user may want to copy, because it replaces the browser's own menu.
 - Put the destructive action last, after a `ContextMenuSeparator`.
+
+<ApiSection>
 
 ## API
 
@@ -137,3 +143,5 @@ Context Menu has no submenu parts of its own. Use `MenuSubmenu`, `MenuSubmenuTri
 | `data-highlighted`, `data-checked`, `data-unchecked`, `data-disabled` | Items, as in Menu |
 
 The classes come from Menu, so a change to `menu.tsx` changes both. Items read the same `--menu-item`, `--menu-item-fg` and `--menu-item-ink` variables.
+
+</ApiSection>

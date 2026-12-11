@@ -3,7 +3,37 @@ title: Table
 description: A semantic table for reports and lists, with three sizes, three variants, a footer and a scroll container.
 ---
 
+<Examples>
+
 <ComponentPreview name="table-demo" />
+
+## Variants
+
+`variant` on `Table` sets how rows are told apart. `lines` draws a divider between rows, `striped` fills every second row, and `grid` draws a border around every cell.
+
+<ComponentPreview name="table-variants" />
+
+## Sizes
+
+`size` on `Table` sets the cell padding. The text size stays the same.
+
+<ComponentPreview name="table-sizes" />
+
+## Footer
+
+`TableFooter` renders a `tfoot` for totals. Use a `TableHead` with `scope="row"` for the label so the total is announced with it.
+
+<ComponentPreview name="table-total" />
+
+## Scrolling a wide table
+
+Wrap a table that can be wider than its column in `TableContainer`. It scrolls horizontally, and it is focusable so that keyboard users can scroll it with the arrow keys.
+
+<ComponentPreview name="table-scroll" hint="Tab to the table and press the Right arrow a few times. The region takes a focus ring and scrolls sideways towards the Balance column." />
+
+A focusable scroll area must have a name. `TableContainer` renders a `section` with `tabIndex={0}`, which is a `region` landmark once it is named, and its type requires `aria-label` or `aria-labelledby`. Describe the table's content ("Bookings arriving this week"), not the widget ("Table"). If the table has a caption, give the caption an `id` and point `aria-labelledby` at it.
+
+</Examples>
 
 ## Installation
 
@@ -62,38 +92,14 @@ The parts are the native table elements. Give every `TableHead` a `scope` (`col`
 
 `TableContainer`, `TableCaption` and `TableFooter` are optional.
 
-## Variants
-
-`variant` on `Table` sets how rows are told apart. `lines` draws a divider between rows, `striped` fills every second row, and `grid` draws a border around every cell.
-
-<ComponentPreview name="table-variants" />
-
-## Sizes
-
-`size` on `Table` sets the cell padding. The text size stays the same.
-
-<ComponentPreview name="table-sizes" />
-
-## Footer
-
-`TableFooter` renders a `tfoot` for totals. Use a `TableHead` with `scope="row"` for the label so the total is announced with it.
-
-<ComponentPreview name="table-total" />
-
-## Scrolling a wide table
-
-Wrap a table that can be wider than its column in `TableContainer`. It scrolls horizontally, and it is focusable so that keyboard users can scroll it with the arrow keys.
-
-<ComponentPreview name="table-scroll" hint="Tab to the table and press the Right arrow a few times. The region takes a focus ring and scrolls sideways towards the Balance column." />
-
-A focusable scroll area must have a name. `TableContainer` renders a `section` with `tabIndex={0}`, which is a `region` landmark once it is named, and its type requires `aria-label` or `aria-labelledby`. Describe the table's content ("Bookings arriving this week"), not the widget ("Table"). If the table has a caption, give the caption an `id` and point `aria-labelledby` at it.
-
 ## Guidelines
 
 - Add a `TableCaption`, or name the table with `aria-label`, so it can be found in a list of tables.
 - Align numbers to the end with `className="text-end"` on the header and the cells. Cells already use tabular figures.
 - Use `striped` for wide tables that are read across, and `grid` for dense data that is compared down columns. `lines` suits most lists.
 - Do not put a table in a `TableContainer` unless it can overflow: the container adds a tab stop.
+
+<ApiSection>
 
 ## API
 
@@ -132,3 +138,5 @@ A focusable scroll area must have a name. `TableContainer` renders a `section` w
 | `data-slot="table-head"`, `data-slot="table-cell"` | Each header cell and data cell |
 
 The cell padding comes from two local variables that `size` sets on the table, `--table-cell-px` and `--table-cell-py`. Override them in `className` for a one-off density: `className="[--table-cell-py:--spacing(1.5)]"`.
+
+</ApiSection>

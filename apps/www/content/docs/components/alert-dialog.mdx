@@ -3,7 +3,17 @@ title: Alert Dialog
 description: A modal dialog that must be answered before going on, used to confirm an action that cannot be undone.
 ---
 
+<Examples>
+
 <ComponentPreview name="alert-dialog-demo" hint="Press Cancel appointment, then click outside the dialog. It stays open: only Keep appointment, Cancel appointment or Escape closes it." />
+
+## Controlled
+
+Control the alert dialog with `open` and `onOpenChange` when it must stay open until the action finishes. Use a plain `Button` for the action, not `AlertDialogClose`, and close the dialog yourself.
+
+<ComponentPreview name="alert-dialog-controlled" hint="Press Refund invoice, then Refund ₹4,200. The button shows a spinner for a moment, then the dialog closes and focus returns to Refund invoice." />
+
+</Examples>
 
 ## Installation
 
@@ -76,12 +86,6 @@ The two look the same and share every part. They differ in how they can be close
 
 Use an alert dialog when dismissing the popup by accident would be a mistake, and every way out should be a labelled button. Use a dialog for everything else.
 
-## Controlled
-
-Control the alert dialog with `open` and `onOpenChange` when it must stay open until the action finishes. Use a plain `Button` for the action, not `AlertDialogClose`, and close the dialog yourself.
-
-<ComponentPreview name="alert-dialog-controlled" hint="Press Refund invoice, then Refund ₹4,200. The button shows a spinner for a moment, then the dialog closes and focus returns to Refund invoice." />
-
 ## Sizes
 
 `size` on `AlertDialogPopup` is the same scale as on `DialogPopup`: `sm`, `md` (the default), `lg`, `xl` and `full`. A confirmation is short, so `sm` usually fits best.
@@ -92,6 +96,8 @@ Control the alert dialog with `open` and `onOpenChange` when it must stay open u
 - Say in the description what will happen and whether it can be undone.
 - Label each button with what it does: "Keep appointment" and "Cancel appointment", not "No" and "Yes". Put the action last and give a destructive one `intent="destructive"`.
 - Do not use an alert dialog for a message that needs no decision. Use a [Toast](/docs/components/toast) or an [Alert](/docs/components/alert).
+
+<ApiSection>
 
 ## API
 
@@ -140,3 +146,5 @@ Each part accepts every prop of its [Base UI Alert Dialog](https://base-ui.com/r
 | `data-open`, `data-closed` | The backdrop and the popup |
 
 The classes come from Dialog, so a change to `dialog.tsx` changes both. The backdrop colour is the `--overlay` token.
+
+</ApiSection>

@@ -3,6 +3,7 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { type ComponentProps, isValidElement, type ReactNode } from 'react';
 import { ApiReference } from '@/components/api-reference';
+import { ApiSection } from '@/components/api-section';
 import { ComponentPreview } from '@/components/component-preview';
 import { AgentsClients } from '@/components/docs/agents-clients';
 import { AgentsReference } from '@/components/docs/agents-reference';
@@ -15,6 +16,7 @@ import {
   StateMatrix,
   StateRow,
 } from '@/components/docs/guideline-patterns';
+import { Examples } from '@/components/examples';
 import { InstallCommand } from '@/components/install-command';
 
 // Preserve the original fenced commands in the Markdown served to agents, while
@@ -34,13 +36,25 @@ function DocsCodeBlock(props: ComponentProps<'pre'> & { 'data-language'?: string
   return <defaultMdxComponents.pre {...props} title={props.title ?? props['data-language']} />;
 }
 
+// A wide table scrolls inside a region that keyboard users can reach.
+function DocsTable(props: ComponentProps<'table'>) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable so that it can be scrolled with the keyboard.
+    <div className="shell-table not-prose" tabIndex={0}>
+      <table {...props} />
+    </div>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     AgentsClients,
     AgentsReference,
     ApiReference,
+    ApiSection,
     ComponentPreview,
+    Examples,
     ScreenAnatomy,
     SpacingSpecimen,
     TokenSwatches,
@@ -52,6 +66,7 @@ export function getMDXComponents(components?: MDXComponents) {
     StateMatrix,
     StateRow,
     pre: DocsCodeBlock,
+    table: DocsTable,
     Tab,
     Tabs,
     ...components,

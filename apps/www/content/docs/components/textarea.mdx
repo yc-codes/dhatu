@@ -3,7 +3,23 @@ title: Textarea
 description: A multi-line text field that grows with its content, in three sizes that match Input.
 ---
 
+<Examples>
+
 <ComponentPreview name="textarea-demo" hint="Type a few lines, pressing Enter between them. The field grows with the text." />
+
+## Sizes
+
+`size` sets the padding, the text size and the starting height. The padding and text follow [Input](/docs/components/input), so a textarea and an input of the same size look alike in one form.
+
+<ComponentPreview name="textarea-sizes" />
+
+## In a field
+
+Inside a [Field](/docs/components/field), the textarea is linked to the label, the description and the error message, the same as an Input.
+
+<ComponentPreview name="textarea-field" hint="Select the Bio label and focus moves to the field. Keep adding lines until it stops growing and starts to scroll." />
+
+</Examples>
 
 ## Installation
 
@@ -19,29 +35,19 @@ import { Textarea } from '@/components/ui/textarea';
 <Textarea placeholder="Add a note" aria-label="Note" />
 ```
 
-## Sizes
-
-`size` sets the padding, the text size and the starting height. The padding and text follow [Input](/docs/components/input), so a textarea and an input of the same size look alike in one form.
-
-<ComponentPreview name="textarea-sizes" />
-
 ## Height
 
 At the default size the textarea starts at three lines. It grows as the user types. Cap it with a `max-h-*` class, after which it scrolls. For a fixed height, add `field-sizing-fixed` and a height class.
 
 In browsers without `field-sizing` support the textarea keeps its starting height and scrolls.
 
-## In a field
-
-Inside a [Field](/docs/components/field), the textarea is linked to the label, the description and the error message, the same as an Input.
-
-<ComponentPreview name="textarea-field" hint="Select the Bio label and focus moves to the field. Keep adding lines until it stops growing and starts to scroll." />
-
 ## Guidelines
 
 - Use a textarea for text that may run past one line: notes, messages, descriptions. For a single line, use an [Input](/docs/components/input).
 - Every textarea needs a label. Wrap it in a Field with a `FieldLabel`, or pass `aria-label`.
 - Cap the height with a `max-h-*` class when the textarea sits in a dialog or a card, so a long entry scrolls instead of pushing the buttons away.
+
+<ApiSection>
 
 ## API
 
@@ -66,3 +72,5 @@ Inside a [Field](/docs/components/field), the textarea is linked to the label, t
 | `data-disabled` | The textarea while disabled |
 | `data-invalid`, `data-valid` | The textarea inside a Field, after validation |
 | `data-dirty`, `data-touched`, `data-filled`, `data-focused` | The textarea inside a Field |
+
+</ApiSection>

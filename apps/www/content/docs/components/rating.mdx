@@ -3,7 +3,17 @@ title: Rating
 description: A row of stars for picking one score, in three sizes, built on Radio Group.
 ---
 
+<Examples>
+
 <ComponentPreview name="rating-demo" hint="Press the fifth star, Excellent. All five stars fill." />
+
+## Sizes
+
+`size` sets the side of each option and the star inside it. The option heights are the same as Input and Button.
+
+<ComponentPreview name="rating-sizes" hint="Focus a row and press the Left arrow. The score drops from Good to Fair and two stars stay filled." />
+
+</Examples>
 
 ## Installation
 
@@ -25,18 +35,14 @@ import { Rating } from '@/components/ui/rating';
 
 `labels` gives each star its accessible name, lowest score first, and the number of labels is the number of stars. The value is the position of the chosen star, starting at 1. The chosen star is filled.
 
-## Sizes
-
-`size` sets the side of each option and the star inside it. The option heights are the same as Input and Button.
-
-<ComponentPreview name="rating-sizes" hint="Focus a row and press the Left arrow. The score drops from Good to Fair and two stars stay filled." />
-
 ## Guidelines
 
 - Name the group with `aria-label` or `aria-labelledby`: "Visit experience", not "Rating".
 - Write labels that describe the score ("Poor" to "Excellent"). A screen reader reads the label, not the star.
 - Each star is a radio, so the arrow keys move between scores and one score is selected at a time.
 - To show a score that cannot be changed, pass `readOnly`.
+
+<ApiSection>
 
 ## API
 
@@ -68,3 +74,5 @@ import { Rating } from '@/components/ui/rating';
 | `data-disabled` | The group and its options while disabled |
 
 `size` sets two variables on the group: `--rating-size` for the option and `--rating-star` for the star.
+
+</ApiSection>

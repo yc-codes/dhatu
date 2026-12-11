@@ -4,6 +4,7 @@ import { readExampleSource } from '@/lib/examples';
 import { cn } from '@/lib/utils';
 import { type ExampleName, examples } from '@/registry/dhatu/examples';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
+
 export async function ComponentPreview({
   name,
   className,
@@ -25,7 +26,10 @@ export async function ComponentPreview({
         <ServerCodeBlock
           lang="tsx"
           code={code}
-          codeblock={{ allowCopy: false, title: `${name}.tsx`, className: 'm-0 rounded-t-none border-0 shadow-none' }}
+          codeblock={{
+            allowCopy: false,
+            className: 'm-0 rounded-(--shell-radius-inner) border-0 bg-background shadow-none',
+          }}
         />
       }
     >

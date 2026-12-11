@@ -3,7 +3,29 @@ title: Toolbar
 description: Groups related actions in one tab stop with arrow-key navigation, in two variants and three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="toolbar-demo" hint="Tab to Send and press the Right arrow three times. Focus reaches the disabled Print invoice button, which can be focused but not pressed." />
+
+## Variants
+
+`variant` on `Toolbar` sets the frame. `outline` is a bordered bar. `ghost` has no border and no padding, for a toolbar that sits inside a header or a card that already frames it.
+
+<ComponentPreview name="toolbar-variants" hint="Focus Flag message and press the Right arrow. Focus wraps round to Reply." />
+
+## Sizes
+
+`size` on `Toolbar` sets the height, padding and text size of every button and link. The heights match Button and Input.
+
+<ComponentPreview name="toolbar-sizes" hint="Tab to New appointment, then press Tab again. Focus leaves for the next toolbar, because a toolbar is one Tab stop and the arrow keys move inside it." />
+
+## Toggles
+
+A button with `aria-pressed="true"` holds the accent fill. Set `aria-pressed` yourself, as below, or render a Base UI `Toggle` through the button with `render={<Toggle />}`, which sets it for you.
+
+<ComponentPreview name="toolbar-toggle" hint="Press Italic. It takes the pressed fill alongside Bold, and pressing it again releases it." />
+
+</Examples>
 
 ## Installation
 
@@ -48,24 +70,6 @@ Use `ToolbarButton` for actions and `ToolbarLink` for destinations. A button is 
 
 `ToolbarGroup` wraps related items so they can be named together with `aria-label` and disabled together with `disabled`. Put a `ToolbarSeparator` between groups.
 
-## Variants
-
-`variant` on `Toolbar` sets the frame. `outline` is a bordered bar. `ghost` has no border and no padding, for a toolbar that sits inside a header or a card that already frames it.
-
-<ComponentPreview name="toolbar-variants" hint="Focus Flag message and press the Right arrow. Focus wraps round to Reply." />
-
-## Sizes
-
-`size` on `Toolbar` sets the height, padding and text size of every button and link. The heights match Button and Input.
-
-<ComponentPreview name="toolbar-sizes" hint="Tab to New appointment, then press Tab again. Focus leaves for the next toolbar, because a toolbar is one Tab stop and the arrow keys move inside it." />
-
-## Toggles
-
-A button with `aria-pressed="true"` holds the accent fill. Set `aria-pressed` yourself, as below, or render a Base UI `Toggle` through the button with `render={<Toggle />}`, which sets it for you.
-
-<ComponentPreview name="toolbar-toggle" hint="Press Italic. It takes the pressed fill alongside Bold, and pressing it again releases it." />
-
 ## Menus and tooltips
 
 To open a popup from the toolbar, pass its trigger to the button's `render` prop. The button keeps the accent fill while the popup is open.
@@ -94,6 +98,8 @@ A tooltip goes the other way round: pass the toolbar button to the tooltip trigg
 - A disabled toolbar button stays focusable, so keyboard users can still find it. Explain why it is disabled in a tooltip.
 - Do not put more than one text input in a horizontal toolbar, and put it last: the arrow keys also move the text cursor.
 - Keep labels short, and prefer a label with an icon over an icon alone for actions that are not universal.
+
+<ApiSection>
 
 ## API
 
@@ -137,3 +143,5 @@ Notable Base UI props:
 | `data-popup-open` | A button whose popup is open |
 
 The item height and padding come from two local variables that `size` sets on the root, `--toolbar-item-h` and `--toolbar-item-px`.
+
+</ApiSection>

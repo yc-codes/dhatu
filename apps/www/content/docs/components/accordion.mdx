@@ -3,7 +3,23 @@ title: Accordion
 description: Collapsible sections with keyboard-operable headings, in three variants and three sizes.
 ---
 
+<Examples>
+
 <ComponentPreview name="accordion-demo" hint="Press the question Can patients cancel online? Its panel opens and the reminders panel closes: only one item is open at a time." />
+
+## Variants
+
+`variant` on `Accordion` sets where the borders go. `outline` is one box with dividers, `separated` gives each item its own box, and `ghost` keeps only the dividers.
+
+<ComponentPreview name="accordion-variants" hint="Press an open trigger, such as Outline: plan and seats. Its panel closes, leaving every item in that accordion shut." />
+
+## Sizes
+
+`size` on `Accordion` sets the trigger padding and the text size of the triggers and panels.
+
+<ComponentPreview name="accordion-sizes" hint="Tab to Parking and press Enter or Space. The panel opens and focus stays on the trigger. Tab, not the arrow keys, moves between triggers." />
+
+</Examples>
 
 ## Installation
 
@@ -49,24 +65,14 @@ Nest each `AccordionTrigger` inside an `AccordionHeader`. The trigger draws a ch
 </Accordion>
 ```
 
-## Variants
-
-`variant` on `Accordion` sets where the borders go. `outline` is one box with dividers, `separated` gives each item its own box, and `ghost` keeps only the dividers.
-
-<ComponentPreview name="accordion-variants" hint="Press an open trigger, such as Outline: plan and seats. Its panel closes, leaving every item in that accordion shut." />
-
-## Sizes
-
-`size` on `Accordion` sets the trigger padding and the text size of the triggers and panels.
-
-<ComponentPreview name="accordion-sizes" hint="Tab to Parking and press Enter or Space. The panel opens and focus stays on the trigger. Tab, not the arrow keys, moves between triggers." />
-
 ## Guidelines
 
 - Write each trigger so it makes sense alone. A question or a noun phrase works; "More" does not.
 - `AccordionHeader` renders an `h3`. Change the level to fit the page outline with `render`, for example `<AccordionHeader render={<h2 />}>`.
 - Use `ghost` inside a card or a dialog that already has a border, and `separated` when items are unrelated enough to read as individual cards.
 - Do not hide content that most people need. An accordion suits reference material, not the main path through a page.
+
+<ApiSection>
 
 ## API
 
@@ -109,3 +115,5 @@ Notable Base UI props:
 | `data-disabled` | A disabled item and its parts |
 
 The vertical padding of triggers and panels comes from one local variable, `--accordion-py`, which `size` sets on the root. The chevron turns with a 150ms transition, which is removed when the user asks for reduced motion.
+
+</ApiSection>

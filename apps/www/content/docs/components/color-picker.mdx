@@ -3,7 +3,23 @@ title: Color Picker
 description: A colour swatch paired with a synced hex input and optional preset swatches, in three sizes matching Input.
 ---
 
+<Examples>
+
 <ComponentPreview name="color-picker-demo" hint="Select the hex value and type 059669. The swatch turns green once the sixth digit is in, with or without the hash." />
+
+## Presets
+
+Pass an array of hex strings to `presets` to show quick-pick swatches below the input.
+
+<ComponentPreview name="color-picker-presets" hint="Press the green swatch, the third one. The hex value changes to #059669 and that swatch gains a ring." />
+
+## Sizes
+
+The heights match Input and Button, so the picker lines up with the controls beside it.
+
+<ComponentPreview name="color-picker-sizes" hint="Delete one character from a hex value and press Tab. The field goes back to the last valid colour." />
+
+</Examples>
 
 ## Installation
 
@@ -22,23 +38,13 @@ import { ColorPicker } from '@/components/ui/color-picker';
 
 `ColorPicker` combines a native `<input type="color">` swatch with an editable six-digit hex text input (`showValue` defaults to `true`). Control it with `value` and `onChange` or `onValueChange`.
 
-## Presets
-
-Pass an array of hex strings to `presets` to show quick-pick swatches below the input.
-
-<ComponentPreview name="color-picker-presets" hint="Press the green swatch, the third one. The hex value changes to #059669 and that swatch gains a ring." />
-
-## Sizes
-
-The heights match Input and Button, so the picker lines up with the controls beside it.
-
-<ComponentPreview name="color-picker-sizes" hint="Delete one character from a hex value and press Tab. The field goes back to the last valid colour." />
-
 ## Guidelines
 
 - Give the picker a label. A colour alone says nothing to a screen reader.
 - Pass `showValue={false}` when you only want the compact colour swatch beside another control.
 - Use `presets` when users typically choose from a curated set of brand or category colours.
+
+<ApiSection>
 
 ## API
 
@@ -71,3 +77,5 @@ The heights match Input and Button, so the picker lines up with the controls bes
 | `data-slot="color-picker-hex"` | The editable hex input |
 | `data-slot="color-picker-presets"` | The preset swatch row |
 | `data-slot="color-picker-preset"` | Each preset swatch button (`data-selected` when active) |
+
+</ApiSection>

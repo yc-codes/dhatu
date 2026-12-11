@@ -3,23 +3,9 @@ title: Input
 description: A single-line text field in three sizes that match Button.
 ---
 
+<Examples>
+
 <ComponentPreview name="input-demo" />
-
-## Installation
-
-```bash
-bunx shadcn@latest add @dhatu/input
-```
-
-## Usage
-
-```tsx
-import { Input } from '@/components/ui/input';
-
-<Input type="email" placeholder="you@company.com" aria-label="Email" />
-```
-
-An input needs a label. Wrap it in a [Field](/docs/components/field) with a `FieldLabel`, or pass `aria-label` when there is no visible label.
 
 ## Sizes
 
@@ -38,6 +24,24 @@ Pass `disabled` or `readOnly` as on a native input. Mark an error with `aria-inv
 ## With a button
 
 <ComponentPreview name="input-button" hint="Press Subscribe with the input empty. The browser blocks the submit and points at the required email input." />
+
+</Examples>
+
+## Installation
+
+```bash
+bunx shadcn@latest add @dhatu/input
+```
+
+## Usage
+
+```tsx
+import { Input } from '@/components/ui/input';
+
+<Input type="email" placeholder="you@company.com" aria-label="Email" />
+```
+
+An input needs a label. Wrap it in a [Field](/docs/components/field) with a `FieldLabel`, or pass `aria-label` when there is no visible label.
 
 ## Appointment times and contact details
 
@@ -60,6 +64,8 @@ The native time picker uses the visitor's local clock format and submits a 24-ho
 - Use a placeholder for an example of the format, never in place of a label.
 - Set the right `type` and `autoComplete` so phones show the right keyboard and browsers can fill the field.
 - Text is 16px on touch devices at every size, because iOS zooms the page when a smaller field is focused.
+
+<ApiSection>
 
 ## API
 
@@ -84,3 +90,5 @@ The native time picker uses the visitor's local clock format and submits a 24-ho
 | `data-disabled` | The input while disabled |
 | `data-invalid`, `data-valid` | The input inside a Field, after validation |
 | `data-dirty`, `data-touched`, `data-filled`, `data-focused` | The input inside a Field |
+
+</ApiSection>
