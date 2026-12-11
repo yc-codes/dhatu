@@ -64,7 +64,7 @@ export function BookingDetail({ id }: { id: string }) {
         </EmptyStateIcon>
         <EmptyStateTitle>Booking unavailable</EmptyStateTitle>
         <EmptyStateDescription>
-          No booking has the reference “{id}”. It may have been removed, or the link may be mistyped.
+          {id && `No booking has the reference “${id}”. `}It may have been removed, or the link may be mistyped.
         </EmptyStateDescription>
         <EmptyStateActions>
           <Link href="/workspace/bookings" className={buttonVariants({ size: 'sm' })}>

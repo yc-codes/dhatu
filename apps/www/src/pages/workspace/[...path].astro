@@ -2,7 +2,6 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import type { WorkspaceScreen } from '@/components/workspace/workspace-page';
 import Workspace from '@/layouts/Workspace.astro';
-import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-demo';
 
 export const prerender = true;
 
@@ -19,16 +18,7 @@ export const getStaticPaths = (() => {
     { path: 'settings', screen: 'settings', title: 'Workspace settings' },
     { path: 'team', screen: 'team', title: 'Team' },
   ];
-  return [
-    ...screens.map(({ path, screen, title }) => ({
-      params: { path },
-      props: { screen, title, bookingId: undefined as string | undefined },
-    })),
-    ...studioSchedule.map((booking) => ({
-      params: { path: `bookings/${booking.id}` },
-      props: { screen: 'booking' as WorkspaceScreen, title: 'Booking details', bookingId: booking.id },
-    })),
-  ];
+  return screens.map(({ path, screen, title }) => ({ params: { path }, props: { screen, title } }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;

@@ -1,8 +1,11 @@
 ---
 import Workspace from '@/layouts/Workspace.astro';
 
-// Known demo bookings have static pages. Other IDs use the same detail view on demand.
-export const prerender = false;
+import { studioSchedule } from '@/registry/dhatu/examples/bookings-workspace-demo';
+
+export function getStaticPaths() {
+  return studioSchedule.map(({ id }) => ({ params: { id } }));
+}
 ---
 
 <Workspace screen="booking" title="Booking details" bookingId={Astro.params.id} />

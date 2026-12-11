@@ -13,7 +13,7 @@ import {
   type SharedProps,
 } from 'fumadocs-ui/components/dialog/search';
 
-/** Sends each query to the on-demand route `src/pages/api/search.ts`. */
+/** Sends each query to the Pages search function. */
 export default function DefaultSearchDialog(props: SharedProps) {
   const search = useFetchSearch();
 

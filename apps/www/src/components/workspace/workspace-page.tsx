@@ -85,16 +85,20 @@ export function WorkspacePage({
   bookingId,
   ...props
 }: ProviderProps & { palettes: Palette[]; screen: WorkspaceScreen; bookingId?: string }) {
+  const path = useSyncExternalStore(
+    subscribeToNavigation,
+    () => window.location.pathname,
+    () => props.pathname,
+  );
+  const detailId = bookingId ?? path.match(/^\/workspace\/bookings\/([^/]+)\/?$/)?.[1] ?? '';
   const bookings = screen === 'bookings' || screen === 'booking';
   return (
-    <Provider {...props}>
+    <Provider {...props} pathname={path}>
       <SitePalette palettes={palettes}>
         <HomeLayout {...baseOptions()}>
           <StudioShell>
             {bookings ? (
-              <BookingPages>
-                {screen === 'booking' && bookingId && <BookingDetail key={bookingId} id={bookingId} />}
-              </BookingPages>
+              <BookingPages>{screen === 'booking' && <BookingDetail key={detailId} id={detailId} />}</BookingPages>
             ) : (
               <Screen screen={screen} />
             )}

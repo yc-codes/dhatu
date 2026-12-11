@@ -31,3 +31,6 @@ next-env.d.ts
 # astro
 .astro/
 dist/
+
+# Local Cloudflare Pages runtime
+.wrangler/

@@ -1,15 +1,14 @@
 import { satteri } from '@astrojs/markdown-satteri';
-import vercel from '@astrojs/vercel';
 import fumadocs from '@fumadocs/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
-import { markdownNegotiation } from './integrations/markdown-negotiation';
+import { cloudflarePages } from './integrations/pages';
 
 export default defineConfig({
   site: 'https://dhatu-ten.vercel.app',
+  build: { format: 'file' },
+  trailingSlash: 'never',
   server: { port: 3000 },
-  // Pages stay prerendered; only routes with `prerender = false` (`/api/search`) run as a Vercel function.
-  adapter: vercel(),
   // Keep straight quotes, dashes and dots as written in the MDX source.
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   fonts: [
@@ -57,7 +56,7 @@ export default defineConfig({
   ],
   integrations: [
     fumadocs({ components: './src/components/mdx.tsx', includeProcessedMarkdown: true }),
-    markdownNegotiation(),
+    cloudflarePages(),
   ],
   vite: {
     plugins: [tailwindcss()],

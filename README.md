@@ -31,6 +31,12 @@ bun run contrast     # light and dark palette contrast
 bun test             # registry, presets and interactive regression tests
 ```
 
+## Cloudflare Pages
+
+Connect the GitHub repository with production branch `main`. Build from the repository root with `bun run build` and publish `apps/www/dist`. Set `BUN_VERSION` to `1.4.4`. The build includes the Pages function for search, Markdown negotiation and booking links.
+
+To serve the production build locally, run `bun run --cwd apps/www start`.
+
 ## Layout
 
 ```
