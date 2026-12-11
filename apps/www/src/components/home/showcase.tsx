@@ -19,9 +19,6 @@ export function HomeShowcase() {
         className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:py-24"
       >
         <header className="grid min-w-0 justify-items-start gap-6">
-          <span lang="sa" className="font-serif text-3xl text-primary">
-            धातु
-          </span>
           <h1
             id="hero-title"
             className="max-w-[13ch] text-balance text-[clamp(3rem,5.6vw,5.25rem)] leading-none tracking-tight"
