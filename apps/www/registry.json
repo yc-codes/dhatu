@@ -2098,6 +2098,820 @@
         }
       ],
       "docs": "Suggest completions while allowing free text. Pass the suggestions to the root and render the filtered list. Full reference: https://dhatu-9y2.pages.dev/docs/components/autocomplete.md"
+    },
+    {
+      "name": "print-art",
+      "type": "registry:lib",
+      "title": "Print artwork",
+      "description": "Vector landscapes and geometric prints for the print gallery.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/dhatu/lib/print-art.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Use artwork with a form, layer count, palette label and theme colours to generate an SVG."
+    },
+    {
+      "name": "revenue-card",
+      "type": "registry:block",
+      "title": "Revenue",
+      "description": "Track revenue across three periods with a sparkline and percentage change.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/badge", "@dhatu/card", "@dhatu/toggle-group"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/revenue-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import RevenueCard as the default export from @/components/revenue-card. Preview: https://dhatu-9y2.pages.dev/workspace?design=revenue-card"
+    },
+    {
+      "name": "print-gallery",
+      "type": "registry:block",
+      "title": "Print gallery",
+      "description": "Browse, favourite and download four themed SVG art prints.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/print-art", "@dhatu/button", "@dhatu/card"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/print-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import PrintGallery as the default export from @/components/print-gallery. Preview: https://dhatu-9y2.pages.dev/workspace?design=print-gallery"
+    },
+    {
+      "name": "launch-checklist",
+      "type": "registry:block",
+      "title": "Launch checklist",
+      "description": "Check off launch tasks and track progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/badge",
+        "@dhatu/card",
+        "@dhatu/checkbox",
+        "@dhatu/progress"
+      ],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/launch-checklist.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import LaunchChecklist as the default export from @/components/launch-checklist. Preview: https://dhatu-9y2.pages.dev/workspace?design=launch-checklist"
+    },
+    {
+      "name": "review-scheduler",
+      "type": "registry:block",
+      "title": "Design review",
+      "description": "Pick a calendar date and a start time for a 30-minute meeting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/badge",
+        "@dhatu/calendar",
+        "@dhatu/card",
+        "@dhatu/toggle-group"
+      ],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/review-scheduler.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ReviewScheduler as the default export from @/components/review-scheduler. Preview: https://dhatu-9y2.pages.dev/workspace?design=review-scheduler"
+    },
+    {
+      "name": "team-directory",
+      "type": "registry:block",
+      "title": "Team directory",
+      "description": "Search teammates by name and see their roles.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/avatar", "@dhatu/card", "@dhatu/input"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/team-directory.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import TeamDirectory as the default export from @/components/team-directory. Preview: https://dhatu-9y2.pages.dev/workspace?design=team-directory"
+    },
+    {
+      "name": "notification-settings",
+      "type": "registry:block",
+      "title": "Notifications",
+      "description": "Choose which project updates to receive.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/card", "@dhatu/switch"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/notification-settings.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import NotificationSettings as the default export from @/components/notification-settings. Preview: https://dhatu-9y2.pages.dev/workspace?design=notification-settings"
+    },
+    {
+      "name": "event-ticket",
+      "type": "registry:block",
+      "title": "Event ticket",
+      "description": "RSVP to a studio event and change your response.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/button", "@dhatu/card"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/event-ticket.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import EventTicket as the default export from @/components/event-ticket. Preview: https://dhatu-9y2.pages.dev/workspace?design=event-ticket"
+    },
+    {
+      "name": "plan-calculator",
+      "type": "registry:block",
+      "title": "Team plan",
+      "description": "Compare monthly and annual pricing as you change the seat count.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/badge",
+        "@dhatu/card",
+        "@dhatu/number-field",
+        "@dhatu/switch"
+      ],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/plan-calculator.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import PlanCalculator as the default export from @/components/plan-calculator. Preview: https://dhatu-9y2.pages.dev/workspace?design=plan-calculator"
+    },
+    {
+      "name": "visit-rating",
+      "type": "registry:block",
+      "title": "Visit rating",
+      "description": "Submit a star rating and edit it afterwards.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/badge", "@dhatu/button", "@dhatu/card", "@dhatu/rating"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/visit-rating.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import VisitRating as the default export from @/components/visit-rating. Preview: https://dhatu-9y2.pages.dev/workspace?design=visit-rating"
+    },
+    {
+      "name": "type-specimen",
+      "type": "registry:block",
+      "title": "Type specimen",
+      "description": "Preview the current typeface at adjustable sizes.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/card", "@dhatu/slider"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/type-specimen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import TypeSpecimen as the default export from @/components/type-specimen. Preview: https://dhatu-9y2.pages.dev/workspace?design=type-specimen"
+    },
+    {
+      "name": "storage-card",
+      "type": "registry:block",
+      "title": "Cloud storage",
+      "description": "Check usage, clear the trash and undo the change.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/button", "@dhatu/card", "@dhatu/progress"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/storage-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import StorageCard as the default export from @/components/storage-card. Preview: https://dhatu-9y2.pages.dev/workspace?design=storage-card"
+    },
+    {
+      "name": "project-notes",
+      "type": "registry:block",
+      "title": "Project notes",
+      "description": "Draft and add comments to a project.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/avatar",
+        "@dhatu/button",
+        "@dhatu/card",
+        "@dhatu/textarea"
+      ],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/blocks/project-notes.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ProjectNotes as the default export from @/components/project-notes. Preview: https://dhatu-9y2.pages.dev/workspace?design=project-notes"
+    },
+    {
+      "name": "chart-pie-donut",
+      "type": "registry:block",
+      "title": "Visits by channel",
+      "description": "A donut chart with a total and a breakdown by visit type.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-pie-donut.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartPieDonut as the default export from @/components/chart-pie-donut. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-pie-donut"
+    },
+    {
+      "name": "verification-code-demo",
+      "type": "registry:block",
+      "title": "Account security",
+      "description": "Enter a four-digit verification code.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/verification-code"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/verification-code-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import VerificationCodeDemo as the default export from @/components/verification-code-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=verification-code-demo"
+    },
+    {
+      "name": "chip-demo",
+      "type": "registry:block",
+      "title": "Appointment filters",
+      "description": "Remove active filter chips or restore the original set.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/button", "@dhatu/chip"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chip-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChipDemo as the default export from @/components/chip-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=chip-demo"
+    },
+    {
+      "name": "accordion-demo",
+      "type": "registry:block",
+      "title": "Common questions",
+      "description": "An accordion for frequently asked questions about visits and payments.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/accordion"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/accordion-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import AccordionDemo as the default export from @/components/accordion-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=accordion-demo"
+    },
+    {
+      "name": "chart-bar",
+      "type": "registry:block",
+      "title": "Print orders",
+      "description": "A monthly bar chart highlighting the busiest month.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartBar as the default export from @/components/chart-bar. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-bar"
+    },
+    {
+      "name": "signature-pad-demo",
+      "type": "registry:block",
+      "title": "Sign a document",
+      "description": "Capture a handwritten signature.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/signature-pad"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/signature-pad-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import SignaturePadDemo as the default export from @/components/signature-pad-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=signature-pad-demo"
+    },
+    {
+      "name": "menu-demo",
+      "type": "registry:block",
+      "title": "Booking actions",
+      "description": "A menu of actions for an appointment.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/button", "@dhatu/menu"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import MenuDemo as the default export from @/components/menu-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=menu-demo"
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:block",
+      "title": "Find a service",
+      "description": "Search and select a service from a combobox.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/combobox"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/combobox-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ComboboxDemo as the default export from @/components/combobox-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=combobox-demo"
+    },
+    {
+      "name": "tabs-demo",
+      "type": "registry:block",
+      "title": "Reservation",
+      "description": "Switch between details, payments and booking history.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/tabs"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/tabs-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import TabsDemo as the default export from @/components/tabs-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=tabs-demo"
+    },
+    {
+      "name": "chart-area",
+      "type": "registry:block",
+      "title": "Studio visits",
+      "description": "An area chart of monthly foot traffic.",
+      "dependencies": ["@tanstack/charts@^1.5", "d3-shape", "@types/d3-shape"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-area.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartArea as the default export from @/components/chart-area. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-area"
+    },
+    {
+      "name": "file-picker-demo",
+      "type": "registry:block",
+      "title": "Attach documents",
+      "description": "Pick multiple PDF and text files.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/file-picker"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/file-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import FilePickerDemo as the default export from @/components/file-picker-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=file-picker-demo"
+    },
+    {
+      "name": "toggle-group-demo",
+      "type": "registry:block",
+      "title": "Availability",
+      "description": "Toggle the weekdays available for bookings.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/toggle-group"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/toggle-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ToggleGroupDemo as the default export from @/components/toggle-group-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=toggle-group-demo"
+    },
+    {
+      "name": "chart-radial-gauge",
+      "type": "registry:block",
+      "title": "Slots filled",
+      "description": "A radial gauge for weekly booking capacity.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-radial-gauge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartRadialGauge as the default export from @/components/chart-radial-gauge. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-radial-gauge"
+    },
+    {
+      "name": "lightbox-demo",
+      "type": "registry:block",
+      "title": "Image gallery",
+      "description": "Browse documentation covers in a lightbox.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/button", "@dhatu/lightbox"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/lightbox-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import LightboxDemo as the default export from @/components/lightbox-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=lightbox-demo"
+    },
+    {
+      "name": "radio-group-demo",
+      "type": "registry:block",
+      "title": "Reminder channel",
+      "description": "Choose how to receive reminders.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/radio-group"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/radio-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import RadioGroupDemo as the default export from @/components/radio-group-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=radio-group-demo"
+    },
+    {
+      "name": "preview-card-demo",
+      "type": "registry:block",
+      "title": "Link preview",
+      "description": "Preview a theming guide before following its link.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/preview-card"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/preview-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import PreviewCardDemo as the default export from @/components/preview-card-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=preview-card-demo"
+    },
+    {
+      "name": "chart-radar",
+      "type": "registry:block",
+      "title": "Patient feedback",
+      "description": "A radar chart comparing patient satisfaction scores.",
+      "dependencies": ["@tanstack/charts@^1.5", "d3-shape", "@types/d3-shape"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-radar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartRadar as the default export from @/components/chart-radar. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-radar"
+    },
+    {
+      "name": "calendar-date-picker",
+      "type": "registry:block",
+      "title": "Date of birth",
+      "description": "A date picker with month and year dropdowns.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/calendar", "@dhatu/input", "@dhatu/label", "@dhatu/popover"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/calendar-date-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import CalendarDatePicker as the default export from @/components/calendar-date-picker. Preview: https://dhatu-9y2.pages.dev/workspace?design=calendar-date-picker"
+    },
+    {
+      "name": "disclosure-demo",
+      "type": "registry:block",
+      "title": "Import appointments",
+      "description": "Expand a summary to review CSV requirements.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/disclosure"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/disclosure-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import DisclosureDemo as the default export from @/components/disclosure-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=disclosure-demo"
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:block",
+      "title": "Share a booking",
+      "description": "A share dialog with cancel and copy actions.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/button", "@dhatu/dialog"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/dialog-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import DialogDemo as the default export from @/components/dialog-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=dialog-demo"
+    },
+    {
+      "name": "chart-bar-negative",
+      "type": "registry:block",
+      "title": "Net new patients",
+      "description": "A bar chart with positive and negative monthly balances.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-bar-negative.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartBarNegative as the default export from @/components/chart-bar-negative. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-bar-negative"
+    },
+    {
+      "name": "checkbox-group-demo",
+      "type": "registry:block",
+      "title": "Delivery methods",
+      "description": "Select email, SMS or both.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/checkbox", "@dhatu/checkbox-group"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/checkbox-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import CheckboxGroupDemo as the default export from @/components/checkbox-group-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=checkbox-group-demo"
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:block",
+      "title": "Cancellation policy",
+      "description": "A popover with the cancellation window.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/button", "@dhatu/popover"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/popover-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import PopoverDemo as the default export from @/components/popover-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=popover-demo"
+    },
+    {
+      "name": "autocomplete-demo",
+      "type": "registry:block",
+      "title": "Find a city",
+      "description": "Search city suggestions or enter a new value.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/autocomplete"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/autocomplete-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import AutocompleteDemo as the default export from @/components/autocomplete-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=autocomplete-demo"
+    },
+    {
+      "name": "chart-line-multiple",
+      "type": "registry:block",
+      "title": "Visit trends",
+      "description": "A line chart tracking clinic and video visits over time.",
+      "dependencies": ["@tanstack/charts@^1.5", "d3-shape", "@types/d3-shape"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-line-multiple.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartLineMultiple as the default export from @/components/chart-line-multiple. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-line-multiple"
+    },
+    {
+      "name": "drawer-demo",
+      "type": "registry:block",
+      "title": "Find appointments",
+      "description": "A drawer with clinician, date and availability filters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@dhatu/foundations",
+        "@dhatu/button",
+        "@dhatu/checkbox",
+        "@dhatu/drawer",
+        "@dhatu/field",
+        "@dhatu/input"
+      ],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/drawer-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import DrawerDemo as the default export from @/components/drawer-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=drawer-demo"
+    },
+    {
+      "name": "combobox-multiple",
+      "type": "registry:block",
+      "title": "Attendees",
+      "description": "Select multiple people and remove them by name.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/combobox"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/combobox-multiple.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ComboboxMultiple as the default export from @/components/combobox-multiple. Preview: https://dhatu-9y2.pages.dev/workspace?design=combobox-multiple"
+    },
+    {
+      "name": "alert-icon",
+      "type": "registry:block",
+      "title": "Status messages",
+      "description": "Show an import result and a scheduling warning.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/alert"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/alert-icon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import AlertIcon as the default export from @/components/alert-icon. Preview: https://dhatu-9y2.pages.dev/workspace?design=alert-icon"
+    },
+    {
+      "name": "chart-pie-rose",
+      "type": "registry:block",
+      "title": "Visits by weekday",
+      "description": "A rose chart of daily visits.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/foundations", "@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-pie-rose.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartPieRose as the default export from @/components/chart-pie-rose. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-pie-rose"
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:block",
+      "title": "Toast notification",
+      "description": "Show confirmation after a settings change.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/button", "@dhatu/toast"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/toast-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ToastDemo as the default export from @/components/toast-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=toast-demo"
+    },
+    {
+      "name": "rich-text-editor-demo",
+      "type": "registry:block",
+      "title": "Appointment notes",
+      "description": "Edit rich text with a formatting toolbar.",
+      "dependencies": ["@tiptap/react@^3", "@tiptap/starter-kit@^3"],
+      "registryDependencies": ["@dhatu/rich-text-editor"],
+      "categories": ["studio", "forms"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/rich-text-editor-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import RichTextEditorDemo as the default export from @/components/rich-text-editor-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=rich-text-editor-demo"
+    },
+    {
+      "name": "chart-bar-grouped",
+      "type": "registry:block",
+      "title": "Channel comparison",
+      "description": "Compare clinic and video visits in grouped bars.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-bar-grouped.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartBarGrouped as the default export from @/components/chart-bar-grouped. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-bar-grouped"
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:block",
+      "title": "Keyboard hints",
+      "description": "A tooltip that explains an icon button.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@dhatu/button", "@dhatu/tooltip"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/tooltip-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import TooltipDemo as the default export from @/components/tooltip-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=tooltip-demo"
+    },
+    {
+      "name": "scroll-area-demo",
+      "type": "registry:block",
+      "title": "Time zones",
+      "description": "A scrollable list of cities.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/scroll-area"],
+      "categories": ["studio", "content"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/scroll-area-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ScrollAreaDemo as the default export from @/components/scroll-area-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=scroll-area-demo"
+    },
+    {
+      "name": "chart-radial",
+      "type": "registry:block",
+      "title": "Room occupancy",
+      "description": "Compare use of bookable hours with radial bars.",
+      "dependencies": ["@tanstack/charts@^1.5"],
+      "registryDependencies": ["@dhatu/chart"],
+      "categories": ["studio", "data"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/chart-radial.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ChartRadial as the default export from @/components/chart-radial. Preview: https://dhatu-9y2.pages.dev/workspace?design=chart-radial"
+    },
+    {
+      "name": "toggle-demo",
+      "type": "registry:block",
+      "title": "Text formatting",
+      "description": "Turn line wrapping on and off.",
+      "dependencies": [],
+      "registryDependencies": ["@dhatu/toggle"],
+      "categories": ["studio", "actions"],
+      "files": [
+        {
+          "path": "registry/dhatu/examples/toggle-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import ToggleDemo as the default export from @/components/toggle-demo. Preview: https://dhatu-9y2.pages.dev/workspace?design=toggle-demo"
     }
   ]
 }

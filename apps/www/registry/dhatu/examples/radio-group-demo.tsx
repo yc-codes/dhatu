@@ -1,5 +1,7 @@
 'use client';
 import { useId } from 'react';
+import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 import { Radio, RadioGroup } from '@/registry/dhatu/ui/radio-group';
 
 const channels = [
@@ -13,7 +15,11 @@ export default function RadioGroupDemo() {
   return (
     <RadioGroup aria-label="Reminder channel" defaultValue="email">
       {channels.map((channel) => (
-        <label htmlFor={id + channel.value} key={channel.value} className="flex items-center gap-2 text-sm">
+        <label
+          htmlFor={id + channel.value}
+          key={channel.value}
+          className={cn(typography.bodySmall, 'flex items-center gap-2')}
+        >
           <Radio id={id + channel.value} value={channel.value} />
           {channel.label}
         </label>

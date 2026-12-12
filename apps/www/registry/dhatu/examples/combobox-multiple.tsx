@@ -1,5 +1,7 @@
 'use client';
 import { useId } from 'react';
+import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 import {
   Combobox,
   ComboboxChip,
@@ -21,7 +23,7 @@ export default function ComboboxMultiple() {
   const id = useId();
   return (
     <div className="flex w-full max-w-sm flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className={cn(typography.bodySmall, 'font-medium')}>
         Attendees
       </label>
       <Combobox items={people} multiple defaultValue={['Asha Rao', 'Meera Nair']}>

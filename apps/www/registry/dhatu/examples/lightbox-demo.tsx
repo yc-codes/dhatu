@@ -8,8 +8,11 @@ export default function Demo() {
       <LightboxPopup
         title="Component previews"
         images={[
-          { src: '/og/docs/charts/image.png', alt: 'Dhatu Chart documentation cover' },
-          { src: '/og/docs/components/calendar/image.png', alt: 'Dhatu Calendar documentation cover' },
+          { src: 'https://dhatu-9y2.pages.dev/og/docs/charts/image.png', alt: 'Dhatu Chart documentation cover' },
+          {
+            src: 'https://dhatu-9y2.pages.dev/og/docs/components/calendar/image.png',
+            alt: 'Dhatu Calendar documentation cover',
+          },
         ]}
       />
     </Lightbox>

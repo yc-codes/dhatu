@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils';
+import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 import { Checkbox } from '@/registry/dhatu/ui/checkbox';
 import {
@@ -32,7 +34,7 @@ export default function DrawerDemo() {
             <FieldLabel>From</FieldLabel>
             <Input type="date" />
           </Field>
-          <label className="flex items-center gap-2 text-sm">
+          <label className={cn(typography.bodySmall, 'flex items-center gap-2')}>
             <Checkbox defaultChecked />
             Open slots only
           </label>
