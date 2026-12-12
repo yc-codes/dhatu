@@ -10,10 +10,12 @@ export function CopyAction({
   value,
   label = 'Copy code',
   compact = false,
+  text = 'Copy',
 }: {
   value: string;
   label?: string;
   compact?: boolean;
+  text?: string;
 }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const timer = useRef<number | undefined>(undefined);
@@ -54,8 +56,8 @@ export function CopyAction({
           )}
         />
       </span>
-      <span role="status" className={cn('w-10 text-start', compact && 'max-sm:sr-only')}>
-        {status === 'copied' ? 'Copied' : status === 'error' ? 'Failed' : 'Copy'}
+      <span role="status" className={cn('min-w-10 text-start', compact && 'max-sm:sr-only')}>
+        {status === 'copied' ? 'Copied' : status === 'error' ? 'Failed' : text}
       </span>
     </Button>
   );

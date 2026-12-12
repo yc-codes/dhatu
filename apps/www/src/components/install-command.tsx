@@ -69,7 +69,7 @@ export function InstallCommand({
         className,
       )}
     >
-      <fieldset className="flex min-w-0 gap-1">
+      <fieldset className="flex min-w-0 flex-wrap gap-1">
         <legend className="sr-only">Package manager</legend>
         {managers.map((item) => (
           <button

@@ -1,16 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ExampleName } from '@/registry/dhatu/examples';
+import { consumerSource } from './consumer-source';
 
 /** Source of a docs example, with imports rewritten to the paths a consumer project uses. */
 export async function readExampleSource(name: ExampleName | (string & {})) {
   const file = path.join(process.cwd(), 'registry/dhatu/examples', `${name}.tsx`);
   const source = await readFile(file, 'utf8');
-  return source
-    .replaceAll('@/registry/dhatu/ui/', '@/components/ui/')
-    .replaceAll('@/registry/dhatu/lib/', '@/lib/')
-    .replaceAll('@/registry/dhatu/blocks/', '@/components/')
-    .trim();
+  return consumerSource(source);
 }
 
 const previewTag = /<ComponentPreview\s+name="([^"]+)"(?:\s+hint="([^"]*)")?[^>]*\/>/g;

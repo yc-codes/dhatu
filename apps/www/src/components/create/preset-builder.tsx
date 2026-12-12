@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { PreviewPalette, useSitePalette } from '@/components/site-palette';
+import { PreviewTheme, useSitePalette } from '@/components/site-palette';
 import {
   DEFAULT_PRESET,
   DENSITY_OPTIONS,
@@ -36,6 +36,7 @@ import {
   SHADOW_OPTIONS,
   WEIGHT_OPTIONS,
 } from '@/lib/presets';
+import { studioChange, studioPath } from '@/lib/studio';
 import { cn } from '@/lib/utils';
 import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
@@ -70,9 +71,11 @@ import { Surface, views } from './surfaces';
 
 function subscribe(notify: () => void) {
   window.addEventListener('popstate', notify);
+  window.addEventListener(studioChange, notify);
   document.addEventListener('astro:page-load', notify);
   return () => {
     window.removeEventListener('popstate', notify);
+    window.removeEventListener(studioChange, notify);
     document.removeEventListener('astro:page-load', notify);
   };
 }
@@ -152,14 +155,14 @@ export function PresetBuilder({ children }: { children?: ReactNode }) {
     return (
       <>
         <FrameStyle settings={settings} palette={palette} />
-        <PreviewPalette.Provider value={palette}>
+        <PreviewTheme.Provider value={{ palette, preset: settings.preset }}>
           {children ?? <Surface palette={palette} view={view ?? 'Overview'} />}
-        </PreviewPalette.Provider>
+        </PreviewTheme.Provider>
       </>
     );
   }
   const path = children && search !== null ? window.location.pathname + search : (params.get('studio') ?? '');
-  const src = /^\/workspace(?:\/[\w-]+)*(?:\?thread=[\w-]+)?$/.test(path) ? path : '/workspace';
+  const src = studioPath(path);
   return (
     <Editor
       key={children ? 'workspace' : search === null ? 'loading' : 'builder'}
@@ -519,7 +522,7 @@ function Editor({
           <Dialog>
             <DialogTrigger render={<Button size="sm" aria-label="Export theme" />}>
               <Braces />
-              <span>Export</span>
+              <span>{studio ? 'Export theme' : 'Export'}</span>
             </DialogTrigger>
             <DialogPopup size="xl">
               <DialogHeader className="flex-row items-center justify-between">
@@ -556,7 +559,7 @@ function Editor({
       )}
       <div className="theme-editor-body">
         <div ref={canvas} className={cn('min-h-0 min-w-0 flex-1 overflow-auto', !studio && 'bg-muted/60 p-2 sm:p-3')}>
-          <PreviewPalette.Provider value={palette}>
+          <PreviewTheme.Provider value={{ palette, preset }}>
             {children ?? (
               <div
                 className={cn('mx-auto flex h-full flex-col gap-3', device !== 'Mobile' && 'md:flex-row')}
@@ -566,7 +569,7 @@ function Editor({
                 {preview(false)}
               </div>
             )}
-          </PreviewPalette.Provider>
+          </PreviewTheme.Provider>
         </div>
         {controls}
       </div>

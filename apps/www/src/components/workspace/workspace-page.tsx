@@ -6,6 +6,7 @@ import { Provider, type ProviderProps } from '@/components/provider';
 import { SitePalette } from '@/components/site-palette';
 import { baseOptions } from '@/lib/layout.shared';
 import type { Palette } from '@/lib/presets';
+import type { Design } from '@/lib/studio-catalogue';
 import { PresetBuilder } from '../create/preset-builder';
 import ActivityScreen from './activity';
 import BillingScreen from './billing';
@@ -51,11 +52,11 @@ function useThreadParam() {
   );
 }
 
-function Screen({ screen }: { screen: WorkspaceScreen }) {
+function Screen({ screen, catalogue }: { screen: WorkspaceScreen; catalogue: Design[] }) {
   const thread = useThreadParam();
   switch (screen) {
     case 'catalogue':
-      return <StudioCatalogue />;
+      return <StudioCatalogue catalogue={catalogue} />;
     case 'overview':
       return <OverviewScreen />;
     case 'agenda':
@@ -88,8 +89,9 @@ export function WorkspacePage({
   palettes,
   screen,
   bookingId,
+  catalogue,
   ...props
-}: ProviderProps & { palettes: Palette[]; screen: WorkspaceScreen; bookingId?: string }) {
+}: ProviderProps & { palettes: Palette[]; screen: WorkspaceScreen; bookingId?: string; catalogue: Design[] }) {
   const path = useSyncExternalStore(
     subscribeToNavigation,
     () => window.location.pathname,
@@ -106,7 +108,7 @@ export function WorkspacePage({
               {bookings ? (
                 <BookingPages>{screen === 'booking' && <BookingDetail key={detailId} id={detailId} />}</BookingPages>
               ) : (
-                <Screen screen={screen} />
+                <Screen screen={screen} catalogue={catalogue} />
               )}
             </StudioShell>
           </PresetBuilder>

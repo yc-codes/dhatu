@@ -1,12 +1,13 @@
 'use client';
 
-import { ArrowUpRight, CodeXml, X } from 'lucide-react';
+import { ArrowUpRight, CodeXml, Download, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CopyAction } from '@/components/copy-action';
 import { InstallCommand } from '@/components/install-command';
+import { consumerSource } from '@/lib/consumer-source';
 import { cn } from '@/lib/utils';
 import { typeScale } from '@/registry/dhatu/lib/foundations';
-import { Button } from '@/registry/dhatu/ui/button';
+import { Button, buttonVariants } from '@/registry/dhatu/ui/button';
 import {
   Dialog,
   DialogBody,
@@ -32,35 +33,73 @@ type Part = keyof typeof parts;
 export function PartSource({ part }: { part: string }) {
   const [source, setSource] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch(`/r/${part}.json`, { signal: controller.signal });
+        const response = await fetch(`/r/${part}.json`, {
+          signal: controller.signal,
+          cache: attempt ? 'reload' : 'default',
+        });
         if (!response.ok) throw new Error('Registry item unavailable');
         const item = await response.json();
-        const file = item.files.find((file: { type: string }) => file.type === 'registry:ui');
+        const file = item.files.find(
+          (file: { type: string }) => file.type === 'registry:ui' || file.type === 'registry:component',
+        );
         if (typeof file?.content !== 'string') throw new Error('Source unavailable');
-        setSource(file.content.trim());
+        if (!controller.signal.aborted) setSource(consumerSource(file.content));
       } catch {
         if (!controller.signal.aborted) setFailed(true);
       }
     }
     void load();
     return () => controller.abort();
-  }, [part]);
+  }, [part, attempt]);
 
   if (!source) {
     return (
       <p role="status" className={typeScale.bodySmall}>
-        {failed ? 'Source unavailable. Open the documentation below.' : 'Loading source…'}
+        {failed ? (
+          <>
+            Source unavailable.{' '}
+            <Button
+              size="sm"
+              variant="link"
+              onClick={() => {
+                setFailed(false);
+                setAttempt(attempt + 1);
+              }}
+            >
+              Retry
+            </Button>
+          </>
+        ) : (
+          'Loading source…'
+        )}
       </p>
     );
   }
+  return <SourceCode name={`${part}.tsx`} source={source} />;
+}
+
+export function SourceCode({ name, source }: { name: string; source: string }) {
   return (
     <div className="relative">
-      <div className="flex items-center justify-between pb-2">
-        <h3 className={cn(typeScale.label, 'font-mono')}>{part}.tsx</h3>
+      <div className="flex flex-wrap items-center gap-1 pb-2">
+        <h3 className={cn(typeScale.label, 'me-auto wrap-anywhere font-mono')}>{name}</h3>
+        {name.endsWith('.tsx') && (
+          <a
+            download={name}
+            data-astro-reload
+            href={`data:text/plain;charset=utf-8,${encodeURIComponent(source)}`}
+            className={cn(buttonVariants({ size: 'sm', variant: 'ghost', intent: 'neutral' }), 'size-8 p-0')}
+            title={`Download ${name}`}
+            aria-label={`Download ${name}`}
+          >
+            <Download />
+          </a>
+        )}
         <CopyAction value={source} label="Copy component source" />
       </div>
       <pre

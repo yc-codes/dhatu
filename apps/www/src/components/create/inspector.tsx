@@ -7,7 +7,7 @@ import { typography } from '@/registry/dhatu/lib/foundations';
 import { Button } from '@/registry/dhatu/ui/button';
 
 // Resolve nested slots such as "card-title" to the installable registry item.
-const names = Object.keys(import.meta.glob('../../../registry/dhatu/ui/*.tsx'))
+const names = Object.keys(import.meta.glob('../../../registry/dhatu/{ui,blocks}/*.tsx'))
   .map((path) => path.slice(path.lastIndexOf('/') + 1, -4))
   .sort((a, b) => b.length - a.length);
 

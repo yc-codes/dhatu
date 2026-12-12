@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { type Palette, type Preset, previewCss } from '@/lib/presets';
+import { studioChange, studioPath } from '@/lib/studio';
 import { previewFontStacks } from './fonts';
 import { inspect, inspectionCss, type Selection } from './inspector';
 
@@ -53,14 +54,17 @@ export function PreviewFrame({
   useEffect(() => {
     if (!doc) return;
     function syncPath() {
-      if (doc?.location.pathname.startsWith('/workspace')) onPath?.(doc.location.pathname + doc.location.search);
+      if (doc?.location.pathname.startsWith('/workspace'))
+        onPath?.(studioPath(doc.location.pathname + doc.location.search));
     }
     syncPath();
     doc.addEventListener('astro:page-load', syncPath);
+    doc.defaultView?.addEventListener(studioChange, syncPath);
     doc.addEventListener('keydown', onShortcut);
     const stop = onInspect ? inspect(doc.documentElement, onInspect) : undefined;
     return () => {
       doc.removeEventListener('astro:page-load', syncPath);
+      doc.defaultView?.removeEventListener(studioChange, syncPath);
       doc.removeEventListener('keydown', onShortcut);
       stop?.();
     };

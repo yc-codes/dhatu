@@ -25,8 +25,12 @@ interface SiteTheme {
   selectPalette: (id: string) => void;
 }
 
-// Generated artwork uses the local editor palette without saving it site-wide.
-export const PreviewPalette = createContext<Palette | null>(null);
+// Installation prompts and artwork reflect unsaved edits, including changes in a comparison frame.
+export const PreviewTheme = createContext<{ palette: Palette; preset: Preset } | null>(null);
+export function usePreviewTheme() {
+  const site = useSitePalette();
+  return useContext(PreviewTheme) ?? site;
+}
 const PaletteContext = createContext<SiteTheme | null>(null);
 
 const changeEvent = 'dhatu-site-palette-change';
