@@ -6,6 +6,8 @@ Components are copied into your project as source code with the shadcn CLI, so y
 
 > **Status:** early. Browse the [component catalog](apps/www/content/docs/components/) for forms, navigation, overlays, reports and data display. The [docs and component registry](https://dhatu-9y2.pages.dev) are hosted on Cloudflare Pages.
 
+[Studio](https://dhatu-9y2.pages.dev/workspace) lets you search designs, combine them on a board and export a React layout. See the [Studio guide](apps/www/content/docs/studio.mdx) or read the [design catalogue](https://dhatu-9y2.pages.dev/studio.json) as JSON.
+
 ## Stack
 
 - React 19 and TypeScript

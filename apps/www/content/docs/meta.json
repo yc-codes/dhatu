@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "studio",
     "theming",
     "foundations",
     "design-system-guidelines",

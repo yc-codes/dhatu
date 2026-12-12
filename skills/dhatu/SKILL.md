@@ -16,6 +16,7 @@ Do not write an import from memory. Read the page first.
 - `/llms.txt` lists every docs page with a one-line description.
 - Add `.md` to any docs URL for its Markdown, with the example code inlined: `/docs/components/select.md`.
 - `/r/registry.json` lists every installable item. `/r/<name>.json` has one item's source, npm dependencies and registry dependencies.
+- `/studio.json` lists installable designs, their default imports and templates. For a Studio board link, look up the comma-separated design IDs from `board` in order. See `/docs/studio.md` for the export workflow.
 - `/llms-full.txt` is every page in one file. Fetch it only when a task spans many components.
 
 Each component page has the same sections: Installation, Usage, Anatomy (every part, as a JSX tree), examples, Guidelines, and API with a Styling hooks table. In the Markdown, a line starting `Try it:` after an example says what to do in it and what should happen. Use those lines to check the behaviour of what you build.

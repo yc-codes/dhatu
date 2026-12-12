@@ -1,0 +1,47 @@
+---
+title: Studio
+description: Find an interactive design, install its source or combine several designs into a responsive React layout.
+---
+
+Open [Studio](/workspace) and search by name, task or component. For example, search for `number field` to find the seat calculator. Try the controls on a card, then choose **Code**.
+
+## Install a design
+
+[Register the Dhatu namespace](/docs/installation) once. The **Install** tab shows the command for the selected package manager and the imports for a project with the default aliases. For the [revenue card](/workspace?design=revenue-card), run
+
+```bash
+bunx shadcn@latest add @dhatu/revenue-card
+```
+
+The CLI installs the design in your components directory along with its dependencies. Studio designs use default exports.
+
+```tsx
+import RevenueCard from '@/components/revenue-card';
+
+export default function Report() {
+  return <RevenueCard />;
+}
+```
+
+**Source** shows the component file. Some previews put a small example, such as a verification code field, inside a titled card. Copy the usage example on **Install** to include the surrounding layout.
+
+## Build a board
+
+Choose **+ Board** on each design you want, then open **Board**. You can also start with a template.
+
+- [Analytics](/workspace?board=revenue-card,chart-bar,chart-area,chart-radial) combines a revenue trend with orders, visits and occupancy.
+- [Team settings](/workspace?board=team-directory,plan-calculator,notification-settings,storage-card) includes a directory, plan calculator, notification preferences and storage usage.
+- [Book a review](/workspace?board=review-scheduler,combobox-multiple,radio-group-demo,accordion-demo) brings together scheduling, attendees and reminders.
+- [Project launch](/workspace?board=launch-checklist,project-notes,file-picker-demo,rich-text-editor-demo) puts tasks, notes, attachments and a rich text editor on one page.
+
+Drag a handle or use the arrows to change the order. **Preview** hides the editing controls. Choose **Clear board** to start over. **Undo clear** restores the previous selection until you add a new design. Use **Customize** to change the theme, or open a device preview in the [theme builder](/create).
+
+Choose **Export board**, run the command on **Install**, then download `studio-board.tsx` from **Layout**. The examples use sample data and local interactions. Connect them to your own data and actions before shipping.
+
+## Share a design
+
+**Copy link** includes the design names in order and the selected theme. The board is saved in this browser. Form entries, uploads and other demo state stay out of the link and exported layout.
+
+**Theme** includes the stylesheet and a downloadable `DESIGN.md` with setup instructions, type sizes, spacing and colour pairs. Installing a theme replaces existing palette tokens. The design install command leaves your palette in place.
+
+**Copy for AI** copies the request shown on **Prompt**, including the install command, layout and theme overrides. Coding tools can also read the [Studio catalogue as JSON](/studio.json) to find designs, imports, registry URLs and templates.
